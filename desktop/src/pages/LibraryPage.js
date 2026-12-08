@@ -1,10 +1,7 @@
-import { Button, Codicon, SearchField, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
-import { ID } from '../const.js'
-import { defaultFilters, loadPrefs, savePrefs } from '../lib/prefs.js'
-import { makeT } from '../lib/ui.js'
 import { EmptyLibrary } from '../components/EmptyLibrary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { FilterSidebar } from '../components/FilterSidebar.js'
@@ -12,6 +9,9 @@ import { GameCard, GameCardSkeleton } from '../components/GameCard.js'
 import { GameRow } from '../components/GameRow.js'
 import { Pagination } from '../components/Pagination.js'
 import { Toolbar } from '../components/Toolbar.js'
+import { ID } from '../const.js'
+import { defaultFilters, loadPrefs, savePrefs } from '../lib/prefs.js'
+import { makeT } from '../lib/ui.js'
 
 export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n(ID))
@@ -22,16 +22,6 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     ...defaultFilters(config),
     ...loadPrefs(storage),
   }))
-  const [drawer, setDrawer] = useState(false)
-  const [narrow, setNarrow] = useState(false)
-
-  useEffect(() => {
-    const onResize = () => setNarrow(typeof window !== 'undefined' && window.innerWidth < 900)
-    onResize()
-    if (typeof window === 'undefined') return undefined
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
 
   useEffect(() => {
     setFilters((current) =>
@@ -85,7 +75,10 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const clear = () => update({ section: 'all', rating: null, favorites: false, q: '', offset: 0 })
 
   if (games.error) {
-    return jsx(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t })
+    return jsx('div', {
+      className: 'hg-scroll hg-content',
+      children: jsx(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t }),
+    })
   }
 
   const total = games.data?.total ?? 0
@@ -101,60 +94,24 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   })
 
   return jsxs('div', {
-    style: {
-      display: 'grid',
-      gridTemplateColumns: narrow ? '1fr' : '200px 1fr',
-      gap: '20px',
-      minHeight: 0,
-      padding: '0 20px 24px',
-    },
+    className: 'hg-library',
     children: [
-      narrow ? null : sidebar,
+      jsx('nav', { className: 'hg-rail', 'aria-label': t('a11y.filters'), children: sidebar }),
       jsxs('div', {
-        style: { minWidth: 0 },
+        className: 'hg-library__main',
         children: [
-          jsxs('div', {
-            style: { padding: '8px 0' },
-            children: jsx(SearchField, {
-              placeholder: t('app.search'),
-              value: search,
-              onChange: onSearch,
-              onClear: () => onSearch(''),
-              'aria-label': t('app.search'),
-            }),
-          }),
           jsx(Toolbar, {
             filters,
+            filtersPanel: sidebar,
+            libraryTotal,
             onChange: update,
-            onOpenFilters: () => setDrawer((open) => !open),
-            onViewChange: (view) => update({ view }),
+            onSearch,
+            search,
             t,
             total,
             view: filters.view,
           }),
-          narrow && drawer
-            ? jsxs('div', {
-                style: {
-                  border: '1px solid var(--ui-stroke-secondary)',
-                  borderRadius: '6px',
-                  padding: '10px',
-                  marginBottom: '10px',
-                  position: 'relative',
-                },
-                children: [
-                  jsx(Button, {
-                    variant: 'ghost',
-                    size: 'icon-xs',
-                    'aria-label': t('filters.clear'),
-                    onClick: () => setDrawer(false),
-                    style: { position: 'absolute', top: '6px', right: '6px' },
-                    children: jsx(Codicon, { name: 'close' }),
-                  }),
-                  sidebar,
-                ],
-              })
-            : null,
-          body(),
+          jsx('div', { className: 'hg-library__scroll', children: body() }),
           total
             ? jsx(Pagination, {
                 limit: filters.limit,
@@ -180,18 +137,15 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     }
     if (filters.view === 'list') {
       return jsx('div', {
-        style: { display: 'grid', gap: '2px' },
+        className: 'hg-list',
         children: items.map((game) =>
           jsx(GameRow, { game, meta: meta.data, onOpen, t }, game.slug),
         ),
       })
     }
     return jsx('div', {
-      style: {
-        display: 'grid',
-        gap: '12px',
-        gridTemplateColumns: `repeat(auto-fill, minmax(${cardWidth}px, 1fr))`,
-      },
+      className: 'hg-grid',
+      style: { '--hg-card-width': `${cardWidth}px` },
       children: items.map((game) => jsx(GameCard, { game, meta: meta.data, onOpen, t }, game.slug)),
     })
   }
@@ -199,11 +153,8 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   function skeletons(width) {
     return jsx('div', {
       'aria-label': t('a11y.loading'),
-      style: {
-        display: 'grid',
-        gap: '12px',
-        gridTemplateColumns: `repeat(auto-fill, minmax(${width}px, 1fr))`,
-      },
+      className: 'hg-grid',
+      style: { '--hg-card-width': `${width}px` },
       children: Array.from({ length: 12 }, (_, index) => jsx(GameCardSkeleton, {}, index)),
     })
   }

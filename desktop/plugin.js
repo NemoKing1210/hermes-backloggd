@@ -1,7 +1,7 @@
 // desktop/src/index.js
 import {
-  Button as Button16,
-  Codicon as Codicon13,
+  Button as Button15,
+  Codicon as Codicon11,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
@@ -12,7 +12,7 @@ import {
 import { jsx as jsx33 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: flex;\n  flex-shrink: 0;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    left: -35%;\n  }\n  to {\n    left: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-right: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-left: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: 14px 12px;\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 6px;\n  right: 6px;\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--ui-base) 70%, transparent);\n  color: var(--ui-yellow);\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  left: 6px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-base) 72%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  max-width: 1040px;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-hero {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n\n.hg-hero__cover {\n  flex: none;\n  width: 120px;\n  height: 160px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__facts {\n  display: grid;\n  gap: 6px;\n  flex: 1;\n  min-width: 200px;\n}\n\n.hg-hero__line {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-split {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n}\n\n.hg-shot {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  cursor: zoom-in;\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: 40px minmax(0, 1fr);\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-tiles {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n}\n\n.hg-tile {\n  display: grid;\n  gap: 2px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-tile__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-tile__value {\n  font-size: 20px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-charts {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 6px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-top {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 4px;\n  padding: 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-top__item:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-top__item:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-top__cover {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: grid;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  gap: 8px;\n  height: 100%;\n  min-height: 0;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transform-origin: center;\n}\n\n.hg-viewer__image img {\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain;\n  user-select: none;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  gap: 6px;\n  padding: 2px;\n  overflow-x: auto;\n}\n\n.hg-viewer__thumb {\n  flex: none;\n  width: 72px;\n  height: 40px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 3px;\n  cursor: pointer;\n  object-fit: cover;\n  opacity: 0.6;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n\n  .hg-hero__cover {\n    width: 96px;\n    height: 128px;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-split {\n    grid-template-columns: minmax(0, 1fr) 280px;\n  }\n}\n\n@media (max-width: 900px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n";
+var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: flex;\n  flex-shrink: 0;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    left: -35%;\n  }\n  to {\n    left: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-right: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.hg-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.hg-chip:hover {\n  border-color: var(--ui-stroke-tertiary);\n  color: var(--ui-text-primary);\n}\n\n.hg-chip:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-filters-popover {\n  width: min(280px, 80vw);\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-left: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: 14px 12px;\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 6px;\n  right: 6px;\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--ui-base) 70%, transparent);\n  color: var(--ui-yellow);\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  left: 6px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-base) 72%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  max-width: 1040px;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-hero {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n\n.hg-hero__cover {\n  flex: none;\n  width: 120px;\n  height: 160px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__facts {\n  display: grid;\n  gap: 6px;\n  flex: 1;\n  min-width: 200px;\n}\n\n.hg-hero__line {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-split {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n}\n\n.hg-shot {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  cursor: zoom-in;\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: 40px minmax(0, 1fr);\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-tiles {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n}\n\n.hg-tile {\n  display: grid;\n  gap: 2px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-tile__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-tile__value {\n  font-size: 20px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-charts {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 6px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-top {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 4px;\n  padding: 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-top__item:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-top__item:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-top__cover {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: grid;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  gap: 8px;\n  height: 100%;\n  min-height: 0;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transform-origin: center;\n}\n\n.hg-viewer__image img {\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain;\n  user-select: none;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  gap: 6px;\n  padding: 2px;\n  overflow-x: auto;\n}\n\n.hg-viewer__thumb {\n  flex: none;\n  width: 72px;\n  height: 40px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 3px;\n  cursor: pointer;\n  object-fit: cover;\n  opacity: 0.6;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n\n  .hg-hero__cover {\n    width: 96px;\n    height: 128px;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-split {\n    grid-template-columns: minmax(0, 1fr) 280px;\n  }\n}\n\n@media (max-width: 900px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -5082,8 +5082,8 @@ function injectStyles(doc, css, id = STYLE_ID) {
 // desktop/src/pages/App.js
 import {
   Badge as Badge10,
-  Button as Button12,
-  Codicon as Codicon12,
+  Button as Button11,
+  Codicon as Codicon10,
   DropdownMenu as DropdownMenu2,
   DropdownMenuContent as DropdownMenuContent2,
   DropdownMenuItem as DropdownMenuItem2,
@@ -5091,7 +5091,7 @@ import {
   DropdownMenuTrigger as DropdownMenuTrigger2,
   ErrorState as ErrorState2,
   SegmentedControl as SegmentedControl2,
-  Skeleton as Skeleton2,
+  Skeleton as Skeleton3,
   Tip as Tip2,
   host as host5,
   pluginSettingsHref,
@@ -5101,7 +5101,7 @@ import {
   useQuery as useQuery4
 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback5, useEffect as useEffect5, useRef as useRef2, useState as useState5 } from "react";
-import { jsx as jsx25, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/components/PageHeader.js
 import * as sdk from "@hermes/plugin-sdk";
@@ -5798,21 +5798,19 @@ var $filters = atom(null);
 // desktop/src/pages/GamePage.js
 import { Badge as Badge5, Button as Button6, Codicon as Codicon4, Tip, host as host2, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useState as useState2 } from "react";
-import { jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
 
 // desktop/src/components/ErrorView.js
 import { Button as Button3, ErrorState } from "@hermes/plugin-sdk";
-import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx5 } from "react/jsx-runtime";
 function ErrorView({ error, onRetry, t, titleKey = "library.error_title" }) {
-  return jsxs4("div", {
-    style: { display: "grid", gap: "12px", placeItems: "start", padding: "32px 0" },
-    children: [
-      jsx5(ErrorState, {
-        title: t(titleKey),
-        description: errorText(t, error)
-      }),
-      onRetry ? jsx5(Button3, { onClick: onRetry, children: t("app.retry") }) : null
-    ]
+  return jsx5("div", {
+    className: "hg-empty",
+    children: jsx5(ErrorState, {
+      title: t(titleKey),
+      description: errorText(t, error),
+      children: onRetry ? jsx5(Button3, { onClick: onRetry, children: t("app.retry") }) : null
+    })
   });
 }
 
@@ -5826,7 +5824,7 @@ import {
   DialogTitle
 } from "@hermes/plugin-sdk";
 import { useCallback, useEffect as useEffect2, useRef, useState } from "react";
-import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
 
 // desktop/src/lib/viewer.js
 var KEYS = {
@@ -5896,7 +5894,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
     onOpenChange: (open) => {
       if (!open) onClose();
     },
-    children: jsxs5(DialogContent, {
+    children: jsxs4(DialogContent, {
       style: {
         maxWidth: "92vw",
         width: "92vw",
@@ -5913,7 +5911,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
           style: { position: "absolute", left: "-9999px" },
           children: t("viewer.hint")
         }),
-        jsxs5("div", {
+        jsxs4("div", {
           ref: frame,
           onWheel: (event) => {
             event.preventDefault();
@@ -5958,7 +5956,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 transition: drag.current ? "none" : "transform 90ms ease-out"
               }
             }),
-            jsxs5("div", {
+            jsxs4("div", {
               style: {
                 position: "absolute",
                 top: "8px",
@@ -6068,7 +6066,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
 }
 
 // desktop/src/components/blocks/HltbBlock.js
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 var ROWS = [
   ["main", "hltb.main"],
   ["main_extra", "hltb.main_extra"],
@@ -6084,16 +6082,16 @@ function HltbBlock({ data, error, loading, t }) {
     Number(data.completionist ?? 0),
     1
   );
-  return jsxs6("div", {
+  return jsxs5("div", {
     style: { display: "grid", gap: "8px" },
     children: [
       ...ROWS.map(
-        ([key, labelKey]) => data[key] ? jsxs6(
+        ([key, labelKey]) => data[key] ? jsxs5(
           "div",
           {
             style: { display: "grid", gap: "3px" },
             children: [
-              jsxs6("div", {
+              jsxs5("div", {
                 style: {
                   display: "flex",
                   justifyContent: "space-between",
@@ -6146,13 +6144,13 @@ function HltbBlock({ data, error, loading, t }) {
 
 // desktop/src/components/blocks/SeriesBlock.js
 import { Badge as Badge2 } from "@hermes/plugin-sdk";
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 function SeriesBlock({ items, onOpen, t }) {
   if (!items?.length) return jsx8(Note, { text: t("similar.empty") });
   return jsx8("div", {
     style: { display: "grid", gap: "6px" },
     children: items.map(
-      (game) => jsxs7(
+      (game) => jsxs6(
         "button",
         {
           type: "button",
@@ -6197,19 +6195,19 @@ function SeriesBlock({ items, onOpen, t }) {
 
 // desktop/src/components/blocks/SimilarBlock.js
 import { Badge as Badge3 } from "@hermes/plugin-sdk";
-import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
 function SimilarBlock({ error, items, loading, onOpen, t }) {
   if (loading) return jsx9(Skeleton, {});
   if (error) return jsx9(Note, { text: t("errors.unknown") });
   if (!items?.length) return jsx9(Note, { text: t("similar.empty") });
   const groups = similarGroups(items);
-  return jsxs8("div", {
+  return jsxs7("div", {
     style: { display: "grid", gap: "12px" },
     children: [group(t("similar.fresh"), groups.fresh), group(t("similar.played"), groups.played)]
   });
   function group(label, list) {
     if (!list.length) return null;
-    return jsxs8("div", {
+    return jsxs7("div", {
       style: { display: "grid", gap: "6px" },
       children: [
         jsx9("div", {
@@ -6222,7 +6220,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
           children: label
         }),
         ...list.map(
-          (item) => jsxs8(
+          (item) => jsxs7(
             "button",
             {
               type: "button",
@@ -6251,7 +6249,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                     borderRadius: "3px"
                   }
                 }) : null,
-                jsxs8("div", {
+                jsxs7("div", {
                   style: { display: "grid", gap: "2px", minWidth: 0, flex: 1 },
                   children: [
                     jsx9("span", {
@@ -6264,7 +6262,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                       },
                       children: item.title
                     }),
-                    jsxs8("div", {
+                    jsxs7("div", {
                       style: { display: "flex", gap: "3px", flexWrap: "wrap" },
                       children: [
                         ...signalChips(item.signals, t).map(
@@ -6290,7 +6288,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
 
 // desktop/src/components/blocks/SteamBlock.js
 import { Badge as Badge4, Button as Button5, host } from "@hermes/plugin-sdk";
-import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
 function SteamBlock({
   data,
   error,
@@ -6310,10 +6308,10 @@ function SteamBlock({
   const reviews = data.reviews ?? {};
   const total = Number(reviews.total_reviews ?? 0);
   const positive = Number(reviews.total_positive ?? 0);
-  return jsxs9("div", {
+  return jsxs8("div", {
     style: { display: "grid", gap: "10px" },
     children: [
-      jsxs9("div", {
+      jsxs8("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" },
         children: [
           jsx10("strong", { style: { fontSize: "13px" }, children: data.name }),
@@ -6329,7 +6327,7 @@ function SteamBlock({
           })
         ]
       }),
-      jsxs9("div", {
+      jsxs8("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "baseline" },
         children: [
           data.price === 0 ? jsx10("span", { style: { fontWeight: 600 }, children: t("steam.free") }) : native ? jsx10("span", { style: { fontWeight: 600 }, children: native }) : null,
@@ -6348,7 +6346,7 @@ function SteamBlock({
           }) : null
         ]
       }),
-      jsxs9("div", {
+      jsxs8("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "12px" },
         children: [
           total ? jsx10("span", {
@@ -6370,7 +6368,7 @@ function SteamBlock({
         style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: data.description
       }) : null,
-      data.genres?.length || data.categories?.length || data.tags?.length ? jsxs9("div", {
+      data.genres?.length || data.categories?.length || data.tags?.length ? jsxs8("div", {
         style: { display: "flex", gap: "4px", flexWrap: "wrap" },
         children: [
           ...(data.genres ?? []).map((item) => jsx10(Chip, { children: item }, `g:${item}`)),
@@ -6465,7 +6463,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     const ok = await ctx?.os?.writeClipboard?.(row.title);
     host2.notify({ kind: ok ? "info" : "error", message: ok ? t("game.copied") : row.title });
   };
-  return jsxs10("div", {
+  return jsxs9("div", {
     className: "hg-game-page",
     children: [
       header(),
@@ -6529,7 +6527,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       className: "hg-scroll",
       children: jsx11("div", {
         className: "hg-content",
-        children: jsxs10("div", {
+        children: jsxs9("div", {
           className: "hg-game",
           children: [
             jsx11("section", {
@@ -6538,7 +6536,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                 row.cover ? jsx11("img", { src: row.cover, alt: "", className: "hg-hero__cover" }) : jsx11("div", { className: "hg-hero__cover" }),
                 jsx11("div", {
                   className: "hg-hero__facts",
-                  children: jsxs10("div", {
+                  children: jsxs9("div", {
                     className: "hg-row hg-row--wrap",
                     children: [
                       row.rating !== null && row.rating !== void 0 ? jsx11(Badge5, {
@@ -6554,10 +6552,10 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                 })
               ]
             }),
-            jsxs10("div", {
+            jsxs9("div", {
               className: "hg-split",
               children: [
-                jsxs10("div", {
+                jsxs9("div", {
                   className: "hg-stack",
                   children: [
                     section(
@@ -6598,7 +6596,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                     )
                   ]
                 }),
-                jsxs10("div", {
+                jsxs9("div", {
                   className: "hg-stack",
                   children: [
                     section(
@@ -6627,7 +6625,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   }
   function section(labelKey, id, render) {
     if (!blocks.includes(id)) return null;
-    return jsxs10("section", {
+    return jsxs9("section", {
       className: "hg-section",
       children: [
         jsx11("div", {
@@ -6641,69 +6639,21 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 }
 
 // desktop/src/pages/LibraryPage.js
-import { Button as Button10, Codicon as Codicon10, SearchField, usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
+import { usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback3, useEffect as useEffect3, useMemo, useState as useState3 } from "react";
-import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
-
-// desktop/src/lib/prefs.js
-var KEY = "hermes-backloggd.prefs";
-function defaultFilters(config) {
-  const appearance = config?.appearance ?? {};
-  const size = Number(appearance.pageSize);
-  return {
-    section: "all",
-    rating: null,
-    favorites: false,
-    q: "",
-    sort: appearance.defaultSort ?? "played",
-    view: appearance.defaultView ?? "grid",
-    limit: Number.isFinite(size) && size > 0 ? size : 48,
-    offset: 0,
-    seed: 0
-  };
-}
-function readRaw(storage) {
-  try {
-    if (typeof storage?.getItem === "function") return storage.getItem(KEY);
-    if (typeof storage?.get === "function") return storage.get(KEY);
-  } catch {
-    return null;
-  }
-  return null;
-}
-function loadPrefs(storage) {
-  const raw = readRaw(storage);
-  if (raw && typeof raw === "object") return raw;
-  if (typeof raw !== "string" || !raw) return {};
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-function savePrefs(storage, prefs) {
-  const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort };
-  try {
-    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(payload));
-    else if (typeof storage?.set === "function") storage.set(KEY, payload);
-  } catch {
-  }
-  return payload;
-}
+import { jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
-import { Button as Button7, Codicon as Codicon5, EmptyState } from "@hermes/plugin-sdk";
-import { jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Button as Button7, EmptyState } from "@hermes/plugin-sdk";
+import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
 function EmptyLibrary({ onClear, t, variant }) {
   const noMatch = variant === "no-match";
-  return jsxs11("div", {
-    style: { display: "grid", gap: "10px", placeItems: "center", padding: "48px 0" },
+  return jsxs10("div", {
+    className: "hg-empty",
     children: [
       jsx12(EmptyState, {
         title: noMatch ? t("library.no_match_title") : t("library.empty_title"),
-        description: noMatch ? t("library.no_match_body") : t("library.empty_body"),
-        icon: jsx12(Codicon5, { name: noMatch ? "search" : "library" })
+        description: noMatch ? t("library.no_match_body") : t("library.empty_body")
       }),
       noMatch ? jsx12(Button7, {
         variant: "secondary",
@@ -6715,8 +6665,8 @@ function EmptyLibrary({ onClear, t, variant }) {
 }
 
 // desktop/src/components/FilterSidebar.js
-import { Codicon as Codicon6 } from "@hermes/plugin-sdk";
-import { jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Codicon as Codicon5 } from "@hermes/plugin-sdk";
+import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/lib/filters.js
 var SORTS = [
@@ -6773,107 +6723,78 @@ function pageLabel(offset, limit, total) {
 // desktop/src/components/FilterSidebar.js
 function FilterSidebar({ filters, onChange, sections, t }) {
   const counts = new Map((sections ?? []).map((item) => [item.id, item.count]));
-  return jsxs12("nav", {
-    "aria-label": t("a11y.filters"),
-    style: { display: "grid", gap: "14px", alignContent: "start", padding: "4px 0" },
+  return jsxs11("div", {
+    className: "hg-sidebar",
     children: [
-      jsxs12("div", {
-        style: { display: "grid", gap: "2px" },
+      jsx13("div", {
+        className: "hg-rail__group",
         children: SECTIONS.map((id) => {
           const active = filters.section === id;
           const count = counts.get(id) ?? 0;
-          return jsxs12("button", {
-            type: "button",
-            "aria-pressed": active,
-            onClick: () => onChange({ section: id }),
-            style: rowStyle(active),
-            children: [
-              jsx13("span", { children: t(`sections.${id}`) }),
-              jsx13("span", {
-                style: { color: "var(--ui-text-tertiary)", fontSize: "11px" },
-                children: count
-              })
-            ]
-          });
+          return jsxs11(
+            "button",
+            {
+              type: "button",
+              "aria-pressed": active,
+              className: "hg-rail-row",
+              onClick: () => onChange({ section: id }),
+              children: [
+                jsx13("span", { children: t(`sections.${id}`) }),
+                jsx13("span", { className: "hg-rail-row__count", children: count })
+              ]
+            },
+            id
+          );
         })
       }),
-      jsx13("div", { style: sectionTitleStyle, children: t("filters.rating") }),
-      jsxs12("div", {
-        style: { display: "flex", flexWrap: "wrap", gap: "4px" },
+      jsxs11("div", {
+        className: "hg-rail__group",
         children: [
-          ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
-            (value) => jsx13(
-              "button",
-              {
+          jsx13("div", { className: "hg-label hg-rail__title", children: t("filters.rating") }),
+          jsxs11("div", {
+            className: "hg-pills",
+            children: [
+              ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
+                (value) => jsx13(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": filters.rating === value,
+                    className: "hg-pill",
+                    onClick: () => onChange({ rating: filters.rating === value ? null : value }),
+                    children: value
+                  },
+                  value
+                )
+              ),
+              jsx13("button", {
                 type: "button",
-                "aria-pressed": filters.rating === value,
-                onClick: () => onChange({ rating: filters.rating === value ? null : value }),
-                style: pillStyle(filters.rating === value),
-                children: value
-              },
-              value
-            )
-          ),
-          jsx13("button", {
-            type: "button",
-            "aria-pressed": filters.rating === NO_RATING,
-            onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
-            style: pillStyle(filters.rating === NO_RATING),
-            children: t("filters.no_rating")
+                "aria-pressed": filters.rating === NO_RATING,
+                className: "hg-pill",
+                onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
+                children: t("filters.no_rating")
+              })
+            ]
           })
         ]
       }),
-      jsxs12("button", {
+      jsxs11("button", {
         type: "button",
         "aria-pressed": filters.favorites,
+        className: "hg-rail-row",
         onClick: () => onChange({ favorites: !filters.favorites }),
-        style: rowStyle(filters.favorites),
         children: [
-          jsx13(Codicon6, { name: "star-full" }),
+          jsx13(Codicon5, { name: "star-full" }),
           jsx13("span", { children: t("filters.favorites") })
         ]
       })
     ]
   });
 }
-var sectionTitleStyle = {
-  fontSize: "11px",
-  textTransform: "uppercase",
-  letterSpacing: "0.04em",
-  color: "var(--ui-text-tertiary)"
-};
-function rowStyle(active) {
-  return {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "8px",
-    padding: "4px 8px",
-    borderRadius: "4px",
-    border: "none",
-    cursor: "pointer",
-    textAlign: "left",
-    fontSize: "12px",
-    background: active ? "var(--ui-row-active-background)" : "transparent",
-    color: "var(--ui-text-primary)"
-  };
-}
-function pillStyle(active) {
-  return {
-    minWidth: "26px",
-    padding: "2px 6px",
-    borderRadius: "4px",
-    border: "1px solid var(--ui-stroke-secondary)",
-    cursor: "pointer",
-    fontSize: "11px",
-    background: active ? "var(--ui-row-active-background)" : "transparent",
-    color: "var(--ui-text-primary)"
-  };
-}
 
 // desktop/src/components/GameCard.js
-import { Badge as Badge6, Codicon as Codicon7, host as host3 } from "@hermes/plugin-sdk";
-import { jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Badge as Badge6, Codicon as Codicon6, Skeleton as Skeleton2, host as host3 } from "@hermes/plugin-sdk";
+import { jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
 function statusLabel(game, t) {
   const first = game.statuses?.[0];
   return first ? t(`status.${first}`) : null;
@@ -6881,93 +6802,30 @@ function statusLabel(game, t) {
 function GameCard({ game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host3.openExternal(game.url);
-  return jsxs13("article", {
+  return jsxs12("button", {
+    type: "button",
+    className: "hg-card",
     onClick: open,
-    onKeyDown: (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
-    },
-    role: "button",
-    tabIndex: 0,
     title: game.title,
-    style: {
-      display: "grid",
-      gap: "6px",
-      cursor: "pointer",
-      outlineOffset: "2px",
-      minWidth: 0
-    },
     children: [
-      jsxs13("div", {
-        style: {
-          position: "relative",
-          aspectRatio: "3 / 4",
-          borderRadius: "6px",
-          overflow: "hidden",
-          background: "var(--ui-bg-tertiary)",
-          border: "1px solid var(--ui-stroke-secondary)"
-        },
+      jsxs12("span", {
+        className: "hg-card__poster",
         children: [
-          game.cover ? jsx14("img", {
-            src: game.cover,
-            alt: "",
-            loading: "lazy",
-            style: { width: "100%", height: "100%", objectFit: "cover" }
-          }) : jsx14("div", {
-            style: {
-              display: "grid",
-              placeItems: "center",
-              height: "100%",
-              color: "var(--ui-text-tertiary)",
-              fontSize: "11px",
-              padding: "8px",
-              textAlign: "center"
-            },
-            children: game.title
-          }),
-          game.favorite ? jsx14(Codicon7, {
-            name: "star-full",
+          game.cover ? jsx14("img", { src: game.cover, alt: "", loading: "lazy", className: "hg-card__img" }) : jsx14("span", { className: "hg-card__fallback", children: game.title }),
+          game.favorite ? jsx14("span", {
+            className: "hg-card__fav",
             title: t("library.favorite"),
-            style: {
-              position: "absolute",
-              top: "6px",
-              right: "6px",
-              color: "var(--ui-yellow)",
-              filter: "drop-shadow(0 1px 2px var(--shadow-sm))"
-            }
+            children: jsx14(Codicon6, { name: "star-full" })
           }) : null,
           game.rating !== null && game.rating !== void 0 ? jsx14("span", {
-            style: {
-              position: "absolute",
-              left: "6px",
-              bottom: "6px",
-              padding: "1px 6px",
-              borderRadius: "999px",
-              fontSize: "11px",
-              fontWeight: 600,
-              background: "var(--ui-bg-tertiary)",
-              color: "var(--ui-text-primary)"
-            },
+            className: "hg-card__rating",
             children: t("library.card_rating", { value: game.rating })
           }) : null
         ]
       }),
-      jsx14("div", {
-        style: {
-          fontSize: "12px",
-          fontWeight: 500,
-          lineHeight: "1.3",
-          display: "-webkit-box",
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: "vertical",
-          overflow: "hidden"
-        },
-        children: game.title
-      }),
-      jsxs13("div", {
-        style: { display: "flex", gap: "4px", flexWrap: "wrap", alignItems: "center" },
+      jsx14("span", { className: "hg-card__title", children: game.title }),
+      jsxs12("span", {
+        className: "hg-card__badges",
         children: [
           statusLabel(game, t) ? jsx14(Badge6, { variant: "secondary", children: statusLabel(game, t) }) : null,
           community ? jsx14(Badge6, {
@@ -6980,94 +6838,41 @@ function GameCard({ game, meta, onOpen, t }) {
   });
 }
 function GameCardSkeleton() {
-  return jsxs13("div", {
-    style: { display: "grid", gap: "6px" },
+  return jsxs12("div", {
+    className: "hg-card",
     children: [
-      jsx14("div", {
-        style: {
-          aspectRatio: "3 / 4",
-          borderRadius: "6px",
-          background: "var(--ui-bg-tertiary)",
-          animation: "pulse 1.6s ease-in-out infinite"
-        }
-      }),
-      jsx14("div", {
-        style: { height: "12px", width: "80%", borderRadius: "3px", background: "var(--ui-bg-tertiary)" }
-      })
+      jsx14(Skeleton2, { className: "hg-skeleton hg-skeleton--poster" }),
+      jsx14(Skeleton2, { className: "hg-skeleton hg-skeleton--line" })
     ]
   });
 }
 
 // desktop/src/components/GameRow.js
-import { Badge as Badge7, Codicon as Codicon8, host as host4 } from "@hermes/plugin-sdk";
-import { jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Badge as Badge7, Codicon as Codicon7, host as host4 } from "@hermes/plugin-sdk";
+import { jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
 function GameRow({ game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host4.openExternal(game.url);
   const status = game.statuses?.[0];
-  return jsxs14("div", {
+  return jsxs13("button", {
+    type: "button",
+    className: "hg-list-row",
     onClick: open,
-    onKeyDown: (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
-    },
-    role: "button",
-    tabIndex: 0,
     title: game.title,
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: "10px",
-      padding: "6px 8px",
-      borderRadius: "6px",
-      cursor: "pointer",
-      border: "1px solid transparent"
-    },
     children: [
-      game.cover ? jsx15("img", {
-        src: game.cover,
-        alt: "",
-        loading: "lazy",
-        style: {
-          width: "36px",
-          height: "48px",
-          objectFit: "cover",
-          borderRadius: "4px",
-          background: "var(--ui-bg-tertiary)",
-          flex: "none"
-        }
-      }) : jsx15("div", {
-        style: {
-          width: "36px",
-          height: "48px",
-          borderRadius: "4px",
-          background: "var(--ui-bg-tertiary)",
-          flex: "none"
-        }
-      }),
-      jsxs14("div", {
-        style: { display: "grid", gap: "2px", minWidth: 0, flex: 1 },
+      game.cover ? jsx15("img", { src: game.cover, alt: "", loading: "lazy", className: "hg-list-row__cover" }) : jsx15("span", { className: "hg-list-row__cover" }),
+      jsxs13("span", {
+        className: "hg-list-row__main",
         children: [
-          jsxs14("div", {
-            style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 },
+          jsxs13("span", {
+            className: "hg-list-row__title",
             children: [
-              jsx15("span", {
-                style: {
-                  fontSize: "13px",
-                  fontWeight: 500,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap"
-                },
-                children: game.title
-              }),
-              game.favorite ? jsx15(Codicon8, { name: "star-full", title: t("library.favorite") }) : null
+              jsx15("span", { children: game.title }),
+              game.favorite ? jsx15(Codicon7, { name: "star-full", title: t("library.favorite") }) : null
             ]
           }),
-          jsxs14("div", {
-            style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+          jsxs13("span", {
+            className: "hg-card__badges",
             children: [
               status ? jsx15(Badge7, { variant: "secondary", children: t(`status.${status}`) }) : null,
               community ? jsx15(Badge7, {
@@ -7079,7 +6884,7 @@ function GameRow({ game, meta, onOpen, t }) {
         ]
       }),
       game.rating !== null && game.rating !== void 0 ? jsx15("span", {
-        style: { fontSize: "12px", fontWeight: 600, color: "var(--ui-text-tertiary)" },
+        className: "hg-list-row__rating",
         children: t("library.card_rating", { value: game.rating })
       }) : null
     ]
@@ -7087,37 +6892,40 @@ function GameRow({ game, meta, onOpen, t }) {
 }
 
 // desktop/src/components/Pagination.js
-import { Button as Button8 } from "@hermes/plugin-sdk";
-import { jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
+import {
+  Button as Button8,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@hermes/plugin-sdk";
+import { jsx as jsx16, jsxs as jsxs14 } from "react/jsx-runtime";
 function Pagination({ limit, offset, onChange, t, total }) {
   const { from, to } = pageLabel(offset, limit, total);
   const prev = Math.max(0, offset - limit);
   const next = offset + limit;
-  return jsxs15("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      flexWrap: "wrap",
-      padding: "14px 0 4px"
-    },
+  return jsxs14("div", {
+    className: "hg-pagination",
     children: [
-      jsxs15("span", {
-        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
-        children: [t("library.page_size"), " "]
+      jsx16("span", { children: t("library.page_size") }),
+      jsxs14(Select, {
+        value: String(limit),
+        onValueChange: (value) => onChange({ limit: Number(value), offset: 0 }),
+        children: [
+          jsx16(SelectTrigger, {
+            "aria-label": t("library.page_size"),
+            children: jsx16(SelectValue, {})
+          }),
+          jsx16(SelectContent, {
+            children: PAGE_SIZES.map(
+              (size) => jsx16(SelectItem, { value: String(size), children: size }, size)
+            )
+          })
+        ]
       }),
-      jsx16("select", {
-        value: limit,
-        "aria-label": t("library.page_size"),
-        onChange: (event) => onChange({ limit: Number(event.target.value), offset: 0 }),
-        style: selectStyle,
-        children: PAGE_SIZES.map((size) => jsx16("option", { value: size, children: size }, size))
-      }),
-      jsx16("div", { style: { flex: 1 } }),
-      jsx16("span", {
-        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
-        children: t("library.results", { from, to, total })
-      }),
+      jsx16("span", { className: "hg-pagination__spacer" }),
+      jsx16("span", { className: "hg-num", children: t("library.results", { from, to, total }) }),
       jsx16(Button8, {
         variant: "secondary",
         size: "xs",
@@ -7141,27 +6949,33 @@ function Pagination({ limit, offset, onChange, t, total }) {
     ]
   });
 }
-var selectStyle = {
-  background: "transparent",
-  border: "1px solid var(--ui-stroke-secondary)",
-  borderRadius: "4px",
-  color: "var(--ui-text-primary)",
-  fontSize: "11px",
-  padding: "2px 4px"
-};
 
 // desktop/src/components/Toolbar.js
 import {
   Button as Button9,
-  Codicon as Codicon9,
+  Codicon as Codicon8,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  SearchField,
   SegmentedControl
 } from "@hermes/plugin-sdk";
-import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
-function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, view }) {
+import { jsx as jsx17, jsxs as jsxs15 } from "react/jsx-runtime";
+function Toolbar({
+  filters,
+  filtersPanel,
+  libraryTotal,
+  onChange,
+  onSearch,
+  search,
+  t,
+  total,
+  view
+}) {
   const chips = filterChips(filters, t);
   const options = sortOptions();
   const clear = (key) => {
@@ -7170,29 +6984,29 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
     if (key === "favorites") onChange({ favorites: false });
     if (key === "q") onChange({ q: "" });
   };
-  return jsxs16("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      flexWrap: "wrap",
-      padding: "4px 0 10px"
-    },
+  return jsxs15("div", {
+    className: "hg-toolbar",
     children: [
-      jsx17(Button9, {
-        variant: "ghost",
-        size: "xs",
-        onClick: onOpenFilters,
-        children: [jsx17(Codicon9, { name: "filter" }), jsx17("span", { children: t("filters.show") })]
+      jsx17(SearchField, {
+        containerClassName: "hg-toolbar__search",
+        placeholder: t("app.search"),
+        value: search ?? "",
+        onChange: onSearch,
+        onClear: () => onSearch(""),
+        "aria-label": t("app.search")
       }),
+      libraryTotal ? jsx17("span", {
+        className: "hg-note hg-num",
+        children: t("app.games_total", { count: libraryTotal })
+      }) : null,
       ...chips.map(
-        (chip) => jsxs16(
+        (chip) => jsxs15(
           "button",
           {
             type: "button",
+            className: "hg-chip",
             onClick: () => clear(chip.key),
-            style: chipStyle,
-            children: [jsx17("span", { children: chip.label }), jsx17(Codicon9, { name: "close" })]
+            children: [jsx17("span", { children: chip.label }), jsx17(Codicon8, { name: "close" })]
           },
           chip.key
         )
@@ -7203,11 +7017,8 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
         onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
         children: t("filters.clear")
       }) : null,
-      jsx17("div", { style: { flex: 1 } }),
-      jsx17("span", {
-        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
-        children: String(total ?? 0)
-      }),
+      jsx17("div", { className: "hg-grow" }),
+      jsx17("span", { className: "hg-note hg-num", children: String(total ?? 0) }),
       jsx17(DropdownMenu, {
         children: [
           jsx17(DropdownMenuTrigger, {
@@ -7216,7 +7027,7 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
               variant: "secondary",
               size: "xs",
               children: [
-                jsx17(Codicon9, { name: "sort-precedence" }),
+                jsx17(Codicon8, { name: "sort-precedence" }),
                 jsx17("span", { children: t(`sort.${filters.sort}`) })
               ]
             })
@@ -7238,27 +7049,80 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
       }),
       jsx17(SegmentedControl, {
         value: view,
-        onChange: onViewChange,
+        onChange: (next) => onChange({ view: next }),
         options: [
           { id: "grid", label: t("library.view_grid") },
           { id: "list", label: t("library.view_list") }
+        ]
+      }),
+      jsxs15(Popover, {
+        children: [
+          jsx17(PopoverTrigger, {
+            asChild: true,
+            children: jsx17(Button9, {
+              className: "hg-library__filters",
+              variant: "secondary",
+              size: "xs",
+              children: [jsx17(Codicon8, { name: "filter" }), t("filters.show")]
+            })
+          }),
+          jsx17(PopoverContent, {
+            align: "end",
+            className: "hg-filters-popover",
+            children: filtersPanel
+          })
         ]
       })
     ]
   });
 }
-var chipStyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "4px",
-  padding: "2px 6px",
-  borderRadius: "999px",
-  border: "1px solid var(--ui-stroke-secondary)",
-  background: "var(--ui-bg-tertiary)",
-  color: "var(--ui-text-primary)",
-  fontSize: "11px",
-  cursor: "pointer"
-};
+
+// desktop/src/lib/prefs.js
+var KEY = "hermes-backloggd.prefs";
+function defaultFilters(config) {
+  const appearance = config?.appearance ?? {};
+  const size = Number(appearance.pageSize);
+  return {
+    section: "all",
+    rating: null,
+    favorites: false,
+    q: "",
+    sort: appearance.defaultSort ?? "played",
+    view: appearance.defaultView ?? "grid",
+    limit: Number.isFinite(size) && size > 0 ? size : 48,
+    offset: 0,
+    seed: 0
+  };
+}
+function readRaw(storage) {
+  try {
+    if (typeof storage?.getItem === "function") return storage.getItem(KEY);
+    if (typeof storage?.get === "function") return storage.get(KEY);
+  } catch {
+    return null;
+  }
+  return null;
+}
+function loadPrefs(storage) {
+  const raw = readRaw(storage);
+  if (raw && typeof raw === "object") return raw;
+  if (typeof raw !== "string" || !raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+function savePrefs(storage, prefs) {
+  const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort };
+  try {
+    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(payload));
+    else if (typeof storage?.set === "function") storage.set(KEY, payload);
+  } catch {
+  }
+  return payload;
+}
 
 // desktop/src/pages/LibraryPage.js
 function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
@@ -7269,15 +7133,6 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     ...defaultFilters(config),
     ...loadPrefs(storage)
   }));
-  const [drawer, setDrawer] = useState3(false);
-  const [narrow, setNarrow] = useState3(false);
-  useEffect3(() => {
-    const onResize = () => setNarrow(typeof window !== "undefined" && window.innerWidth < 900);
-    onResize();
-    if (typeof window === "undefined") return void 0;
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
   useEffect3(() => {
     setFilters(
       (current) => current.q === query ? current : { ...current, q: query ?? "", offset: 0 }
@@ -7322,7 +7177,10 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   });
   const clear = () => update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
   if (games.error) {
-    return jsx18(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t });
+    return jsx18("div", {
+      className: "hg-scroll hg-content",
+      children: jsx18(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t })
+    });
   }
   const total = games.data?.total ?? 0;
   const libraryTotal = overview.data?.total ?? 0;
@@ -7334,59 +7192,25 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     sections: overview.data?.sections,
     t
   });
-  return jsxs17("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: narrow ? "1fr" : "200px 1fr",
-      gap: "20px",
-      minHeight: 0,
-      padding: "0 20px 24px"
-    },
+  return jsxs16("div", {
+    className: "hg-library",
     children: [
-      narrow ? null : sidebar,
-      jsxs17("div", {
-        style: { minWidth: 0 },
+      jsx18("nav", { className: "hg-rail", "aria-label": t("a11y.filters"), children: sidebar }),
+      jsxs16("div", {
+        className: "hg-library__main",
         children: [
-          jsxs17("div", {
-            style: { padding: "8px 0" },
-            children: jsx18(SearchField, {
-              placeholder: t("app.search"),
-              value: search,
-              onChange: onSearch,
-              onClear: () => onSearch(""),
-              "aria-label": t("app.search")
-            })
-          }),
           jsx18(Toolbar, {
             filters,
+            filtersPanel: sidebar,
+            libraryTotal,
             onChange: update,
-            onOpenFilters: () => setDrawer((open) => !open),
-            onViewChange: (view) => update({ view }),
+            onSearch,
+            search,
             t,
             total,
             view: filters.view
           }),
-          narrow && drawer ? jsxs17("div", {
-            style: {
-              border: "1px solid var(--ui-stroke-secondary)",
-              borderRadius: "6px",
-              padding: "10px",
-              marginBottom: "10px",
-              position: "relative"
-            },
-            children: [
-              jsx18(Button10, {
-                variant: "ghost",
-                size: "icon-xs",
-                "aria-label": t("filters.clear"),
-                onClick: () => setDrawer(false),
-                style: { position: "absolute", top: "6px", right: "6px" },
-                children: jsx18(Codicon10, { name: "close" })
-              }),
-              sidebar
-            ]
-          }) : null,
-          body(),
+          jsx18("div", { className: "hg-library__scroll", children: body() }),
           total ? jsx18(Pagination, {
             limit: filters.limit,
             offset: filters.offset,
@@ -7409,40 +7233,34 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     }
     if (filters.view === "list") {
       return jsx18("div", {
-        style: { display: "grid", gap: "2px" },
+        className: "hg-list",
         children: items.map(
           (game) => jsx18(GameRow, { game, meta: meta.data, onOpen, t }, game.slug)
         )
       });
     }
     return jsx18("div", {
-      style: {
-        display: "grid",
-        gap: "12px",
-        gridTemplateColumns: `repeat(auto-fill, minmax(${cardWidth}px, 1fr))`
-      },
+      className: "hg-grid",
+      style: { "--hg-card-width": `${cardWidth}px` },
       children: items.map((game) => jsx18(GameCard, { game, meta: meta.data, onOpen, t }, game.slug))
     });
   }
   function skeletons(width) {
     return jsx18("div", {
       "aria-label": t("a11y.loading"),
-      style: {
-        display: "grid",
-        gap: "12px",
-        gridTemplateColumns: `repeat(auto-fill, minmax(${width}px, 1fr))`
-      },
+      className: "hg-grid",
+      style: { "--hg-card-width": `${width}px` },
       children: Array.from({ length: 12 }, (_, index) => jsx18(GameCardSkeleton, {}, index))
     });
   }
 }
 
 // desktop/src/pages/StatsPage.js
-import { Badge as Badge8, Codicon as Codicon11, EmptyState as EmptyState2, usePluginI18n as usePluginI18n3, useQuery as useQuery3 } from "@hermes/plugin-sdk";
-import { jsx as jsx23, jsxs as jsxs22 } from "react/jsx-runtime";
+import { Badge as Badge8, Codicon as Codicon9, EmptyState as EmptyState2, usePluginI18n as usePluginI18n3, useQuery as useQuery3 } from "@hermes/plugin-sdk";
+import { jsx as jsx23, jsxs as jsxs21 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/BarChart.js
-import { jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/lib/charts.js
 function donutSegments(partition) {
@@ -7472,7 +7290,7 @@ function BarChart({ items }) {
   return jsx19("div", {
     style: { display: "grid", gap: "5px" },
     children: items.map(
-      (item, index) => jsxs18(
+      (item, index) => jsxs17(
         "div",
         {
           style: {
@@ -7516,7 +7334,7 @@ function BarChart({ items }) {
 }
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs18 } from "react/jsx-runtime";
 var PALETTE = [
   "var(--ui-accent)",
   "var(--ui-blue)",
@@ -7531,10 +7349,10 @@ function Donut({ labels, segments, size = 148 }) {
   const radius = 46;
   const circumference = 2 * Math.PI * radius;
   const total = segments.reduce((sum, item) => sum + item.count, 0);
-  return jsxs19("figure", {
+  return jsxs18("figure", {
     style: { display: "flex", gap: "14px", alignItems: "center", margin: 0, flexWrap: "wrap" },
     children: [
-      jsxs19("svg", {
+      jsxs18("svg", {
         width: size,
         height: size,
         viewBox: "0 0 120 120",
@@ -7588,7 +7406,7 @@ function Donut({ labels, segments, size = 148 }) {
       jsx20("figcaption", {
         style: { display: "grid", gap: "3px", fontSize: "11px" },
         children: segments.map(
-          (segment, index) => jsxs19(
+          (segment, index) => jsxs18(
             "div",
             {
               style: { display: "flex", alignItems: "center", gap: "6px" },
@@ -7618,14 +7436,14 @@ function Donut({ labels, segments, size = 148 }) {
 }
 
 // desktop/src/components/charts/Histogram.js
-import { jsx as jsx21, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs19 } from "react/jsx-runtime";
 function Histogram({ items, label }) {
   const values = items.map((item) => item.count);
   const { max } = barScale(values);
   const height = 72;
   return jsx21("figure", {
     style: { margin: 0 },
-    children: jsxs20("div", {
+    children: jsxs19("div", {
       style: {
         display: "flex",
         alignItems: "flex-end",
@@ -7637,7 +7455,7 @@ function Histogram({ items, label }) {
       role: "img",
       "aria-label": label,
       children: items.map(
-        (item) => jsxs20(
+        (item) => jsxs19(
           "div",
           {
             style: { display: "grid", gap: "2px", justifyItems: "center", flex: 1 },
@@ -7667,9 +7485,9 @@ function Histogram({ items, label }) {
 }
 
 // desktop/src/components/charts/StatTile.js
-import { jsx as jsx22, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs20 } from "react/jsx-runtime";
 function StatTile({ hint, label, value }) {
-  return jsxs21("div", {
+  return jsxs20("div", {
     style: {
       display: "grid",
       gap: "2px",
@@ -7726,7 +7544,7 @@ function StatsPage({ onOpenGame }) {
       children: jsx23(EmptyState2, {
         title: t("stats.empty"),
         description: t("stats.empty_body"),
-        icon: jsx23(Codicon11, { name: "graph" })
+        icon: jsx23(Codicon9, { name: "graph" })
       })
     });
   }
@@ -7737,10 +7555,10 @@ function StatsPage({ onOpenGame }) {
     { key: "mid", label: t("stats.mid"), value: data.rating_bands?.mid ?? 0 },
     { key: "low", label: t("stats.low"), value: data.rating_bands?.low ?? 0 }
   ];
-  return jsxs22("div", {
+  return jsxs21("div", {
     style: { display: "grid", gap: "20px", padding: "0 20px 28px", maxWidth: "1000px" },
     children: [
-      jsxs22("div", {
+      jsxs21("div", {
         style: { display: "flex", gap: "8px", flexWrap: "wrap" },
         children: [
           tile("stats.total", totals.total),
@@ -7776,7 +7594,7 @@ function StatsPage({ onOpenGame }) {
       ),
       section(
         "stats.genres",
-        jsxs22("div", {
+        jsxs21("div", {
           style: { display: "grid", gap: "8px" },
           children: [
             jsx23(BarChart, {
@@ -7859,7 +7677,7 @@ function StatsPage({ onOpenGame }) {
     return jsx23(StatTile, { label: t(labelKey), value, hint }, labelKey);
   }
   function section(labelKey, children) {
-    return jsxs22(
+    return jsxs21(
       "section",
       {
         style: { display: "grid", gap: "8px" },
@@ -7889,7 +7707,7 @@ function StatsPage({ onOpenGame }) {
     return jsx23("div", {
       style: { display: "grid", gap: "4px" },
       children: rows.slice(0, 12).map(
-        (row) => jsxs22(
+        (row) => jsxs21(
           "div",
           {
             style: {
@@ -7925,7 +7743,7 @@ function StatsPage({ onOpenGame }) {
         gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))"
       },
       children: games.slice(0, 6).map(
-        (game) => jsxs22(
+        (game) => jsxs21(
           "button",
           {
             type: "button",
@@ -7976,9 +7794,9 @@ function StatsPage({ onOpenGame }) {
 }
 
 // desktop/src/pages/Onboarding.js
-import { Badge as Badge9, Button as Button11, Input } from "@hermes/plugin-sdk";
+import { Badge as Badge9, Button as Button10, Input } from "@hermes/plugin-sdk";
 import { useCallback as useCallback4, useEffect as useEffect4, useState as useState4 } from "react";
-import { jsx as jsx24, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs22 } from "react/jsx-runtime";
 function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   const api = getApi();
   const [step, setStep] = useState4(initialStep ?? "connect");
@@ -8047,7 +7865,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   if (step === "sync") {
     const name = profile?.username || username;
     const total = profile?.counts?.total;
-    return jsxs23("section", {
+    return jsxs22("section", {
       style: screenStyle,
       children: [
         jsx24("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
@@ -8055,11 +7873,11 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
           style: mutedStyle,
           children: t("onboarding.sync_body")
         }),
-        jsxs23("div", {
+        jsxs22("div", {
           style: cardStyle,
           children: [
             profile?.avatar ? jsx24("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
-            jsxs23("div", {
+            jsxs22("div", {
               children: [
                 jsx24("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
                 jsx24("div", { style: mutedStyle, children: `@${name}` }),
@@ -8069,7 +7887,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
           ]
         }),
         error ? jsx24("p", { role: "alert", style: errorStyle, children: error }) : null,
-        syncing ? jsxs23("div", {
+        syncing ? jsxs22("div", {
           role: "status",
           "aria-live": "polite",
           style: mutedStyle,
@@ -8082,22 +7900,22 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
             }) : null
           ]
         }) : null,
-        jsxs23("div", {
+        jsxs22("div", {
           style: { display: "flex", gap: "8px" },
           children: [
-            jsx24(Button11, {
+            jsx24(Button10, {
               onClick: startSync,
               disabled: busy || syncing,
               children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
             }),
-            syncing ? jsx24(Button11, {
+            syncing ? jsx24(Button10, {
               variant: "ghost",
               onClick: () => api.cancelSync().catch(() => {
               }),
               disabled: busy,
               children: t("library.cancel_sync")
             }) : null,
-            step === "sync" && profile ? jsx24(Button11, {
+            step === "sync" && profile ? jsx24(Button10, {
               variant: "ghost",
               onClick: () => {
                 setProfile(null);
@@ -8111,12 +7929,12 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       ]
     });
   }
-  return jsxs23("section", {
+  return jsxs22("section", {
     style: screenStyle,
     children: [
       jsx24("h2", { style: titleStyle, children: t("onboarding.title") }),
       jsx24("p", { style: mutedStyle, children: t("onboarding.body") }),
-      jsxs23("form", {
+      jsxs22("form", {
         style: { display: "flex", gap: "8px", width: "100%", maxWidth: "420px" },
         onSubmit: (event) => {
           event.preventDefault();
@@ -8130,7 +7948,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
             onChange: (event) => setValue(event.target.value),
             autoFocus: true
           }),
-          jsx24(Button11, {
+          jsx24(Button10, {
             type: "submit",
             disabled: !valid || busy,
             children: t("onboarding.connect")
@@ -8245,12 +8063,12 @@ function App({ ctx }) {
   if (health.isPending || config.isPending) {
     return jsx25("div", {
       className: "hg-page",
-      children: jsxs24("div", {
+      children: jsxs23("div", {
         className: "hg-scroll hg-content hg-stack",
         children: [
-          jsx25(Skeleton2, { style: { height: "28px", width: "220px" } }),
-          jsx25(Skeleton2, { style: { height: "120px" } }),
-          jsx25(Skeleton2, { style: { height: "120px" } })
+          jsx25(Skeleton3, { style: { height: "28px", width: "220px" } }),
+          jsx25(Skeleton3, { style: { height: "120px" } }),
+          jsx25(Skeleton3, { style: { height: "120px" } })
         ]
       })
     });
@@ -8263,7 +8081,7 @@ function App({ ctx }) {
         children: jsx25(ErrorState2, {
           title: t("app.error_title"),
           description: String((health.error || config.error)?.message ?? ""),
-          children: jsx25(Button12, { onClick: refresh, children: t("app.retry") })
+          children: jsx25(Button11, { onClick: refresh, children: t("app.retry") })
         })
       })
     });
@@ -8292,7 +8110,7 @@ function App({ ctx }) {
       refresh();
     }
   };
-  return jsxs24("div", {
+  return jsxs23("div", {
     className: "hg-page",
     children: [
       openGame ? null : pageHeader(),
@@ -8326,7 +8144,7 @@ function App({ ctx }) {
       children: [
         jsx25("span", {
           className: "hg-page-header__icon",
-          children: jsx25(Codicon12, { name: "game" })
+          children: jsx25(Codicon10, { name: "game" })
         }),
         jsx25("span", { className: "hg-page-header__title", children: t("app.title") }),
         config.data?.account?.username ? jsx25(Badge10, {
@@ -8342,26 +8160,26 @@ function App({ ctx }) {
         jsx25("div", { className: "hg-grow" }),
         jsx25(Tip2, {
           label: t("app.what_to_play"),
-          children: jsx25(Button12, {
+          children: jsx25(Button11, {
             variant: "secondary",
             size: "icon-xs",
             "aria-label": t("app.what_to_play"),
             onClick: () => setPlaying(true),
-            children: jsx25(Codicon12, { name: "play" })
+            children: jsx25(Codicon10, { name: "play" })
           })
         }),
-        jsxs24(DropdownMenu2, {
+        jsxs23(DropdownMenu2, {
           children: [
             jsx25(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx25(Button12, {
+              children: jsx25(Button11, {
                 variant: "ghost",
                 size: "icon-xs",
                 "aria-label": t("app.more"),
-                children: jsx25(Codicon12, { name: "ellipsis" })
+                children: jsx25(Codicon10, { name: "ellipsis" })
               })
             }),
-            jsxs24(DropdownMenuContent2, {
+            jsxs23(DropdownMenuContent2, {
               align: "end",
               children: [
                 jsx25(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
@@ -8410,7 +8228,7 @@ function App({ ctx }) {
 // desktop/src/pages/SettingsPage.js
 import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as queryClient2 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback6, useEffect as useEffect6, useRef as useRef3, useState as useState8 } from "react";
-import { jsx as jsx32, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs30 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
@@ -8488,9 +8306,9 @@ var SORT_IDS = [
 ];
 
 // desktop/src/pages/settings/AccountSection.js
-import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
+import { Button as Button12, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
 import { useState as useState6 } from "react";
-import { jsx as jsx26, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
 function AccountSection({ api, config, t }) {
   const [open, setOpen] = useState6(false);
   const [value, setValue] = useState6("");
@@ -8510,29 +8328,29 @@ function AccountSection({ api, config, t }) {
       setError(String(exc?.message ?? exc));
     }
   };
-  return jsxs25("div", {
+  return jsxs24("div", {
     style: { display: "grid", gap: "4px" },
     children: [
       jsx26(ListRow, {
         title: account.username || "\u2014",
         description: account.display_name || t("onboarding.title"),
-        action: jsxs25("div", {
+        action: jsxs24("div", {
           style: { display: "flex", gap: "6px", flexWrap: "wrap" },
           children: [
-            account.profile_url ? jsx26(Button13, {
+            account.profile_url ? jsx26(Button12, {
               variant: "secondary",
               size: "xs",
               onClick: () => host6.openExternal(account.profile_url),
               children: t("settings.open_profile")
             }) : null,
-            jsx26(Button13, {
+            jsx26(Button12, {
               variant: "secondary",
               size: "xs",
               onClick: () => api.sync().catch(() => {
               }),
               children: t("settings.resync")
             }),
-            jsx26(Button13, {
+            jsx26(Button12, {
               variant: "ghost",
               size: "xs",
               onClick: () => setOpen(true),
@@ -8550,7 +8368,7 @@ function AccountSection({ api, config, t }) {
         confirmLabel: t("settings.change_account"),
         busyLabel: t("settings.saving"),
         destructive: true,
-        children: jsxs25("div", {
+        children: jsxs24("div", {
           style: { display: "grid", gap: "6px" },
           children: [
             jsx26(Input2, {
@@ -8574,15 +8392,15 @@ function AccountSection({ api, config, t }) {
 import {
   Input as Input3,
   ListRow as ListRow2,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+  Select as Select2,
+  SelectContent as SelectContent2,
+  SelectItem as SelectItem2,
+  SelectTrigger as SelectTrigger2,
+  SelectValue as SelectValue2,
   SegmentedControl as SegmentedControl3,
   ToggleRow
 } from "@hermes/plugin-sdk";
-import { jsx as jsx27, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
 function AppearanceSection({ config, save, t }) {
   const appearance = config?.appearance ?? {};
   const blocks = config?.blocks ?? {};
@@ -8596,7 +8414,7 @@ function AppearanceSection({ config, save, t }) {
     const values = presetValues(preset);
     patch(values ? { preset, ...values } : { preset });
   };
-  return jsxs26("div", {
+  return jsxs25("div", {
     style: { display: "grid", gap: "2px" },
     children: [
       jsx27(ListRow2, {
@@ -8665,21 +8483,21 @@ function AppearanceSection({ config, save, t }) {
   });
 }
 function select(value, options, onChange) {
-  return jsxs26(Select, {
+  return jsxs25(Select2, {
     value,
     onValueChange: onChange,
     children: [
-      jsx27(SelectTrigger, { style: { minWidth: "150px" }, children: jsx27(SelectValue, {}) }),
-      jsx27(SelectContent, {
-        children: options.map(([id, label]) => jsx27(SelectItem, { value: id, children: label }, id))
+      jsx27(SelectTrigger2, { style: { minWidth: "150px" }, children: jsx27(SelectValue2, {}) }),
+      jsx27(SelectContent2, {
+        children: options.map(([id, label]) => jsx27(SelectItem2, { value: id, children: label }, id))
       })
     ]
   });
 }
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button14, ListRow as ListRow3, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
-import { jsx as jsx28, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Button as Button13, ListRow as ListRow3, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
   const diagnostics = useQuery5({
@@ -8688,13 +8506,13 @@ function AboutSection({ api, t }) {
     staleTime: 3e4
   });
   const data = diagnostics.data;
-  return jsxs27("div", {
+  return jsxs26("div", {
     style: { display: "grid", gap: "2px" },
     children: [
       jsx28(ListRow3, {
         title: t("settings.version", { version: data?.version ?? "\u2014" }),
         description: t("settings.license"),
-        action: jsx28(Button14, {
+        action: jsx28(Button13, {
           variant: "secondary",
           size: "xs",
           onClick: () => host7.openExternal(REPO),
@@ -8724,9 +8542,9 @@ function AboutSection({ api, t }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button15, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow as ListRow4, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { Button as Button14, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow as ListRow4, useQuery as useQuery6 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
-import { jsx as jsx29, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
 var CACHE_KINDS = [
   ["library", "settings.clear_library"],
   ["meta", "settings.clear_meta"],
@@ -8749,7 +8567,7 @@ function DataSection({ api, config, save, t }) {
     patch({ [key]: Math.max(lo, Math.min(hi, Math.round(value))) });
   };
   const legacy = diagnostics.data?.legacy_plugin;
-  return jsxs28("div", {
+  return jsxs27("div", {
     style: { display: "grid", gap: "2px" },
     children: [
       jsx29(ListRow4, {
@@ -8782,13 +8600,13 @@ function DataSection({ api, config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsxs28(ListRow4, {
+      jsxs27(ListRow4, {
         title: t("settings.cache"),
-        action: jsxs28("div", {
+        action: jsxs27("div", {
           style: { display: "flex", gap: "4px", flexWrap: "wrap" },
           children: CACHE_KINDS.map(
             ([kind, labelKey]) => jsx29(
-              Button15,
+              Button14,
               {
                 variant: "secondary",
                 size: "xs",
@@ -8802,16 +8620,16 @@ function DataSection({ api, config, save, t }) {
       }),
       jsx29(ListRow4, {
         title: t("settings.export_json"),
-        action: jsxs28("div", {
+        action: jsxs27("div", {
           style: { display: "flex", gap: "4px" },
           children: [
-            jsx29(Button15, {
+            jsx29(Button14, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               children: "JSON"
             }),
-            jsx29(Button15, {
+            jsx29(Button14, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
@@ -8843,7 +8661,7 @@ function DataSection({ api, config, save, t }) {
 
 // desktop/src/pages/settings/GamePageSection.js
 import { Input as Input5, ListRow as ListRow5, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx30, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
 var BLOCK_LABELS = {
   backloggd: "blocks.backloggd",
   hltb: "blocks.hltb",
@@ -8862,7 +8680,7 @@ function GamePageSection({ config, save, t }) {
     similar: { ...similar, [key]: Math.max(1, Math.min(key === "limit" ? 24 : 100, value)) }
   });
   const setSuggest = (values) => save({ suggest: { ...suggest, ...values } });
-  return jsxs29("div", {
+  return jsxs28("div", {
     style: { display: "grid", gap: "2px" },
     children: [
       ...BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
@@ -8923,12 +8741,12 @@ function GamePageSection({ config, save, t }) {
 
 // desktop/src/pages/settings/PricesSection.js
 import { ListRow as ListRow6, ToggleRow as ToggleRow3 } from "@hermes/plugin-sdk";
-import { jsx as jsx31, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs29 } from "react/jsx-runtime";
 var LANGUAGES = ["en", "ru", "es", "pt", "de", "fr", "it", "uk", "tr", "zh", "ja", "ko", "ar"];
 function PricesSection({ config, save, t }) {
   const prices = config?.prices ?? {};
   const patch = (values) => save({ prices: { ...prices, ...values } });
-  return jsxs30("div", {
+  return jsxs29("div", {
     style: { display: "grid", gap: "2px" },
     children: [
       jsx31(ToggleRow3, {
@@ -9026,7 +8844,7 @@ function SettingsPage({ section = "account" }) {
   if (config.error) {
     return jsx32(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
-  return jsxs31("div", {
+  return jsxs30("div", {
     style: { display: "grid", gap: "10px", padding: "4px 0 24px" },
     children: [
       status !== "idle" ? jsx32("div", {
@@ -9076,13 +8894,13 @@ function settingsPage(ctx, pick) {
 function ComposerButton({ label }) {
   const config = useValue($config);
   if (config?.blocks?.chatButton === false) return null;
-  return jsx33(Button16, {
+  return jsx33(Button15, {
     variant: "ghost",
     size: "icon-sm",
     "aria-label": label,
     title: label,
     onClick: () => host8.navigate(PAGE_PATH),
-    children: jsx33(Codicon13, { name: "game" })
+    children: jsx33(Codicon11, { name: "game" })
   });
 }
 function translate(ctx) {

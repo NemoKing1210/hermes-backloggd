@@ -22,6 +22,7 @@
 }
 
 .hg-scroll {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -203,6 +204,40 @@
 .hg-rail__group {
   display: grid;
   gap: 1px;
+}
+
+.hg-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--ui-stroke-secondary);
+  border-radius: 999px;
+  background: var(--ui-bg-tertiary);
+  color: var(--ui-text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.hg-chip:hover {
+  border-color: var(--ui-stroke-tertiary);
+  color: var(--ui-text-primary);
+}
+
+.hg-chip:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+.hg-filters-popover {
+  width: min(280px, 80vw);
 }
 
 .hg-rail__title {

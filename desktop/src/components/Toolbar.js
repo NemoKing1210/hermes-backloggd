@@ -5,12 +5,26 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  SearchField,
   SegmentedControl,
 } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { filterChips, sortOptions } from '../lib/filters.js'
 
-export function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, view }) {
+export function Toolbar({
+  filters,
+  filtersPanel,
+  libraryTotal,
+  onChange,
+  onSearch,
+  search,
+  t,
+  total,
+  view,
+}) {
   const chips = filterChips(filters, t)
   const options = sortOptions()
 
@@ -22,27 +36,29 @@ export function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, tot
   }
 
   return jsxs('div', {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      flexWrap: 'wrap',
-      padding: '4px 0 10px',
-    },
+    className: 'hg-toolbar',
     children: [
-      jsx(Button, {
-        variant: 'ghost',
-        size: 'xs',
-        onClick: onOpenFilters,
-        children: [jsx(Codicon, { name: 'filter' }), jsx('span', { children: t('filters.show') })],
+      jsx(SearchField, {
+        containerClassName: 'hg-toolbar__search',
+        placeholder: t('app.search'),
+        value: search ?? '',
+        onChange: onSearch,
+        onClear: () => onSearch(''),
+        'aria-label': t('app.search'),
       }),
+      libraryTotal
+        ? jsx('span', {
+            className: 'hg-note hg-num',
+            children: t('app.games_total', { count: libraryTotal }),
+          })
+        : null,
       ...chips.map((chip) =>
         jsxs(
           'button',
           {
             type: 'button',
+            className: 'hg-chip',
             onClick: () => clear(chip.key),
-            style: chipStyle,
             children: [jsx('span', { children: chip.label }), jsx(Codicon, { name: 'close' })],
           },
           chip.key,
@@ -57,11 +73,8 @@ export function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, tot
             children: t('filters.clear'),
           })
         : null,
-      jsx('div', { style: { flex: 1 } }),
-      jsx('span', {
-        style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
-        children: String(total ?? 0),
-      }),
+      jsx('div', { className: 'hg-grow' }),
+      jsx('span', { className: 'hg-note hg-num', children: String(total ?? 0) }),
       jsx(DropdownMenu, {
         children: [
           jsx(DropdownMenuTrigger, {
@@ -92,25 +105,30 @@ export function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, tot
       }),
       jsx(SegmentedControl, {
         value: view,
-        onChange: onViewChange,
+        onChange: (next) => onChange({ view: next }),
         options: [
           { id: 'grid', label: t('library.view_grid') },
           { id: 'list', label: t('library.view_list') },
         ],
       }),
+      jsxs(Popover, {
+        children: [
+          jsx(PopoverTrigger, {
+            asChild: true,
+            children: jsx(Button, {
+              className: 'hg-library__filters',
+              variant: 'secondary',
+              size: 'xs',
+              children: [jsx(Codicon, { name: 'filter' }), t('filters.show')],
+            }),
+          }),
+          jsx(PopoverContent, {
+            align: 'end',
+            className: 'hg-filters-popover',
+            children: filtersPanel,
+          }),
+        ],
+      }),
     ],
   })
-}
-
-const chipStyle = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: '4px',
-  padding: '2px 6px',
-  borderRadius: '999px',
-  border: '1px solid var(--ui-stroke-secondary)',
-  background: 'var(--ui-bg-tertiary)',
-  color: 'var(--ui-text-primary)',
-  fontSize: '11px',
-  cursor: 'pointer',
 }
