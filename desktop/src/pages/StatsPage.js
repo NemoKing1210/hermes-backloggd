@@ -90,7 +90,10 @@ export function StatsPage({ onOpenGame }) {
                   aria: t('stats.partition'),
                   total: t('stats.partition_total'),
                   byId: Object.fromEntries(
-                    (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)]),
+                    (data.status_partition ?? []).map((item) => [
+                      item.id,
+                      t(`sections.${item.id}`),
+                    ]),
                   ),
                 },
               }),
@@ -199,10 +202,7 @@ export function StatsPage({ onOpenGame }) {
       'section',
       {
         className: 'hg-section hg-chart-card',
-        children: [
-          jsx('h3', { className: 'hg-label', children: t(labelKey) }),
-          children,
-        ],
+        children: [jsx('h3', { className: 'hg-label', children: t(labelKey) }), children],
       },
       labelKey,
     )

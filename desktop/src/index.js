@@ -109,10 +109,7 @@ export default {
     setRest(ctx.rest)
     ctx.i18n?.register?.(BUNDLES)
 
-    const disposeStyles = injectStyles(
-      typeof document === 'undefined' ? null : document,
-      styles,
-    )
+    const disposeStyles = injectStyles(typeof document === 'undefined' ? null : document, styles)
     ctx.onDispose?.(disposeStyles)
 
     let disposeContributions = null

@@ -53,7 +53,8 @@ export function FilterSidebar({ filters, onChange, sections, t }) {
                 type: 'button',
                 'aria-pressed': filters.rating === NO_RATING,
                 className: 'hg-pill',
-                onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
+                onClick: () =>
+                  onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
                 children: t('filters.no_rating'),
               }),
             ],

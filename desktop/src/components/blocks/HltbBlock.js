@@ -34,7 +34,10 @@ export function HltbBlock({ data, error, loading, t }) {
                     className: 'hg-duration__head',
                     children: [
                       jsx('span', { children: t(labelKey) }),
-                      jsx('span', { className: 'hg-num', children: t('hltb.hours', { hours: data[key] }) }),
+                      jsx('span', {
+                        className: 'hg-num',
+                        children: t('hltb.hours', { hours: data[key] }),
+                      }),
                     ],
                   }),
                   jsx('div', {

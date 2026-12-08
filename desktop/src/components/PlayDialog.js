@@ -66,7 +66,12 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
             onClick: () => onOpen?.(item),
             children: [
               item.cover
-                ? jsx('img', { src: item.cover, alt: '', loading: 'lazy', className: 'hg-choice__cover' })
+                ? jsx('img', {
+                    src: item.cover,
+                    alt: '',
+                    loading: 'lazy',
+                    className: 'hg-choice__cover',
+                  })
                 : jsx('span', { className: 'hg-choice__cover' }),
               jsxs('span', {
                 className: 'hg-grow',

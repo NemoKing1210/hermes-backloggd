@@ -89,7 +89,9 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
           jsxs('div', {
             className: 'hg-onboard__account',
             children: [
-              profile?.avatar ? jsx('img', { src: profile.avatar, alt: '', className: 'hg-onboard__avatar' }) : null,
+              profile?.avatar
+                ? jsx('img', { src: profile.avatar, alt: '', className: 'hg-onboard__avatar' })
+                : null,
               jsxs('div', {
                 className: 'hg-grow',
                 children: [

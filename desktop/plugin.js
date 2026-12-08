@@ -5190,7 +5190,12 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
             className: "hg-choice",
             onClick: () => onOpen?.(item),
             children: [
-              item.cover ? jsx2("img", { src: item.cover, alt: "", loading: "lazy", className: "hg-choice__cover" }) : jsx2("span", { className: "hg-choice__cover" }),
+              item.cover ? jsx2("img", {
+                src: item.cover,
+                alt: "",
+                loading: "lazy",
+                className: "hg-choice__cover"
+              }) : jsx2("span", { className: "hg-choice__cover" }),
               jsxs("span", {
                 className: "hg-grow",
                 children: [
@@ -5693,7 +5698,10 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
     children: jsxs3(DialogContent2, {
       className: "hg-viewer",
       children: [
-        jsx5(DialogTitle2, { className: "hg-visually-hidden", children: shot.alt ?? t("blocks.screenshots") }),
+        jsx5(DialogTitle2, {
+          className: "hg-visually-hidden",
+          children: shot.alt ?? t("blocks.screenshots")
+        }),
         jsx5(DialogDescription2, {
           className: "hg-visually-hidden",
           children: t("viewer.hint")
@@ -5744,7 +5752,8 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                   "aria-label": t("viewer.open_original"),
                   onClick: () => {
                     const opened = ctx?.os?.openExternal?.(shot.full);
-                    if (opened === void 0) window.open(shot.full, "_blank", "noopener,noreferrer");
+                    if (opened === void 0)
+                      window.open(shot.full, "_blank", "noopener,noreferrer");
                   },
                   children: jsx5(Codicon, { name: "link-external" })
                 }),
@@ -5993,7 +6002,10 @@ function HltbBlock({ data, error, loading, t }) {
                 className: "hg-duration__head",
                 children: [
                   jsx7("span", { children: t(labelKey) }),
-                  jsx7("span", { className: "hg-num", children: t("hltb.hours", { hours: data[key] }) })
+                  jsx7("span", {
+                    className: "hg-num",
+                    children: t("hltb.hours", { hours: data[key] })
+                  })
                 ]
               }),
               jsx7("div", {
@@ -7359,7 +7371,10 @@ function StatsPage({ onOpenGame }) {
                   aria: t("stats.partition"),
                   total: t("stats.partition_total"),
                   byId: Object.fromEntries(
-                    (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)])
+                    (data.status_partition ?? []).map((item) => [
+                      item.id,
+                      t(`sections.${item.id}`)
+                    ])
                   )
                 }
               })
@@ -7463,10 +7478,7 @@ function StatsPage({ onOpenGame }) {
       "section",
       {
         className: "hg-section hg-chart-card",
-        children: [
-          jsx23("h3", { className: "hg-label", children: t(labelKey) }),
-          children
-        ]
+        children: [jsx23("h3", { className: "hg-label", children: t(labelKey) }), children]
       },
       labelKey
     );
@@ -8734,10 +8746,7 @@ var index_default = {
   register(ctx) {
     setRest(ctx.rest);
     ctx.i18n?.register?.(BUNDLES);
-    const disposeStyles = injectStyles(
-      typeof document === "undefined" ? null : document,
-      styles_default
-    );
+    const disposeStyles = injectStyles(typeof document === "undefined" ? null : document, styles_default);
     ctx.onDispose?.(disposeStyles);
     let disposeContributions = null;
     let disposeSettings = null;

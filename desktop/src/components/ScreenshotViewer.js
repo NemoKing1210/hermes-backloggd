@@ -58,7 +58,10 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
     children: jsxs(DialogContent, {
       className: 'hg-viewer',
       children: [
-        jsx(DialogTitle, { className: 'hg-visually-hidden', children: shot.alt ?? t('blocks.screenshots') }),
+        jsx(DialogTitle, {
+          className: 'hg-visually-hidden',
+          children: shot.alt ?? t('blocks.screenshots'),
+        }),
         jsx(DialogDescription, {
           className: 'hg-visually-hidden',
           children: t('viewer.hint'),
@@ -109,7 +112,8 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                   'aria-label': t('viewer.open_original'),
                   onClick: () => {
                     const opened = ctx?.os?.openExternal?.(shot.full)
-                    if (opened === undefined) window.open(shot.full, '_blank', 'noopener,noreferrer')
+                    if (opened === undefined)
+                      window.open(shot.full, '_blank', 'noopener,noreferrer')
                   },
                   children: jsx(Codicon, { name: 'link-external' }),
                 }),
