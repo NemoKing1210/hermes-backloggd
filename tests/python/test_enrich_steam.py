@@ -1,0 +1,110 @@
+import pytest
+
+from backloggd_games.enrich.steam import SteamEnricher, resolve_store_region
+from backloggd_games.http import Response
+
+
+@pytest.mark.parametrize(
+    "locale,region",
+    [("ru", "ru"), ("pt-BR", "br"), ("ja", "jp"), ("ko", "kr"), ("uk", "ua"), ("es", "es"), ("xx", "us")],
+)
+def test_resolve_store_region_auto(locale, region):
+    assert resolve_store_region({"prices": {"storeRegion": "auto"}}, locale) == region
+
+
+def test_explicit_region_wins():
+    assert resolve_store_region({"prices": {"storeRegion": "de"}}, "ru") == "de"
+
+
+def test_appdetails_parse_and_cache(tmp_path):
+    calls = []
+
+    class Client:
+        def get(self, url, headers=None):
+            calls.append(url)
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1145360,"name":"Hades"}]}', {})
+            if "appdetails" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"1145360":{"success":true,"data":{'
+                    '"name":"Hades","is_free":false,"price_overview":{"final":999,"currency":"EUR",'
+                    '"discount_percent":40},"genres":[{"description":"Action"}],'
+                    '"release_date":{"date":"Sep 17, 2020"},"developers":["Supergiant Games"],'
+                    '"screenshots":[{"path_thumbnail":"https://x/t.jpg","path_full":"https://x/f.jpg"}],'
+                    '"short_description":"Defy the god of the dead."}}}',
+                    {},
+                )
+            return Response(200, url, "{}", {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    g = e.game("Hades", region="de", language="de")
+    assert g["appid"] == 1145360 and g["price"] == 9.99 and g["currency"] == "EUR"
+    assert g["discount"] == 40 and g["genres"] == ["Action"]
+    n = len(calls)
+    e.game("Hades", region="de", language="de")
+    assert len(calls) == n
+
+
+def test_region_change_misses_cache(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            return Response(200, url, '{"items":[]}', {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    e.resolve_appid("Hades")
+    e.game("Hades", region="de", language="de")
+    e.game("Hades", region="us", language="en")
+    assert e.status()["entries"] >= 2
+
+
+def test_unavailable_store_falls_back_to_world_region(tmp_path):
+    seen = []
+
+    class Client:
+        def get(self, url, headers=None):
+            seen.append(url)
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1,"name":"X"}]}', {})
+            if "cc=ru" in url:
+                return Response(200, url, '{"1":{"success":false}}', {})
+            return Response(200, url, '{"1":{"success":true,"data":{"name":"X","is_free":true}}}', {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    g = e.game("X", region="ru", language="ru")
+    assert g["available"] is True and any("cc=us" in u for u in seen)
+
+
+def test_fx_conversion_marks_rate_and_date(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1145360,"name":"Hades"}]}', {})
+            if "appdetails" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"1145360":{"success":true,"data":{"name":"Hades","is_free":false,'
+                    '"price_overview":{"final":999,"currency":"USD"}}}}',
+                    {},
+                )
+            if "open.er-api.com/v6/latest/USD" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"result":"success","time_last_update_utc":"Mon, 08 Dec 2026 00:00:00 +0000",'
+                    '"rates":{"RUB":90.0}}',
+                    {},
+                )
+            return Response(200, url, "{}", {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client(), convert=True, currency="RUB")
+    g = e.game("Hades", region="us", language="en")
+    assert g["fx"] == {
+        "currency": "RUB",
+        "amount": 899.1,
+        "rate": 90.0,
+        "date": "Mon, 08 Dec 2026 00:00:00 +0000",
+        "source": "open.er-api.com",
+    }
