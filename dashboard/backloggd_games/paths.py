@@ -20,6 +20,11 @@ def _hermes_home() -> Path:
         return Path.home() / ".hermes"
 
 
+def hermes_home() -> Path:
+    """The Hermes home directory (public wrapper for diagnostics)."""
+    return _hermes_home()
+
+
 def data_dir() -> Path:
     """Directory that survives plugin updates and follows the active profile."""
     env = os.environ.get("HERMES_HOME", "").strip()
