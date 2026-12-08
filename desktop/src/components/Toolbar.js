@@ -11,8 +11,10 @@ import {
   SearchField,
   SegmentedControl,
 } from '@hermes/plugin-sdk'
+import { useEffect, useRef } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { filterChips, sortOptions } from '../lib/filters.js'
+import { shouldFocusSearch } from '../lib/keys.js'
 
 export function Toolbar({
   filters,
@@ -25,7 +27,18 @@ export function Toolbar({
   total,
   view,
 }) {
+  const searchRef = useRef(null)
   const chips = filterChips(filters, t)
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (!shouldFocusSearch(event)) return
+      event.preventDefault()
+      searchRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const options = sortOptions()
 
   const clear = (key) => {
@@ -40,6 +53,7 @@ export function Toolbar({
     children: [
       jsx(SearchField, {
         containerClassName: 'hg-toolbar__search',
+        inputRef: searchRef,
         placeholder: t('app.search'),
         value: search ?? '',
         onChange: onSearch,

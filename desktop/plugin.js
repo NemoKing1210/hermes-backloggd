@@ -5100,7 +5100,7 @@ import {
   usePluginI18n as usePluginI18n4,
   useQuery as useQuery4
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback5, useEffect as useEffect4, useRef as useRef3, useState as useState5 } from "react";
+import { useCallback as useCallback5, useEffect as useEffect5, useRef as useRef4, useState as useState5 } from "react";
 import { jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
 
 // desktop/src/components/ErrorBoundary.js
@@ -6614,7 +6614,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 
 // desktop/src/pages/LibraryPage.js
 import { usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback3, useEffect as useEffect2, useMemo, useRef as useRef2, useState as useState3 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect3, useMemo, useRef as useRef3, useState as useState3 } from "react";
 import { jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
@@ -6940,7 +6940,20 @@ import {
   SearchField,
   SegmentedControl
 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect2, useRef as useRef2 } from "react";
 import { jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
+
+// desktop/src/lib/keys.js
+var EDITABLE = /* @__PURE__ */ new Set(["INPUT", "TEXTAREA", "SELECT"]);
+function shouldFocusSearch(event) {
+  if (!event || event.key !== "/") return false;
+  if (event.metaKey || event.ctrlKey || event.altKey) return false;
+  const target = event.target;
+  if (target?.isContentEditable) return false;
+  return !EDITABLE.has(target?.tagName);
+}
+
+// desktop/src/components/Toolbar.js
 function Toolbar({
   filters,
   filtersPanel,
@@ -6952,7 +6965,17 @@ function Toolbar({
   total,
   view
 }) {
+  const searchRef = useRef2(null);
   const chips = filterChips(filters, t);
+  useEffect2(() => {
+    const onKey = (event) => {
+      if (!shouldFocusSearch(event)) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const options = sortOptions();
   const clear = (key) => {
     if (key === "section") onChange({ section: "all" });
@@ -6965,6 +6988,7 @@ function Toolbar({
     children: [
       jsx18(SearchField, {
         containerClassName: "hg-toolbar__search",
+        inputRef: searchRef,
         placeholder: t("app.search"),
         value: search ?? "",
         onChange: onSearch,
@@ -7059,12 +7083,12 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n2(ID));
   const api = getApi();
   const storage = ctx?.storage;
-  const scrollRef = useRef2(null);
+  const scrollRef = useRef3(null);
   const [filters, setFilters] = useState3(() => ({
     ...defaultFilters(config),
     ...loadPrefs(storage)
   }));
-  useEffect2(() => {
+  useEffect3(() => {
     setFilters(
       (current) => current.q === query ? current : { ...current, q: query ?? "", offset: 0 }
     );
@@ -7076,7 +7100,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       return next;
     });
   }, []);
-  useEffect2(() => {
+  useEffect3(() => {
     savePrefs(storage, filters);
   }, [filters, storage]);
   const overview = useQuery2({
@@ -7099,7 +7123,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     staleTime: 3e4
   });
   const items = games.data?.items ?? [];
-  useEffect2(() => {
+  useEffect3(() => {
     const node = scrollRef.current;
     if (node) node.scrollTop = scrollMemory;
   }, [items.length]);
@@ -7714,7 +7738,7 @@ function StatsPage({ onOpenGame }) {
 
 // desktop/src/pages/Onboarding.js
 import { Badge as Badge9, Button as Button11, Codicon as Codicon7, Input, Loader as Loader2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback4, useEffect as useEffect3, useState as useState4 } from "react";
+import { useCallback as useCallback4, useEffect as useEffect4, useState as useState4 } from "react";
 import { jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
 function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   const api = getApi();
@@ -7753,7 +7777,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       setBusy(false);
     }
   }, [api, profile, t, username]);
-  useEffect3(() => {
+  useEffect4(() => {
     if (!syncing || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -7915,29 +7939,29 @@ function App({ ctx }) {
   const [openGame, setOpenGame] = useState5(null);
   const [playing, setPlaying] = useState5(false);
   const [sync, setSync] = useState5(null);
-  const pendingFocus = useRef3("");
-  const finishedSync = useRef3("");
-  const autoTried = useRef3(false);
+  const pendingFocus = useRef4("");
+  const finishedSync = useRef4("");
+  const autoTried = useRef4(false);
   const health = useQuery4({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
   const config = useQuery4({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  useEffect4(() => {
+  useEffect5(() => {
     if (health.data) $health.set(health.data);
   }, [health.data]);
-  useEffect4(() => {
+  useEffect5(() => {
     if (config.data) $config.set(config.data);
   }, [config.data]);
-  useEffect4(() => {
+  useEffect5(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
-  useEffect4(() => {
+  useEffect5(() => {
     saveTab(ctx?.storage, tab);
   }, [ctx, tab]);
-  useEffect4(() => {
+  useEffect5(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250);
     return () => clearTimeout(id);
   }, [search]);
@@ -7960,7 +7984,7 @@ function App({ ctx }) {
     staleTime: 0
   });
   const hasLibrary = Boolean(health.data?.has_library);
-  useEffect4(() => {
+  useEffect5(() => {
     if (!hasLibrary || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -7977,13 +8001,13 @@ function App({ ctx }) {
       stop?.();
     };
   }, [api, ctx, hasLibrary]);
-  useEffect4(() => {
+  useEffect5(() => {
     const key = syncKey(sync);
     if (!key || key === finishedSync.current) return;
     finishedSync.current = key;
     refresh();
   }, [sync, refresh]);
-  useEffect4(() => {
+  useEffect5(() => {
     if (autoTried.current || !health.data || !config.data) return;
     if (!autoSyncDue(config.data, health.data)) return;
     autoTried.current = true;
@@ -8166,7 +8190,7 @@ function App({ ctx }) {
 
 // desktop/src/pages/SettingsPage.js
 import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as queryClient2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback6, useEffect as useEffect5, useRef as useRef4, useState as useState8 } from "react";
+import { useCallback as useCallback6, useEffect as useEffect6, useRef as useRef5, useState as useState8 } from "react";
 import { jsx as jsx33, jsxs as jsxs31 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
@@ -8742,8 +8766,8 @@ function SettingsPage({ section = "account" }) {
   const t = makeT(usePluginI18n5(ID));
   const api = getApi();
   const config = useQuery7({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  const pending = useRef4({});
-  const timer = useRef4(null);
+  const pending = useRef5({});
+  const timer = useRef5(null);
   const [status, setStatus] = useState8("idle");
   const flush = useCallback6(async () => {
     const patch = pending.current;
@@ -8766,7 +8790,7 @@ function SettingsPage({ section = "account" }) {
     },
     [flush]
   );
-  useEffect5(() => {
+  useEffect6(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) flush();
