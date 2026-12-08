@@ -869,8 +869,130 @@
 
 .hg-charts {
   display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.hg-chart-card {
+  padding: 12px;
+  border: 1px solid var(--ui-stroke-secondary);
+  border-radius: var(--radius-md);
+  background: var(--ui-bg-elevated);
+}
+
+.hg-chart {
+  display: grid;
+  gap: 5px;
+}
+
+.hg-chart__row {
+  display: grid;
+  grid-template-columns: minmax(56px, 34%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.hg-chart__label {
+  overflow: hidden;
+  color: var(--ui-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hg-chart__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ui-bg-tertiary);
+}
+
+.hg-chart__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ui-accent);
+}
+
+.hg-chart__value {
+  color: var(--ui-text-quaternary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hg-hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 92px;
+  margin: 0;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ui-stroke-secondary);
+}
+
+.hg-hist__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hg-hist__bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--ui-accent);
+  opacity: 0.85;
+  transition: opacity 0.12s;
+}
+
+.hg-hist__col:hover .hg-hist__bar {
+  opacity: 1;
+}
+
+.hg-hist__tick {
+  color: var(--ui-text-quaternary);
+  font-size: 9px;
+}
+
+.hg-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  margin: 0;
+}
+
+.hg-donut__legend {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+}
+
+.hg-donut__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hg-donut__swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.hg-donut__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hg-donut__count {
+  color: var(--ui-text-quaternary);
+  font-variant-numeric: tabular-nums;
 }
 
 .hg-table {

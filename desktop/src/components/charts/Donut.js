@@ -17,7 +17,7 @@ export function Donut({ labels, segments, size = 148 }) {
   const total = segments.reduce((sum, item) => sum + item.count, 0)
 
   return jsxs('figure', {
-    style: { display: 'flex', gap: '14px', alignItems: 'center', margin: 0, flexWrap: 'wrap' },
+    className: 'hg-donut',
     children: [
       jsxs('svg', {
         width: size,
@@ -71,25 +71,23 @@ export function Donut({ labels, segments, size = 148 }) {
         ],
       }),
       jsx('figcaption', {
-        style: { display: 'grid', gap: '3px', fontSize: '11px' },
+        className: 'hg-donut__legend',
         children: segments.map((segment, index) =>
           jsxs(
             'div',
             {
-              style: { display: 'flex', alignItems: 'center', gap: '6px' },
+              className: 'hg-donut__item',
               children: [
                 jsx('span', {
-                  style: {
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '2px',
-                    background: PALETTE[index % PALETTE.length],
-                    flex: 'none',
-                  },
+                  className: 'hg-donut__swatch',
+                  style: { background: PALETTE[index % PALETTE.length] },
                 }),
-                jsx('span', { children: labels.byId[segment.id] ?? segment.id }),
                 jsx('span', {
-                  style: { color: 'var(--ui-text-tertiary)' },
+                  className: 'hg-donut__name',
+                  children: labels.byId[segment.id] ?? segment.id,
+                }),
+                jsx('span', {
+                  className: 'hg-donut__count',
                   children: `${segment.count} · ${segment.pct}%`,
                 }),
               ],
