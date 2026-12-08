@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import time
 import urllib.parse
 from dataclasses import dataclass, field
 
 from . import anubis
+from .constants import STATUS_LISTS
 from .errors import error
 
 BASE_URL = "https://backloggd.com"
+PAGE_SIZE = 40
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 PROFILE_PATH_RE = re.compile(r"^/u/([^/]+)/?")
@@ -80,6 +83,24 @@ def parse_profile_input(value: str) -> str:
 
 def profile_url(username: str) -> str:
     return f"{BASE_URL}/u/{urllib.parse.quote(username)}/"
+
+
+def _user_games_url(username: str, tail: str, page: int) -> str:
+    url = f"{BASE_URL}/u/{urllib.parse.quote(username)}/games/{tail}"
+    return f"{url}?page={page}" if page > 1 else url
+
+
+def list_url(username: str, list_name: str, page: int = 1) -> str:
+    """URL of one page of a user's list; status lists sit under ``played``."""
+    if list_name in STATUS_LISTS and list_name != "played":
+        tail = f"played/game_status:{list_name}/"
+    else:
+        tail = f"{list_name}/"
+    return _user_games_url(username, tail, page)
+
+
+def order_url(username: str, page: int = 1) -> str:
+    return _user_games_url(username, "played/by/last_played/", page)
 
 
 def _cards_in(html: str) -> list[RawCard]:
@@ -168,3 +189,43 @@ def fetch_profile(client, username: str) -> Profile:
     if empty and TITLE_NAME_RE.search(page) is None:
         raise error("profile_not_found", status=404)
     return profile
+
+
+def has_next_page(html: str, card_count: int) -> bool:
+    """A full page of cards means the site has more pages to offer."""
+    return card_count >= PAGE_SIZE
+
+
+def fetch_list(
+    client,
+    username: str,
+    list_name: str,
+    *,
+    max_pages: int = 20,
+    delay_ms: int = 500,
+    on_page=None,
+    cancelled=None,
+    sleep=time.sleep,
+) -> list[RawCard]:
+    """Collect every card of a list, page by page, without duplicates."""
+    games: list[RawCard] = []
+    seen: set[str] = set()
+    for page in range(1, max_pages + 1):
+        if cancelled is not None and cancelled():
+            raise error("sync_cancelled")
+        url = list_url(username, list_name, page)
+        response = client.get(url)
+        if response.status >= 400:
+            raise error("network_error", status=502)
+        cards = parse_cards(anubis.solve_page(client, url, response.text))
+        fresh = [card for card in cards if card.id not in seen]
+        for card in fresh:
+            seen.add(card.id)
+            games.append(card)
+        if on_page is not None:
+            on_page({"list": list_name, "page": page, "games": len(games)})
+        if not has_next_page("", len(cards)) or not fresh or page == max_pages:
+            break
+        if delay_ms:
+            sleep(delay_ms / 1000)
+    return games
