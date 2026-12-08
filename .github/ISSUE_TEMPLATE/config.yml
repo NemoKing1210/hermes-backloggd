@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/NemoKing1210/hermes-backloggd/security/advisories/new
+    about: Please report vulnerabilities privately, never in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/NemoKing1210/hermes-backloggd/discussions
+    about: Ask a question or float an idea before filing an issue.
+  - name: Documentation
+    url: https://github.com/NemoKing1210/hermes-backloggd/tree/main/docs
+    about: Architecture, API, scraping and i18n notes.

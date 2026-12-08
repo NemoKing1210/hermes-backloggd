@@ -292,9 +292,7 @@ class Service:
 
     def stats(self) -> dict:
         library = self._require_library()
-        result = compute_stats(
-            library, self._cache_data(self.meta_store), self._cache_data(self.hltb_store)
-        )
+        result = compute_stats(library, self._cache_data(self.meta_store), self._cache_data(self.hltb_store))
         result["synced_at"] = library.synced_at
         result["account"] = asdict(library.account)
         return result
@@ -381,9 +379,7 @@ class Service:
         language = config["prices"]["storeLanguage"]
         if not language or language == "auto":
             language = locale
-        return self._steam_enricher().game(
-            title, region=store_region, language=language, appid=appid
-        )
+        return self._steam_enricher().game(title, region=store_region, language=language, appid=appid)
 
     def steam_prefetch(self, titles: list[str], limit: int = 8) -> dict:
         config = self.get_config()
@@ -491,8 +487,7 @@ class Service:
                 "synced_at": library.synced_at if library else None,
             },
             "caches": {
-                name: (self.data_dir / filename).exists()
-                for name, filename in self._CACHE_FILES.items()
+                name: (self.data_dir / filename).exists() for name, filename in self._CACHE_FILES.items()
             },
             "last_errors": {
                 "library": self.library_store.last_error,
@@ -527,9 +522,7 @@ class Service:
                 return i18n.translate("errors.invalid_username", locale, value=value)
             info = self.set_account(value)
             self.start_sync()
-            return i18n.translate(
-                "chat.setup_started", locale, username=info.get("username") or value
-            )
+            return i18n.translate("chat.setup_started", locale, username=info.get("username") or value)
         if command == "sync":
             self.start_sync()
             return i18n.translate("chat.sync_started", locale)

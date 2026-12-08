@@ -52,10 +52,7 @@ def test_imports_matching_account(tmp_path):
 
 def test_skips_other_account(tmp_path):
     lib = JsonStore(tmp_path / "library.json")
-    assert (
-        migrate_legacy(cache(tmp_path, "someone"), lib, JsonStore(tmp_path / "s.json"), "other")
-        is False
-    )
+    assert migrate_legacy(cache(tmp_path, "someone"), lib, JsonStore(tmp_path / "s.json"), "other") is False
     assert not (tmp_path / "library.json").exists()
 
 
@@ -71,6 +68,5 @@ def test_corrupt_legacy_cache_is_ignored(tmp_path):
     legacy.mkdir(parents=True)
     (legacy / "backloggd_cache.json").write_text("{oops")
     assert (
-        migrate_legacy(legacy, JsonStore(tmp_path / "l.json"), JsonStore(tmp_path / "s.json"), "x")
-        is False
+        migrate_legacy(legacy, JsonStore(tmp_path / "l.json"), JsonStore(tmp_path / "s.json"), "x") is False
     )

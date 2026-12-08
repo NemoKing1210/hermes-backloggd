@@ -16,7 +16,7 @@ CACHE_VERSION = 1
 TTL_SECONDS = 30 * 24 * 3600
 MAX_BATCH = 48
 
-LD_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.DOTALL)
+LD_RE = re.compile(r"<script[^>]+application/ld\+json[^>]*>(.*?)</script>", re.DOTALL)
 GENRE_RE = re.compile(r'<a[^>]+href="/games/genre/[^"]*"[^>]*>([^<]+)</a>')
 YEAR_RE = re.compile(r"Released:\s*(?:[A-Za-z]+\s+\d+,\s*)?(\d{4})")
 PLAYS_RE = re.compile(r"([\d,]+)\s*plays", re.IGNORECASE)
@@ -42,9 +42,7 @@ def _strip_commas(value: str) -> int | None:
 def _aggregate(node) -> dict | None:
     if isinstance(node, dict):
         rating = node.get("aggregateRating")
-        if isinstance(rating, dict) and (
-            "ratingValue" in rating or "ratingCount" in rating
-        ):
+        if isinstance(rating, dict) and ("ratingValue" in rating or "ratingCount" in rating):
             return rating
         for value in node.values():
             found = _aggregate(value)
@@ -100,10 +98,7 @@ def parse_meta_page(html: str) -> dict:
     if plays:
         data["plays"] = _strip_commas(plays.group(1))
 
-    rows = [
-        {"stars": int(stars), "count": _strip_commas(count)}
-        for stars, count in DIST_RE.findall(html)
-    ]
+    rows = [{"stars": int(stars), "count": _strip_commas(count)} for stars, count in DIST_RE.findall(html)]
     rows.sort(key=lambda row: row["stars"], reverse=True)
     data["distribution"] = rows
     return data

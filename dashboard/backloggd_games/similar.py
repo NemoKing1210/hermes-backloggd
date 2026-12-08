@@ -96,9 +96,7 @@ def similar_games(
         )
         if score < min_score and not signals.get("series"):
             continue
-        results.append(
-            {"game": game, "score": score, "signals": signals, "played": _is_played(game)}
-        )
+        results.append({"game": game, "score": score, "signals": signals, "played": _is_played(game)})
     results.sort(
         key=lambda item: (
             item["played"],

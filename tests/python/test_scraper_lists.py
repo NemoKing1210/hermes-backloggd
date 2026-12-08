@@ -18,10 +18,7 @@ FIX = pathlib.Path(__file__).parent / "fixtures"
 def test_urls():
     assert list_url("u", "played") == "https://backloggd.com/u/u/games/played/"
     assert list_url("u", "played", 2) == "https://backloggd.com/u/u/games/played/?page=2"
-    assert (
-        list_url("u", "completed")
-        == "https://backloggd.com/u/u/games/played/game_status:completed/"
-    )
+    assert list_url("u", "completed") == "https://backloggd.com/u/u/games/played/game_status:completed/"
     assert list_url("u", "backlog") == "https://backloggd.com/u/u/games/backlog/"
     assert order_url("u") == "https://backloggd.com/u/u/games/played/by/last_played/"
 

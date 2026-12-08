@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:check": "node scripts/build.mjs --check",
-    "test": "node --test \"tests/js/**/*.test.js\"",
+    "test": "node scripts/test-js.mjs",
     "lint": "eslint \"desktop/src/**/*.js\" \"scripts/**/*.mjs\" --no-error-on-unmatched-pattern",
     "format": "prettier --write \"desktop/src/**\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\"",
     "format:check": "prettier --check \"desktop/src/**\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\"",

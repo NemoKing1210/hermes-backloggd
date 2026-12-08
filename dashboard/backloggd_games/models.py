@@ -70,9 +70,7 @@ class Library:
         return cls(
             account=_build(Account, data.get("account") or {}),
             games=games,
-            favorites=[
-                str(item) for item in data.get("favorites") or [] if isinstance(item, str)
-            ],
+            favorites=[str(item) for item in data.get("favorites") or [] if isinstance(item, str)],
             counts=counts,
             synced_at=synced_at if isinstance(synced_at, str) else "",
             version=version if isinstance(version, int) else 1,

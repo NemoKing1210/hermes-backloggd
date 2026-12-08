@@ -1,0 +1,106 @@
+# Architecture
+
+`hermes-backloggd` is one Hermes plugin folder with two halves that never share memory, only HTTP.
+
+```
+Hermes process
+├── Python half
+│   ├── __init__.py            → /games chat command
+│   └── dashboard/
+│       ├── plugin_api.py      → FastAPI router at /api/plugins/hermes-backloggd/
+│       └── backloggd_games/   → stdlib-only domain package
+│           ├── config.py      versioned settings, normalization
+│           ├── storage.py     atomic JSON stores
+│           ├── paths.py       data locations
+│           ├── scraper.py     Backloggd pages → typed records
+│           ├── anubis.py      proof-of-work challenge solver
+│           ├── library.py     records → library model
+│           ├── sync.py        background sync worker
+│           ├── stats.py       aggregates for the statistics page
+│           ├── similar.py     similarity scoring
+│           ├── suggest.py     what-to-play picks
+│           ├── migrate.py     one-shot import of the old cache
+│           └── enrich/        steam.py, hltb.py, meta.py
+└── Desktop renderer
+    └── desktop/plugin.js      committed bundle of desktop/src/
+        ├── index.js           contributions + settings page
+        ├── api.js             thin client over ctx.rest
+        ├── state.js           atoms
+        ├── i18n.js            locale bundles, plurals, formatting
+        ├── pages/             App, Onboarding, Library, Game, Stats, Settings
+        ├── components/        cards, filters, viewer, banner, empty/error states
+        ├── blocks/            Meta, Hltb, Steam, Similar, Series
+        ├── charts/            Donut, BarChart, Histogram, StatTile
+        └── lib/               pure helpers, English fallback strings
+```
+
+## Why two halves
+
+Hermes plugins have an agent half (Python, can run commands and tools) and an optional desktop half
+(a single ESM bundle rendered in the app). Scraping, caching and heavy computation belong in Python:
+it has the standard library, it survives the page being closed, and it can run a worker thread. The
+desktop half stays a thin view — every remote read and write goes through `ctx.rest`, which the host
+routes to the Python API. That keeps the bundle small and puts one testable seam between UI and
+network.
+
+## Request flow
+
+1. The page calls `getApi().games({...})` from `desktop/src/api.js`.
+2. `ctx.rest('/games?...')` reaches the host, which forwards to the plugin router.
+3. `plugin_api.py` runs the service method in a thread (`asyncio.to_thread`) so the event loop is
+   never blocked by a scrape.
+4. The service reads from the on-disk library and caches. It never scrapes on a page read; scraping
+   happens only during sync or an explicit enrichment request.
+5. Errors come back as `{"code", "params", "detail"}` with a matching HTTP status; the UI maps the
+   code to `errors.<code>` in the active catalog.
+
+## Sync
+
+`sync.py` owns a single worker thread, guarded by a lock and a generation counter:
+
+1. `POST /sync` starts a run unless one is active.
+2. The worker fetches the profile, then each list page through `scraper.py`, solving Anubis
+   challenges in `anubis.py` when the site answers with one.
+3. Records are merged into a library object. Nothing replaces the stored library until the run
+   completes; a failure or a cancel leaves the previous library intact.
+4. Progress and status live in `state.json` and are polled through `GET /sync/status`.
+5. On success the new library is written atomically and a fresh timestamp recorded.
+
+Enrichment (Steam, HLTB, Metacritic) is lazy: a game page asks for its own block, with small caches
+keyed by title or slug. Batch prefetch runs at low priority with the configured delay.
+
+## State on disk
+
+Everything lives in `plugin_data_dir("hermes-backloggd")`:
+
+| File | Contents |
+| --- | --- |
+| `config.json` | versioned settings, normalized on read |
+| `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
+| `state.json` | sync status, chat locale, migration flags |
+| `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
+
+Writes go through `write_json_atomic` (temporary file + `os.replace`). Reads tolerate missing,
+truncated or older-schema files by returning an empty store and recording a diagnostic.
+
+## Desktop registration
+
+`desktop/src/index.js` registers, on enable:
+
+- a route at `/backloggd` and a sidebar entry (order 61, `game` codicon),
+- four command-palette entries (open library, what to play, sync now, settings),
+- a composer button (skippable via `blocks.chatButton`),
+- one settings page with six child sections.
+
+Locale changes re-register the contributions so labels follow the app language. Every registration
+returns a disposer, and the plugin disposes them all on unload.
+
+## Deliberate constraints
+
+- **Stdlib-only Python.** No dependencies to audit, bundle or pin for the runtime.
+- **Committed bundle.** Users install by cloning; there is no build step on their machine. CI
+  prevents drift.
+- **No network at import.** Enabling the plugin performs no request until the user acts.
+- **Structured errors.** Translation happens only in the UI, where the locale lives.
+
+See [docs/adr/](adr/) for the decisions and the alternatives that were rejected.

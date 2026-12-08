@@ -123,9 +123,7 @@ def compute_stats(library, meta: dict[str, dict] | None = None, hltb: dict[str, 
                 "name": name,
                 "count": len(members),
                 "completed": sum(1 for game in members if "completed" in game.statuses),
-                "avg": round(
-                    sum(game.rating for game in rated_members) / len(rated_members), 1
-                )
+                "avg": round(sum(game.rating for game in rated_members) / len(rated_members), 1)
                 if rated_members
                 else 0.0,
                 "best": best.title if best else "",

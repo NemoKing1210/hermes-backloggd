@@ -23,8 +23,7 @@ def make_client(payload, init_token="tok"):
 
 def test_parses_hours(tmp_path):
     client = make_client(
-        '{"data":[{"game_name":"Hades","comp_main":75600,'
-        '"comp_plus":90000,"comp_100":120000}]}'
+        '{"data":[{"game_name":"Hades","comp_main":75600,"comp_plus":90000,"comp_100":120000}]}'
     )
     e = HltbEnricher(tmp_path, client_factory=lambda: client)
     out = e.get(["Hades"])["Hades"]

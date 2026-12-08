@@ -1,0 +1,64 @@
+name: Feature request
+description: A new block, a setting, a workflow — or a better version of what exists.
+title: "[feat] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, check [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) and the existing
+        settings — the plugin deliberately does a lot already, and keeping the surface small is a
+        feature.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve
+      description: Describe the situation, not the solution. What do you do today instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The behavior you want, including where it would live in the UI.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Library / filters
+        - Game page / blocks
+        - Statistics
+        - Sync
+        - Settings
+        - Chat command
+        - Translations
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      description: The plugin keeps a few hard rules. Confirm your request fits them.
+      options:
+        - label: It works without an account, API key or companion service.
+          required: true
+        - label: It does not require a runtime dependency outside the Python standard library.
+          required: true
+        - label: It can be described without hardcoding a specific user, profile or currency.
+          required: true
