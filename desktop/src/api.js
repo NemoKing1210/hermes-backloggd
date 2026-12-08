@@ -1,5 +1,25 @@
 const BASE = '/api/plugins/hermes-backloggd'
 
+let restRef = null
+let apiRef = null
+
+/** Wire the host door once, from `register(ctx)`. */
+export function setRest(fn) {
+  restRef = fn
+  apiRef = null
+}
+
+/** The shared client; calls reject until `setRest` ran. */
+export function getApi() {
+  if (!apiRef) {
+    apiRef = createApi((path, opts) => {
+      if (!restRef) return Promise.reject(new Error('plugin is not ready'))
+      return restRef(path, opts)
+    })
+  }
+  return apiRef
+}
+
 export function qs(params = {}) {
   const parts = []
   for (const [key, value] of Object.entries(params)) {

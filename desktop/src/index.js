@@ -6,6 +6,8 @@ import {
   host,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
+import { setRest } from './api.js'
+import { PAGE_PATH } from './const.js'
 import { BUNDLES } from './i18n.js'
 import { App } from './pages/App.js'
 
@@ -22,14 +24,14 @@ function contributions(ctx) {
     {
       id: 'page',
       area: ROUTES_AREA,
-      data: { path: '/backloggd' },
+      data: { path: PAGE_PATH },
       render: () => jsx(App, { ctx }),
     },
     {
       id: 'nav',
       area: SIDEBAR_NAV_AREA,
       order: 61,
-      data: { path: '/backloggd', label: pick('nav.games', 'Games'), codicon: 'game' },
+      data: { path: PAGE_PATH, label: pick('nav.games', 'Games'), codicon: 'game' },
     },
     {
       id: 'open',
@@ -38,7 +40,7 @@ function contributions(ctx) {
         id: 'hermes-backloggd.open',
         label: pick('palette.open', 'Games: open library'),
         keywords: ['games', 'backloggd'],
-        run: () => host.navigate('/backloggd'),
+        run: () => host.navigate(PAGE_PATH),
       },
     },
     {
@@ -48,7 +50,7 @@ function contributions(ctx) {
         id: 'hermes-backloggd.suggest',
         label: pick('palette.suggest', 'Games: what to play'),
         keywords: ['suggest', 'play'],
-        run: () => host.navigate('/backloggd'),
+        run: () => host.navigate(PAGE_PATH),
       },
     },
     {
@@ -84,6 +86,7 @@ export default {
   name: 'Backloggd',
   defaultEnabled: false,
   register(ctx) {
+    setRest(ctx.rest)
     ctx.i18n?.register?.(BUNDLES)
 
     let disposeContributions = null
