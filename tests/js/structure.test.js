@@ -40,3 +40,10 @@ test('recent titles are buttons like dropped ones', () => {
   const recent = source.slice(start, source.indexOf("'stats.dropped_title'"))
   assert.ok(recent.includes("className: 'hg-pill'"))
 })
+
+test('the account badge collapses with the header band, not the viewport', () => {
+  const css = read('styles.css')
+  assert.match(css, /container-type: inline-size/)
+  assert.match(css, /@container \(max-width: 520px\)/)
+  assert.doesNotMatch(css, /@media \(max-width: 900px\) \{\s*\.hg-page-header__account/)
+})
