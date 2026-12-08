@@ -108,6 +108,13 @@ export const FALLBACK = {
   'similar.fresh': 'New to you',
   'similar.played': 'You have played',
   'similar.empty': 'No similar games yet.',
+  'viewer.hint': 'Arrow keys switch screenshots, 0 resets zoom, Esc closes.',
+  'viewer.open_original': 'Open original',
+  'viewer.reset': 'Reset zoom',
+  'viewer.close': 'Close viewer',
+  'viewer.prev': 'Previous screenshot',
+  'viewer.next': 'Next screenshot',
+  'viewer.go_to': 'Screenshot {index}',
   'stats.placeholder_title': 'Stats are on their way',
   'stats.placeholder_body': 'Charts and highlights land in a later step.',
 }

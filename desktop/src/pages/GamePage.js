@@ -7,10 +7,11 @@ import {
   usePluginI18n,
   useQuery,
 } from '@hermes/plugin-sdk'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
+import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
 import { HltbBlock } from '../components/blocks/HltbBlock.js'
 import { MetaBlock } from '../components/blocks/MetaBlock.js'
 import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
@@ -24,6 +25,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const blocks = visibleBlocks(config)
+  const [shotIndex, setShotIndex] = useState(null)
 
   const detail = useQuery({
     queryKey: [ID, 'game', game.id],
@@ -184,6 +186,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                 error: steam.error,
                 loading: blocks.includes('steam') && steam.isPending,
                 locale,
+                onOpenShot: setShotIndex,
                 onRefine: refine,
                 t,
               }),
@@ -200,6 +203,16 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
             section('blocks.series', 'series', () =>
               jsx(SeriesBlock, { items: series, onOpen: onOpenGame, t }),
             ),
+            shotIndex !== null && steam.data?.screenshots?.length
+              ? jsx(ScreenshotViewer, {
+                  ctx,
+                  index: shotIndex,
+                  onClose: () => setShotIndex(null),
+                  onIndex: setShotIndex,
+                  shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
+                  t,
+                })
+              : null,
           ],
         }),
       }),

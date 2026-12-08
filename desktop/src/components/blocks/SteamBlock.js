@@ -3,7 +3,7 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { confidenceLabel, priceParts } from '../../lib/blocks.js'
 import { Chip, Note, Skeleton } from './MetaBlock.js'
 
-export function SteamBlock({ data, error, loading, locale, onRefine, t }) {
+export function SteamBlock({ data, error, loading, locale, onOpenShot, onRefine, t }) {
   if (loading) return jsx(Skeleton, {})
   if (error) return jsx(Note, { text: t('errors.steam_unavailable') })
   if (!data || !data.available) return jsx(Note, { text: t('steam.empty') })
@@ -120,7 +120,7 @@ export function SteamBlock({ data, error, loading, locale, onRefine, t }) {
                   src: shot.thumbnail,
                   alt: '',
                   loading: 'lazy',
-                  onClick: () => host.openExternal(shot.full),
+                  onClick: () => (onOpenShot ? onOpenShot(index) : host.openExternal(shot.full)),
                   style: {
                     width: '100%',
                     aspectRatio: '16 / 9',
