@@ -7,6 +7,40 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
+The desktop half moves onto the current Hermes design system, and the page becomes harder to
+break: render errors stay contained, covers degrade cleanly, and navigation no longer loses the
+user's place.
+
+### Added
+
+- The plugin ships its own stylesheet inside the bundle, namespaced with `hg-` classes, so the UI no
+  longer depends on utility classes the app never scans in disk plugins.
+- Page controls are projected into the Hermes page header, which now uses the full band instead of
+  a tab-width cap; the account badge collapses by pane width rather than viewport width.
+- A statistics page built from native tiles and charts: rating bands, histogram, genre donut, series
+  table with labelled columns, and a top-rated podium.
+- Error boundaries at page and game-section level. A failing block leaves the rest of the page
+  usable, Retry resets it, and an open game can be left from the boundary.
+- Covers fade in when decoded, keep their box with a fallback when the URL is dead, and load the
+  first grid row eagerly at high priority.
+- Continuity across navigation: the active tab, filters, view, sort and library scroll position
+  persist, focus returns to the card that opened a game, and `/` focuses search.
+- Ratings are coloured by the same bands the backend uses.
+- How Long To Beat playtimes render as stat cells, Steam screenshots are keyboard reachable, recent
+  titles are interactive, and sync age is formatted through the app locale.
+
+### Changed
+
+- Settings and onboarding are restyled on the Hermes kit, with the same behaviour behind them.
+
+### Fixed
+
+- Replaced theme variables that Hermes removed, and removed every colour literal from the desktop
+  sources.
+- The series table now labels its numeric columns.
+
 ## [1.0.0] - 2026-12-08
 
 The rewrite. A universal plugin that works with any public Backloggd profile, in fourteen

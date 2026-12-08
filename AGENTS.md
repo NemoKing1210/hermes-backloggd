@@ -54,6 +54,33 @@ just ci           # everything CI runs
 On Windows without `make`/`just`, run the underlying commands directly:
 `python -m pytest -q`, `npm test`, `npm run build`, `npm run lint`, `npm run i18n:check`.
 
+## Releasing
+
+A release is driven by a git tag. The version is written in several places and all of them must
+agree; editing one is never enough.
+
+1. **Pick the number with SemVer.** MAJOR for a breaking change to stored data or to a public route,
+   MINOR for a new feature, PATCH for fixes only.
+2. **Update the test first.** `tests/python/test_service.py` asserts the version the health endpoint
+   reports — change the expectation, run it, watch it fail, then bump the source.
+3. **Bump every version source:**
+   - `package.json` and `package-lock.json` (`npm install --package-lock-only` rewrites the lockfile),
+   - `pyproject.toml`,
+   - `dashboard/backloggd_games/service.py` (`VERSION`, reported by health and diagnostics).
+4. **Add a `CHANGELOG.md` entry** under `## [x.y.z] - YYYY-MM-DD`, in Keep a Changelog sections,
+   leaving `## [Unreleased]` empty above it.
+5. **Rebuild the bundle** (`just build`) if anything under `desktop/src/` changed, and commit it.
+6. **Run the whole gate:** `just ci`, or on Windows `python -m pytest -q`, `npm test`,
+   `npm run build:check`, `npm run lint`, `npm run i18n:check`.
+7. **Commit as `chore(release): x.y.z`**, then tag the commit:
+   `git tag -a vx.y.z -m "hermes-backloggd x.y.z"`.
+8. **Pushing the tag publishes.** `.github/workflows/release.yml` runs the full suite from the tag,
+   builds `hermes-backloggd-vx.y.z.zip` with `SHA256SUMS`, and creates the GitHub release. Push a
+   tag only when the maintainer asks: a push is outward-facing and cannot be taken back.
+
+Never move or re-point an existing tag — bump the version and create a new one. Never edit
+`desktop/plugin.js` to fake a version; it is generated.
+
 ## Layout
 
 ```

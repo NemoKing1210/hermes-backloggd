@@ -16,7 +16,7 @@ def svc(tmp_path, monkeypatch):
 
 def test_health_when_unconfigured(tmp_path, monkeypatch):
     h = svc(tmp_path, monkeypatch).health()
-    assert h["configured"] is False and h["has_library"] is False and h["version"] == "1.0.0"
+    assert h["configured"] is False and h["has_library"] is False and h["version"] == "1.1.0"
 
 
 def test_overview_requires_library(tmp_path, monkeypatch):
