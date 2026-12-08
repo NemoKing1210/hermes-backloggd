@@ -6,78 +6,103 @@ import {
   host,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
+import { BUNDLES } from './i18n.js'
 import { App } from './pages/App.js'
+
+function translate(ctx) {
+  return (key, fallback) => {
+    const value = ctx.i18n?.t?.(key)
+    return value && value !== key ? value : fallback
+  }
+}
+
+function contributions(ctx) {
+  const pick = translate(ctx)
+  return [
+    {
+      id: 'page',
+      area: ROUTES_AREA,
+      data: { path: '/backloggd' },
+      render: () => jsx(App, { ctx }),
+    },
+    {
+      id: 'nav',
+      area: SIDEBAR_NAV_AREA,
+      order: 61,
+      data: { path: '/backloggd', label: pick('nav.games', 'Games'), codicon: 'game' },
+    },
+    {
+      id: 'open',
+      area: PALETTE_AREA,
+      data: {
+        id: 'hermes-backloggd.open',
+        label: pick('palette.open', 'Games: open library'),
+        keywords: ['games', 'backloggd'],
+        run: () => host.navigate('/backloggd'),
+      },
+    },
+    {
+      id: 'suggest',
+      area: PALETTE_AREA,
+      data: {
+        id: 'hermes-backloggd.suggest',
+        label: pick('palette.suggest', 'Games: what to play'),
+        keywords: ['suggest', 'play'],
+        run: () => host.navigate('/backloggd'),
+      },
+    },
+    {
+      id: 'sync',
+      area: PALETTE_AREA,
+      data: {
+        id: 'hermes-backloggd.sync',
+        label: pick('palette.sync', 'Games: sync now'),
+        keywords: ['sync', 'refresh'],
+        run: () => ctx.rest('/sync', { method: 'POST', body: {} }),
+      },
+    },
+    {
+      id: 'settings',
+      area: PALETTE_AREA,
+      data: {
+        id: 'hermes-backloggd.settings',
+        label: pick('palette.settings', 'Games: settings'),
+        keywords: ['settings'],
+        run: () => host.navigate('/settings?tab=plugins&plugin=hermes-backloggd'),
+      },
+    },
+    {
+      id: 'composer',
+      area: COMPOSER_AREAS.actions,
+      render: () => jsx('span', {}),
+    },
+  ]
+}
 
 export default {
   id: 'hermes-backloggd',
   name: 'Backloggd',
   defaultEnabled: false,
   register(ctx) {
-    ctx.registerMany([
-      {
-        id: 'page',
-        area: ROUTES_AREA,
-        data: { path: '/backloggd' },
-        render: () => jsx(App, { ctx }),
-      },
-      {
-        id: 'nav',
-        area: SIDEBAR_NAV_AREA,
-        order: 61,
-        data: { path: '/backloggd', label: 'Games', codicon: 'game' },
-      },
-      {
-        id: 'open',
-        area: PALETTE_AREA,
-        data: {
-          id: 'hermes-backloggd.open',
-          label: 'Games: open library',
-          keywords: ['games', 'backloggd'],
-          run: () => host.navigate('/backloggd'),
-        },
-      },
-      {
-        id: 'suggest',
-        area: PALETTE_AREA,
-        data: {
-          id: 'hermes-backloggd.suggest',
-          label: 'Games: what to play',
-          keywords: ['suggest', 'play'],
-          run: () => host.navigate('/backloggd'),
-        },
-      },
-      {
-        id: 'sync',
-        area: PALETTE_AREA,
-        data: {
-          id: 'hermes-backloggd.sync',
-          label: 'Games: sync now',
-          keywords: ['sync', 'refresh'],
-          run: () => ctx.rest('/sync', { method: 'POST', body: {} }),
-        },
-      },
-      {
+    ctx.i18n?.register?.(BUNDLES)
+
+    let disposeContributions = null
+    let disposeSettings = null
+
+    const contribute = () => {
+      disposeContributions?.()
+      disposeSettings?.()
+      disposeContributions = ctx.registerMany(contributions(ctx))
+      disposeSettings = ctx.registerSettingsPage?.({
         id: 'settings',
-        area: PALETTE_AREA,
-        data: {
-          id: 'hermes-backloggd.settings',
-          label: 'Games: settings',
-          keywords: ['settings'],
-          run: () => host.navigate('/settings?tab=plugins&plugin=hermes-backloggd'),
-        },
-      },
-      {
-        id: 'composer',
-        area: COMPOSER_AREAS.actions,
-        render: () => jsx('span', {}),
-      },
-    ])
-    ctx.registerSettingsPage?.({
-      id: 'settings',
-      title: 'Backloggd',
-      icon: 'game',
-      order: 41,
-      render: () => jsx('div', { children: 'Settings' }),
-    })
+        title: translate(ctx)('meta.name', 'Backloggd'),
+        icon: 'game',
+        order: 41,
+        render: () => jsx('div', { children: 'Settings' }),
+      })
+    }
+
+    contribute()
+    ctx.i18n?.onLocaleChange?.(contribute)
   },
 }

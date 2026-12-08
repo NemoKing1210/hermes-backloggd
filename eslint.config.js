@@ -5,7 +5,7 @@ export default [
   {
     files: ['desktop/src/**/*.js', 'scripts/**/*.mjs', 'tests/js/**/*.js'],
     languageOptions: {
-      ecmaVersion: 2023,
+      ecmaVersion: 2025,
       sourceType: 'module',
       globals: {
         console: 'readonly',
