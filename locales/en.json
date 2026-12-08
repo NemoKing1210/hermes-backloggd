@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "name": "Backloggd"
+  },
+  "errors": {
+    "not_configured": "No Backloggd account is configured yet.",
+    "invalid_username": "“{value}” is not a valid Backloggd username or profile link.",
+    "profile_not_found": "That Backloggd profile does not exist.",
+    "profile_private": "That Backloggd profile is private.",
+    "anubis_failed": "Backloggd's access check could not be completed. Try again in a minute.",
+    "network_error": "Could not reach the server. Check your connection and try again.",
+    "rate_limited": "The service asked us to slow down. Try again shortly.",
+    "parse_error": "The page layout was not recognized. The site may have changed.",
+    "sync_in_progress": "A sync is already running.",
+    "sync_cancelled": "The sync was cancelled.",
+    "cache_missing": "No library is cached yet. Run a sync first.",
+    "cache_corrupt": "The cache could not be read. Run a sync to rebuild it.",
+    "steam_not_found": "Not found on Steam.",
+    "steam_unavailable": "Steam data is unavailable right now.",
+    "hltb_not_found": "Not found on How Long To Beat.",
+    "hltb_unavailable": "How Long To Beat data is unavailable right now.",
+    "fx_unavailable": "Currency rates are unavailable right now.",
+    "meta_unavailable": "Backloggd metadata is unavailable right now.",
+    "game_not_found": "That game is not in the library.",
+    "bad_request": "The request was invalid.",
+    "response_too_large": "The response was too large.",
+    "unknown": "Something went wrong."
+  },
+  "status": {
+    "completed": "Completed",
+    "playing": "Playing",
+    "backlog": "Backlog",
+    "wishlist": "Wishlist",
+    "retired": "Retired",
+    "shelved": "Shelved",
+    "abandoned": "Abandoned",
+    "played": "Played"
+  },
+  "sections": {
+    "all": "All games",
+    "playing": "Playing",
+    "completed": "Completed",
+    "backlog": "Backlog",
+    "wishlist": "Wishlist",
+    "retired": "Retired",
+    "shelved": "Shelved",
+    "abandoned": "Abandoned",
+    "played_only": "Played without status",
+    "favorites": "Favorites"
+  },
+  "sort": {
+    "played": "Recently played",
+    "played_asc": "Oldest played",
+    "rating": "Highest rated",
+    "rating_asc": "Lowest rated",
+    "unrated": "Unrated first",
+    "title": "Title A–Z",
+    "title_desc": "Title Z–A",
+    "status": "Status",
+    "favorites": "Favorites first",
+    "series": "Series",
+    "shuffle": "Shuffle"
+  },
+  "chat": {
+    "summary": "Backloggd · {username}\n{total} games · synced {when}",
+    "not_configured": "Backloggd is not configured yet. Send /games setup <username or profile link>.",
+    "status_ok": "Account: {username}\nGames: {total}\nLast sync: {when}",
+    "status_sync": "Sync: {phase}{list}",
+    "setup_started": "Account set to {username}. Syncing now — /games status shows progress.",
+    "sync_started": "Sync started.",
+    "sync_running": "A sync is already running.",
+    "lang_set": "Chat language set to {locale}.",
+    "lang_unsupported": "{locale} is not a supported language.",
+    "top_header": "Top rated",
+    "suggest_header": "What to play",
+    "section_header": "{section} ({count})",
+    "empty": "No games matched.",
+    "more": "+{count} more",
+    "no_library": "The library is empty. Run /games sync.",
+    "games_count": {
+      "one": "{count} game",
+      "few": "{count} games",
+      "many": "{count} games",
+      "other": "{count} games"
+    }
+  },
+  "onboarding": {},
+  "library": {},
+  "game": {},
+  "stats": {},
+  "settings": {},
+  "a11y": {}
+}

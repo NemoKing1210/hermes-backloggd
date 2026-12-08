@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "name": "Backloggd"
+  },
+  "errors": {
+    "not_configured": "Аккаунт Backloggd ещё не настроен.",
+    "invalid_username": "«{value}» — не ник и не ссылка на профиль Backloggd.",
+    "profile_not_found": "Такого профиля Backloggd нет.",
+    "profile_private": "Этот профиль Backloggd закрыт.",
+    "anubis_failed": "Не удалось пройти проверку доступа Backloggd. Попробуйте через минуту.",
+    "network_error": "Не удалось связаться с сервером. Проверьте соединение и повторите.",
+    "rate_limited": "Сервис просит сбавить темп. Повторите чуть позже.",
+    "parse_error": "Разметка страницы не распознана. Возможно, сайт изменился.",
+    "sync_in_progress": "Синхронизация уже идёт.",
+    "sync_cancelled": "Синхронизация отменена.",
+    "cache_missing": "Библиотека ещё не сохранена. Запустите синхронизацию.",
+    "cache_corrupt": "Кэш не читается. Запустите синхронизацию, чтобы собрать его заново.",
+    "steam_not_found": "В Steam игра не найдена.",
+    "steam_unavailable": "Данные Steam сейчас недоступны.",
+    "hltb_not_found": "На How Long To Beat игра не найдена.",
+    "hltb_unavailable": "Данные How Long To Beat сейчас недоступны.",
+    "fx_unavailable": "Курсы валют сейчас недоступны.",
+    "meta_unavailable": "Метаданные Backloggd сейчас недоступны.",
+    "game_not_found": "Этой игры нет в библиотеке.",
+    "bad_request": "Некорректный запрос.",
+    "response_too_large": "Ответ слишком большой.",
+    "unknown": "Что-то пошло не так."
+  },
+  "status": {
+    "completed": "Пройдено",
+    "playing": "Играю",
+    "backlog": "В планах",
+    "wishlist": "Хочу",
+    "retired": "Отложено",
+    "shelved": "Заброшено",
+    "abandoned": "Брошено",
+    "played": "Играл без статуса"
+  },
+  "sections": {
+    "all": "Все игры",
+    "playing": "Играю",
+    "completed": "Пройдено",
+    "backlog": "В планах",
+    "wishlist": "Хочу",
+    "retired": "Отложено",
+    "shelved": "Заброшено",
+    "abandoned": "Брошено",
+    "played_only": "Играл без статуса",
+    "favorites": "Избранное"
+  },
+  "sort": {
+    "played": "Недавно играл",
+    "played_asc": "Давно играл",
+    "rating": "Высокая оценка",
+    "rating_asc": "Низкая оценка",
+    "unrated": "Без оценки сначала",
+    "title": "Название А–Я",
+    "title_desc": "Название Я–А",
+    "status": "Статус",
+    "favorites": "Избранное сначала",
+    "series": "Серии",
+    "shuffle": "Перемешать"
+  },
+  "chat": {
+    "summary": "Backloggd · {username}\n{total} игр · обновлено {when}",
+    "not_configured": "Backloggd ещё не настроен. Отправьте /games setup <ник или ссылка на профиль>.",
+    "status_ok": "Аккаунт: {username}\nИгр: {total}\nПоследняя синхронизация: {when}",
+    "status_sync": "Синхронизация: {phase}{list}",
+    "setup_started": "Аккаунт: {username}. Синхронизация запущена — прогресс в /games status.",
+    "sync_started": "Синхронизация запущена.",
+    "sync_running": "Синхронизация уже идёт.",
+    "lang_set": "Язык ответов: {locale}.",
+    "lang_unsupported": "{locale} не поддерживается.",
+    "top_header": "Лучшие оценки",
+    "suggest_header": "Во что поиграть",
+    "section_header": "{section} ({count})",
+    "empty": "Ничего не нашлось.",
+    "more": "ещё +{count}",
+    "no_library": "Библиотека пуста. Запустите /games sync.",
+    "games_count": {
+      "one": "{count} игра",
+      "few": "{count} игры",
+      "many": "{count} игр",
+      "other": "{count} игры"
+    }
+  },
+  "onboarding": {},
+  "library": {},
+  "game": {},
+  "stats": {},
+  "settings": {},
+  "a11y": {}
+}
