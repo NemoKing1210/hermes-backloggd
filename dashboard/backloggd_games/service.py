@@ -507,20 +507,20 @@ class Service:
         state = state if isinstance(state, dict) else {}
         active = i18n.resolve(state.get("chat_locale") or locale)
         args = (raw_args or "").strip()
-        parts = args.split()
-        command = parts[0].lower() if parts else ""
+        words = args.split()
+        command = words[0].lower() if words else ""
         try:
-            return self._chat(command, parts, args, active)
+            return self._chat(command, words, args, active)
         except PluginError as exc:
             return i18n.translate(f"errors.{exc.code}", active, **exc.params)
 
-    def _chat(self, command: str, parts: list[str], args: str, locale: str) -> str:
+    def _chat(self, command: str, words: list[str], args: str, locale: str) -> str:
         if not args:
             return self._chat_summary(locale)
         if command == "status":
             return self._chat_status(locale)
         if command == "setup":
-            value = " ".join(parts[1:]).strip()
+            value = " ".join(words[1:]).strip()
             if not value:
                 return i18n.translate("errors.invalid_username", locale, value=value)
             info = self.set_account(value)
@@ -532,27 +532,27 @@ class Service:
             self.start_sync()
             return i18n.translate("chat.sync_started", locale)
         if command == "lang":
-            return self._chat_lang(parts[1] if len(parts) > 1 else "", locale)
+            return self._chat_lang(words[1] if len(words) > 1 else "", locale)
         if command in ("top", "suggest"):
-            return self._chat_top(command, parts, locale)
+            return self._chat_top(command, words, locale)
         if command in ("playing", "backlog", "wishlist", "completed", "dropped"):
             return self._chat_section(command, locale)
         return self._chat_search(args, locale)
 
     def _chat_summary(self, locale: str) -> str:
         config = self.get_config()
-        if not config["account"]["username"]:
+        username = config["account"]["username"]
+        if not username:
             return i18n.translate("chat.not_configured", locale)
         library = self._library()
         if library is None:
             return i18n.translate("chat.no_library", locale)
-        when = library.synced_at or "—"
         return i18n.translate(
             "chat.summary",
             locale,
-            username=config["account"]["username"],
+            username=username,
             total=len(library.games),
-            when=when[:10],
+            when=(library.synced_at or "—")[:10],
         )
 
     def _chat_status(self, locale: str) -> str:
@@ -567,7 +567,7 @@ class Service:
                 locale,
                 username=username,
                 total=len(library.games) if library else 0,
-                when=(library.synced_at[:10] if library and library.synced_at else "—"),
+                when=(library.synced_at or "—")[:10] if library else "—",
             )
         ]
         status = self.sync_status()
@@ -585,7 +585,8 @@ class Service:
     def _chat_lang(self, code: str, locale: str) -> str:
         candidate = (code or "").strip().lower().replace("_", "-")
         base = candidate.split("-", 1)[0]
-        if not candidate or (candidate not in i18n.SUPPORTED_LOCALES and base not in i18n.SUPPORTED_LOCALES):
+        known = candidate in i18n.SUPPORTED_LOCALES or base in i18n.SUPPORTED_LOCALES
+        if not known:
             return i18n.translate("chat.lang_unsupported", locale, locale=code or "—")
         resolved = i18n.resolve(candidate)
         state = self.state_store.read({})
@@ -594,40 +595,42 @@ class Service:
         self.state_store.write(state)
         return i18n.translate("chat.lang_set", resolved, locale=resolved)
 
-    def _chat_top(self, command: str, parts: list[str], locale: str) -> str:
+    def _chat_top(self, command: str, words: list[str], locale: str) -> str:
         limit = 5
-        if len(parts) > 1 and parts[1].isdigit():
-            limit = max(1, min(15, int(parts[1])))
+        if len(words) > 1 and words[1].isdigit():
+            limit = max(1, min(15, int(words[1])))
         library = self._require_chat_library(locale)
         if command == "suggest":
-            items = build_suggestions(library, limit=limit)
             header = i18n.translate("chat.suggest_header", locale)
-            lines = [f"• {item['game'].title}" for item in items]
+            lines = [f"• {item['game'].title}" for item in build_suggestions(library, limit=limit)]
         else:
-            games = sorted(
+            header = i18n.translate("chat.top_header", locale)
+            rated = sorted(
                 (game for game in library.games.values() if game.rating is not None),
                 key=lambda game: (-game.rating, game.title.lower()),
             )[:limit]
-            header = i18n.translate("chat.top_header", locale)
-            lines = [f"• {game.title} — {game.rating}/10" for game in games]
+            lines = [f"• {game.title} — {game.rating}/10" for game in rated]
         if not lines:
-            return header + "\n" + i18n.translate("chat.empty", locale)
+            return f"{header}\n{i18n.translate('chat.empty', locale)}"
         return "\n".join([header, *lines])
 
     def _chat_section(self, command: str, locale: str) -> str:
         library = self._require_chat_library(locale)
         index = LibraryIndex(library)
-        section = "played_only" if command == "dropped" else command
-        items = index.section(section)
         if command == "dropped":
-            items = [game for game in items if game.statuses]
-        header = i18n.translate(
-            "sections." + section, locale
-        ) + f" ({len(items)})"
+            items = [
+                game
+                for game in library.games.values()
+                if set(game.statuses) & {"shelved", "abandoned", "retired"}
+            ]
+            label = i18n.translate("sections.abandoned", locale)
+        else:
+            items = index.section(command)
+            label = i18n.translate(f"sections.{command}", locale)
         lines = [f"• {game.title}" for game in items[:15]]
         if len(items) > 15:
             lines.append(i18n.translate("chat.more", locale, count=len(items) - 15))
-        return "\n".join([header, *lines]) if lines else header
+        return "\n".join([f"{label} ({len(items)})", *lines])
 
     def _chat_search(self, query: str, locale: str) -> str:
         library = self._require_chat_library(locale)
@@ -640,8 +643,7 @@ class Service:
         return "\n".join(lines)
 
     def _require_chat_library(self, locale: str) -> Library:
-        config = self.get_config()
-        if not config["account"]["username"]:
+        if not self.get_config()["account"]["username"]:
             raise error("not_configured")
         return self._require_library()
 

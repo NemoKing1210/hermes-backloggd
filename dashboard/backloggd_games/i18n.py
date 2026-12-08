@@ -89,8 +89,12 @@ def _format(value: str, params: dict) -> str:
         return value
 
 
-def translate(key: str, locale: str = FALLBACK, **params) -> str:
-    """Localised string for ``key``; unknown keys return the key unchanged."""
+def translate(key: str, locale: str = FALLBACK, /, **params) -> str:
+    """Localised string for ``key``; unknown keys return the key unchanged.
+
+    ``locale`` is positional-only so a catalog value may use ``{locale}`` as a
+    formatting placeholder (``chat.lang_set``).
+    """
     active = resolve(locale)
     value = _lookup(load_locale(active), key)
     if not isinstance(value, str) and active != FALLBACK:

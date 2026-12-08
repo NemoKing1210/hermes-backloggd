@@ -36,3 +36,4 @@ known-first-party = ["backloggd_games"]
 
 [tool.ruff.lint.per-file-ignores]
 "dashboard/plugin_api.py" = ["B008"]  # FastAPI depends on Body(...) in defaults
+"__init__.py" = ["N999"]  # Hermes plugin root: the directory name is the plugin id, not a module name
