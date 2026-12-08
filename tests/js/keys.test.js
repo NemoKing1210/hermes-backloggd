@@ -22,6 +22,12 @@ test('modified slashes belong to the app', () => {
   assert.equal(shouldFocusSearch(key({ altKey: true })), false)
 })
 
+test('the slash respects composition and earlier handlers', () => {
+  assert.equal(shouldFocusSearch(key({ isComposing: true })), false)
+  assert.equal(shouldFocusSearch(key({ keyCode: 229 })), false)
+  assert.equal(shouldFocusSearch(key({ defaultPrevented: true })), false)
+})
+
 test('other keys do nothing', () => {
   assert.equal(shouldFocusSearch(key({ key: 'k' })), false)
   assert.equal(shouldFocusSearch(null), false)

@@ -11,10 +11,14 @@ export function Cover({ alt = '', className, fallback, fallbackClassName, priori
 
   useEffect(() => {
     setStatus(src ? 'loading' : 'error')
-    const node = imgRef.current
-    // A cached image can finish before React attaches onLoad; ask the element.
-    if (node?.complete && node.naturalWidth > 0) setStatus('loaded')
   }, [src])
+
+  useEffect(() => {
+    // A cached image can finish before React attaches onLoad — or fail that
+    // way. Ask the element on every commit, including after a fallback swap.
+    const settled = imageStatus(imgRef.current)
+    if (settled) setStatus(settled)
+  })
 
   if (!src || status === 'error') {
     return jsx('span', {
@@ -35,6 +39,12 @@ export function Cover({ alt = '', className, fallback, fallbackClassName, priori
     onError: () => setStatus('error'),
     onLoad: () => setStatus('loaded'),
   })
+}
+
+/** What a finished <img> element tells us about itself. */
+export function imageStatus(node) {
+  if (!node?.complete) return null
+  return node.naturalWidth > 0 ? 'loaded' : 'error'
 }
 
 function join(...parts) {

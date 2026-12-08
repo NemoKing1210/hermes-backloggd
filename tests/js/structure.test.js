@@ -74,3 +74,22 @@ test('the page boundary can leave a failed game', () => {
   assert.match(source, /openGame\.id \?\? openGame\.slug/)
   assert.match(source, /onBack: openGame \?/)
 })
+
+test('every poster goes through the Cover component', () => {
+  for (const path of [
+    'components/GameCard.js',
+    'components/GameRow.js',
+    'pages/GamePage.js',
+    'pages/StatsPage.js',
+    'components/blocks/SimilarBlock.js',
+    'components/PlayDialog.js',
+  ]) {
+    assert.match(read(path), /Cover/, path)
+  }
+})
+
+test('slash is wired to the search field input', () => {
+  const source = read('components/Toolbar.js')
+  assert.match(source, /inputRef: searchRef/)
+  assert.match(source, /shouldFocusSearch/)
+})

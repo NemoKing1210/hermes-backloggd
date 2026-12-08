@@ -1,5 +1,5 @@
 import { usePluginI18n, useQuery } from '@hermes/plugin-sdk'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { EmptyLibrary } from '../components/EmptyLibrary.js'
@@ -28,12 +28,15 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   }))
 
   useEffect(() => {
-    setFilters((current) =>
-      current.q === query ? current : { ...current, q: query ?? '', offset: 0 },
-    )
+    setFilters((current) => {
+      if (current.q === query) return current
+      scrollMemory = 0
+      return { ...current, q: query ?? '', offset: 0 }
+    })
   }, [query])
 
   const update = useCallback((patch) => {
+    scrollMemory = 0
     setFilters((current) => {
       const next = { ...current, ...patch }
       if (!('offset' in patch)) next.offset = 0
@@ -69,8 +72,9 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
 
   const items = games.data?.items ?? []
 
-  // Reopening the library after a game should land where it was left.
-  useEffect(() => {
+  // Reopening the library after a game should land where it was left; a new
+  // result set (filter, page, search) starts at the top.
+  useLayoutEffect(() => {
     const node = scrollRef.current
     if (node) node.scrollTop = scrollMemory
   }, [items.length])

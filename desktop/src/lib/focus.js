@@ -10,9 +10,13 @@ export function focusId(node) {
  * Focus the element with `id` once it exists — the library renders its cards
  * only after the query resolves, so a single synchronous lookup is not enough.
  */
-export function restoreFocus(doc, id, { attempts = 40, schedule = defaultSchedule } = {}) {
+export function restoreFocus(
+  doc,
+  id,
+  { timeout = 2000, schedule = defaultSchedule, now = Date.now } = {},
+) {
   if (!id || !SAFE_ID.test(id) || typeof doc?.querySelector !== 'function') return () => {}
-  let remaining = attempts
+  const deadline = now() + timeout
   let cancelled = false
   const step = () => {
     if (cancelled) return
@@ -21,7 +25,7 @@ export function restoreFocus(doc, id, { attempts = 40, schedule = defaultSchedul
       target.focus()
       return
     }
-    if (remaining-- <= 0) return
+    if (now() >= deadline) return
     schedule(step)
   }
   schedule(step)

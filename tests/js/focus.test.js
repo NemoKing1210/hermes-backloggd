@@ -39,10 +39,25 @@ test('focus waits for an element that appears later', () => {
       return lookups >= 3 ? { focus: () => (focused = true) } : null
     },
   }
-  restoreFocus(doc, 'celeste', { schedule, attempts: 5 })
+  restoreFocus(doc, 'celeste', { schedule, now: () => lookups })
   flush()
   assert.equal(focused, true)
   assert.equal(lookups, 3)
+})
+
+test('focus gives up on a deadline, not a frame count', () => {
+  const { schedule, flush } = scheduleQueue()
+  let clock = 0
+  let lookups = 0
+  const doc = {
+    querySelector: () => {
+      lookups += 1
+      return null
+    },
+  }
+  restoreFocus(doc, 'celeste', { schedule, timeout: 50, now: () => (clock += 20) })
+  flush()
+  assert.ok(lookups <= 4, `looked ${lookups} times after the deadline`)
 })
 
 test('a cancelled restore stops looking', () => {
@@ -54,7 +69,7 @@ test('a cancelled restore stops looking', () => {
       return null
     },
   }
-  const cancel = restoreFocus(doc, 'celeste', { schedule, attempts: 10 })
+  const cancel = restoreFocus(doc, 'celeste', { schedule, timeout: 1000 })
   cancel()
   flush()
   assert.equal(lookups, 0)

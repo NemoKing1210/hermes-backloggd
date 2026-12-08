@@ -123,8 +123,9 @@ utility classes are not a safe surface; the reliable one is the app's CSS variab
   The library restores its scroll position, focus returns to the card that opened a game
   (`lib/focus.js`), and `/` focuses search (`lib/keys.js`).
 - **Tests.** `react` and `react-dom` are devDependencies only for `react-dom/server` renders of
-  SDK-free components (`tests/js/cover.test.js`). Components that import the SDK are guarded by
-  source scans in `tests/js/structure.test.js`; the bundle still treats React as external.
+  SDK-free components (`tests/js/cover.test.js`). A handful of targeted source scans in
+  `tests/js/structure.test.js` guard SDK-coupled components and the stylesheet rules that cannot
+  be rendered; the bundle still treats React as external.
 
 ## Deliberate constraints
 

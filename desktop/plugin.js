@@ -5179,9 +5179,11 @@ function Cover({ alt = "", className, fallback, fallbackClassName, priority = fa
   const imgRef = useRef(null);
   useEffect(() => {
     setStatus(src ? "loading" : "error");
-    const node = imgRef.current;
-    if (node?.complete && node.naturalWidth > 0) setStatus("loaded");
   }, [src]);
+  useEffect(() => {
+    const settled = imageStatus(imgRef.current);
+    if (settled) setStatus(settled);
+  });
   if (!src || status === "error") {
     return jsx3("span", {
       className: join(fallbackClassName, "hg-cover-fallback"),
@@ -5200,6 +5202,10 @@ function Cover({ alt = "", className, fallback, fallbackClassName, priority = fa
     onError: () => setStatus("error"),
     onLoad: () => setStatus("loaded")
   });
+}
+function imageStatus(node) {
+  if (!node?.complete) return null;
+  return node.naturalWidth > 0 ? "loaded" : "error";
 }
 function join(...parts) {
   return parts.filter(Boolean).join(" ");
@@ -5378,10 +5384,10 @@ function focusId(node) {
   const id = node?.getAttribute?.("data-focus-id");
   return typeof id === "string" ? id : "";
 }
-function restoreFocus(doc, id, { attempts = 40, schedule = defaultSchedule } = {}) {
+function restoreFocus(doc, id, { timeout = 2e3, schedule = defaultSchedule, now = Date.now } = {}) {
   if (!id || !SAFE_ID.test(id) || typeof doc?.querySelector !== "function") return () => {
   };
-  let remaining = attempts;
+  const deadline = now() + timeout;
   let cancelled = false;
   const step = () => {
     if (cancelled) return;
@@ -5390,7 +5396,7 @@ function restoreFocus(doc, id, { attempts = 40, schedule = defaultSchedule } = {
       target.focus();
       return;
     }
-    if (remaining-- <= 0) return;
+    if (now() >= deadline) return;
     schedule(step);
   };
   schedule(step);
@@ -6650,7 +6656,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 
 // desktop/src/pages/LibraryPage.js
 import { usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback3, useEffect as useEffect4, useMemo, useRef as useRef4, useState as useState4 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect4, useLayoutEffect, useMemo, useRef as useRef4, useState as useState4 } from "react";
 import { jsx as jsx20, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
@@ -6812,7 +6818,7 @@ function ratingTone(rating) {
   const value = Number(rating);
   if (!Number.isFinite(value)) return "hg-rating--none";
   if (value >= 8) return "hg-rating--high";
-  if (value >= 5) return "hg-rating--mid";
+  if (value >= 6) return "hg-rating--mid";
   return "hg-rating--low";
 }
 
@@ -7006,6 +7012,7 @@ var EDITABLE = /* @__PURE__ */ new Set(["INPUT", "TEXTAREA", "SELECT"]);
 function shouldFocusSearch(event) {
   if (!event || event.key !== "/") return false;
   if (event.metaKey || event.ctrlKey || event.altKey) return false;
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return false;
   const target = event.target;
   if (target?.isContentEditable) return false;
   return !EDITABLE.has(target?.tagName);
@@ -7147,11 +7154,14 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     ...loadPrefs(storage)
   }));
   useEffect4(() => {
-    setFilters(
-      (current) => current.q === query ? current : { ...current, q: query ?? "", offset: 0 }
-    );
+    setFilters((current) => {
+      if (current.q === query) return current;
+      scrollMemory = 0;
+      return { ...current, q: query ?? "", offset: 0 };
+    });
   }, [query]);
   const update = useCallback3((patch) => {
+    scrollMemory = 0;
     setFilters((current) => {
       const next = { ...current, ...patch };
       if (!("offset" in patch)) next.offset = 0;
@@ -7181,7 +7191,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     staleTime: 3e4
   });
   const items = games.data?.items ?? [];
-  useEffect4(() => {
+  useLayoutEffect(() => {
     const node = scrollRef.current;
     if (node) node.scrollTop = scrollMemory;
   }, [items.length]);
@@ -7999,6 +8009,7 @@ function App({ ctx }) {
   const [playing, setPlaying] = useState6(false);
   const [sync, setSync] = useState6(null);
   const pendingFocus = useRef5("");
+  const cancelFocus = useRef5(null);
   const finishedSync = useRef5("");
   const autoTried = useRef5(false);
   const health = useQuery4({
@@ -8025,13 +8036,16 @@ function App({ ctx }) {
     return () => clearTimeout(id);
   }, [search]);
   const openGameFrom = useCallback5((game) => {
+    cancelFocus.current?.();
     pendingFocus.current = focusId(document.activeElement);
     setOpenGame(game);
   }, []);
   const closeGame = useCallback5(() => {
     setOpenGame(null);
-    restoreFocus(document, pendingFocus.current);
+    cancelFocus.current?.();
+    cancelFocus.current = restoreFocus(document, pendingFocus.current);
   }, []);
+  useEffect6(() => () => cancelFocus.current?.(), []);
   const refresh = useCallback5(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()]);
     await queryClient.invalidateQueries?.({ queryKey: [ID] });
@@ -8143,7 +8157,7 @@ function App({ ctx }) {
         children: jsx27(ErrorBoundary, {
           t,
           key: openGame ? `game:${openGame.id ?? openGame.slug}` : tab,
-          onBack: openGame ? () => setOpenGame(null) : void 0,
+          onBack: openGame ? closeGame : void 0,
           children: content()
         })
       }),

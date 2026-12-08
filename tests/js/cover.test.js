@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { jsx } from 'react/jsx-runtime'
-import { Cover } from '../../desktop/src/components/Cover.js'
+import { Cover, imageStatus } from '../../desktop/src/components/Cover.js'
 
 const html = (props) => renderToStaticMarkup(jsx(Cover, props))
 
@@ -32,4 +32,11 @@ test('a missing cover keeps the same box with the fallback content', () => {
   assert.match(markup, /aria-hidden="true"/)
   assert.match(markup, /Hollow Knight/)
   assert.doesNotMatch(markup, /<img/)
+})
+
+test('a completed image knows whether it decoded', () => {
+  assert.equal(imageStatus(null), null)
+  assert.equal(imageStatus({ complete: false }), null)
+  assert.equal(imageStatus({ complete: true, naturalWidth: 120 }), 'loaded')
+  assert.equal(imageStatus({ complete: true, naturalWidth: 0 }), 'error')
 })

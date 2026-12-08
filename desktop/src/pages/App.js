@@ -55,6 +55,7 @@ export function App({ ctx }) {
   const [playing, setPlaying] = useState(false)
   const [sync, setSync] = useState(null)
   const pendingFocus = useRef('')
+  const cancelFocus = useRef(null)
   const finishedSync = useRef('')
   const autoTried = useRef(false)
 
@@ -83,14 +84,18 @@ export function App({ ctx }) {
   }, [search])
 
   const openGameFrom = useCallback((game) => {
+    cancelFocus.current?.()
     pendingFocus.current = focusId(document.activeElement)
     setOpenGame(game)
   }, [])
 
   const closeGame = useCallback(() => {
     setOpenGame(null)
-    restoreFocus(document, pendingFocus.current)
+    cancelFocus.current?.()
+    cancelFocus.current = restoreFocus(document, pendingFocus.current)
   }, [])
+
+  useEffect(() => () => cancelFocus.current?.(), [])
 
   const refresh = useCallback(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()])
@@ -214,7 +219,7 @@ export function App({ ctx }) {
         children: jsx(ErrorBoundary, {
           t,
           key: openGame ? `game:${openGame.id ?? openGame.slug}` : tab,
-          onBack: openGame ? () => setOpenGame(null) : undefined,
+          onBack: openGame ? closeGame : undefined,
           children: content(),
         }),
       }),
