@@ -9,9 +9,11 @@ import {
   useValue,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
+import styles from './styles.css'
 import { setRest } from './api.js'
 import { PAGE_PATH } from './const.js'
 import { BUNDLES } from './i18n.js'
+import { injectStyles } from './lib/styles.js'
 import { App } from './pages/App.js'
 import { settingsPage } from './pages/SettingsPage.js'
 import { $config } from './state.js'
@@ -106,6 +108,12 @@ export default {
   register(ctx) {
     setRest(ctx.rest)
     ctx.i18n?.register?.(BUNDLES)
+
+    const disposeStyles = injectStyles(
+      typeof document === 'undefined' ? null : document,
+      styles,
+    )
+    ctx.onDispose?.(disposeStyles)
 
     let disposeContributions = null
     let disposeSettings = null

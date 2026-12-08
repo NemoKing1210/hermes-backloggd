@@ -19,6 +19,14 @@ test('build produces a bundle with only allowed imports', () => {
   assert.doesNotMatch(src, /\bimport\.meta\b/)
 })
 
+test('bundle carries and injects the plugin stylesheet', () => {
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: ROOT })
+  const src = readFileSync(BUNDLE, 'utf8')
+  assert.match(src, /hermes-backloggd-styles/)
+  assert.match(src, /\.hg-page\s*\{/)
+  assert.match(src, /injectStyles/)
+})
+
 test('check mode fails when the checked-in bundle is stale', () => {
   try {
     execFileSync(process.execPath, ['scripts/build.mjs', '--check'], { cwd: ROOT })
