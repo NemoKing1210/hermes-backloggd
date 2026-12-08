@@ -21,6 +21,12 @@ GENRE_RE = re.compile(r'<a[^>]+href="/games/genre/[^"]*"[^>]*>([^<]+)</a>')
 YEAR_RE = re.compile(r"Released:\s*(?:[A-Za-z]+\s+\d+,\s*)?(\d{4})")
 PLAYS_RE = re.compile(r"([\d,]+)\s*plays", re.IGNORECASE)
 DIST_RE = re.compile(r'data-stars="(\d)"[^>]*>\s*<span class="count">\s*([\d,]+)')
+RATING_LIVE_RE = re.compile(r"game-rating[^>]*>.*?<h1[^>]*>\s*([\d.]+)\s*</h1>", re.DOTALL)
+GENRE_LIVE_RE = re.compile(r'href="/games/lib/popular/genre:[^"]*"[^>]*>([^<]+)</a>')
+YEAR_LIVE_RE = re.compile(r"release_year:(\d{4})")
+PLAYS_LIVE_RE = re.compile(r'href="/logs/[^"]+/plays/"[^>]*>.*?log-counter-stat[^>]*>\s*([\d,]+)', re.DOTALL)
+RATINGS_LIVE_RE = re.compile(r">\s*Ratings\s*</p>.*?log-counter-stat[^>]*>\s*([\d,]+)", re.DOTALL)
+TIPPY_RE = re.compile(r'data-tippy-content="(\d+)\s*\|\s*([\d.]+)\s*★ Ratings')
 
 
 def _number(value) -> float | None:
@@ -84,23 +90,45 @@ def parse_meta_page(html: str) -> dict:
     }
     data.update(_from_json_ld(html))
 
+    if data["community_rating"] is None:
+        live = RATING_LIVE_RE.search(html)
+        if live:
+            data["community_rating"] = _number(live.group(1))
+
     genres: list[str] = []
-    for name in GENRE_RE.findall(html):
+    for name in GENRE_RE.findall(html) + GENRE_LIVE_RE.findall(html):
         cleaned = name.strip()
         if cleaned and cleaned not in genres:
             genres.append(cleaned)
     data["genres"] = genres
 
-    year = YEAR_RE.search(html)
+    year = YEAR_RE.search(html) or YEAR_LIVE_RE.search(html)
     if year:
         data["year"] = int(year.group(1))
-    plays = PLAYS_RE.search(html)
+    plays = PLAYS_RE.search(html) or PLAYS_LIVE_RE.search(html)
     if plays:
         data["plays"] = _strip_commas(plays.group(1))
 
     rows = [{"stars": int(stars), "count": _strip_commas(count)} for stars, count in DIST_RE.findall(html)]
+    if rows:
+        for row in rows:
+            row["stars"] = row["stars"] * 2
+    else:
+        bars: dict[int, int] = {}
+        for count, stars in TIPPY_RE.findall(html):
+            star = max(1, min(10, round(float(stars) * 2)))
+            bars[star] = max(bars.get(star, 0), _strip_commas(count) or 0)
+        rows = [{"stars": star, "count": count} for star, count in bars.items() if count]
     rows.sort(key=lambda row: row["stars"], reverse=True)
     data["distribution"] = rows
+
+    if data["rating_count"] is None:
+        if rows:
+            data["rating_count"] = sum(row["count"] for row in rows)
+        else:
+            live_count = RATINGS_LIVE_RE.search(html)
+            if live_count:
+                data["rating_count"] = _strip_commas(live_count.group(1))
     return data
 
 

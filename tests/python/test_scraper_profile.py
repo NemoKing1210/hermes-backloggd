@@ -48,3 +48,15 @@ def test_empty_profile_parses_without_favorites():
     p = parse_profile((FIX / "profile_empty.html").read_text(encoding="utf-8"), "nobody")
     assert p.favorites == []
     assert p.counts.get("played", 0) == 0
+
+
+def test_parse_live_profile_markup():
+    p = parse_profile((FIX / "profile_live.html").read_text(encoding="utf-8"), "Chris_Lee")
+    assert p.display_name == "Chris Lee"
+    assert p.avatar == "https://backloggd-s3.b-cdn.net/a2den58n78fbafmo52buy1hcqxi3"
+    assert p.counts["played"] == 312
+    assert p.counts["total"] == 312
+    assert p.counts["backlog"] == 19
+    assert "2026" not in " ".join(p.counts)
+    assert [c.slug for c in p.favorites] == ["elden-ring"]
+    assert p.favorites[0].rating == 9

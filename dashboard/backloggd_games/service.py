@@ -7,7 +7,7 @@ import io
 import json
 import threading
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import ClassVar
 
@@ -214,6 +214,16 @@ class Service:
             if isinstance(entry, dict) and isinstance(entry.get("data"), dict):
                 out[str(slug)] = entry["data"]
         return out
+
+    def _is_stale(self, synced_at: str | None, hours: int) -> bool:
+        """True when the last sync is older than ``hours`` or unreadable."""
+        try:
+            stamped = datetime.fromisoformat(str(synced_at or ""))
+        except ValueError:
+            return True
+        if stamped.tzinfo is None:
+            stamped = stamped.replace(tzinfo=UTC)
+        return datetime.now(UTC) - stamped > timedelta(hours=hours)
 
     def overview(self) -> dict:
         library = self._require_library()

@@ -77,6 +77,15 @@ def test_403_refreshes_token_once(tmp_path):
     assert client.posts == 2
 
 
+def test_requests_send_the_site_referer(tmp_path):
+    client = make_client('{"data":[{"game_name":"Hades","comp_main":3600}]}')
+    e = HltbEnricher(tmp_path, client_factory=lambda: client)
+    e.get(["Hades"])
+    assert client.calls
+    for method, url, headers in client.calls:
+        assert "howlongtobeat.com" in (headers or {}).get("referer", ""), (method, url)
+
+
 def test_429_raises_rate_limited(tmp_path):
     class Client:
         def get(self, url, headers=None):

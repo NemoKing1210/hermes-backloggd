@@ -22,6 +22,23 @@ def test_parse_meta_page_missing_fields():
     assert m["community_rating"] is None and m["genres"] == []
 
 
+def test_parse_live_meta_page_markup():
+    html = (FIX / "meta_game_live.html").read_text(encoding="utf-8")
+    m = parse_meta_page(html)
+    assert m["community_rating"] == 3.7
+    assert m["rating_count"] == 7
+    assert m["genres"] == ["Shooter"]
+    assert m["year"] == 1995
+    assert m["plays"] == 15
+    assert m["distribution"] == [
+        {"stars": 10, "count": 1},
+        {"stars": 9, "count": 2},
+        {"stars": 8, "count": 1},
+        {"stars": 6, "count": 2},
+        {"stars": 4, "count": 1},
+    ]
+
+
 def test_cache_hit_and_ttl(tmp_path):
     calls = []
 

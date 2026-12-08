@@ -19,6 +19,8 @@ INIT_URL = "https://howlongtobeat.com/api/search/site/init"
 SEARCH_URL = "https://howlongtobeat.com/api/search/site"
 SEARCH_SIZE = 5
 MIN_OVERLAP = 0.6
+# The site answers 403 to requests without a same-site referer.
+SITE_HEADERS = {"referer": "https://howlongtobeat.com/", "origin": "https://howlongtobeat.com"}
 
 _WORDS_RE = re.compile(r"[a-z0-9]+")
 
@@ -101,7 +103,7 @@ class HltbEnricher:
     def _init_token(self) -> str | None:
         url = f"{INIT_URL}?t={int(time.time() * 1000)}"
         try:
-            response = self._get_client().get(url)
+            response = self._get_client().get(url, headers=dict(SITE_HEADERS))
         except Exception:  # noqa: BLE001 - token fetch must not break a page
             return None
         if response.status == 429:
@@ -127,7 +129,7 @@ class HltbEnricher:
         return self._get_client().post(
             SEARCH_URL,
             body,
-            headers={"x-auth-token": token, "content-type": "application/json"},
+            headers={**SITE_HEADERS, "x-auth-token": token, "content-type": "application/json"},
         )
 
     def _fetch(self, title: str) -> dict | None:

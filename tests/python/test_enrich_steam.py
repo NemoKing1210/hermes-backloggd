@@ -47,6 +47,82 @@ def test_appdetails_parse_and_cache(tmp_path):
     assert len(calls) == n
 
 
+def test_search_prefers_the_exact_title(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            return Response(
+                200,
+                url,
+                '{"items":[{"id":1145350,"name":"Hades II"},{"id":1145360,"name":"Hades"}]}',
+                {},
+            )
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    assert e.resolve_appid("Hades") == 1145360
+
+
+def test_search_rejects_a_different_game_with_the_same_words(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            return Response(200, url, '{"items":[{"id":1145350,"name":"Hades II"}]}', {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    assert e.resolve_appid("Hades") is None
+
+
+def test_reviews_fall_back_to_steamspy_counts(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1145360,"name":"Hades"}]}', {})
+            if "steamspy.com" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"positive":120,"negative":10,"owners":"1 .. 2","average_forever":600}',
+                    {},
+                )
+            if "appdetails" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"1145360":{"success":true,"data":{"name":"Hades","is_free":false}}}',
+                    {},
+                )
+            return Response(200, url, "{}", {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    g = e.game("Hades", region="us", language="en")
+    assert g["reviews"]["total_positive"] == 120
+    assert g["reviews"]["total_reviews"] == 130
+
+
+def test_reviews_prefer_the_store_api(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1145360,"name":"Hades"}]}', {})
+            if "appdetails" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"1145360":{"success":true,"data":{"name":"Hades","is_free":false}}}',
+                    {},
+                )
+            if "appreviews" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"query_summary":{"total_reviews":200,"total_positive":190}}',
+                    {},
+                )
+            return Response(200, url, '{"positive":1,"negative":1}', {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    g = e.game("Hades", region="us", language="en")
+    assert g["reviews"] == {"total_reviews": 200, "total_positive": 190}
+
+
 def test_region_change_misses_cache(tmp_path):
     class Client:
         def get(self, url, headers=None):

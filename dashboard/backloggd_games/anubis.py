@@ -98,7 +98,7 @@ def solve_page(client, url: str, html: str) -> str:
     elapsed_ms = int((time.monotonic() - started) * 1000)
     parts = urllib.parse.urlsplit(url)
     base_url = f"{parts.scheme}://{parts.netloc}"
-    client.post(pass_url(base_url, challenge, nonce, digest, url, elapsed_ms), {})
+    client.get(pass_url(base_url, challenge, nonce, digest, url, elapsed_ms))
     page = client.get(url)
     if is_challenge(page.text):
         raise error("anubis_failed", status=502)

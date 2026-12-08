@@ -53,6 +53,20 @@ def test_export_json_and_csv(tmp_path, monkeypatch):
     assert media == "application/json" and json.loads(body)["games"]["hades"]["rating"] == 9
 
 
+def test_overview_reports_staleness(tmp_path, monkeypatch):
+    s = svc(tmp_path, monkeypatch)
+    lib = build_library(
+        Profile("u", "U", None, {}, []),
+        {"played": [RawCard("1", "hades", "Hades", 9, None)]},
+        [],
+        "2000-01-01T00:00:00+00:00",
+    )
+    s.library_store.write(lib.to_dict())
+    overview = s.overview()
+    assert overview["stale"] is True
+    assert overview["total"] == 1
+
+
 def test_diagnostics_flags_legacy_plugin(tmp_path, monkeypatch):
     (tmp_path / "plugins" / "backloggd-games").mkdir(parents=True)
     d = svc(tmp_path, monkeypatch).diagnostics()

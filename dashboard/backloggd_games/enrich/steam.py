@@ -8,8 +8,7 @@ import urllib.parse
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from ..library import search_key, tokens
-from ..similar import jaccard
+from ..library import search_key
 from ..storage import JsonStore
 
 CACHE_VERSION = 1
@@ -17,7 +16,7 @@ DETAILS_TTL = 7 * 24 * 3600
 SEARCH_TTL = 30 * 24 * 3600
 TAGS_TTL = 30 * 24 * 3600
 FX_TTL = 12 * 3600
-MIN_MATCH = 0.5
+MIN_MATCH = 0.75
 
 STORE = "https://store.steampowered.com"
 SEARCH_URL = f"{STORE}/api/storesearch/"
@@ -41,6 +40,22 @@ REGION_BY_LOCALE = {
     "tr": "tr",
     "ar": "ae",
 }
+
+
+def _title_match(query: str, candidate: str) -> float:
+    """1.0 only for the same title; otherwise word overlap, roman numerals included.
+
+    ``tokens()`` drops stopwords such as ``ii``, which makes "Hades II" and
+    "Hades" identical. Steam search must tell them apart, so this comparison
+    keeps every word and demands a near-perfect overlap.
+    """
+    left, right = search_key(query).split(), search_key(candidate).split()
+    if not left or not right:
+        return 0.0
+    if left == right:
+        return 1.0
+    shared = len(set(left) & set(right))
+    return shared / len(set(left) | set(right))
 
 
 def _normalize_locale(locale: str) -> str:
@@ -141,7 +156,7 @@ class SteamEnricher:
         for item in payload.get("items") or []:
             if not isinstance(item, dict):
                 continue
-            score = jaccard(tokens(title), tokens(str(item.get("name") or ""))) or 0.0
+            score = _title_match(title, str(item.get("name") or ""))
             if score > best["match"]:
                 best = {
                     "appid": int(item.get("id") or 0),
@@ -212,6 +227,8 @@ class SteamEnricher:
             "tags": tags,
             "owners": payload.get("owners"),
             "average_playtime": payload.get("average_forever"),
+            "positive": payload.get("positive"),
+            "negative": payload.get("negative"),
         }
         cache[key] = {"v": CACHE_VERSION, "at": _now().isoformat(), "kind": "tags", "data": data}
         self._save(cache)
@@ -268,6 +285,15 @@ class SteamEnricher:
                 )
                 currency = price_overview.get("currency")
                 tags = self._tags(int(appid))
+                reviews = self._reviews(int(appid))
+                if not reviews:
+                    positive, negative = tags.get("positive"), tags.get("negative")
+                    if isinstance(positive, int) and isinstance(negative, int):
+                        reviews = {
+                            "total_positive": positive,
+                            "total_reviews": positive + negative,
+                            "source": "steamspy",
+                        }
                 result = {
                     "appid": int(appid),
                     "name": details.get("name") or title,
@@ -276,7 +302,7 @@ class SteamEnricher:
                     "currency": currency,
                     "price": price,
                     "discount": int(price_overview.get("discount_percent") or 0),
-                    "reviews": self._reviews(int(appid)),
+                    "reviews": reviews,
                     "metacritic": (details.get("metacritic") or {}).get("score"),
                     "release": (details.get("release_date") or {}).get("date"),
                     "developer": (details.get("developers") or [""])[0],

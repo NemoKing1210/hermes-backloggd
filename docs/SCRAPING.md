@@ -40,8 +40,8 @@ the requested one. `anubis.py` handles it:
    difficulty and an id. Ordinary pages return `None`.
 2. The solver searches for the first nonce whose `sha256(random + nonce)` hex digest starts with
    `difficulty` zero nibbles, up to `DEFAULT_MAX_ITERATIONS` (five million).
-3. The answer is posted to `/.within.website/x/cmd/anubis/api/pass-challenge`, which sets a cookie in
-   the shared client.
+3. The answer is sent to `/.within.website/x/cmd/anubis/api/pass-challenge` as a **GET** request
+   (the endpoint rejects a POST with a 404), which sets a cookie in the shared client.
 4. The original URL is retried; if it still fails, the request raises `anubis_failed`.
 
 The important property: a challenge can arrive on **any** request, not only the first, so every fetch

@@ -30,6 +30,15 @@ CARD_RATING_RE = re.compile(r'data-rating="(\d+)"')
 
 TITLE_NAME_RE = re.compile(r"<title>\s*(.+?)(?:'|&#39;|’)s profile")
 COUNT_RE = re.compile(r'data-count="([A-Za-z_]+)"[^>]*>\s*(\d+)')
+MAIN_HEADER_RE = re.compile(r'class="[^"]*main-header[^"]*"[^>]*>\s*([^<]+?)\s*</h3>')
+STATS_START = 'id="profile-stats"'
+STAT_ROW_RE = re.compile(r"<h1[^>]*>\s*([\d,]+)\s*</h1>.*?<h4[^>]*>\s*([^<]+?)\s*</h4>", re.DOTALL)
+STAT_LABELS = {
+    "games played": "played",
+    "games backloggd": "backlog",
+    "games wishlisted": "wishlist",
+    "games playing": "playing",
+}
 IMG_TAG_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 SRC_RE = re.compile(r'src="([^"]+)"')
 FAVORITES_START = 'id="profile-favorites"'
@@ -129,22 +138,49 @@ def parse_cards(html: str) -> list[RawCard]:
 
 
 def _display_name(html: str, fallback: str) -> str:
-    match = TITLE_NAME_RE.search(html)
-    if match:
-        name = html_lib.unescape(match.group(1)).strip()
-        if name:
-            return name
+    for pattern in (MAIN_HEADER_RE, TITLE_NAME_RE):
+        match = pattern.search(html)
+        if match:
+            name = html_lib.unescape(match.group(1)).strip()
+            if name:
+                return name
     return fallback
 
 
 def _avatar(html: str) -> str | None:
+    start = html.find('id="profile-header"')
+    if start != -1:
+        tag = IMG_TAG_RE.search(html, start)
+        if tag:
+            src = SRC_RE.search(tag.group(0))
+            if src:
+                return html_lib.unescape(src.group(1))
     for tag in IMG_TAG_RE.findall(html):
-        if "avatar" not in tag.lower():
-            continue
-        src = SRC_RE.search(tag)
-        if src:
-            return html_lib.unescape(src.group(1))
+        if "avatar" in tag.lower():
+            src = SRC_RE.search(tag)
+            if src:
+                return html_lib.unescape(src.group(1))
     return None
+
+
+def _counts(html: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for name, value in COUNT_RE.findall(html):
+        counts[name.lower()] = int(value)
+    if counts:
+        return counts
+    start = html.find(STATS_START)
+    if start == -1:
+        return counts
+    end = html.find('id="profile-', start + len(STATS_START))
+    segment = html[start:end] if end != -1 else html[start:]
+    for value, label in STAT_ROW_RE.findall(segment):
+        key = STAT_LABELS.get(" ".join(label.lower().split()))
+        if key and key not in counts:
+            counts[key] = int(value.replace(",", ""))
+    if "played" in counts:
+        counts.setdefault("total", counts["played"])
+    return counts
 
 
 def _favorites(html: str) -> list[RawCard]:
@@ -158,14 +194,11 @@ def _favorites(html: str) -> list[RawCard]:
 
 def parse_profile(html: str, username: str) -> Profile:
     text = html or ""
-    counts: dict[str, int] = {}
-    for name, value in COUNT_RE.findall(text):
-        counts[name.lower()] = int(value)
     return Profile(
         username=username,
         display_name=_display_name(text, username),
         avatar=_avatar(text),
-        counts=counts,
+        counts=_counts(text),
         favorites=_favorites(text),
     )
 

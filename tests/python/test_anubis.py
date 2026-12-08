@@ -12,14 +12,16 @@ FIX = pathlib.Path(__file__).parent / "fixtures" / "anubis_challenge.html"
 
 class FakeClient:
     def __init__(self, pages):
-        self.pages, self.posted = list(pages), []
+        self.pages, self.passed = list(pages), []
 
     def get(self, url, headers=None):
+        if "pass-challenge" in url:
+            self.passed.append(url)
+            return Response(200, url, "", {})
         return Response(200, url, self.pages.pop(0), {})
 
     def post(self, url, data, headers=None):
-        self.posted.append(url)
-        return Response(200, url, "", {})
+        raise AssertionError(f"pass-challenge is a GET endpoint, posted to {url}")
 
 
 def test_parse_challenge():
@@ -48,8 +50,8 @@ def test_solve_page_returns_unblocked_page():
     client = FakeClient(["<html>profile</html>"])
     page = anubis.solve_page(client, "https://backloggd.com/u/x/", FIX.read_text(encoding="utf-8"))
     assert page == "<html>profile</html>"
-    assert len(client.posted) == 1
-    assert "pass-challenge" in client.posted[0]
+    assert len(client.passed) == 1
+    assert "pass-challenge" in client.passed[0]
 
 
 def test_solve_page_retries_once():
