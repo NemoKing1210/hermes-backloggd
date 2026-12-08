@@ -3,6 +3,12 @@ import { format } from '../i18n.js'
 /** English safety net: shown until a catalog carries the key (Task 31 fills
  *  all 14 locales from this same list). Keys mirror `locales/en.json`. */
 export const FALLBACK = {
+  'nav.games': 'Games',
+  'palette.open': 'Games: open library',
+  'palette.suggest': 'Games: what to play',
+  'palette.sync': 'Games: sync now',
+  'palette.settings': 'Games: settings',
+  'composer.games': 'Games',
   'app.title': 'Backloggd',
   'app.account': 'Account',
   'app.search': 'Search your library',
