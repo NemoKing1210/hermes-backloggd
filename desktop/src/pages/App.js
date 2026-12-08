@@ -21,6 +21,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
@@ -192,7 +193,14 @@ export function App({ ctx }) {
         onRefresh: syncNow,
         onCancel: () => api.cancelSync().catch(() => {}),
       }),
-      jsx('div', { className: 'hg-body', children: content() }),
+      jsx('div', {
+        className: 'hg-body',
+        children: jsx(ErrorBoundary, {
+          t,
+          key: openGame ? `game:${openGame.id}` : tab,
+          children: content(),
+        }),
+      }),
       playing
         ? jsx(PlayDialog, {
             error: suggestions.error,

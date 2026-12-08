@@ -2,6 +2,7 @@ import { Badge, Button, Codicon, Tip, host, usePluginI18n, useQuery } from '@her
 import { useCallback, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
@@ -243,7 +244,10 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
           className: 'hg-section__head',
           children: jsx('h3', { className: 'hg-label', children: t(labelKey) }),
         }),
-        jsx('div', { className: 'hg-panel', children: render() }),
+        jsx('div', {
+          className: 'hg-panel',
+          children: jsx(ErrorBoundary, { t, children: render() }),
+        }),
       ],
     })
   }

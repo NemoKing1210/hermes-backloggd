@@ -47,3 +47,11 @@ test('the account badge collapses with the header band, not the viewport', () =>
   assert.match(css, /@container \(max-width: 520px\)/)
   assert.doesNotMatch(css, /@media \(max-width: 900px\) \{\s*\.hg-page-header__account/)
 })
+
+test('render failures are contained at page and block level', () => {
+  const boundary = read('components/ErrorBoundary.js')
+  assert.match(boundary, /getDerivedStateFromError/)
+  assert.match(boundary, /ErrorState/)
+  assert.match(read('pages/App.js'), /ErrorBoundary/)
+  assert.match(read('pages/GamePage.js'), /ErrorBoundary/)
+})
