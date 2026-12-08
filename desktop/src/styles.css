@@ -562,6 +562,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A dot carries the band; the number keeps full text contrast. */
+.hg-card__rating::before,
+.hg-list-row__rating::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: var(--ui-text-quaternary);
+  content: '';
+  vertical-align: 1px;
+}
+
+.hg-rating--high::before {
+  background: var(--ui-green);
+}
+
+.hg-rating--mid::before {
+  background: var(--ui-yellow);
+}
+
+.hg-rating--low::before {
+  background: var(--ui-red);
+}
+
 .hg-pagination {
   display: flex;
   flex-shrink: 0;

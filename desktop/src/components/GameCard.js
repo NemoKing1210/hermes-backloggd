@@ -1,6 +1,7 @@
 import { Badge, Codicon, Skeleton, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from './Cover.js'
+import { ratingTone } from '../lib/rating.js'
 
 function statusLabel(game, t) {
   const first = game.statuses?.[0]
@@ -37,7 +38,7 @@ export function GameCard({ game, meta, onOpen, priority = false, t }) {
             : null,
           game.rating !== null && game.rating !== undefined
             ? jsx('span', {
-                className: 'hg-card__rating',
+                className: `hg-card__rating ${ratingTone(game.rating)}`,
                 children: t('library.card_rating', { value: game.rating }),
               })
             : null,
