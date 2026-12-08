@@ -78,7 +78,7 @@ class HttpClient:
     def get(self, url: str, headers: dict | None = None) -> Response:
         return self._request("GET", url, headers=headers)
 
-    def post(self, url: str, data: dict, headers: dict | None = None) -> Response:
+    def post(self, url: str, data: dict | str, headers: dict | None = None) -> Response:
         return self._request("POST", url, data=data, headers=headers)
 
     def close(self) -> None:
@@ -106,7 +106,10 @@ class HttpClient:
     def _request(self, method: str, url: str, data: dict | None = None, headers=None) -> Response:
         body = None
         request_headers = self._headers(headers)
-        if data is not None:
+        if isinstance(data, str):
+            body = data.encode("utf-8")
+            request_headers.setdefault("content-type", "application/json")
+        elif data is not None:
             body = urllib.parse.urlencode(data).encode("utf-8")
             request_headers["content-type"] = "application/x-www-form-urlencoded"
         last_status = 0
