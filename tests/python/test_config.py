@@ -1,0 +1,101 @@
+import json
+
+from backloggd_games import config
+
+
+def test_defaults_are_complete():
+    c = config.normalize_config({})
+    assert c["version"] == 1
+    assert c["account"]["username"] == ""
+    assert c["appearance"]["pageSize"] == 48
+    assert c["similar"] == {"limit": 8, "minScore": 10}
+    assert c["suggest"] == {"source": "both", "limit": 5}
+    assert c["prices"] == {
+        "showNative": True,
+        "storeRegion": "auto",
+        "storeLanguage": "auto",
+        "convert": False,
+        "currency": "USD",
+    }
+    assert c["data"]["maxPages"] == 20
+    assert c["blocks"]["chatButton"] is True
+
+
+def test_unknown_keys_are_dropped_and_missing_ones_filled():
+    c = config.normalize_config({"evil": 1, "appearance": {"gap": 20}})
+    assert "evil" not in c
+    assert c["appearance"]["gap"] == 20
+    assert c["appearance"]["cardWidth"] == 160
+
+
+def test_out_of_range_values_are_clamped():
+    c = config.normalize_config(
+        {
+            "appearance": {"cardWidth": 9999, "gap": -3, "pageSize": 7},
+            "similar": {"limit": 500, "minScore": -1},
+            "data": {"maxPages": 0, "requestDelayMs": 999999},
+        }
+    )
+    assert c["appearance"]["cardWidth"] == 240
+    assert c["appearance"]["gap"] == 0
+    assert c["appearance"]["pageSize"] == 48
+    assert c["similar"] == {"limit": 24, "minScore": 0}
+    assert c["data"]["maxPages"] == 1
+    assert c["data"]["requestDelayMs"] == 5000
+
+
+def test_enums_fall_back_to_defaults():
+    c = config.normalize_config(
+        {
+            "appearance": {"defaultView": "mosaic", "defaultSort": "nope"},
+            "suggest": {"source": "everything"},
+            "prices": {"currency": "rub", "storeRegion": "RU"},
+        }
+    )
+    assert c["appearance"]["defaultView"] == "grid"
+    assert c["appearance"]["defaultSort"] == "played"
+    assert c["suggest"]["source"] == "both"
+    assert c["prices"]["currency"] == "RUB"
+    assert c["prices"]["storeRegion"] == "ru"
+
+
+def test_sections_filter_unknown_ids():
+    c = config.normalize_config(
+        {"appearance": {"sections": {"hidden": ["steam", "playing", "playing"], "order": ["x", "all"]}}}
+    )
+    assert c["appearance"]["sections"]["hidden"] == ["playing"]
+    assert c["appearance"]["sections"]["order"] == ["all"]
+
+
+def test_corrupt_file_falls_back_to_defaults(tmp_path):
+    p = tmp_path / "config.json"
+    p.write_text("{nope", encoding="utf-8")
+    assert config.load_config(p) == config.DEFAULT_CONFIG
+
+
+def test_save_merges_without_dropping_other_keys(tmp_path):
+    p = tmp_path / "config.json"
+    config.save_config({"account": {"username": "someone"}}, p)
+    config.save_config({"appearance": {"gap": 4}}, p)
+    saved = json.loads(p.read_text())
+    assert saved["account"]["username"] == "someone"
+    assert saved["appearance"]["gap"] == 4
+
+
+def test_nested_sections_patch_keeps_siblings(tmp_path):
+    p = tmp_path / "config.json"
+    config.save_config({"appearance": {"sections": {"hidden": ["playing"]}}}, p)
+    config.save_config({"appearance": {"sections": {"order": ["all", "playing"]}}}, p)
+    c = config.load_config(p)
+    assert c["appearance"]["sections"] == {"hidden": ["playing"], "order": ["all", "playing"]}
+
+
+def test_presets():
+    assert config.preset_values("compact") == {
+        "cardWidth": 120,
+        "gap": 8,
+        "cardRadius": 6,
+        "coverRadius": 3,
+        "pageSize": 72,
+    }
+    assert config.preset_values("custom") is None

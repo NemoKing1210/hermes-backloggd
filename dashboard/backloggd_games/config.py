@@ -1,0 +1,249 @@
+"""Versioned configuration: defaults, normalization, atomic persistence."""
+
+from __future__ import annotations
+
+import copy
+import re
+
+from . import paths
+from .constants import SECTION_IDS, SORT_MODES
+from .storage import JsonStore, write_json_atomic
+
+CONFIG_VERSION = 1
+
+PRESETS = ("default", "compact", "large", "quiet", "custom")
+VIEWS = ("grid", "list")
+AUTO_SYNC = ("off", "6h", "daily", "weekly")
+SUGGEST_SOURCES = ("backlog", "wishlist", "both")
+PAGE_SIZES = (24, 36, 48, 72, 96)
+BLOCK_KEYS = ("backloggd", "hltb", "steam", "screenshots", "metacritic", "similar", "series", "chatButton")
+
+DEFAULT_CONFIG: dict = {
+    "version": CONFIG_VERSION,
+    "account": {
+        "username": "",
+        "display_name": "",
+        "avatar": "",
+        "profile_url": "",
+    },
+    "appearance": {
+        "preset": "default",
+        "cardWidth": 160,
+        "gap": 12,
+        "cardRadius": 8,
+        "coverRadius": 4,
+        "pageSize": 48,
+        "defaultSort": "played",
+        "defaultView": "grid",
+        "sections": {"hidden": [], "order": []},
+    },
+    "blocks": {
+        "backloggd": True,
+        "hltb": True,
+        "steam": True,
+        "screenshots": True,
+        "metacritic": True,
+        "similar": True,
+        "series": True,
+        "chatButton": True,
+    },
+    "similar": {"limit": 8, "minScore": 10},
+    "suggest": {"source": "both", "limit": 5},
+    "prices": {
+        "showNative": True,
+        "storeRegion": "auto",
+        "storeLanguage": "auto",
+        "convert": False,
+        "currency": "USD",
+    },
+    "data": {
+        "autoSync": "daily",
+        "staleAfterHours": 168,
+        "metaBatch": 24,
+        "requestDelayMs": 500,
+        "maxPages": 20,
+    },
+}
+
+
+def _dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _int(value, default: int, lo: int, hi: int) -> int:
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(lo, min(hi, number))
+
+
+def _bool(value, default: bool) -> bool:
+    return value if isinstance(value, bool) else default
+
+
+def _enum(value, allowed: tuple[str, ...], default: str) -> str:
+    return value if isinstance(value, str) and value in allowed else default
+
+
+def _text(value, default: str = "") -> str:
+    return value.strip() if isinstance(value, str) else default
+
+
+def _region(value, default: str = "auto") -> str:
+    if isinstance(value, str):
+        candidate = value.strip().lower()
+        if candidate == "auto" or re.fullmatch(r"[a-z]{2}", candidate):
+            return candidate
+    return default
+
+
+def _currency(value, default: str = "USD") -> str:
+    if isinstance(value, str):
+        candidate = value.strip().upper()
+        if re.fullmatch(r"[A-Z]{3}", candidate):
+            return candidate
+    return default
+
+
+def _id_list(value, allowed: tuple[str, ...]) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    seen: list[str] = []
+    for item in value:
+        if isinstance(item, str) and item in allowed and item not in seen:
+            seen.append(item)
+    return seen
+
+
+def _account(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["account"]
+    return {
+        "username": _text(raw.get("username"), base["username"]),
+        "display_name": _text(raw.get("display_name"), base["display_name"]),
+        "avatar": _text(raw.get("avatar"), base["avatar"]),
+        "profile_url": _text(raw.get("profile_url"), base["profile_url"]),
+    }
+
+
+def _appearance(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["appearance"]
+    sections = _dict(raw.get("sections"))
+    page_size = raw.get("pageSize")
+    return {
+        "preset": _enum(raw.get("preset"), PRESETS, base["preset"]),
+        "cardWidth": _int(raw.get("cardWidth"), base["cardWidth"], 120, 240),
+        "gap": _int(raw.get("gap"), base["gap"], 0, 32),
+        "cardRadius": _int(raw.get("cardRadius"), base["cardRadius"], 0, 20),
+        "coverRadius": _int(raw.get("coverRadius"), base["coverRadius"], 0, 20),
+        "pageSize": page_size if page_size in PAGE_SIZES else base["pageSize"],
+        "defaultSort": _enum(raw.get("defaultSort"), SORT_MODES, base["defaultSort"]),
+        "defaultView": _enum(raw.get("defaultView"), VIEWS, base["defaultView"]),
+        "sections": {
+            "hidden": _id_list(sections.get("hidden"), SECTION_IDS),
+            "order": _id_list(sections.get("order"), SECTION_IDS),
+        },
+    }
+
+
+def _blocks(raw) -> dict:
+    raw = _dict(raw)
+    return {key: _bool(raw.get(key), DEFAULT_CONFIG["blocks"][key]) for key in BLOCK_KEYS}
+
+
+def _similar(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["similar"]
+    return {
+        "limit": _int(raw.get("limit"), base["limit"], 1, 24),
+        "minScore": _int(raw.get("minScore"), base["minScore"], 0, 100),
+    }
+
+
+def _suggest(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["suggest"]
+    return {
+        "source": _enum(raw.get("source"), SUGGEST_SOURCES, base["source"]),
+        "limit": _int(raw.get("limit"), base["limit"], 1, 10),
+    }
+
+
+def _prices(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["prices"]
+    return {
+        "showNative": _bool(raw.get("showNative"), base["showNative"]),
+        "storeRegion": _region(raw.get("storeRegion"), base["storeRegion"]),
+        "storeLanguage": _region(raw.get("storeLanguage"), base["storeLanguage"]),
+        "convert": _bool(raw.get("convert"), base["convert"]),
+        "currency": _currency(raw.get("currency"), base["currency"]),
+    }
+
+
+def _data(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["data"]
+    return {
+        "autoSync": _enum(raw.get("autoSync"), AUTO_SYNC, base["autoSync"]),
+        "staleAfterHours": _int(raw.get("staleAfterHours"), base["staleAfterHours"], 1, 8760),
+        "metaBatch": _int(raw.get("metaBatch"), base["metaBatch"], 1, 48),
+        "requestDelayMs": _int(raw.get("requestDelayMs"), base["requestDelayMs"], 0, 5000),
+        "maxPages": _int(raw.get("maxPages"), base["maxPages"], 1, 100),
+    }
+
+
+def normalize_config(raw) -> dict:
+    """Return a complete, valid config; unknown keys and bad values are dropped."""
+    raw = _dict(raw)
+    return {
+        "version": CONFIG_VERSION,
+        "account": _account(raw.get("account")),
+        "appearance": _appearance(raw.get("appearance")),
+        "blocks": _blocks(raw.get("blocks")),
+        "similar": _similar(raw.get("similar")),
+        "suggest": _suggest(raw.get("suggest")),
+        "prices": _prices(raw.get("prices")),
+        "data": _data(raw.get("data")),
+    }
+
+
+def _merge_known(current, patch):
+    """Merge ``patch`` into ``current`` keeping only keys ``current`` knows."""
+    result = dict(current)
+    for key, value in _dict(patch).items():
+        if key not in result:
+            continue
+        if isinstance(result[key], dict) and isinstance(value, dict):
+            result[key] = _merge_known(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
+def load_config(path=None) -> dict:
+    store = JsonStore(path or paths.config_path())
+    raw = store.read(None)
+    return normalize_config(raw if isinstance(raw, dict) else {})
+
+
+def save_config(patch: dict, path=None) -> dict:
+    target = path or paths.config_path()
+    merged = _merge_known(load_config(target), patch)
+    normalized = normalize_config(merged)
+    write_json_atomic(target, normalized)
+    return normalized
+
+
+def preset_values(preset: str) -> dict | None:
+    """Appearance-only partial for a named preset; ``custom`` means "keep mine"."""
+    presets = {
+        "default": {"cardWidth": 160, "gap": 12, "cardRadius": 8, "coverRadius": 4, "pageSize": 48},
+        "compact": {"cardWidth": 120, "gap": 8, "cardRadius": 6, "coverRadius": 3, "pageSize": 72},
+        "large": {"cardWidth": 220, "gap": 16, "cardRadius": 10, "coverRadius": 6, "pageSize": 36},
+        "quiet": {"cardWidth": 150, "gap": 10, "cardRadius": 6, "coverRadius": 4, "pageSize": 48},
+    }
+    values = presets.get(preset)
+    return copy.deepcopy(values) if values else None
