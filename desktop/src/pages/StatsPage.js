@@ -283,6 +283,7 @@ export function StatsPage({ onOpenGame }) {
           {
             type: 'button',
             className: 'hg-top__item',
+            'data-focus-id': game.slug,
             onClick: () => onOpenGame?.(game),
             children: [
               game.cover

@@ -26,7 +26,9 @@ import { PageHeader } from '../components/PageHeader.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
+import { focusId, restoreFocus } from '../lib/focus.js'
 import { nextOnboardingStep } from '../lib/onboarding.js'
+import { loadTab, saveTab } from '../lib/prefs.js'
 import { autoSyncDue, syncKey } from '../lib/sync.js'
 import { makeT } from '../lib/ui.js'
 import { $config, $health } from '../state.js'
@@ -45,13 +47,14 @@ export function App({ ctx }) {
   const { locale } = useI18n()
   const api = getApi()
 
-  const [tab, setTab] = useState('library')
+  const [tab, setTab] = useState(() => loadTab(ctx?.storage))
   const [search, setSearch] = useState('')
   const [debounced, setDebounced] = useState('')
   const [forceConnect, setForceConnect] = useState(false)
   const [openGame, setOpenGame] = useState(null)
   const [playing, setPlaying] = useState(false)
   const [sync, setSync] = useState(null)
+  const pendingFocus = useRef('')
   const finishedSync = useRef('')
   const autoTried = useRef(false)
 
@@ -72,9 +75,22 @@ export function App({ ctx }) {
     api.setClientLocale(locale).catch(() => {})
   }, [api, locale])
   useEffect(() => {
+    saveTab(ctx?.storage, tab)
+  }, [ctx, tab])
+  useEffect(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250)
     return () => clearTimeout(id)
   }, [search])
+
+  const openGameFrom = useCallback((game) => {
+    pendingFocus.current = focusId(document.activeElement)
+    setOpenGame(game)
+  }, [])
+
+  const closeGame = useCallback(() => {
+    setOpenGame(null)
+    restoreFocus(document, pendingFocus.current)
+  }, [])
 
   const refresh = useCallback(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()])
@@ -211,7 +227,7 @@ export function App({ ctx }) {
             onClose: () => setPlaying(false),
             onOpen: (item) => {
               setPlaying(false)
-              setOpenGame(item)
+              openGameFrom(item)
             },
             t,
           })
@@ -290,17 +306,17 @@ export function App({ ctx }) {
         ctx,
         game: openGame,
         locale,
-        onBack: () => setOpenGame(null),
-        onOpenGame: setOpenGame,
+        onBack: closeGame,
+        onOpenGame: openGameFrom,
       })
     }
     if (tab === 'stats') {
-      return jsx(StatsPage, { onOpenGame: setOpenGame })
+      return jsx(StatsPage, { onOpenGame: openGameFrom })
     }
     return jsx(LibraryPage, {
       config: config.data,
       ctx,
-      onOpen: setOpenGame,
+      onOpen: openGameFrom,
       onSearch: setSearch,
       query: debounced,
       search,

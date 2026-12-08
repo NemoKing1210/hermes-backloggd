@@ -1,5 +1,5 @@
 import { usePluginI18n, useQuery } from '@hermes/plugin-sdk'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { EmptyLibrary } from '../components/EmptyLibrary.js'
@@ -13,10 +13,14 @@ import { ID } from '../const.js'
 import { defaultFilters, loadPrefs, savePrefs } from '../lib/prefs.js'
 import { makeT } from '../lib/ui.js'
 
+let scrollMemory = 0
+
 export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const storage = ctx?.storage
+
+  const scrollRef = useRef(null)
 
   const [filters, setFilters] = useState(() => ({
     ...defaultFilters(config),
@@ -64,6 +68,12 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   })
 
   const items = games.data?.items ?? []
+
+  // Reopening the library after a game should land where it was left.
+  useEffect(() => {
+    const node = scrollRef.current
+    if (node) node.scrollTop = scrollMemory
+  }, [items.length])
   const slugs = useMemo(() => items.map((game) => game.slug), [items])
   const meta = useQuery({
     queryKey: [ID, 'meta', slugs.join(',')],
@@ -111,7 +121,14 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
             total,
             view: filters.view,
           }),
-          jsx('div', { className: 'hg-library__scroll', children: body() }),
+          jsx('div', {
+            ref: scrollRef,
+            className: 'hg-library__scroll',
+            onScroll: (event) => {
+              scrollMemory = event.currentTarget.scrollTop
+            },
+            children: body(),
+          }),
           total
             ? jsx(Pagination, {
                 limit: filters.limit,

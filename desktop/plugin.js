@@ -5100,7 +5100,7 @@ import {
   usePluginI18n as usePluginI18n4,
   useQuery as useQuery4
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback5, useEffect as useEffect4, useRef as useRef2, useState as useState5 } from "react";
+import { useCallback as useCallback5, useEffect as useEffect4, useRef as useRef3, useState as useState5 } from "react";
 import { jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
 
 // desktop/src/components/ErrorBoundary.js
@@ -5339,6 +5339,40 @@ function SyncBanner({
   });
 }
 
+// desktop/src/lib/focus.js
+var SAFE_ID = /^[\w-]+$/;
+function focusId(node) {
+  const id = node?.getAttribute?.("data-focus-id");
+  return typeof id === "string" ? id : "";
+}
+function restoreFocus(doc, id, { attempts = 40, schedule = defaultSchedule } = {}) {
+  if (!id || !SAFE_ID.test(id) || typeof doc?.querySelector !== "function") return () => {
+  };
+  let remaining = attempts;
+  let cancelled = false;
+  const step = () => {
+    if (cancelled) return;
+    const target = doc.querySelector(`[data-focus-id="${id}"]`);
+    if (target && typeof target.focus === "function") {
+      target.focus();
+      return;
+    }
+    if (remaining-- <= 0) return;
+    schedule(step);
+  };
+  schedule(step);
+  return () => {
+    cancelled = true;
+  };
+}
+function defaultSchedule(fn) {
+  if (typeof globalThis.requestAnimationFrame === "function") {
+    globalThis.requestAnimationFrame(() => fn());
+  } else {
+    setTimeout(fn, 16);
+  }
+}
+
 // desktop/src/lib/onboarding.js
 var NAME = /^[A-Za-z0-9_-]{1,64}$/;
 function nextOnboardingStep({ configured, hasLibrary }) {
@@ -5372,6 +5406,69 @@ function errorText(t, error) {
   const key = `errors.${code}`;
   const text = t(key);
   return !text || text === key ? t("errors.unknown") : text;
+}
+
+// desktop/src/lib/prefs.js
+var KEY = "hermes-backloggd.prefs";
+var TAB_KEY = "hermes-backloggd.tab";
+var TABS = /* @__PURE__ */ new Set(["library", "stats"]);
+function defaultFilters(config) {
+  const appearance = config?.appearance ?? {};
+  const size = Number(appearance.pageSize);
+  return {
+    section: "all",
+    rating: null,
+    favorites: false,
+    q: "",
+    sort: appearance.defaultSort ?? "played",
+    view: appearance.defaultView ?? "grid",
+    limit: Number.isFinite(size) && size > 0 ? size : 48,
+    offset: 0,
+    seed: 0
+  };
+}
+function readRaw(storage, key = KEY) {
+  try {
+    if (typeof storage?.getItem === "function") return storage.getItem(key);
+    if (typeof storage?.get === "function") return storage.get(key);
+  } catch {
+    return null;
+  }
+  return null;
+}
+function loadPrefs(storage) {
+  const raw = readRaw(storage);
+  if (raw && typeof raw === "object") return raw;
+  if (typeof raw !== "string" || !raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+function savePrefs(storage, prefs) {
+  const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort };
+  try {
+    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(payload));
+    else if (typeof storage?.set === "function") storage.set(KEY, payload);
+  } catch {
+  }
+  return payload;
+}
+function loadTab(storage) {
+  const raw = readRaw(storage, TAB_KEY);
+  const value = typeof raw === "string" ? raw : raw?.tab;
+  return TABS.has(value) ? value : "library";
+}
+function saveTab(storage, tab) {
+  if (!TABS.has(tab)) return tab;
+  try {
+    if (typeof storage?.setItem === "function") storage.setItem(TAB_KEY, tab);
+    else if (typeof storage?.set === "function") storage.set(TAB_KEY, tab);
+  } catch {
+  }
+  return tab;
 }
 
 // desktop/src/lib/sync.js
@@ -6517,7 +6614,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 
 // desktop/src/pages/LibraryPage.js
 import { usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback3, useEffect as useEffect2, useMemo, useState as useState3 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect2, useMemo, useRef as useRef2, useState as useState3 } from "react";
 import { jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
@@ -6682,6 +6779,7 @@ function GameCard({ game, meta, onOpen, t }) {
   return jsxs13("button", {
     type: "button",
     className: "hg-card",
+    "data-focus-id": game.slug,
     onClick: open,
     title: game.title,
     children: [
@@ -6734,6 +6832,7 @@ function GameRow({ game, meta, onOpen, t }) {
   return jsxs14("button", {
     type: "button",
     className: "hg-list-row",
+    "data-focus-id": game.slug,
     onClick: open,
     title: game.title,
     children: [
@@ -6954,58 +7053,13 @@ function Toolbar({
   });
 }
 
-// desktop/src/lib/prefs.js
-var KEY = "hermes-backloggd.prefs";
-function defaultFilters(config) {
-  const appearance = config?.appearance ?? {};
-  const size = Number(appearance.pageSize);
-  return {
-    section: "all",
-    rating: null,
-    favorites: false,
-    q: "",
-    sort: appearance.defaultSort ?? "played",
-    view: appearance.defaultView ?? "grid",
-    limit: Number.isFinite(size) && size > 0 ? size : 48,
-    offset: 0,
-    seed: 0
-  };
-}
-function readRaw(storage) {
-  try {
-    if (typeof storage?.getItem === "function") return storage.getItem(KEY);
-    if (typeof storage?.get === "function") return storage.get(KEY);
-  } catch {
-    return null;
-  }
-  return null;
-}
-function loadPrefs(storage) {
-  const raw = readRaw(storage);
-  if (raw && typeof raw === "object") return raw;
-  if (typeof raw !== "string" || !raw) return {};
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-function savePrefs(storage, prefs) {
-  const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort };
-  try {
-    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(payload));
-    else if (typeof storage?.set === "function") storage.set(KEY, payload);
-  } catch {
-  }
-  return payload;
-}
-
 // desktop/src/pages/LibraryPage.js
+var scrollMemory = 0;
 function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n2(ID));
   const api = getApi();
   const storage = ctx?.storage;
+  const scrollRef = useRef2(null);
   const [filters, setFilters] = useState3(() => ({
     ...defaultFilters(config),
     ...loadPrefs(storage)
@@ -7045,6 +7099,10 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     staleTime: 3e4
   });
   const items = games.data?.items ?? [];
+  useEffect2(() => {
+    const node = scrollRef.current;
+    if (node) node.scrollTop = scrollMemory;
+  }, [items.length]);
   const slugs = useMemo(() => items.map((game) => game.slug), [items]);
   const meta = useQuery2({
     queryKey: [ID, "meta", slugs.join(",")],
@@ -7087,7 +7145,14 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
             total,
             view: filters.view
           }),
-          jsx19("div", { className: "hg-library__scroll", children: body() }),
+          jsx19("div", {
+            ref: scrollRef,
+            className: "hg-library__scroll",
+            onScroll: (event) => {
+              scrollMemory = event.currentTarget.scrollTop;
+            },
+            children: body()
+          }),
           total ? jsx19(Pagination, {
             limit: filters.limit,
             offset: filters.offset,
@@ -7600,6 +7665,7 @@ function StatsPage({ onOpenGame }) {
           {
             type: "button",
             className: "hg-top__item",
+            "data-focus-id": game.slug,
             onClick: () => onOpenGame?.(game),
             children: [
               game.cover ? jsx24("img", {
@@ -7834,7 +7900,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
 }
 
 // desktop/src/pages/App.js
-var TABS = [
+var TABS2 = [
   { id: "library", labelKey: "app.tab_library" },
   { id: "stats", labelKey: "app.tab_stats" }
 ];
@@ -7842,15 +7908,16 @@ function App({ ctx }) {
   const t = makeT(usePluginI18n4(ID));
   const { locale } = useI18n();
   const api = getApi();
-  const [tab, setTab] = useState5("library");
+  const [tab, setTab] = useState5(() => loadTab(ctx?.storage));
   const [search, setSearch] = useState5("");
   const [debounced, setDebounced] = useState5("");
   const [forceConnect, setForceConnect] = useState5(false);
   const [openGame, setOpenGame] = useState5(null);
   const [playing, setPlaying] = useState5(false);
   const [sync, setSync] = useState5(null);
-  const finishedSync = useRef2("");
-  const autoTried = useRef2(false);
+  const pendingFocus = useRef3("");
+  const finishedSync = useRef3("");
+  const autoTried = useRef3(false);
   const health = useQuery4({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
@@ -7868,9 +7935,20 @@ function App({ ctx }) {
     });
   }, [api, locale]);
   useEffect4(() => {
+    saveTab(ctx?.storage, tab);
+  }, [ctx, tab]);
+  useEffect4(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250);
     return () => clearTimeout(id);
   }, [search]);
+  const openGameFrom = useCallback5((game) => {
+    pendingFocus.current = focusId(document.activeElement);
+    setOpenGame(game);
+  }, []);
+  const closeGame = useCallback5(() => {
+    setOpenGame(null);
+    restoreFocus(document, pendingFocus.current);
+  }, []);
   const refresh = useCallback5(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()]);
     await queryClient.invalidateQueries?.({ queryKey: [ID] });
@@ -7994,7 +8072,7 @@ function App({ ctx }) {
         onClose: () => setPlaying(false),
         onOpen: (item) => {
           setPlaying(false);
-          setOpenGame(item);
+          openGameFrom(item);
         },
         t
       }) : null
@@ -8016,7 +8094,7 @@ function App({ ctx }) {
         jsx26(SegmentedControl2, {
           value: tab,
           onChange: setTab,
-          options: TABS.map((item) => ({ id: item.id, label: t(item.labelKey) }))
+          options: TABS2.map((item) => ({ id: item.id, label: t(item.labelKey) }))
         }),
         jsx26("div", { className: "hg-grow" }),
         jsx26(Tip2, {
@@ -8068,17 +8146,17 @@ function App({ ctx }) {
         ctx,
         game: openGame,
         locale,
-        onBack: () => setOpenGame(null),
-        onOpenGame: setOpenGame
+        onBack: closeGame,
+        onOpenGame: openGameFrom
       });
     }
     if (tab === "stats") {
-      return jsx26(StatsPage, { onOpenGame: setOpenGame });
+      return jsx26(StatsPage, { onOpenGame: openGameFrom });
     }
     return jsx26(LibraryPage, {
       config: config.data,
       ctx,
-      onOpen: setOpenGame,
+      onOpen: openGameFrom,
       onSearch: setSearch,
       query: debounced,
       search
@@ -8088,7 +8166,7 @@ function App({ ctx }) {
 
 // desktop/src/pages/SettingsPage.js
 import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as queryClient2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback6, useEffect as useEffect5, useRef as useRef3, useState as useState8 } from "react";
+import { useCallback as useCallback6, useEffect as useEffect5, useRef as useRef4, useState as useState8 } from "react";
 import { jsx as jsx33, jsxs as jsxs31 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
@@ -8664,8 +8742,8 @@ function SettingsPage({ section = "account" }) {
   const t = makeT(usePluginI18n5(ID));
   const api = getApi();
   const config = useQuery7({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  const pending = useRef3({});
-  const timer = useRef3(null);
+  const pending = useRef4({});
+  const timer = useRef4(null);
   const [status, setStatus] = useState8("idle");
   const flush = useCallback6(async () => {
     const patch = pending.current;

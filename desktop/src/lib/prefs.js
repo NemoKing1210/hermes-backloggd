@@ -1,4 +1,6 @@
 const KEY = 'hermes-backloggd.prefs'
+const TAB_KEY = 'hermes-backloggd.tab'
+const TABS = new Set(['library', 'stats'])
 
 export function defaultFilters(config) {
   const appearance = config?.appearance ?? {}
@@ -16,10 +18,10 @@ export function defaultFilters(config) {
   }
 }
 
-function readRaw(storage) {
+function readRaw(storage, key = KEY) {
   try {
-    if (typeof storage?.getItem === 'function') return storage.getItem(KEY)
-    if (typeof storage?.get === 'function') return storage.get(KEY)
+    if (typeof storage?.getItem === 'function') return storage.getItem(key)
+    if (typeof storage?.get === 'function') return storage.get(key)
   } catch {
     return null
   }
@@ -47,4 +49,22 @@ export function savePrefs(storage, prefs) {
     // preferences are a convenience; a failing store must not break the page
   }
   return payload
+}
+
+/** The last visible tab, so reopening the plugin returns where you were. */
+export function loadTab(storage) {
+  const raw = readRaw(storage, TAB_KEY)
+  const value = typeof raw === 'string' ? raw : raw?.tab
+  return TABS.has(value) ? value : 'library'
+}
+
+export function saveTab(storage, tab) {
+  if (!TABS.has(tab)) return tab
+  try {
+    if (typeof storage?.setItem === 'function') storage.setItem(TAB_KEY, tab)
+    else if (typeof storage?.set === 'function') storage.set(TAB_KEY, tab)
+  } catch {
+    // a preference is a convenience; a failing store must not break the page
+  }
+  return tab
 }

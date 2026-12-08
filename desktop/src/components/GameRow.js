@@ -9,6 +9,7 @@ export function GameRow({ game, meta, onOpen, t }) {
   return jsxs('button', {
     type: 'button',
     className: 'hg-list-row',
+    'data-focus-id': game.slug,
     onClick: open,
     title: game.title,
     children: [

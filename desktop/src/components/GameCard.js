@@ -13,6 +13,7 @@ export function GameCard({ game, meta, onOpen, t }) {
   return jsxs('button', {
     type: 'button',
     className: 'hg-card',
+    'data-focus-id': game.slug,
     onClick: open,
     title: game.title,
     children: [
