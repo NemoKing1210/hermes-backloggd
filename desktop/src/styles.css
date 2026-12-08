@@ -757,17 +757,33 @@
 }
 
 .hg-shot {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--ui-stroke-secondary);
   border-radius: var(--radius-sm);
-  cursor: zoom-in;
   object-fit: cover;
   transition: border-color 0.12s;
 }
 
-.hg-shot:hover {
+.hg-shot-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.hg-shot-button:hover .hg-shot,
+.hg-shot-button:focus-visible .hg-shot {
   border-color: var(--ui-stroke-tertiary);
+}
+
+.hg-shot-button:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 2px;
 }
 
 .hg-choice {
@@ -1026,6 +1042,15 @@
 
 .hg-table__row:hover {
   background: var(--ui-row-hover-background);
+}
+
+.hg-table--series .hg-table__row {
+  grid-template-columns: minmax(0, 1.1fr) 40px 40px 48px minmax(0, 1.2fr);
+}
+
+.hg-table--series .hg-table__head {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ui-stroke-secondary);
 }
 
 .hg-table__head {

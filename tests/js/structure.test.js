@@ -1,0 +1,25 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
+
+test('the series table labels its numeric columns', () => {
+  const source = read('pages/StatsPage.js')
+  assert.match(source, /hg-table__head/)
+  for (const key of [
+    'stats.series_count',
+    'stats.series_completed',
+    'stats.series_avg',
+    'stats.series_best',
+  ]) {
+    assert.ok(source.includes(key), `StatsPage must render ${key}`)
+  }
+})
+
+test('steam screenshots are keyboard reachable', () => {
+  const source = read('components/blocks/SteamBlock.js')
+  assert.match(source, /className: 'hg-shot-button'/)
+  assert.match(source, /type: 'button'/)
+  assert.match(source, /aria-label/)
+})

@@ -224,26 +224,43 @@ export function StatsPage({ onOpenGame }) {
 
   function seriesTable(rows) {
     if (!rows.length) return jsx('p', { className: 'hg-note', children: '—' })
-    return jsx('div', {
-      className: 'hg-table',
-      children: rows.slice(0, 12).map((row) =>
-        jsxs(
-          'div',
-          {
-            className: 'hg-table__row',
-            children: [
-              jsx('span', { className: 'hg-table__name', title: row.name, children: row.name }),
-              jsx('span', { className: 'hg-table__num', children: row.count }),
-              jsx('span', { className: 'hg-table__num', children: row.completed }),
-              jsx('span', {
-                className: 'hg-table__num',
-                children: row.avg ? `${row.avg}/10` : '—',
-              }),
-            ],
-          },
-          row.name,
+    return jsxs('div', {
+      className: 'hg-table hg-table--series',
+      children: [
+        jsxs('div', {
+          className: 'hg-table__row hg-table__head',
+          children: [
+            jsx('span', {}),
+            jsx('span', { className: 'hg-table__num', children: t('stats.series_count') }),
+            jsx('span', { className: 'hg-table__num', children: t('stats.series_completed') }),
+            jsx('span', { className: 'hg-table__num', children: t('stats.series_avg') }),
+            jsx('span', { children: t('stats.series_best') }),
+          ],
+        }),
+        ...rows.slice(0, 12).map((row) =>
+          jsxs(
+            'div',
+            {
+              className: 'hg-table__row',
+              children: [
+                jsx('span', { className: 'hg-table__name', title: row.name, children: row.name }),
+                jsx('span', { className: 'hg-table__num', children: row.count }),
+                jsx('span', { className: 'hg-table__num', children: row.completed }),
+                jsx('span', {
+                  className: 'hg-table__num',
+                  children: row.avg ? `${row.avg}/10` : '—',
+                }),
+                jsx('span', {
+                  className: 'hg-table__name',
+                  title: row.best || '',
+                  children: row.best || '—',
+                }),
+              ],
+            },
+            row.name,
+          ),
         ),
-      ),
+      ],
     })
   }
 

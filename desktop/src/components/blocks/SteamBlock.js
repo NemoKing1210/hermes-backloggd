@@ -133,13 +133,18 @@ export function SteamBlock({
             className: 'hg-shots',
             children: data.screenshots.slice(0, 6).map((shot, index) =>
               jsx(
-                'img',
+                'button',
                 {
-                  src: shot.thumbnail,
-                  alt: '',
-                  loading: 'lazy',
-                  className: 'hg-shot',
+                  type: 'button',
+                  className: 'hg-shot-button',
+                  'aria-label': `${t('blocks.screenshots')} ${index + 1}`,
                   onClick: () => (onOpenShot ? onOpenShot(index) : host.openExternal(shot.full)),
+                  children: jsx('img', {
+                    src: shot.thumbnail,
+                    alt: '',
+                    loading: 'lazy',
+                    className: 'hg-shot',
+                  }),
                 },
                 index,
               ),
