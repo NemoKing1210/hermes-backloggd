@@ -28,6 +28,7 @@ import { ID } from '../const.js'
 import { nextOnboardingStep } from '../lib/onboarding.js'
 import { makeT } from '../lib/ui.js'
 import { $config, $health } from '../state.js'
+import { GamePage } from './GamePage.js'
 import { LibraryPage } from './LibraryPage.js'
 import { Onboarding } from './Onboarding.js'
 
@@ -45,6 +46,7 @@ export function App({ ctx }) {
   const [search, setSearch] = useState('')
   const [debounced, setDebounced] = useState('')
   const [forceConnect, setForceConnect] = useState(false)
+  const [openGame, setOpenGame] = useState(null)
 
   const health = useQuery({
     queryKey: [ID, 'health'],
@@ -225,6 +227,21 @@ export function App({ ctx }) {
         icon: jsx(Codicon, { name: 'graph' }),
       })
     }
-    return jsx(LibraryPage, { config: config.data, ctx, query: debounced })
+    if (openGame) {
+      return jsx(GamePage, {
+        config: config.data,
+        ctx,
+        game: openGame,
+        locale,
+        onBack: () => setOpenGame(null),
+        onOpenGame: setOpenGame,
+      })
+    }
+    return jsx(LibraryPage, {
+      config: config.data,
+      ctx,
+      onOpen: setOpenGame,
+      query: debounced,
+    })
   }
 }
