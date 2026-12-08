@@ -1,4 +1,5 @@
 import pytest
+
 from backloggd_games import i18n
 
 
