@@ -26,7 +26,7 @@ export function GamePageSection({ config, save, t }) {
   const setSuggest = (values) => save({ suggest: { ...suggest, ...values } })
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '2px' },
+    className: 'hg-settings-section',
     children: [
       ...BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map((key) =>
         jsx(
@@ -47,7 +47,7 @@ export function GamePageSection({ config, save, t }) {
           max: 24,
           value: similar.limit ?? 8,
           onChange: (event) => setSimilar('limit', Number(event.target.value)),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsx(ListRow, {
@@ -58,7 +58,7 @@ export function GamePageSection({ config, save, t }) {
           max: 100,
           value: similar.minScore ?? 10,
           onChange: (event) => setSimilar('minScore', Number(event.target.value)),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsx(ListRow, {
@@ -77,7 +77,7 @@ export function GamePageSection({ config, save, t }) {
           max: 10,
           value: suggest.limit ?? 5,
           onChange: (event) => setSuggest({ limit: Number(event.target.value) }),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
     ],

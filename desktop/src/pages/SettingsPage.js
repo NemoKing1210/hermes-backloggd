@@ -77,16 +77,13 @@ export function SettingsPage({ section = 'account' }) {
   }
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '10px', padding: '4px 0 24px' },
+    className: 'hg-settings',
     children: [
       status !== 'idle'
         ? jsx('div', {
             role: 'status',
             'aria-live': 'polite',
-            style: {
-              fontSize: '11px',
-              color: status === 'error' ? 'var(--dt-destructive)' : 'var(--ui-text-tertiary)',
-            },
+            className: `hg-settings__status${status === 'error' ? ' hg-settings__error' : ''}`,
             children:
               status === 'error'
                 ? t('settings.save_failed')
@@ -101,10 +98,7 @@ export function SettingsPage({ section = 'account' }) {
 
   function body() {
     if (config.isPending) {
-      return jsx('div', {
-        style: { fontSize: '12px', color: 'var(--ui-text-tertiary)' },
-        children: t('app.loading'),
-      })
+      return jsx('p', { className: 'hg-note', children: t('app.loading') })
     }
     const shared = { api, config: config.data, save, t }
     if (section === 'appearance') return jsx(AppearanceSection, shared)

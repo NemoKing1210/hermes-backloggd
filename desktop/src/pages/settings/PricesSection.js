@@ -10,7 +10,7 @@ export function PricesSection({ config, save, t }) {
   const patch = (values) => save({ prices: { ...prices, ...values } })
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '2px' },
+    className: 'hg-settings-section',
     children: [
       jsx(ToggleRow, {
         label: t('settings.show_native'),

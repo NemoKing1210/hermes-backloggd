@@ -29,7 +29,7 @@ export function AppearanceSection({ config, save, t }) {
   }
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '2px' },
+    className: 'hg-settings-section',
     children: [
       jsx(ListRow, {
         title: t('settings.preset'),
@@ -47,7 +47,7 @@ export function AppearanceSection({ config, save, t }) {
           max: 240,
           value: appearance.cardWidth ?? 160,
           onChange: number('cardWidth', 120, 240),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsx(ListRow, {
@@ -58,7 +58,7 @@ export function AppearanceSection({ config, save, t }) {
           max: 32,
           value: appearance.gap ?? 12,
           onChange: number('gap', 0, 32),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsx(ListRow, {
@@ -102,7 +102,7 @@ export function select(value, options, onChange) {
     value,
     onValueChange: onChange,
     children: [
-      jsx(SelectTrigger, { style: { minWidth: '150px' }, children: jsx(SelectValue, {}) }),
+      jsx(SelectTrigger, { className: 'hg-select-trigger', children: jsx(SelectValue, {}) }),
       jsx(SelectContent, {
         children: options.map(([id, label]) => jsx(SelectItem, { value: id, children: label }, id)),
       }),

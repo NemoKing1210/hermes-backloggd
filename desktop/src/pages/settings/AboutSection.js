@@ -13,7 +13,7 @@ export function AboutSection({ api, t }) {
   const data = diagnostics.data
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '2px' },
+    className: 'hg-settings-section',
     children: [
       jsx(ListRow, {
         title: t('settings.version', { version: data?.version ?? '—' }),
@@ -31,15 +31,7 @@ export function AboutSection({ api, t }) {
       jsx(ListRow, {
         title: t('settings.diagnostics'),
         below: jsx('pre', {
-          style: {
-            margin: 0,
-            padding: '8px',
-            borderRadius: '6px',
-            background: 'var(--ui-bg-tertiary)',
-            fontSize: '10px',
-            overflow: 'auto',
-            maxHeight: '220px',
-          },
+          className: 'hg-pre',
           children: JSON.stringify(data ?? {}, null, 2),
         }),
       }),

@@ -1,29 +1,30 @@
-import { Button, Codicon } from '@hermes/plugin-sdk'
+import { Button, Loader } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { format } from '../i18n.js'
+import { ageText } from '../lib/time.js'
 
-const HOUR = 3_600_000
+export { ageText }
 
-export function ageText(iso, now = Date.now()) {
-  if (!iso) return ''
-  const then = Date.parse(iso)
-  if (Number.isNaN(then)) return ''
-  const hours = Math.max(0, Math.round((now - then) / HOUR))
-  if (hours < 1) return 'less than an hour ago'
-  if (hours < 24) return `${hours} h ago`
-  return `${Math.round(hours / 24)} d ago`
-}
-
-export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t }) {
+export function SyncBanner({
+  locale = 'en',
+  phase,
+  running,
+  stale,
+  syncedAt,
+  onCancel,
+  onRefresh,
+  t,
+}) {
   if (running) {
     const label = phase ? format(t('library.sync_progress'), { phase }) : t('library.sync_running')
     return jsxs('div', {
       role: 'status',
       'aria-live': 'polite',
-      style: bannerStyle('var(--ui-bg-tertiary)'),
+      className: 'hg-banner',
       children: [
-        jsx(Codicon, { name: 'sync~spin' }),
-        jsx('span', { children: label }),
+        jsx(Loader, { className: 'hg-banner__loader', label }),
+        jsx('span', { className: 'hg-banner__text', children: label }),
+        jsx('span', { className: 'hg-progress', 'aria-hidden': 'true' }),
         jsx(Button, {
           variant: 'ghost',
           size: 'xs',
@@ -43,15 +44,15 @@ export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefres
   }
 
   if (!stale) return null
-  const age = ageText(syncedAt)
+  const age = ageText(syncedAt, Date.now(), locale)
   const label = age ? format(t('library.stale'), { when: age }) : t('library.stale_unknown')
 
   return jsxs('div', {
     role: 'status',
-    style: bannerStyle('var(--ui-row-active-background)'),
+    className: 'hg-banner hg-banner--stale',
     children: [
-      jsx(Codicon, { name: 'clock' }),
-      jsx('span', { children: label }),
+      jsx('span', { className: 'hg-banner__dot', 'aria-hidden': 'true' }),
+      jsx('span', { className: 'hg-banner__text', children: label }),
       jsx(Button, {
         variant: 'ghost',
         size: 'xs',
@@ -60,17 +61,4 @@ export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefres
       }),
     ],
   })
-}
-
-function bannerStyle(background) {
-  return {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '6px 10px',
-    borderRadius: '4px',
-    background,
-    color: 'var(--ui-text-primary)',
-    fontSize: '12px',
-  }
 }

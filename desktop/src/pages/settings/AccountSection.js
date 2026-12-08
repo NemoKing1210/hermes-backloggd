@@ -30,7 +30,7 @@ export function AccountSection({ api, config, t }) {
         title: account.username || '—',
         description: account.display_name || t('onboarding.title'),
         action: jsxs('div', {
-          style: { display: 'flex', gap: '6px', flexWrap: 'wrap' },
+          className: 'hg-row hg-row--wrap',
           children: [
             account.profile_url
               ? jsx(Button, {
@@ -65,7 +65,7 @@ export function AccountSection({ api, config, t }) {
         busyLabel: t('settings.saving'),
         destructive: true,
         children: jsxs('div', {
-          style: { display: 'grid', gap: '6px' },
+          className: 'hg-stack hg-stack--xs',
           children: [
             jsx(Input, {
               value,
@@ -75,7 +75,7 @@ export function AccountSection({ api, config, t }) {
             }),
             error
               ? jsx('p', {
-                  style: { color: 'var(--dt-destructive)', fontSize: '12px', margin: 0 },
+                  className: 'hg-error',
                   children: error,
                 })
               : null,

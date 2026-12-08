@@ -175,6 +175,20 @@
   white-space: nowrap;
 }
 
+.hg-banner__loader {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.hg-banner__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ui-yellow);
+}
+
 .hg-progress {
   position: relative;
   flex: 0 1 160px;
@@ -1146,10 +1160,17 @@
 }
 
 .hg-onboard__progress {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ui-text-tertiary);
   font-size: 12px;
+}
+
+.hg-onboard__spinner {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
 /* ---- dialogs ------------------------------------------------------------ */
@@ -1277,6 +1298,30 @@
 
 .hg-settings__error {
   color: var(--dt-destructive);
+}
+
+.hg-settings-section {
+  display: grid;
+  gap: 2px;
+}
+
+.hg-input--num {
+  width: 90px;
+}
+
+.hg-select-trigger {
+  min-width: 150px;
+}
+
+.hg-pre {
+  max-height: 220px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--ui-bg-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
 
 /* ---- responsive --------------------------------------------------------- */

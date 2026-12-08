@@ -32,7 +32,7 @@ export function DataSection({ api, config, save, t }) {
   const legacy = diagnostics.data?.legacy_plugin
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '2px' },
+    className: 'hg-settings-section',
     children: [
       jsx(ListRow, {
         title: t('settings.auto_sync'),
@@ -50,7 +50,7 @@ export function DataSection({ api, config, save, t }) {
           max: 8760,
           value: data.staleAfterHours ?? 168,
           onChange: number('staleAfterHours', 1, 8760),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsx(ListRow, {
@@ -61,13 +61,13 @@ export function DataSection({ api, config, save, t }) {
           max: 48,
           value: data.metaBatch ?? 24,
           onChange: number('metaBatch', 1, 48),
-          style: { width: '90px' },
+          className: 'hg-input--num',
         }),
       }),
       jsxs(ListRow, {
         title: t('settings.cache'),
         action: jsxs('div', {
-          style: { display: 'flex', gap: '4px', flexWrap: 'wrap' },
+          className: 'hg-row hg-row--wrap',
           children: CACHE_KINDS.map(([kind, labelKey]) =>
             jsx(
               Button,
@@ -85,7 +85,7 @@ export function DataSection({ api, config, save, t }) {
       jsx(ListRow, {
         title: t('settings.export_json'),
         action: jsxs('div', {
-          style: { display: 'flex', gap: '4px' },
+          className: 'hg-row',
           children: [
             jsx(Button, {
               variant: 'secondary',
@@ -105,7 +105,7 @@ export function DataSection({ api, config, save, t }) {
       legacy?.present
         ? jsx('p', {
             role: 'status',
-            style: { fontSize: '12px', color: 'var(--ui-text-tertiary)', margin: '8px 0 0' },
+            className: 'hg-note',
             children: t('settings.legacy', { path: legacy.path }),
           })
         : null,

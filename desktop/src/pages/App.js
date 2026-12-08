@@ -183,6 +183,7 @@ export function App({ ctx }) {
     children: [
       openGame ? null : pageHeader(),
       jsx(SyncBanner, {
+        locale,
         t,
         stale,
         syncedAt,

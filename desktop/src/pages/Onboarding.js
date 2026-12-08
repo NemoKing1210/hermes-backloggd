@@ -1,4 +1,4 @@
-import { Badge, Button, Input } from '@hermes/plugin-sdk'
+import { Badge, Button, Codicon, Input, Loader } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { format } from '../i18n.js'
@@ -78,132 +78,128 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   if (step === 'sync') {
     const name = profile?.username || username
     const total = profile?.counts?.total
-    return jsxs('section', {
-      style: screenStyle,
-      children: [
-        jsx('h2', { style: titleStyle, children: t('onboarding.sync_title') }),
-        jsx('p', {
-          style: mutedStyle,
-          children: t('onboarding.sync_body'),
-        }),
-        jsxs('div', {
-          style: cardStyle,
-          children: [
-            profile?.avatar
-              ? jsx('img', { src: profile.avatar, alt: '', style: avatarStyle })
-              : null,
-            jsxs('div', {
-              children: [
-                jsx('div', { style: { fontWeight: 600 }, children: profile?.display_name || name }),
-                jsx('div', { style: mutedStyle, children: `@${name}` }),
-                total ? jsx(Badge, { variant: 'secondary', children: String(total) }) : null,
-              ],
-            }),
-          ],
-        }),
-        error ? jsx('p', { role: 'alert', style: errorStyle, children: error }) : null,
-        syncing
-          ? jsxs('div', {
-              role: 'status',
-              'aria-live': 'polite',
-              style: mutedStyle,
-              children: [
-                jsx('div', {
-                  children: progress?.phase
-                    ? format(t('library.sync_progress'), { phase: progress.phase })
-                    : t('library.sync_running'),
-                }),
-                progress?.games
-                  ? jsx('div', {
-                      children: format(t('onboarding.sync_games'), { count: progress.games }),
-                    })
-                  : null,
-              ],
-            })
-          : null,
-        jsxs('div', {
-          style: { display: 'flex', gap: '8px' },
-          children: [
-            jsx(Button, {
-              onClick: startSync,
-              disabled: busy || syncing,
-              children: syncing ? t('library.sync_running') : t('onboarding.start_sync'),
-            }),
-            syncing
-              ? jsx(Button, {
-                  variant: 'ghost',
-                  onClick: () => api.cancelSync().catch(() => {}),
-                  disabled: busy,
-                  children: t('library.cancel_sync'),
-                })
-              : null,
-            step === 'sync' && profile
-              ? jsx(Button, {
-                  variant: 'ghost',
-                  onClick: () => {
-                    setProfile(null)
-                    setStep('connect')
-                  },
-                  disabled: syncing,
-                  children: t('onboarding.back'),
-                })
-              : null,
-          ],
-        }),
-      ],
-    })
-  }
-
-  return jsxs('section', {
-    style: screenStyle,
-    children: [
-      jsx('h2', { style: titleStyle, children: t('onboarding.title') }),
-      jsx('p', { style: mutedStyle, children: t('onboarding.body') }),
-      jsxs('form', {
-        style: { display: 'flex', gap: '8px', width: '100%', maxWidth: '420px' },
-        onSubmit: (event) => {
-          event.preventDefault()
-          connect()
-        },
+    return jsx('div', {
+      className: 'hg-onboard',
+      children: jsxs('div', {
+        className: 'hg-onboard__card',
         children: [
-          jsx(Input, {
-            value,
-            placeholder: t('onboarding.placeholder'),
-            'aria-label': t('onboarding.placeholder'),
-            onChange: (event) => setValue(event.target.value),
-            autoFocus: true,
+          icon(),
+          jsx('h2', { className: 'hg-onboard__title', children: t('onboarding.sync_title') }),
+          jsx('p', { className: 'hg-onboard__body', children: t('onboarding.sync_body') }),
+          jsxs('div', {
+            className: 'hg-onboard__account',
+            children: [
+              profile?.avatar ? jsx('img', { src: profile.avatar, alt: '', className: 'hg-onboard__avatar' }) : null,
+              jsxs('div', {
+                className: 'hg-grow',
+                children: [
+                  jsx('div', { children: profile?.display_name || name }),
+                  jsx('div', { className: 'hg-note', children: `@${name}` }),
+                ],
+              }),
+              total ? jsx(Badge, { variant: 'secondary', children: String(total) }) : null,
+            ],
           }),
-          jsx(Button, {
-            type: 'submit',
-            disabled: !valid || busy,
-            children: t('onboarding.connect'),
+          error ? jsx('p', { role: 'alert', className: 'hg-error', children: error }) : null,
+          syncing
+            ? jsxs('div', {
+                role: 'status',
+                'aria-live': 'polite',
+                className: 'hg-onboard__progress',
+                children: [
+                  jsx(Loader, { className: 'hg-onboard__spinner', 'aria-hidden': 'true' }),
+                  jsxs('div', {
+                    children: [
+                      jsx('div', {
+                        children: progress?.phase
+                          ? format(t('library.sync_progress'), { phase: progress.phase })
+                          : t('library.sync_running'),
+                      }),
+                      progress?.games
+                        ? jsx('div', {
+                            children: format(t('onboarding.sync_games'), {
+                              count: progress.games,
+                            }),
+                          })
+                        : null,
+                    ],
+                  }),
+                ],
+              })
+            : null,
+          jsxs('div', {
+            className: 'hg-row hg-row--wrap',
+            children: [
+              jsx(Button, {
+                onClick: startSync,
+                disabled: busy || syncing,
+                children: syncing ? t('library.sync_running') : t('onboarding.start_sync'),
+              }),
+              syncing
+                ? jsx(Button, {
+                    variant: 'ghost',
+                    onClick: () => api.cancelSync().catch(() => {}),
+                    disabled: busy,
+                    children: t('library.cancel_sync'),
+                  })
+                : null,
+              step === 'sync' && profile
+                ? jsx(Button, {
+                    variant: 'ghost',
+                    onClick: () => {
+                      setProfile(null)
+                      setStep('connect')
+                    },
+                    disabled: syncing,
+                    children: t('onboarding.back'),
+                  })
+                : null,
+            ],
           }),
         ],
       }),
-      error ? jsx('p', { role: 'alert', style: errorStyle, children: error }) : null,
-      jsx('p', { style: mutedStyle, children: t('onboarding.hint') }),
-    ],
+    })
+  }
+
+  return jsx('div', {
+    className: 'hg-onboard',
+    children: jsxs('div', {
+      className: 'hg-onboard__card',
+      children: [
+        icon(),
+        jsx('h2', { className: 'hg-onboard__title', children: t('onboarding.title') }),
+        jsx('p', { className: 'hg-onboard__body', children: t('onboarding.body') }),
+        jsxs('form', {
+          className: 'hg-onboard__form',
+          onSubmit: (event) => {
+            event.preventDefault()
+            connect()
+          },
+          children: [
+            jsx(Input, {
+              value,
+              placeholder: t('onboarding.placeholder'),
+              'aria-label': t('onboarding.placeholder'),
+              onChange: (event) => setValue(event.target.value),
+              autoFocus: true,
+            }),
+            jsx(Button, {
+              type: 'submit',
+              disabled: !valid || busy,
+              children: t('onboarding.connect'),
+            }),
+          ],
+        }),
+        error ? jsx('p', { role: 'alert', className: 'hg-error', children: error }) : null,
+        jsx('p', { className: 'hg-onboard__body', children: t('onboarding.hint') }),
+      ],
+    }),
   })
-}
 
-const screenStyle = {
-  display: 'grid',
-  gap: '14px',
-  placeItems: 'start',
-  padding: '32px',
-  maxWidth: '640px',
+  function icon() {
+    return jsx('div', {
+      className: 'hg-onboard__icon',
+      children: jsx(Codicon, { name: 'game' }),
+    })
+  }
 }
-
-const titleStyle = { fontSize: '20px', fontWeight: 600, margin: 0 }
-const mutedStyle = { color: 'var(--ui-text-tertiary)', fontSize: '13px', margin: 0 }
-const errorStyle = { color: 'var(--dt-destructive)', fontSize: '13px', margin: 0 }
-const cardStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: '12px',
-  padding: '12px',
-  border: '1px solid var(--ui-stroke-secondary)',
-  borderRadius: '6px',
-  minWidth: '260px',
-}
-const avatarStyle = { width: '48px', height: '48px', borderRadius: '6px', objectFit: 'cover' }
