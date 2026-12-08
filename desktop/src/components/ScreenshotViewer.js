@@ -56,24 +56,16 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
       if (!open) onClose()
     },
     children: jsxs(DialogContent, {
-      style: {
-        maxWidth: '92vw',
-        width: '92vw',
-        height: '90vh',
-        display: 'grid',
-        gridTemplateRows: '1fr auto',
-      },
+      className: 'hg-viewer',
       children: [
-        jsx(DialogTitle, {
-          style: { position: 'absolute', left: '-9999px' },
-          children: shot.alt ?? t('blocks.screenshots'),
-        }),
+        jsx(DialogTitle, { className: 'hg-visually-hidden', children: shot.alt ?? t('blocks.screenshots') }),
         jsx(DialogDescription, {
-          style: { position: 'absolute', left: '-9999px' },
+          className: 'hg-visually-hidden',
           children: t('viewer.hint'),
         }),
         jsxs('div', {
           ref: frame,
+          className: 'hg-viewer__frame',
           onWheel: (event) => {
             event.preventDefault()
             const next = clampZoom(zoom * (event.deltaY < 0 ? 1.15 : 0.87))
@@ -94,37 +86,22 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
           onPointerUp: () => {
             drag.current = null
           },
-          style: {
-            position: 'relative',
-            display: 'grid',
-            placeItems: 'center',
-            overflow: 'hidden',
-            background: 'var(--ui-surface-background)',
-            borderRadius: '6px',
-            cursor: zoom > 1 ? 'grab' : 'zoom-in',
-            userSelect: 'none',
-            touchAction: 'none',
-          },
+          style: { cursor: zoom > 1 ? 'grab' : 'zoom-in' },
           children: [
-            jsx('img', {
-              src: shot.full,
-              alt: shot.alt ?? '',
-              draggable: false,
-              style: {
-                maxWidth: '100%',
-                maxHeight: '100%',
-                transform: transformed,
-                transition: drag.current ? 'none' : 'transform 90ms ease-out',
-              },
+            jsx('div', {
+              className: 'hg-viewer__image',
+              children: jsx('img', {
+                src: shot.full,
+                alt: shot.alt ?? '',
+                draggable: false,
+                style: {
+                  transform: transformed,
+                  transition: drag.current ? 'none' : 'transform 90ms ease-out',
+                },
+              }),
             }),
             jsxs('div', {
-              style: {
-                position: 'absolute',
-                top: '8px',
-                right: '8px',
-                display: 'flex',
-                gap: '4px',
-              },
+              className: 'hg-viewer__tools',
               children: [
                 jsx(Button, {
                   variant: 'secondary',
@@ -132,8 +109,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                   'aria-label': t('viewer.open_original'),
                   onClick: () => {
                     const opened = ctx?.os?.openExternal?.(shot.full)
-                    if (opened === undefined)
-                      window.open(shot.full, '_blank', 'noopener,noreferrer')
+                    if (opened === undefined) window.open(shot.full, '_blank', 'noopener,noreferrer')
                   },
                   children: jsx(Codicon, { name: 'link-external' }),
                 }),
@@ -158,12 +134,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
               size: 'icon-sm',
               'aria-label': t('viewer.prev'),
               onClick: () => go(-1),
-              style: {
-                position: 'absolute',
-                left: '8px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-              },
+              className: 'hg-viewer__nav hg-viewer__nav--prev',
               children: jsx(Codicon, { name: 'chevron-left' }),
             }),
             jsx(Button, {
@@ -171,12 +142,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
               size: 'icon-sm',
               'aria-label': t('viewer.next'),
               onClick: () => go(1),
-              style: {
-                position: 'absolute',
-                right: '8px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-              },
+              className: 'hg-viewer__nav hg-viewer__nav--next',
               children: jsx(Codicon, { name: 'chevron-right' }),
             }),
           ],
@@ -184,12 +150,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
         jsx('div', {
           role: 'list',
           'aria-label': t('blocks.screenshots'),
-          style: {
-            display: 'flex',
-            gap: '6px',
-            overflowX: 'auto',
-            padding: '8px 2px 2px',
-          },
+          className: 'hg-viewer__thumbs',
           children: shots.map((item, i) =>
             jsx(
               'button',
@@ -198,23 +159,16 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 role: 'listitem',
                 'aria-current': i === index,
                 'aria-label': t('viewer.go_to', { index: i + 1 }),
+                className: 'hg-viewer__thumb',
                 onClick: () => {
                   onIndex(i)
                   reset()
-                },
-                style: {
-                  padding: 0,
-                  border: i === index ? '2px solid var(--ui-accent)' : '1px solid var(--ui-stroke-secondary)',
-                  borderRadius: '4px',
-                  background: 'transparent',
-                  cursor: 'pointer',
-                  flex: 'none',
                 },
                 children: jsx('img', {
                   src: item.thumbnail,
                   alt: '',
                   loading: 'lazy',
-                  style: { width: '84px', height: '48px', objectFit: 'cover', display: 'block' },
+                  className: 'hg-viewer__thumb-img',
                 }),
               },
               item.full ?? i,

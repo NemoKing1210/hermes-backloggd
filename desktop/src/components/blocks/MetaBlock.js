@@ -1,19 +1,20 @@
+import { Badge, Skeleton } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { distributionBars } from '../../lib/blocks.js'
 
 export function MetaBlock({ error, loading, meta, t }) {
-  if (loading) return jsx(Skeleton, {})
+  if (loading) return jsx(Skeleton, { style: { height: '64px' } })
   if (error) return jsx(Note, { text: t('errors.meta_unavailable') })
   if (!meta) return jsx(Note, { text: t('game.no_meta') })
 
   const distribution = distributionBars(meta)
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '8px' },
+    className: 'hg-stack hg-stack--sm',
     children: [
       meta.community_rating
         ? jsx('div', {
-            style: { fontSize: '13px' },
+            className: 'hg-hero__line',
             children: t('game.community', {
               value: meta.community_rating,
               count: meta.rating_count ?? 0,
@@ -21,74 +22,48 @@ export function MetaBlock({ error, loading, meta, t }) {
           })
         : null,
       meta.year
-        ? jsx('div', { style: muted, children: t('game.year', { year: meta.year }) })
+        ? jsx('div', { className: 'hg-note', children: t('game.year', { year: meta.year }) })
         : null,
       meta.plays
-        ? jsx('div', { style: muted, children: t('game.plays', { count: meta.plays }) })
+        ? jsx('div', { className: 'hg-note', children: t('game.plays', { count: meta.plays }) })
         : null,
       meta.genres?.length
         ? jsx('div', {
-            style: { display: 'flex', gap: '4px', flexWrap: 'wrap' },
-            children: meta.genres.map((genre) => jsx(Chip, { children: genre }, genre)),
+            className: 'hg-chips',
+            children: meta.genres.map((genre) =>
+              jsx(Badge, { variant: 'outline', children: genre }, genre),
+            ),
           })
         : null,
-      distribution.length ? jsx('div', { children: distribution.map(bar) }) : null,
+      distribution.length
+        ? jsx('div', {
+            className: 'hg-stack hg-stack--xs',
+            children: distribution.map(bar),
+          })
+        : null,
     ],
   })
 }
 
 function bar(item, index) {
+  const width = `${Math.max(0, Math.min(100, item.share))}%`
   return jsxs(
     'div',
     {
-      style: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px' },
+      className: 'hg-bar',
       children: [
-        jsx('span', {
-          style: { width: '18px', color: 'var(--ui-text-tertiary)' },
-          children: item.label,
-        }),
+        jsx('span', { className: 'hg-bar__label', children: item.label }),
         jsx('div', {
-          style: { flex: 1, height: '6px', borderRadius: '3px', background: 'var(--ui-bg-tertiary)' },
-          children: jsx('div', {
-            style: {
-              width: `${Math.max(0, Math.min(100, item.share))}%`,
-              height: '100%',
-              borderRadius: '3px',
-              background: 'var(--ui-accent)',
-            },
-          }),
+          className: 'hg-bar__track',
+          children: jsx('div', { className: 'hg-bar__fill', style: { width } }),
         }),
-        jsx('span', { style: { color: 'var(--ui-text-tertiary)' }, children: item.count }),
+        jsx('span', { className: 'hg-bar__value', children: item.count }),
       ],
     },
     index,
   )
 }
 
-export function Skeleton() {
-  return jsx('div', {
-    style: { height: '64px', borderRadius: '6px', background: 'var(--ui-bg-tertiary)' },
-  })
-}
-
 export function Note({ text }) {
-  return jsx('p', {
-    style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
-    children: text,
-  })
+  return jsx('p', { className: 'hg-note', children: text })
 }
-
-export function Chip({ children }) {
-  return jsx('span', {
-    style: {
-      padding: '1px 6px',
-      borderRadius: '999px',
-      border: '1px solid var(--ui-stroke-secondary)',
-      fontSize: '11px',
-      color: 'var(--ui-text-primary)',
-    },
-    children,
-  })
-}
-
-const muted = { fontSize: '12px', color: 'var(--ui-text-tertiary)' }

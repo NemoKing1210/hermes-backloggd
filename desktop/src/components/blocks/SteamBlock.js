@@ -1,7 +1,7 @@
-import { Badge, Button, host } from '@hermes/plugin-sdk'
+import { Badge, Button, Skeleton, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { confidenceLabel, priceParts } from '../../lib/blocks.js'
-import { Chip, Note, Skeleton } from './MetaBlock.js'
+import { Note } from './MetaBlock.js'
 
 export function SteamBlock({
   data,
@@ -14,7 +14,7 @@ export function SteamBlock({
   showScreenshots = true,
   t,
 }) {
-  if (loading) return jsx(Skeleton, {})
+  if (loading) return jsx(Skeleton, { style: { height: '120px' } })
   if (error) return jsx(Note, { text: t('errors.steam_unavailable') })
   if (!data || !data.available) return jsx(Note, { text: t('steam.empty') })
 
@@ -23,14 +23,15 @@ export function SteamBlock({
   const reviews = data.reviews ?? {}
   const total = Number(reviews.total_reviews ?? 0)
   const positive = Number(reviews.total_positive ?? 0)
+  const positiveShare = total ? Math.round((positive / total) * 100) : 0
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '10px' },
+    className: 'hg-stack hg-stack--sm',
     children: [
       jsxs('div', {
-        style: { display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' },
+        className: 'hg-row hg-row--wrap',
         children: [
-          jsx('strong', { style: { fontSize: '13px' }, children: data.name }),
+          jsx('strong', { children: data.name }),
           jsx(Badge, { variant: 'outline', children: t('steam.appid', { appid: data.appid }) }),
           jsx(Badge, {
             variant: 'secondary',
@@ -44,12 +45,12 @@ export function SteamBlock({
         ],
       }),
       jsxs('div', {
-        style: { display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'baseline' },
+        className: 'hg-price',
         children: [
           data.price === 0
-            ? jsx('span', { style: { fontWeight: 600 }, children: t('steam.free') })
+            ? jsx('span', { className: 'hg-price__native', children: t('steam.free') })
             : native
-              ? jsx('span', { style: { fontWeight: 600 }, children: native })
+              ? jsx('span', { className: 'hg-price__native', children: native })
               : null,
           data.discount
             ? jsx(Badge, {
@@ -59,7 +60,7 @@ export function SteamBlock({
             : null,
           converted
             ? jsx('span', {
-                style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
+                className: 'hg-note',
                 children: t('steam.converted', {
                   amount: converted,
                   rate: data.fx.rate,
@@ -70,17 +71,29 @@ export function SteamBlock({
             : null,
         ],
       }),
-      jsxs('div', {
-        style: { display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '12px' },
-        children: [
-          total
-            ? jsx('span', {
-                children: t('steam.reviews', {
-                  percent: Math.round((positive / total) * 100),
-                  total,
+      total
+        ? jsxs('div', {
+            className: 'hg-meter',
+            children: [
+              jsx('span', {
+                className: 'hg-note',
+                children: t('steam.reviews', { percent: positiveShare, total }),
+              }),
+              jsx('div', {
+                className: 'hg-meter__track',
+                role: 'img',
+                'aria-label': t('steam.reviews', { percent: positiveShare, total }),
+                children: jsx('div', {
+                  className: 'hg-meter__fill',
+                  style: { width: `${positiveShare}%` },
                 }),
-              })
-            : null,
+              }),
+            ],
+          })
+        : null,
+      jsx('div', {
+        className: 'hg-row hg-row--wrap hg-note',
+        children: [
           showMetacritic && data.metacritic
             ? jsx('span', { children: t('steam.metacritic', { score: data.metacritic }) })
             : null,
@@ -98,31 +111,26 @@ export function SteamBlock({
             : null,
         ],
       }),
-      data.description
-        ? jsx('p', {
-            style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
-            children: data.description,
-          })
-        : null,
+      data.description ? jsx('p', { className: 'hg-note', children: data.description }) : null,
       data.genres?.length || data.categories?.length || data.tags?.length
-        ? jsxs('div', {
-            style: { display: 'flex', gap: '4px', flexWrap: 'wrap' },
+        ? jsx('div', {
+            className: 'hg-chips',
             children: [
-              ...(data.genres ?? []).map((item) => jsx(Chip, { children: item }, `g:${item}`)),
-              ...(data.categories ?? []).map((item) => jsx(Chip, { children: item }, `c:${item}`)),
+              ...(data.genres ?? []).map((item) =>
+                jsx(Badge, { variant: 'outline', children: item }, `g:${item}`),
+              ),
+              ...(data.categories ?? []).map((item) =>
+                jsx(Badge, { variant: 'outline', children: item }, `c:${item}`),
+              ),
               ...(data.tags ?? [])
                 .slice(0, 12)
-                .map((item) => jsx(Chip, { children: item }, `t:${item}`)),
+                .map((item) => jsx(Badge, { variant: 'outline', children: item }, `t:${item}`)),
             ],
           })
         : null,
       showScreenshots && data.screenshots?.length
         ? jsx('div', {
-            style: {
-              display: 'grid',
-              gap: '6px',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
-            },
+            className: 'hg-shots',
             children: data.screenshots.slice(0, 6).map((shot, index) =>
               jsx(
                 'img',
@@ -130,14 +138,8 @@ export function SteamBlock({
                   src: shot.thumbnail,
                   alt: '',
                   loading: 'lazy',
+                  className: 'hg-shot',
                   onClick: () => (onOpenShot ? onOpenShot(index) : host.openExternal(shot.full)),
-                  style: {
-                    width: '100%',
-                    aspectRatio: '16 / 9',
-                    objectFit: 'cover',
-                    borderRadius: '4px',
-                    cursor: 'zoom-in',
-                  },
                 },
                 index,
               ),

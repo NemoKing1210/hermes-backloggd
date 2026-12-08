@@ -1,86 +1,51 @@
-import { Badge } from '@hermes/plugin-sdk'
+import { Badge, Skeleton } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { signalChips, similarGroups } from '../../lib/blocks.js'
-import { Chip, Note, Skeleton } from './MetaBlock.js'
+import { Note } from './MetaBlock.js'
 
 export function SimilarBlock({ error, items, loading, onOpen, t }) {
-  if (loading) return jsx(Skeleton, {})
+  if (loading) return jsx(Skeleton, { style: { height: '96px' } })
   if (error) return jsx(Note, { text: t('errors.unknown') })
   if (!items?.length) return jsx(Note, { text: t('similar.empty') })
 
   const groups = similarGroups(items)
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '12px' },
+    className: 'hg-stack hg-stack--sm',
     children: [group(t('similar.fresh'), groups.fresh), group(t('similar.played'), groups.played)],
   })
 
   function group(label, list) {
     if (!list.length) return null
     return jsxs('div', {
-      style: { display: 'grid', gap: '6px' },
+      className: 'hg-stack hg-stack--xs',
       children: [
-        jsx('div', {
-          style: {
-            fontSize: '11px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-            color: 'var(--ui-text-tertiary)',
-          },
-          children: label,
-        }),
+        jsx('div', { className: 'hg-label', children: label }),
         ...list.map((item) =>
           jsxs(
             'button',
             {
               type: 'button',
+              className: 'hg-choice',
               onClick: () => onOpen?.(item),
-              style: {
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '4px 6px',
-                border: '1px solid var(--ui-stroke-secondary)',
-                borderRadius: '4px',
-                background: 'transparent',
-                color: 'var(--ui-text-primary)',
-                cursor: 'pointer',
-                textAlign: 'left',
-              },
               children: [
                 item.cover
                   ? jsx('img', {
                       src: item.cover,
                       alt: '',
                       loading: 'lazy',
-                      style: {
-                        width: '28px',
-                        height: '38px',
-                        objectFit: 'cover',
-                        borderRadius: '3px',
-                      },
+                      className: 'hg-choice__cover',
                     })
-                  : null,
-                jsxs('div', {
-                  style: { display: 'grid', gap: '2px', minWidth: 0, flex: 1 },
+                  : jsx('span', { className: 'hg-choice__cover' }),
+                jsxs('span', {
+                  className: 'hg-grow',
                   children: [
-                    jsx('span', {
-                      style: {
-                        fontSize: '12px',
-                        fontWeight: 500,
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      },
-                      children: item.title,
-                    }),
-                    jsxs('div', {
-                      style: { display: 'flex', gap: '3px', flexWrap: 'wrap' },
-                      children: [
-                        ...signalChips(item.signals, t).map((chip) =>
-                          jsx(Chip, { children: chip }, chip),
-                        ),
-                      ],
+                    jsx('span', { className: 'hg-choice__title', children: item.title }),
+                    jsxs('span', {
+                      className: 'hg-chips',
+                      children: signalChips(item.signals, t).map((chip) =>
+                        jsx(Badge, { variant: 'outline', children: chip }, chip),
+                      ),
                     }),
                   ],
                 }),

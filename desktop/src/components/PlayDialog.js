@@ -1,72 +1,35 @@
-import { Badge, Button, Codicon } from '@hermes/plugin-sdk'
-import { useEffect } from 'react'
+import {
+  Badge,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Skeleton,
+} from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { reasonLabel } from '../lib/suggest.js'
-import { Note, Skeleton } from './blocks/MetaBlock.js'
 
 /** A dismissible panel that suggests what to play from the backlog and wishlist. */
 export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined
-    const onKey = (event) => {
-      if (event.key === 'Escape') onClose?.()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
-
-  return jsx('div', {
-    style: {
-      position: 'fixed',
-      inset: 0,
-      display: 'grid',
-      placeItems: 'center',
-      padding: '24px',
-      background: 'var(--ui-surface-background)',
-      zIndex: 40,
+  return jsx(Dialog, {
+    open: true,
+    onOpenChange: (open) => {
+      if (!open) onClose?.()
     },
-    children: jsxs('div', {
-      role: 'dialog',
-      'aria-modal': 'true',
-      'aria-label': t('play.title'),
-      style: {
-        display: 'grid',
-        gap: '12px',
-        width: '100%',
-        maxWidth: '520px',
-        maxHeight: '80vh',
-        overflow: 'auto',
-        padding: '16px',
-        border: '1px solid var(--ui-stroke-secondary)',
-        borderRadius: '8px',
-        background: 'var(--ui-bg-elevated)',
-        color: 'var(--ui-text-primary)',
-      },
+    children: jsxs(DialogContent, {
+      className: 'hg-dialog',
       children: [
-        jsxs('header', {
-          style: { display: 'flex', alignItems: 'center', gap: '8px' },
+        jsxs(DialogHeader, {
           children: [
-            jsx('h2', {
-              style: { margin: 0, fontSize: '16px', fontWeight: 600 },
-              children: t('play.title'),
-            }),
-            jsx('div', { style: { flex: 1 } }),
-            jsx(Button, {
-              variant: 'ghost',
-              size: 'icon-sm',
-              'aria-label': t('play.close'),
-              onClick: onClose,
-              children: jsx(Codicon, { name: 'close' }),
-            }),
+            jsx(DialogTitle, { children: t('play.title') }),
+            jsx(DialogDescription, { children: t('play.body') }),
           ],
         }),
-        jsx('p', {
-          style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
-          children: t('play.body'),
-        }),
         body(),
-        jsxs('footer', {
-          style: { display: 'flex', gap: '8px', justifyContent: 'flex-end' },
+        jsxs(DialogFooter, {
           children: [
             jsx(Button, {
               variant: 'secondary',
@@ -88,55 +51,48 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
   })
 
   function body() {
-    if (loading) return jsx(Skeleton, {})
-    if (error) return jsx(Note, { text: t('errors.unknown') })
-    if (!items?.length) return jsx(Note, { text: t('play.empty') })
+    if (loading) return jsx(Skeleton, { style: { height: '180px' } })
+    if (error) return jsx('p', { className: 'hg-note', children: t('errors.unknown') })
+    if (!items?.length) return jsx('p', { className: 'hg-note', children: t('play.empty') })
     return jsx('div', {
-      style: { display: 'grid', gap: '6px' },
-      children: items.map((item) =>
-        jsxs(
+      className: 'hg-dialog__list',
+      children: items.map((item) => {
+        const reasons = (item.reasons ?? []).map((reason) => reasonLabel(reason, t)).filter(Boolean)
+        return jsxs(
           'button',
           {
             type: 'button',
+            className: 'hg-choice',
             onClick: () => onOpen?.(item),
-            style: {
-              display: 'grid',
-              gap: '2px',
-              padding: '8px',
-              textAlign: 'left',
-              border: '1px solid var(--ui-stroke-secondary)',
-              borderRadius: '6px',
-              background: 'transparent',
-              color: 'var(--ui-text-primary)',
-              cursor: 'pointer',
-            },
             children: [
+              item.cover
+                ? jsx('img', { src: item.cover, alt: '', loading: 'lazy', className: 'hg-choice__cover' })
+                : jsx('span', { className: 'hg-choice__cover' }),
               jsxs('span', {
-                style: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px' },
+                className: 'hg-grow',
                 children: [
-                  jsx('span', { style: { fontWeight: 500 }, children: item.title }),
-                  item.rating !== null && item.rating !== undefined
-                    ? jsx(Badge, {
-                        variant: 'secondary',
-                        children: t('library.card_rating', { value: item.rating }),
-                      })
+                  jsxs('span', {
+                    className: 'hg-choice__title',
+                    children: [
+                      item.title,
+                      item.rating !== null && item.rating !== undefined
+                        ? jsx(Badge, {
+                            variant: 'secondary',
+                            children: t('library.card_rating', { value: item.rating }),
+                          })
+                        : null,
+                    ],
+                  }),
+                  reasons.length
+                    ? jsx('span', { className: 'hg-choice__meta', children: reasons.join(' · ') })
                     : null,
                 ],
               }),
-              item.reasons?.length
-                ? jsx('span', {
-                    style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
-                    children: item.reasons
-                      .map((reason) => reasonLabel(reason, t))
-                      .filter(Boolean)
-                      .join(' · '),
-                  })
-                : null,
             ],
           },
           item.slug,
-        ),
-      ),
+        )
+      }),
     })
   }
 }
