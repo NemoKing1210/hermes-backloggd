@@ -35,7 +35,7 @@ export function AboutSection({ api, t }) {
             margin: 0,
             padding: '8px',
             borderRadius: '6px',
-            background: 'var(--muted)',
+            background: 'var(--ui-bg-tertiary)',
             fontSize: '10px',
             overflow: 'auto',
             maxHeight: '220px',

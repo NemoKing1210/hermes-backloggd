@@ -11,7 +11,7 @@ function sources(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
     if (statSync(path).isDirectory()) return sources(path)
-    return name.endsWith('.js') ? [path] : []
+    return /\.(js|css)$/.test(name) ? [path] : []
   })
 }
 

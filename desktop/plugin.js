@@ -5243,21 +5243,21 @@ function bar(item, index) {
       style: { display: "flex", alignItems: "center", gap: "6px", fontSize: "11px" },
       children: [
         jsx("span", {
-          style: { width: "18px", color: "var(--muted-foreground)" },
+          style: { width: "18px", color: "var(--ui-text-tertiary)" },
           children: item.label
         }),
         jsx("div", {
-          style: { flex: 1, height: "6px", borderRadius: "3px", background: "var(--muted)" },
+          style: { flex: 1, height: "6px", borderRadius: "3px", background: "var(--ui-bg-tertiary)" },
           children: jsx("div", {
             style: {
               width: `${Math.max(0, Math.min(100, item.share))}%`,
               height: "100%",
               borderRadius: "3px",
-              background: "var(--primary)"
+              background: "var(--ui-accent)"
             }
           })
         }),
-        jsx("span", { style: { color: "var(--muted-foreground)" }, children: item.count })
+        jsx("span", { style: { color: "var(--ui-text-tertiary)" }, children: item.count })
       ]
     },
     index
@@ -5265,12 +5265,12 @@ function bar(item, index) {
 }
 function Skeleton() {
   return jsx("div", {
-    style: { height: "64px", borderRadius: "6px", background: "var(--muted)" }
+    style: { height: "64px", borderRadius: "6px", background: "var(--ui-bg-tertiary)" }
   });
 }
 function Note({ text }) {
   return jsx("p", {
-    style: { margin: 0, fontSize: "12px", color: "var(--muted-foreground)" },
+    style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
     children: text
   });
 }
@@ -5279,14 +5279,14 @@ function Chip({ children }) {
     style: {
       padding: "1px 6px",
       borderRadius: "999px",
-      border: "1px solid var(--border)",
+      border: "1px solid var(--ui-stroke-secondary)",
       fontSize: "11px",
-      color: "var(--foreground)"
+      color: "var(--ui-text-primary)"
     },
     children
   });
 }
-var muted = { fontSize: "12px", color: "var(--muted-foreground)" };
+var muted = { fontSize: "12px", color: "var(--ui-text-tertiary)" };
 
 // desktop/src/components/PlayDialog.js
 function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
@@ -5305,7 +5305,7 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
       display: "grid",
       placeItems: "center",
       padding: "24px",
-      background: "var(--background)",
+      background: "var(--ui-surface-background)",
       zIndex: 40
     },
     children: jsxs2("div", {
@@ -5320,10 +5320,10 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
         maxHeight: "80vh",
         overflow: "auto",
         padding: "16px",
-        border: "1px solid var(--border)",
+        border: "1px solid var(--ui-stroke-secondary)",
         borderRadius: "8px",
-        background: "var(--card)",
-        color: "var(--card-foreground)"
+        background: "var(--ui-bg-elevated)",
+        color: "var(--ui-text-primary)"
       },
       children: [
         jsxs2("header", {
@@ -5344,7 +5344,7 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
           ]
         }),
         jsx2("p", {
-          style: { margin: 0, fontSize: "12px", color: "var(--muted-foreground)" },
+          style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
           children: t("play.body")
         }),
         body(),
@@ -5386,10 +5386,10 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
               gap: "2px",
               padding: "8px",
               textAlign: "left",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--ui-stroke-secondary)",
               borderRadius: "6px",
               background: "transparent",
-              color: "var(--foreground)",
+              color: "var(--ui-text-primary)",
               cursor: "pointer"
             },
             children: [
@@ -5404,7 +5404,7 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
                 ]
               }),
               item.reasons?.length ? jsx2("span", {
-                style: { fontSize: "11px", color: "var(--muted-foreground)" },
+                style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
                 children: item.reasons.map((reason) => reasonLabel(reason, t)).filter(Boolean).join(" \xB7 ")
               }) : null
             ]
@@ -5435,7 +5435,7 @@ function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t })
     return jsxs3("div", {
       role: "status",
       "aria-live": "polite",
-      style: bannerStyle("var(--muted)"),
+      style: bannerStyle("var(--ui-bg-tertiary)"),
       children: [
         jsx3(Codicon2, { name: "sync~spin" }),
         jsx3("span", { children: label2 }),
@@ -5459,7 +5459,7 @@ function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t })
   const label = age ? format(t("library.stale"), { when: age }) : t("library.stale_unknown");
   return jsxs3("div", {
     role: "status",
-    style: bannerStyle("var(--accent)"),
+    style: bannerStyle("var(--ui-row-active-background)"),
     children: [
       jsx3(Codicon2, { name: "clock" }),
       jsx3("span", { children: label }),
@@ -5480,7 +5480,7 @@ function bannerStyle(background) {
     padding: "6px 10px",
     borderRadius: "4px",
     background,
-    color: "var(--foreground)",
+    color: "var(--ui-text-primary)",
     fontSize: "12px"
   };
 }
@@ -5938,7 +5938,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
             display: "grid",
             placeItems: "center",
             overflow: "hidden",
-            background: "var(--background)",
+            background: "var(--ui-surface-background)",
             borderRadius: "6px",
             cursor: zoom > 1 ? "grab" : "zoom-in",
             userSelect: "none",
@@ -6043,7 +6043,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 },
                 style: {
                   padding: 0,
-                  border: i === index ? "2px solid var(--primary)" : "1px solid var(--border)",
+                  border: i === index ? "2px solid var(--ui-accent)" : "1px solid var(--ui-stroke-secondary)",
                   borderRadius: "4px",
                   background: "transparent",
                   cursor: "pointer",
@@ -6100,7 +6100,7 @@ function HltbBlock({ data, error, loading, t }) {
                 children: [
                   jsx6("span", { children: t(labelKey) }),
                   jsx6("span", {
-                    style: { color: "var(--muted-foreground)" },
+                    style: { color: "var(--ui-text-tertiary)" },
                     children: t("hltb.hours", { hours: data[key] })
                   })
                 ]
@@ -6117,7 +6117,7 @@ function HltbBlock({ data, error, loading, t }) {
                     width: "100%",
                     height: 8,
                     rx: 4,
-                    fill: "var(--muted)"
+                    fill: "var(--ui-bg-tertiary)"
                   }),
                   jsx6("rect", {
                     x: 0,
@@ -6125,7 +6125,7 @@ function HltbBlock({ data, error, loading, t }) {
                     width: `${Math.round(Number(data[key]) / max * 100)}%`,
                     height: 8,
                     rx: 4,
-                    fill: "var(--primary)"
+                    fill: "var(--ui-accent)"
                   })
                 ]
               })
@@ -6135,7 +6135,7 @@ function HltbBlock({ data, error, loading, t }) {
         ) : null
       ),
       data.matched ? jsx6("div", {
-        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: `${data.matched} \xB7 ${Math.round((data.match ?? 0) * 100)}%`
       }) : null
     ]
@@ -6160,10 +6160,10 @@ function SeriesBlock({ items, onOpen, t }) {
             alignItems: "center",
             gap: "8px",
             padding: "4px 6px",
-            border: "1px solid var(--border)",
+            border: "1px solid var(--ui-stroke-secondary)",
             borderRadius: "4px",
             background: "transparent",
-            color: "var(--foreground)",
+            color: "var(--ui-text-primary)",
             cursor: "pointer",
             textAlign: "left"
           },
@@ -6215,7 +6215,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
             fontSize: "11px",
             textTransform: "uppercase",
             letterSpacing: "0.04em",
-            color: "var(--muted-foreground)"
+            color: "var(--ui-text-tertiary)"
           },
           children: label
         }),
@@ -6230,10 +6230,10 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                 alignItems: "center",
                 gap: "8px",
                 padding: "4px 6px",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--ui-stroke-secondary)",
                 borderRadius: "4px",
                 background: "transparent",
-                color: "var(--foreground)",
+                color: "var(--ui-text-primary)",
                 cursor: "pointer",
                 textAlign: "left"
               },
@@ -6336,7 +6336,7 @@ function SteamBlock({
             children: t("steam.discount", { percent: data.discount })
           }) : null,
           converted ? jsx9("span", {
-            style: { fontSize: "11px", color: "var(--muted-foreground)" },
+            style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
             children: t("steam.converted", {
               amount: converted,
               rate: data.fx.rate,
@@ -6365,7 +6365,7 @@ function SteamBlock({
         ]
       }),
       data.description ? jsx9("p", {
-        style: { margin: 0, fontSize: "12px", color: "var(--muted-foreground)" },
+        style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: data.description
       }) : null,
       data.genres?.length || data.categories?.length || data.tags?.length ? jsxs9("div", {
@@ -6494,7 +6494,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                   height: "128px",
                   objectFit: "cover",
                   borderRadius: "6px",
-                  border: "1px solid var(--border)"
+                  border: "1px solid var(--ui-stroke-secondary)"
                 }
               }) : null,
               jsxs10("div", {
@@ -6620,7 +6620,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
             fontSize: "11px",
             textTransform: "uppercase",
             letterSpacing: "0.05em",
-            color: "var(--muted-foreground)"
+            color: "var(--ui-text-tertiary)"
           },
           children: t(labelKey)
         }),
@@ -6780,7 +6780,7 @@ function FilterSidebar({ filters, onChange, sections, t }) {
             children: [
               jsx12("span", { children: t(`sections.${id}`) }),
               jsx12("span", {
-                style: { color: "var(--muted-foreground)", fontSize: "11px" },
+                style: { color: "var(--ui-text-tertiary)", fontSize: "11px" },
                 children: count
               })
             ]
@@ -6830,7 +6830,7 @@ var sectionTitleStyle = {
   fontSize: "11px",
   textTransform: "uppercase",
   letterSpacing: "0.04em",
-  color: "var(--muted-foreground)"
+  color: "var(--ui-text-tertiary)"
 };
 function rowStyle(active) {
   return {
@@ -6844,8 +6844,8 @@ function rowStyle(active) {
     cursor: "pointer",
     textAlign: "left",
     fontSize: "12px",
-    background: active ? "var(--accent)" : "transparent",
-    color: "var(--foreground)"
+    background: active ? "var(--ui-row-active-background)" : "transparent",
+    color: "var(--ui-text-primary)"
   };
 }
 function pillStyle(active) {
@@ -6853,11 +6853,11 @@ function pillStyle(active) {
     minWidth: "26px",
     padding: "2px 6px",
     borderRadius: "4px",
-    border: "1px solid var(--border)",
+    border: "1px solid var(--ui-stroke-secondary)",
     cursor: "pointer",
     fontSize: "11px",
-    background: active ? "var(--accent)" : "transparent",
-    color: "var(--foreground)"
+    background: active ? "var(--ui-row-active-background)" : "transparent",
+    color: "var(--ui-text-primary)"
   };
 }
 
@@ -6896,8 +6896,8 @@ function GameCard({ game, meta, onOpen, t }) {
           aspectRatio: "3 / 4",
           borderRadius: "6px",
           overflow: "hidden",
-          background: "var(--muted)",
-          border: "1px solid var(--border)"
+          background: "var(--ui-bg-tertiary)",
+          border: "1px solid var(--ui-stroke-secondary)"
         },
         children: [
           game.cover ? jsx13("img", {
@@ -6910,7 +6910,7 @@ function GameCard({ game, meta, onOpen, t }) {
               display: "grid",
               placeItems: "center",
               height: "100%",
-              color: "var(--muted-foreground)",
+              color: "var(--ui-text-tertiary)",
               fontSize: "11px",
               padding: "8px",
               textAlign: "center"
@@ -6924,8 +6924,8 @@ function GameCard({ game, meta, onOpen, t }) {
               position: "absolute",
               top: "6px",
               right: "6px",
-              color: "var(--warning-foreground)",
-              filter: "drop-shadow(0 1px 2px var(--shadow))"
+              color: "var(--ui-yellow)",
+              filter: "drop-shadow(0 1px 2px var(--shadow-sm))"
             }
           }) : null,
           game.rating !== null && game.rating !== void 0 ? jsx13("span", {
@@ -6937,8 +6937,8 @@ function GameCard({ game, meta, onOpen, t }) {
               borderRadius: "999px",
               fontSize: "11px",
               fontWeight: 600,
-              background: "var(--muted)",
-              color: "var(--foreground)"
+              background: "var(--ui-bg-tertiary)",
+              color: "var(--ui-text-primary)"
             },
             children: t("library.card_rating", { value: game.rating })
           }) : null
@@ -6977,12 +6977,12 @@ function GameCardSkeleton() {
         style: {
           aspectRatio: "3 / 4",
           borderRadius: "6px",
-          background: "var(--muted)",
+          background: "var(--ui-bg-tertiary)",
           animation: "pulse 1.6s ease-in-out infinite"
         }
       }),
       jsx13("div", {
-        style: { height: "12px", width: "80%", borderRadius: "3px", background: "var(--muted)" }
+        style: { height: "12px", width: "80%", borderRadius: "3px", background: "var(--ui-bg-tertiary)" }
       })
     ]
   });
@@ -7025,7 +7025,7 @@ function GameRow({ game, meta, onOpen, t }) {
           height: "48px",
           objectFit: "cover",
           borderRadius: "4px",
-          background: "var(--muted)",
+          background: "var(--ui-bg-tertiary)",
           flex: "none"
         }
       }) : jsx14("div", {
@@ -7033,7 +7033,7 @@ function GameRow({ game, meta, onOpen, t }) {
           width: "36px",
           height: "48px",
           borderRadius: "4px",
-          background: "var(--muted)",
+          background: "var(--ui-bg-tertiary)",
           flex: "none"
         }
       }),
@@ -7069,7 +7069,7 @@ function GameRow({ game, meta, onOpen, t }) {
         ]
       }),
       game.rating !== null && game.rating !== void 0 ? jsx14("span", {
-        style: { fontSize: "12px", fontWeight: 600, color: "var(--muted-foreground)" },
+        style: { fontSize: "12px", fontWeight: 600, color: "var(--ui-text-tertiary)" },
         children: t("library.card_rating", { value: game.rating })
       }) : null
     ]
@@ -7093,7 +7093,7 @@ function Pagination({ limit, offset, onChange, t, total }) {
     },
     children: [
       jsxs15("span", {
-        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: [t("library.page_size"), " "]
       }),
       jsx15("select", {
@@ -7105,7 +7105,7 @@ function Pagination({ limit, offset, onChange, t, total }) {
       }),
       jsx15("div", { style: { flex: 1 } }),
       jsx15("span", {
-        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: t("library.results", { from, to, total })
       }),
       jsx15(Button8, {
@@ -7133,9 +7133,9 @@ function Pagination({ limit, offset, onChange, t, total }) {
 }
 var selectStyle = {
   background: "transparent",
-  border: "1px solid var(--border)",
+  border: "1px solid var(--ui-stroke-secondary)",
   borderRadius: "4px",
-  color: "var(--foreground)",
+  color: "var(--ui-text-primary)",
   fontSize: "11px",
   padding: "2px 4px"
 };
@@ -7195,7 +7195,7 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
       }) : null,
       jsx16("div", { style: { flex: 1 } }),
       jsx16("span", {
-        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: String(total ?? 0)
       }),
       jsx16(DropdownMenu, {
@@ -7243,9 +7243,9 @@ var chipStyle = {
   gap: "4px",
   padding: "2px 6px",
   borderRadius: "999px",
-  border: "1px solid var(--border)",
-  background: "var(--muted)",
-  color: "var(--foreground)",
+  border: "1px solid var(--ui-stroke-secondary)",
+  background: "var(--ui-bg-tertiary)",
+  color: "var(--ui-text-primary)",
   fontSize: "11px",
   cursor: "pointer"
 };
@@ -7348,7 +7348,7 @@ function LibraryPage({ config, ctx, onOpen, query }) {
           }),
           narrow && drawer ? jsxs17("div", {
             style: {
-              border: "1px solid var(--border)",
+              border: "1px solid var(--ui-stroke-secondary)",
               borderRadius: "6px",
               padding: "10px",
               marginBottom: "10px",
@@ -7473,18 +7473,18 @@ function BarChart({ items }) {
               children: item.label
             }),
             jsx18("div", {
-              style: { height: "8px", borderRadius: "4px", background: "var(--muted)" },
+              style: { height: "8px", borderRadius: "4px", background: "var(--ui-bg-tertiary)" },
               children: jsx18("div", {
                 style: {
                   width: `${Math.round(bars[index] * 100)}%`,
                   height: "100%",
                   borderRadius: "4px",
-                  background: item.color ?? "var(--primary)"
+                  background: item.color ?? "var(--ui-accent)"
                 }
               })
             }),
             jsx18("span", {
-              style: { fontSize: "11px", color: "var(--muted-foreground)", textAlign: "right" },
+              style: { fontSize: "11px", color: "var(--ui-text-tertiary)", textAlign: "right" },
               children: item.value
             })
           ]
@@ -7498,12 +7498,14 @@ function BarChart({ items }) {
 // desktop/src/components/charts/Donut.js
 import { jsx as jsx19, jsxs as jsxs19 } from "react/jsx-runtime";
 var PALETTE = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--chart-6)"
+  "var(--ui-accent)",
+  "var(--ui-blue)",
+  "var(--ui-green)",
+  "var(--ui-purple)",
+  "var(--ui-orange)",
+  "var(--ui-cyan)",
+  "var(--ui-yellow)",
+  "var(--ui-red)"
 ];
 function Donut({ labels, segments, size = 148 }) {
   const radius = 46;
@@ -7524,7 +7526,7 @@ function Donut({ labels, segments, size = 148 }) {
             cy: 60,
             r: radius,
             fill: "none",
-            stroke: "var(--muted)",
+            stroke: "var(--ui-bg-tertiary)",
             strokeWidth: 14
           }),
           ...segments.map(
@@ -7550,7 +7552,7 @@ function Donut({ labels, segments, size = 148 }) {
             textAnchor: "middle",
             fontSize: "16",
             fontWeight: "600",
-            fill: "var(--foreground)",
+            fill: "var(--ui-text-primary)",
             children: total
           }),
           jsx19("text", {
@@ -7558,7 +7560,7 @@ function Donut({ labels, segments, size = 148 }) {
             y: 72,
             textAnchor: "middle",
             fontSize: "8",
-            fill: "var(--muted-foreground)",
+            fill: "var(--ui-text-tertiary)",
             children: labels.total
           })
         ]
@@ -7582,7 +7584,7 @@ function Donut({ labels, segments, size = 148 }) {
                 }),
                 jsx19("span", { children: labels.byId[segment.id] ?? segment.id }),
                 jsx19("span", {
-                  style: { color: "var(--muted-foreground)" },
+                  style: { color: "var(--ui-text-tertiary)" },
                   children: `${segment.count} \xB7 ${segment.pct}%`
                 })
               ]
@@ -7609,7 +7611,7 @@ function Histogram({ items, label }) {
         alignItems: "flex-end",
         gap: "4px",
         height: `${height + 18}px`,
-        borderBottom: "1px solid var(--border)",
+        borderBottom: "1px solid var(--ui-stroke-secondary)",
         paddingBottom: "2px"
       },
       role: "img",
@@ -7627,12 +7629,12 @@ function Histogram({ items, label }) {
                   height: `${Math.round(item.count / max * height)}px`,
                   minHeight: item.count ? "2px" : "0",
                   borderRadius: "2px 2px 0 0",
-                  background: "var(--primary)",
+                  background: "var(--ui-accent)",
                   opacity: 0.85
                 }
               }),
               jsx20("span", {
-                style: { fontSize: "9px", color: "var(--muted-foreground)" },
+                style: { fontSize: "9px", color: "var(--ui-text-tertiary)" },
                 children: item.rating === "unrated" ? "\u2014" : item.rating
               })
             ]
@@ -7652,13 +7654,13 @@ function StatTile({ hint, label, value }) {
       display: "grid",
       gap: "2px",
       padding: "10px 12px",
-      border: "1px solid var(--border)",
+      border: "1px solid var(--ui-stroke-secondary)",
       borderRadius: "6px",
       minWidth: "96px"
     },
     children: [
       jsx21("span", {
-        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: label
       }),
       jsx21("span", {
@@ -7666,7 +7668,7 @@ function StatTile({ hint, label, value }) {
         children: value
       }),
       hint ? jsx21("span", {
-        style: { fontSize: "10px", color: "var(--muted-foreground)" },
+        style: { fontSize: "10px", color: "var(--ui-text-tertiary)" },
         children: hint
       }) : null
     ]
@@ -7692,7 +7694,7 @@ function StatsPage({ onOpenGame }) {
   }
   if (stats.isPending) {
     return jsx22("div", {
-      style: { padding: "32px 20px", color: "var(--muted-foreground)", fontSize: "12px" },
+      style: { padding: "32px 20px", color: "var(--ui-text-tertiary)", fontSize: "12px" },
       children: t("app.loading")
     });
   }
@@ -7765,7 +7767,7 @@ function StatsPage({ onOpenGame }) {
               }))
             }),
             jsx22("div", {
-              style: { fontSize: "11px", color: "var(--muted-foreground)" },
+              style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
               children: t("stats.coverage", {
                 count: data.coverage?.meta ?? 0,
                 total: data.coverage?.total ?? totals.total
@@ -7816,10 +7818,10 @@ function StatsPage({ onOpenGame }) {
                 type: "button",
                 onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
                 style: {
-                  border: "1px solid var(--border)",
+                  border: "1px solid var(--ui-stroke-secondary)",
                   borderRadius: "4px",
                   background: "transparent",
-                  color: "var(--foreground)",
+                  color: "var(--ui-text-primary)",
                   fontSize: "11px",
                   padding: "2px 6px",
                   cursor: "pointer"
@@ -7848,7 +7850,7 @@ function StatsPage({ onOpenGame }) {
               fontSize: "11px",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
-              color: "var(--muted-foreground)"
+              color: "var(--ui-text-tertiary)"
             },
             children: t(labelKey)
           }),
@@ -7861,7 +7863,7 @@ function StatsPage({ onOpenGame }) {
   function seriesTable(rows) {
     if (!rows.length)
       return jsx22("span", {
-        style: { fontSize: "12px", color: "var(--muted-foreground)" },
+        style: { fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: "\u2014"
       });
     return jsx22("div", {
@@ -7882,10 +7884,10 @@ function StatsPage({ onOpenGame }) {
                 style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
                 children: row.name
               }),
-              jsx22("span", { style: { color: "var(--muted-foreground)" }, children: row.count }),
-              jsx22("span", { style: { color: "var(--muted-foreground)" }, children: row.completed }),
+              jsx22("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.count }),
+              jsx22("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.completed }),
               jsx22("span", {
-                style: { color: "var(--muted-foreground)" },
+                style: { color: "var(--ui-text-tertiary)" },
                 children: row.avg ? `${row.avg}/10` : "\u2014"
               })
             ]
@@ -7911,10 +7913,10 @@ function StatsPage({ onOpenGame }) {
             style: {
               display: "grid",
               gap: "4px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--ui-stroke-secondary)",
               borderRadius: "6px",
               background: "transparent",
-              color: "var(--foreground)",
+              color: "var(--ui-text-primary)",
               padding: "6px",
               cursor: "pointer",
               textAlign: "left"
@@ -7941,7 +7943,7 @@ function StatsPage({ onOpenGame }) {
                 children: game.title
               }),
               jsx22("span", {
-                style: { fontSize: "11px", color: "var(--muted-foreground)" },
+                style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
                 children: t("library.card_rating", { value: game.rating })
               })
             ]
@@ -8128,14 +8130,14 @@ var screenStyle = {
   maxWidth: "640px"
 };
 var titleStyle = { fontSize: "20px", fontWeight: 600, margin: 0 };
-var mutedStyle = { color: "var(--muted-foreground)", fontSize: "13px", margin: 0 };
-var errorStyle = { color: "var(--destructive)", fontSize: "13px", margin: 0 };
+var mutedStyle = { color: "var(--ui-text-tertiary)", fontSize: "13px", margin: 0 };
+var errorStyle = { color: "var(--dt-destructive)", fontSize: "13px", margin: 0 };
 var cardStyle = {
   display: "flex",
   alignItems: "center",
   gap: "12px",
   padding: "12px",
-  border: "1px solid var(--border)",
+  border: "1px solid var(--ui-stroke-secondary)",
   borderRadius: "6px",
   minWidth: "260px"
 };
@@ -8303,7 +8305,7 @@ function App({ ctx }) {
         }),
         jsx24(Badge10, { variant: "secondary", children: config.data?.account?.username }),
         jsx24("span", {
-          style: { color: "var(--muted-foreground)", fontSize: "12px" },
+          style: { color: "var(--ui-text-tertiary)", fontSize: "12px" },
           children: t("app.games_total", { count: health.data?.games ?? 0 })
         }),
         jsx24("div", { style: { flex: 1 } }),
@@ -8545,7 +8547,7 @@ function AccountSection({ api, config, t }) {
               onChange: (event) => setValue(event.target.value)
             }),
             error ? jsx25("p", {
-              style: { color: "var(--destructive)", fontSize: "12px", margin: 0 },
+              style: { color: "var(--dt-destructive)", fontSize: "12px", margin: 0 },
               children: error
             }) : null
           ]
@@ -8696,7 +8698,7 @@ function AboutSection({ api, t }) {
             margin: 0,
             padding: "8px",
             borderRadius: "6px",
-            background: "var(--muted)",
+            background: "var(--ui-bg-tertiary)",
             fontSize: "10px",
             overflow: "auto",
             maxHeight: "220px"
@@ -8807,7 +8809,7 @@ function DataSection({ api, config, save, t }) {
       }),
       legacy?.present ? jsx28("p", {
         role: "status",
-        style: { fontSize: "12px", color: "var(--muted-foreground)", margin: "8px 0 0" },
+        style: { fontSize: "12px", color: "var(--ui-text-tertiary)", margin: "8px 0 0" },
         children: t("settings.legacy", { path: legacy.path })
       }) : null,
       jsx28(ConfirmDialog2, {
@@ -9019,7 +9021,7 @@ function SettingsPage({ section = "account" }) {
         "aria-live": "polite",
         style: {
           fontSize: "11px",
-          color: status === "error" ? "var(--destructive)" : "var(--muted-foreground)"
+          color: status === "error" ? "var(--dt-destructive)" : "var(--ui-text-tertiary)"
         },
         children: status === "error" ? t("settings.save_failed") : status === "saving" ? t("settings.saving") : t("settings.saved")
       }) : null,
@@ -9029,7 +9031,7 @@ function SettingsPage({ section = "account" }) {
   function body() {
     if (config.isPending) {
       return jsx31("div", {
-        style: { fontSize: "12px", color: "var(--muted-foreground)" },
+        style: { fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: t("app.loading")
       });
     }

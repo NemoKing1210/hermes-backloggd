@@ -20,7 +20,7 @@ export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefres
     return jsxs('div', {
       role: 'status',
       'aria-live': 'polite',
-      style: bannerStyle('var(--muted)'),
+      style: bannerStyle('var(--ui-bg-tertiary)'),
       children: [
         jsx(Codicon, { name: 'sync~spin' }),
         jsx('span', { children: label }),
@@ -48,7 +48,7 @@ export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefres
 
   return jsxs('div', {
     role: 'status',
-    style: bannerStyle('var(--accent)'),
+    style: bannerStyle('var(--ui-row-active-background)'),
     children: [
       jsx(Codicon, { name: 'clock' }),
       jsx('span', { children: label }),
@@ -70,7 +70,7 @@ function bannerStyle(background) {
     padding: '6px 10px',
     borderRadius: '4px',
     background,
-    color: 'var(--foreground)',
+    color: 'var(--ui-text-primary)',
     fontSize: '12px',
   }
 }

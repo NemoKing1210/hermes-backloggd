@@ -17,7 +17,7 @@ export function Pagination({ limit, offset, onChange, t, total }) {
     },
     children: [
       jsxs('span', {
-        style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
         children: [t('library.page_size'), ' '],
       }),
       jsx('select', {
@@ -29,7 +29,7 @@ export function Pagination({ limit, offset, onChange, t, total }) {
       }),
       jsx('div', { style: { flex: 1 } }),
       jsx('span', {
-        style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
         children: t('library.results', { from, to, total }),
       }),
       jsx(Button, {
@@ -60,9 +60,9 @@ export function Pagination({ limit, offset, onChange, t, total }) {
 
 const selectStyle = {
   background: 'transparent',
-  border: '1px solid var(--border)',
+  border: '1px solid var(--ui-stroke-secondary)',
   borderRadius: '4px',
-  color: 'var(--foreground)',
+  color: 'var(--ui-text-primary)',
   fontSize: '11px',
   padding: '2px 4px',
 }

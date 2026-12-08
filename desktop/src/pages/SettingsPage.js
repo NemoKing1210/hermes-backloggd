@@ -85,7 +85,7 @@ export function SettingsPage({ section = 'account' }) {
             'aria-live': 'polite',
             style: {
               fontSize: '11px',
-              color: status === 'error' ? 'var(--destructive)' : 'var(--muted-foreground)',
+              color: status === 'error' ? 'var(--dt-destructive)' : 'var(--ui-text-tertiary)',
             },
             children:
               status === 'error'
@@ -102,7 +102,7 @@ export function SettingsPage({ section = 'account' }) {
   function body() {
     if (config.isPending) {
       return jsx('div', {
-        style: { fontSize: '12px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '12px', color: 'var(--ui-text-tertiary)' },
         children: t('app.loading'),
       })
     }

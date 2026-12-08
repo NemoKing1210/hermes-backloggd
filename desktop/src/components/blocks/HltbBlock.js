@@ -38,7 +38,7 @@ export function HltbBlock({ data, error, loading, t }) {
                     children: [
                       jsx('span', { children: t(labelKey) }),
                       jsx('span', {
-                        style: { color: 'var(--muted-foreground)' },
+                        style: { color: 'var(--ui-text-tertiary)' },
                         children: t('hltb.hours', { hours: data[key] }),
                       }),
                     ],
@@ -55,7 +55,7 @@ export function HltbBlock({ data, error, loading, t }) {
                         width: '100%',
                         height: 8,
                         rx: 4,
-                        fill: 'var(--muted)',
+                        fill: 'var(--ui-bg-tertiary)',
                       }),
                       jsx('rect', {
                         x: 0,
@@ -63,7 +63,7 @@ export function HltbBlock({ data, error, loading, t }) {
                         width: `${Math.round((Number(data[key]) / max) * 100)}%`,
                         height: 8,
                         rx: 4,
-                        fill: 'var(--primary)',
+                        fill: 'var(--ui-accent)',
                       }),
                     ],
                   }),
@@ -75,7 +75,7 @@ export function HltbBlock({ data, error, loading, t }) {
       ),
       data.matched
         ? jsx('div', {
-            style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+            style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
             children: `${data.matched} · ${Math.round((data.match ?? 0) * 100)}%`,
           })
         : null,

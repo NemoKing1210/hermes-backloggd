@@ -35,8 +35,8 @@ export function GameCard({ game, meta, onOpen, t }) {
           aspectRatio: '3 / 4',
           borderRadius: '6px',
           overflow: 'hidden',
-          background: 'var(--muted)',
-          border: '1px solid var(--border)',
+          background: 'var(--ui-bg-tertiary)',
+          border: '1px solid var(--ui-stroke-secondary)',
         },
         children: [
           game.cover
@@ -51,7 +51,7 @@ export function GameCard({ game, meta, onOpen, t }) {
                   display: 'grid',
                   placeItems: 'center',
                   height: '100%',
-                  color: 'var(--muted-foreground)',
+                  color: 'var(--ui-text-tertiary)',
                   fontSize: '11px',
                   padding: '8px',
                   textAlign: 'center',
@@ -66,8 +66,8 @@ export function GameCard({ game, meta, onOpen, t }) {
                   position: 'absolute',
                   top: '6px',
                   right: '6px',
-                  color: 'var(--warning-foreground)',
-                  filter: 'drop-shadow(0 1px 2px var(--shadow))',
+                  color: 'var(--ui-yellow)',
+                  filter: 'drop-shadow(0 1px 2px var(--shadow-sm))',
                 },
               })
             : null,
@@ -81,8 +81,8 @@ export function GameCard({ game, meta, onOpen, t }) {
                   borderRadius: '999px',
                   fontSize: '11px',
                   fontWeight: 600,
-                  background: 'var(--muted)',
-                  color: 'var(--foreground)',
+                  background: 'var(--ui-bg-tertiary)',
+                  color: 'var(--ui-text-primary)',
                 },
                 children: t('library.card_rating', { value: game.rating }),
               })
@@ -127,12 +127,12 @@ export function GameCardSkeleton() {
         style: {
           aspectRatio: '3 / 4',
           borderRadius: '6px',
-          background: 'var(--muted)',
+          background: 'var(--ui-bg-tertiary)',
           animation: 'pulse 1.6s ease-in-out infinite',
         },
       }),
       jsx('div', {
-        style: { height: '12px', width: '80%', borderRadius: '3px', background: 'var(--muted)' },
+        style: { height: '12px', width: '80%', borderRadius: '3px', background: 'var(--ui-bg-tertiary)' },
       }),
     ],
   })

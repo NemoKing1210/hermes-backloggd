@@ -27,18 +27,18 @@ export function BarChart({ items }) {
               children: item.label,
             }),
             jsx('div', {
-              style: { height: '8px', borderRadius: '4px', background: 'var(--muted)' },
+              style: { height: '8px', borderRadius: '4px', background: 'var(--ui-bg-tertiary)' },
               children: jsx('div', {
                 style: {
                   width: `${Math.round(bars[index] * 100)}%`,
                   height: '100%',
                   borderRadius: '4px',
-                  background: item.color ?? 'var(--primary)',
+                  background: item.color ?? 'var(--ui-accent)',
                 },
               }),
             }),
             jsx('span', {
-              style: { fontSize: '11px', color: 'var(--muted-foreground)', textAlign: 'right' },
+              style: { fontSize: '11px', color: 'var(--ui-text-tertiary)', textAlign: 'right' },
               children: item.value,
             }),
           ],

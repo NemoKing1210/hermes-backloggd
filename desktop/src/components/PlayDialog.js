@@ -22,7 +22,7 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
       display: 'grid',
       placeItems: 'center',
       padding: '24px',
-      background: 'var(--background)',
+      background: 'var(--ui-surface-background)',
       zIndex: 40,
     },
     children: jsxs('div', {
@@ -37,10 +37,10 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
         maxHeight: '80vh',
         overflow: 'auto',
         padding: '16px',
-        border: '1px solid var(--border)',
+        border: '1px solid var(--ui-stroke-secondary)',
         borderRadius: '8px',
-        background: 'var(--card)',
-        color: 'var(--card-foreground)',
+        background: 'var(--ui-bg-elevated)',
+        color: 'var(--ui-text-primary)',
       },
       children: [
         jsxs('header', {
@@ -61,7 +61,7 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
           ],
         }),
         jsx('p', {
-          style: { margin: 0, fontSize: '12px', color: 'var(--muted-foreground)' },
+          style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
           children: t('play.body'),
         }),
         body(),
@@ -104,10 +104,10 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
               gap: '2px',
               padding: '8px',
               textAlign: 'left',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--ui-stroke-secondary)',
               borderRadius: '6px',
               background: 'transparent',
-              color: 'var(--foreground)',
+              color: 'var(--ui-text-primary)',
               cursor: 'pointer',
             },
             children: [
@@ -125,7 +125,7 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
               }),
               item.reasons?.length
                 ? jsx('span', {
-                    style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+                    style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
                     children: item.reasons
                       .map((reason) => reasonLabel(reason, t))
                       .filter(Boolean)

@@ -6,13 +6,13 @@ export function StatTile({ hint, label, value }) {
       display: 'grid',
       gap: '2px',
       padding: '10px 12px',
-      border: '1px solid var(--border)',
+      border: '1px solid var(--ui-stroke-secondary)',
       borderRadius: '6px',
       minWidth: '96px',
     },
     children: [
       jsx('span', {
-        style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
         children: label,
       }),
       jsx('span', {
@@ -21,7 +21,7 @@ export function StatTile({ hint, label, value }) {
       }),
       hint
         ? jsx('span', {
-            style: { fontSize: '10px', color: 'var(--muted-foreground)' },
+            style: { fontSize: '10px', color: 'var(--ui-text-tertiary)' },
             children: hint,
           })
         : null,

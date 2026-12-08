@@ -75,7 +75,7 @@ export function AccountSection({ api, config, t }) {
             }),
             error
               ? jsx('p', {
-                  style: { color: 'var(--destructive)', fontSize: '12px', margin: 0 },
+                  style: { color: 'var(--dt-destructive)', fontSize: '12px', margin: 0 },
                   children: error,
                 })
               : null,

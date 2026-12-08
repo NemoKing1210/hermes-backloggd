@@ -59,7 +59,7 @@ export function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, tot
         : null,
       jsx('div', { style: { flex: 1 } }),
       jsx('span', {
-        style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
         children: String(total ?? 0),
       }),
       jsx(DropdownMenu, {
@@ -108,9 +108,9 @@ const chipStyle = {
   gap: '4px',
   padding: '2px 6px',
   borderRadius: '999px',
-  border: '1px solid var(--border)',
-  background: 'var(--muted)',
-  color: 'var(--foreground)',
+  border: '1px solid var(--ui-stroke-secondary)',
+  background: 'var(--ui-bg-tertiary)',
+  color: 'var(--ui-text-primary)',
   fontSize: '11px',
   cursor: 'pointer',
 }

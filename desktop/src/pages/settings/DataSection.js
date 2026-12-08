@@ -105,7 +105,7 @@ export function DataSection({ api, config, save, t }) {
       legacy?.present
         ? jsx('p', {
             role: 'status',
-            style: { fontSize: '12px', color: 'var(--muted-foreground)', margin: '8px 0 0' },
+            style: { fontSize: '12px', color: 'var(--ui-text-tertiary)', margin: '8px 0 0' },
             children: t('settings.legacy', { path: legacy.path }),
           })
         : null,

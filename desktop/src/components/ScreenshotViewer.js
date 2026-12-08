@@ -99,7 +99,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
             display: 'grid',
             placeItems: 'center',
             overflow: 'hidden',
-            background: 'var(--background)',
+            background: 'var(--ui-surface-background)',
             borderRadius: '6px',
             cursor: zoom > 1 ? 'grab' : 'zoom-in',
             userSelect: 'none',
@@ -204,7 +204,7 @@ export function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 },
                 style: {
                   padding: 0,
-                  border: i === index ? '2px solid var(--primary)' : '1px solid var(--border)',
+                  border: i === index ? '2px solid var(--ui-accent)' : '1px solid var(--ui-stroke-secondary)',
                   borderRadius: '4px',
                   background: 'transparent',
                   cursor: 'pointer',

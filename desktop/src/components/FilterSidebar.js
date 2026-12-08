@@ -22,7 +22,7 @@ export function FilterSidebar({ filters, onChange, sections, t }) {
             children: [
               jsx('span', { children: t(`sections.${id}`) }),
               jsx('span', {
-                style: { color: 'var(--muted-foreground)', fontSize: '11px' },
+                style: { color: 'var(--ui-text-tertiary)', fontSize: '11px' },
                 children: count,
               }),
             ],
@@ -73,7 +73,7 @@ const sectionTitleStyle = {
   fontSize: '11px',
   textTransform: 'uppercase',
   letterSpacing: '0.04em',
-  color: 'var(--muted-foreground)',
+  color: 'var(--ui-text-tertiary)',
 }
 
 function rowStyle(active) {
@@ -88,8 +88,8 @@ function rowStyle(active) {
     cursor: 'pointer',
     textAlign: 'left',
     fontSize: '12px',
-    background: active ? 'var(--accent)' : 'transparent',
-    color: 'var(--foreground)',
+    background: active ? 'var(--ui-row-active-background)' : 'transparent',
+    color: 'var(--ui-text-primary)',
   }
 }
 
@@ -98,10 +98,10 @@ function pillStyle(active) {
     minWidth: '26px',
     padding: '2px 6px',
     borderRadius: '4px',
-    border: '1px solid var(--border)',
+    border: '1px solid var(--ui-stroke-secondary)',
     cursor: 'pointer',
     fontSize: '11px',
-    background: active ? 'var(--accent)' : 'transparent',
-    color: 'var(--foreground)',
+    background: active ? 'var(--ui-row-active-background)' : 'transparent',
+    color: 'var(--ui-text-primary)',
   }
 }

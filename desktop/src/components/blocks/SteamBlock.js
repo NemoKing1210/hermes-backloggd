@@ -59,7 +59,7 @@ export function SteamBlock({
             : null,
           converted
             ? jsx('span', {
-                style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+                style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
                 children: t('steam.converted', {
                   amount: converted,
                   rate: data.fx.rate,
@@ -100,7 +100,7 @@ export function SteamBlock({
       }),
       data.description
         ? jsx('p', {
-            style: { margin: 0, fontSize: '12px', color: 'var(--muted-foreground)' },
+            style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
             children: data.description,
           })
         : null,

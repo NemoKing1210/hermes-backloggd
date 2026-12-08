@@ -214,7 +214,7 @@ export function App({ ctx }) {
         }),
         jsx(Badge, { variant: 'secondary', children: config.data?.account?.username }),
         jsx('span', {
-          style: { color: 'var(--muted-foreground)', fontSize: '12px' },
+          style: { color: 'var(--ui-text-tertiary)', fontSize: '12px' },
           children: t('app.games_total', { count: health.data?.games ?? 0 }),
         }),
         jsx('div', { style: { flex: 1 } }),

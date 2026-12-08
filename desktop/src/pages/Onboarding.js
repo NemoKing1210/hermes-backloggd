@@ -195,14 +195,14 @@ const screenStyle = {
 }
 
 const titleStyle = { fontSize: '20px', fontWeight: 600, margin: 0 }
-const mutedStyle = { color: 'var(--muted-foreground)', fontSize: '13px', margin: 0 }
-const errorStyle = { color: 'var(--destructive)', fontSize: '13px', margin: 0 }
+const mutedStyle = { color: 'var(--ui-text-tertiary)', fontSize: '13px', margin: 0 }
+const errorStyle = { color: 'var(--dt-destructive)', fontSize: '13px', margin: 0 }
 const cardStyle = {
   display: 'flex',
   alignItems: 'center',
   gap: '12px',
   padding: '12px',
-  border: '1px solid var(--border)',
+  border: '1px solid var(--ui-stroke-secondary)',
   borderRadius: '6px',
   minWidth: '260px',
 }

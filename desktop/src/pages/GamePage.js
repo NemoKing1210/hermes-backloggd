@@ -109,7 +109,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                       height: '128px',
                       objectFit: 'cover',
                       borderRadius: '6px',
-                      border: '1px solid var(--border)',
+                      border: '1px solid var(--ui-stroke-secondary)',
                     },
                   })
                 : null,
@@ -233,7 +233,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
             fontSize: '11px',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
-            color: 'var(--muted-foreground)',
+            color: 'var(--ui-text-tertiary)',
           },
           children: t(labelKey),
         }),

@@ -1,12 +1,14 @@
 import { jsx, jsxs } from 'react/jsx-runtime'
 
 const PALETTE = [
-  'var(--chart-1)',
-  'var(--chart-2)',
-  'var(--chart-3)',
-  'var(--chart-4)',
-  'var(--chart-5)',
-  'var(--chart-6)',
+  'var(--ui-accent)',
+  'var(--ui-blue)',
+  'var(--ui-green)',
+  'var(--ui-purple)',
+  'var(--ui-orange)',
+  'var(--ui-cyan)',
+  'var(--ui-yellow)',
+  'var(--ui-red)',
 ]
 
 export function Donut({ labels, segments, size = 148 }) {
@@ -29,7 +31,7 @@ export function Donut({ labels, segments, size = 148 }) {
             cy: 60,
             r: radius,
             fill: 'none',
-            stroke: 'var(--muted)',
+            stroke: 'var(--ui-bg-tertiary)',
             strokeWidth: 14,
           }),
           ...segments.map((segment, index) =>
@@ -55,7 +57,7 @@ export function Donut({ labels, segments, size = 148 }) {
             textAnchor: 'middle',
             fontSize: '16',
             fontWeight: '600',
-            fill: 'var(--foreground)',
+            fill: 'var(--ui-text-primary)',
             children: total,
           }),
           jsx('text', {
@@ -63,7 +65,7 @@ export function Donut({ labels, segments, size = 148 }) {
             y: 72,
             textAnchor: 'middle',
             fontSize: '8',
-            fill: 'var(--muted-foreground)',
+            fill: 'var(--ui-text-tertiary)',
             children: labels.total,
           }),
         ],
@@ -87,7 +89,7 @@ export function Donut({ labels, segments, size = 148 }) {
                 }),
                 jsx('span', { children: labels.byId[segment.id] ?? segment.id }),
                 jsx('span', {
-                  style: { color: 'var(--muted-foreground)' },
+                  style: { color: 'var(--ui-text-tertiary)' },
                   children: `${segment.count} · ${segment.pct}%`,
                 }),
               ],

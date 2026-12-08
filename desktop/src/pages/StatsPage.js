@@ -30,7 +30,7 @@ export function StatsPage({ onOpenGame }) {
 
   if (stats.isPending) {
     return jsx('div', {
-      style: { padding: '32px 20px', color: 'var(--muted-foreground)', fontSize: '12px' },
+      style: { padding: '32px 20px', color: 'var(--ui-text-tertiary)', fontSize: '12px' },
       children: t('app.loading'),
     })
   }
@@ -106,7 +106,7 @@ export function StatsPage({ onOpenGame }) {
               })),
             }),
             jsx('div', {
-              style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+              style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
               children: t('stats.coverage', {
                 count: data.coverage?.meta ?? 0,
                 total: data.coverage?.total ?? totals.total,
@@ -159,10 +159,10 @@ export function StatsPage({ onOpenGame }) {
                     onClick: () =>
                       onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
                     style: {
-                      border: '1px solid var(--border)',
+                      border: '1px solid var(--ui-stroke-secondary)',
                       borderRadius: '4px',
                       background: 'transparent',
-                      color: 'var(--foreground)',
+                      color: 'var(--ui-text-primary)',
                       fontSize: '11px',
                       padding: '2px 6px',
                       cursor: 'pointer',
@@ -194,7 +194,7 @@ export function StatsPage({ onOpenGame }) {
               fontSize: '11px',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
-              color: 'var(--muted-foreground)',
+              color: 'var(--ui-text-tertiary)',
             },
             children: t(labelKey),
           }),
@@ -208,7 +208,7 @@ export function StatsPage({ onOpenGame }) {
   function seriesTable(rows) {
     if (!rows.length)
       return jsx('span', {
-        style: { fontSize: '12px', color: 'var(--muted-foreground)' },
+        style: { fontSize: '12px', color: 'var(--ui-text-tertiary)' },
         children: '—',
       })
     return jsx('div', {
@@ -229,10 +229,10 @@ export function StatsPage({ onOpenGame }) {
                 style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
                 children: row.name,
               }),
-              jsx('span', { style: { color: 'var(--muted-foreground)' }, children: row.count }),
-              jsx('span', { style: { color: 'var(--muted-foreground)' }, children: row.completed }),
+              jsx('span', { style: { color: 'var(--ui-text-tertiary)' }, children: row.count }),
+              jsx('span', { style: { color: 'var(--ui-text-tertiary)' }, children: row.completed }),
               jsx('span', {
-                style: { color: 'var(--muted-foreground)' },
+                style: { color: 'var(--ui-text-tertiary)' },
                 children: row.avg ? `${row.avg}/10` : '—',
               }),
             ],
@@ -259,10 +259,10 @@ export function StatsPage({ onOpenGame }) {
             style: {
               display: 'grid',
               gap: '4px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--ui-stroke-secondary)',
               borderRadius: '6px',
               background: 'transparent',
-              color: 'var(--foreground)',
+              color: 'var(--ui-text-primary)',
               padding: '6px',
               cursor: 'pointer',
               textAlign: 'left',
@@ -291,7 +291,7 @@ export function StatsPage({ onOpenGame }) {
                 children: game.title,
               }),
               jsx('span', {
-                style: { fontSize: '11px', color: 'var(--muted-foreground)' },
+                style: { fontSize: '11px', color: 'var(--ui-text-tertiary)' },
                 children: t('library.card_rating', { value: game.rating }),
               }),
             ],

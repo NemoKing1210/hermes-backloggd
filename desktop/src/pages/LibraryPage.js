@@ -125,7 +125,7 @@ export function LibraryPage({ config, ctx, onOpen, query }) {
           narrow && drawer
             ? jsxs('div', {
                 style: {
-                  border: '1px solid var(--border)',
+                  border: '1px solid var(--ui-stroke-secondary)',
                   borderRadius: '6px',
                   padding: '10px',
                   marginBottom: '10px',

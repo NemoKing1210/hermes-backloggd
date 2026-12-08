@@ -37,7 +37,7 @@ export function GameRow({ game, meta, onOpen, t }) {
               height: '48px',
               objectFit: 'cover',
               borderRadius: '4px',
-              background: 'var(--muted)',
+              background: 'var(--ui-bg-tertiary)',
               flex: 'none',
             },
           })
@@ -46,7 +46,7 @@ export function GameRow({ game, meta, onOpen, t }) {
               width: '36px',
               height: '48px',
               borderRadius: '4px',
-              background: 'var(--muted)',
+              background: 'var(--ui-bg-tertiary)',
               flex: 'none',
             },
           }),
@@ -87,7 +87,7 @@ export function GameRow({ game, meta, onOpen, t }) {
       }),
       game.rating !== null && game.rating !== undefined
         ? jsx('span', {
-            style: { fontSize: '12px', fontWeight: 600, color: 'var(--muted-foreground)' },
+            style: { fontSize: '12px', fontWeight: 600, color: 'var(--ui-text-tertiary)' },
             children: t('library.card_rating', { value: game.rating }),
           })
         : null,

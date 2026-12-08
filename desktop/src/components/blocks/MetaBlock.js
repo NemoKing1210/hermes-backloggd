@@ -44,21 +44,21 @@ function bar(item, index) {
       style: { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px' },
       children: [
         jsx('span', {
-          style: { width: '18px', color: 'var(--muted-foreground)' },
+          style: { width: '18px', color: 'var(--ui-text-tertiary)' },
           children: item.label,
         }),
         jsx('div', {
-          style: { flex: 1, height: '6px', borderRadius: '3px', background: 'var(--muted)' },
+          style: { flex: 1, height: '6px', borderRadius: '3px', background: 'var(--ui-bg-tertiary)' },
           children: jsx('div', {
             style: {
               width: `${Math.max(0, Math.min(100, item.share))}%`,
               height: '100%',
               borderRadius: '3px',
-              background: 'var(--primary)',
+              background: 'var(--ui-accent)',
             },
           }),
         }),
-        jsx('span', { style: { color: 'var(--muted-foreground)' }, children: item.count }),
+        jsx('span', { style: { color: 'var(--ui-text-tertiary)' }, children: item.count }),
       ],
     },
     index,
@@ -67,13 +67,13 @@ function bar(item, index) {
 
 export function Skeleton() {
   return jsx('div', {
-    style: { height: '64px', borderRadius: '6px', background: 'var(--muted)' },
+    style: { height: '64px', borderRadius: '6px', background: 'var(--ui-bg-tertiary)' },
   })
 }
 
 export function Note({ text }) {
   return jsx('p', {
-    style: { margin: 0, fontSize: '12px', color: 'var(--muted-foreground)' },
+    style: { margin: 0, fontSize: '12px', color: 'var(--ui-text-tertiary)' },
     children: text,
   })
 }
@@ -83,12 +83,12 @@ export function Chip({ children }) {
     style: {
       padding: '1px 6px',
       borderRadius: '999px',
-      border: '1px solid var(--border)',
+      border: '1px solid var(--ui-stroke-secondary)',
       fontSize: '11px',
-      color: 'var(--foreground)',
+      color: 'var(--ui-text-primary)',
     },
     children,
   })
 }
 
-const muted = { fontSize: '12px', color: 'var(--muted-foreground)' }
+const muted = { fontSize: '12px', color: 'var(--ui-text-tertiary)' }
