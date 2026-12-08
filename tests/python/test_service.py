@@ -57,3 +57,26 @@ def test_diagnostics_flags_legacy_plugin(tmp_path, monkeypatch):
     (tmp_path / "plugins" / "backloggd-games").mkdir(parents=True)
     d = svc(tmp_path, monkeypatch).diagnostics()
     assert d["legacy_plugin"]["present"] is True
+
+
+def test_set_account_imports_matching_legacy_cache(tmp_path, monkeypatch):
+    legacy = tmp_path / "workspace" / "backloggd"
+    legacy.mkdir(parents=True)
+    (legacy / "backloggd_cache.json").write_text(
+        json.dumps(
+            {
+                "user": "NemoKing",
+                "lists": {"played": [{"id": "1", "slug": "hades", "title": "Hades", "rating": 9}]},
+                "favorites": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    s = svc(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        s,
+        "preview_account",
+        lambda v: {"username": "NemoKing", "display_name": "N", "avatar": None, "profile_url": "u"},
+    )
+    s.set_account("https://backloggd.com/u/NemoKing/")
+    assert s.library_store.read({})["games"]["hades"]["rating"] == 9

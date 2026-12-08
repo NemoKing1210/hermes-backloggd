@@ -20,6 +20,7 @@ from .enrich.steam import SteamEnricher, resolve_store_region
 from .errors import PluginError, error
 from .http import HttpClient
 from .library import LibraryIndex
+from .migrate import migrate_legacy
 from .models import Library
 from .scraper import fetch_profile, parse_profile_input, profile_url
 from .similar import similar_games
@@ -164,6 +165,7 @@ class Service:
         state["account_changed_at"] = _now_iso()
         state["username"] = info["username"]
         self.state_store.write(state)
+        migrate_legacy(paths.legacy_dir(), self.library_store, self.state_store, info["username"])
         return info
 
     def health(self) -> dict:
