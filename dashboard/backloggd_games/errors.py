@@ -1,0 +1,53 @@
+"""Structured, language-neutral errors.
+
+The wire payload is ``{"code", "params", "detail"}``: the UI localizes by
+``code``; ``detail`` is an English fallback for logs and older clients.
+"""
+
+from __future__ import annotations
+
+DETAILS: dict[str, str] = {
+    "not_configured": "No Backloggd account is configured",
+    "invalid_username": "Invalid Backloggd username or profile link",
+    "profile_not_found": "Profile not found",
+    "profile_private": "Profile is private",
+    "anubis_failed": "Backloggd access challenge could not be solved",
+    "network_error": "Network request failed",
+    "rate_limited": "Rate limited by the service",
+    "parse_error": "Could not parse the Backloggd page",
+    "sync_in_progress": "A sync is already running",
+    "sync_cancelled": "Sync was cancelled",
+    "cache_missing": "Cache is missing",
+    "cache_corrupt": "Cache is corrupted",
+    "steam_not_found": "Game not found on Steam",
+    "steam_unavailable": "Steam data is unavailable",
+    "hltb_not_found": "Game not found on How Long To Beat",
+    "hltb_unavailable": "How Long To Beat data is unavailable",
+    "fx_unavailable": "Currency rates are unavailable",
+    "meta_unavailable": "Backloggd metadata is unavailable",
+    "game_not_found": "Game not found in the library",
+    "bad_request": "Invalid request",
+    "response_too_large": "Response is too large",
+    "unknown": "Unknown error",
+}
+
+
+class PluginError(Exception):
+    """An error that is safe and useful to show to a person."""
+
+    def __init__(self, code: str, params: dict | None = None, status: int = 400) -> None:
+        self.code = code
+        self.params = dict(params or {})
+        self.status = status
+        super().__init__(self.detail)
+
+    @property
+    def detail(self) -> str:
+        return DETAILS.get(self.code, DETAILS["unknown"])
+
+    def to_payload(self) -> dict:
+        return {"code": self.code, "params": self.params, "detail": self.detail}
+
+
+def error(code: str, status: int = 400, **params) -> PluginError:
+    return PluginError(code, params, status)
