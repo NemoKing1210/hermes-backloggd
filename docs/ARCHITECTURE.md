@@ -95,6 +95,37 @@ truncated or older-schema files by returning an empty store and recording a diag
 Locale changes re-register the contributions so labels follow the app language. Every registration
 returns a disposer, and the plugin disposes them all on unload.
 
+## Desktop styling
+
+The desktop half is styled by `desktop/src/styles.css`, imported as text and injected once at
+register time (`lib/styles.js`). Disk plugins are **not** scanned by the app's Tailwind build, so
+utility classes are not a safe surface; the reliable one is the app's CSS variables.
+
+- **Namespace.** Every class starts with `hg-`. Layout responds to the pane, not the window:
+  `.hg-page` is an inline-size container and `720px`/`900px` container queries collapse the rail
+  and the game split.
+- **Tokens only.** Colours, strokes, surfaces, radii, shadows and fonts come from `--ui-*`,
+  `--dt-*`, `--radius-*`, `--shadow-*`, `--font-*` (plus plugin-owned `--hg-*`). Never write a hex,
+  `rgb()` or `hsl()` literal. `tests/js/tokens.test.js` fails on a variable the app has removed;
+  `tests/js/theme.test.js` fails on a colour literal.
+- **Page header.** `components/PageHeader.js` projects its children into
+  `workspace.pageHeader` through `WorkspacePageHeaderControl`, and renders an inline bar when the
+  host does not provide that control (older Hermes, route tiles). The host paints page controls
+  inside a tab slot capped at `12rem`; `styles.css` lifts that cap for
+  `[data-panel-page-header] > [data-slot='pane-tab']`. The `.hg-page-header` wrapper is itself an
+  inline-size container, which is what makes the account badge collapse by pane width.
+- **Errors.** `components/ErrorBoundary.js` wraps the page body (keyed by route, so navigation
+  clears an error) and every game-page section. A failing block leaves the rest of the page
+  usable; Retry resets the boundary, and the page boundary offers Back out of an open game.
+- **Covers.** Posters go through `components/Cover.js`: fade-in on decode, same-sized fallback for
+  dead URLs, `priority` for the first grid row.
+- **Continuity.** Filters, view and sort persist through `lib/prefs.js`; so does the active tab.
+  The library restores its scroll position, focus returns to the card that opened a game
+  (`lib/focus.js`), and `/` focuses search (`lib/keys.js`).
+- **Tests.** `react` and `react-dom` are devDependencies only for `react-dom/server` renders of
+  SDK-free components (`tests/js/cover.test.js`). Components that import the SDK are guarded by
+  source scans in `tests/js/structure.test.js`; the bundle still treats React as external.
+
 ## Deliberate constraints
 
 - **Stdlib-only Python.** No dependencies to audit, bundle or pin for the runtime.
