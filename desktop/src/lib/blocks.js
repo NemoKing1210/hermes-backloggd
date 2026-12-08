@@ -13,6 +13,36 @@ export function visibleBlocks(config) {
   return BLOCKS.filter((id) => toggles[id] !== false)
 }
 
+/**
+ * Which optional queries a page should run. The Backloggd metadata block is
+ * shown by ``blocks.backloggd``; ``blocks.metacritic`` only controls the extra
+ * critic row inside it, so it must not gate the fetch.
+ */
+export function queryBlocks(blocks) {
+  return {
+    meta: blocks.includes('backloggd'),
+    hltb: blocks.includes('hltb'),
+    steam: blocks.includes('steam'),
+    similar: blocks.includes('similar'),
+  }
+}
+
+/** Rating histogram rows from the backend's ``{stars, count}`` shape. */
+export function distributionBars(meta) {
+  const rows = Array.isArray(meta?.distribution) ? meta.distribution : []
+  const declared = Number(meta?.rating_count)
+  const total =
+    Number.isFinite(declared) && declared > 0
+      ? declared
+      : rows.reduce((sum, row) => sum + (Number(row?.count ?? row?.value) || 0), 0)
+  return rows.map((row) => {
+    const count = Number(row?.count ?? row?.value ?? 0) || 0
+    const given = Number(row?.share ?? row?.percent)
+    const share = Number.isFinite(given) ? given : total > 0 ? Math.round((count / total) * 100) : 0
+    return { label: Number(row?.stars ?? row?.rating ?? row?.score ?? 0), count, share }
+  })
+}
+
 export function similarGroups(items) {
   const fresh = []
   const played = []
@@ -21,6 +51,30 @@ export function similarGroups(items) {
     else fresh.push(item)
   }
   return { fresh, played }
+}
+
+const SIGNALS = ['series', 'title', 'tags', 'genres']
+
+/**
+ * Localized chips for the `signals` object `similar.score_pair` returns, e.g.
+ * `{ series: true, title: 0.8, tags: 0.5, genres: 0 }`. Numeric signals become
+ * a percentage; boolean ones become a plain label; zero/absent ones drop out.
+ */
+export function signalChips(signals, t) {
+  if (!signals || typeof signals !== 'object' || Array.isArray(signals)) return []
+  const chips = []
+  for (const key of SIGNALS) {
+    const value = signals[key]
+    if (value === false || value === null || value === undefined) continue
+    const label = t(`similar.signal_${key}`)
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value) || value <= 0) continue
+      chips.push(`${label} ${Math.round(value * 100)}%`)
+    } else {
+      chips.push(label)
+    }
+  }
+  return chips
 }
 
 export function confidenceLabel(match) {

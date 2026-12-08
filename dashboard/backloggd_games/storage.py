@@ -40,7 +40,7 @@ def read_json(path: Path, default):
             return json.load(fh)
     except FileNotFoundError:
         return default
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         return default
 
 
@@ -57,9 +57,21 @@ class JsonStore:
                 return json.load(fh)
         except FileNotFoundError:
             return default
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError) as exc:
             self.last_error = f"{type(exc).__name__}: {exc}"
             return default
+
+    def quarantine(self) -> None:
+        """Move an unusable document aside so a fresh one can be written."""
+        target = self.path.with_name(self.path.name + ".corrupt")
+        try:
+            os.replace(self.path, target)
+        except FileNotFoundError:
+            return
+        except OSError as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+            return
+        self.last_error = f"Quarantined to {target.name}"
 
     def write(self, value) -> None:
         self.last_error = None

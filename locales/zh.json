@@ -120,7 +120,8 @@
     "error_title": "无法加载你的游戏库",
     "card_rating": "{value}/10",
     "community": "{value}/10 社区评分",
-    "favorite": "收藏"
+    "favorite": "收藏",
+    "cancel_sync": "取消同步"
   },
   "game": {
     "back": "返回游戏库",
@@ -322,7 +323,11 @@
     "score": "匹配度 {score}",
     "fresh": "新发现",
     "played": "你已玩过",
-    "empty": "暂无相似游戏。"
+    "empty": "暂无相似游戏。",
+    "signal_series": "系列",
+    "signal_title": "标题",
+    "signal_tags": "标签",
+    "signal_genres": "类型"
   },
   "viewer": {
     "hint": "方向键切换截图，0 重置缩放，Esc 关闭。",
@@ -332,5 +337,17 @@
     "prev": "上一张截图",
     "next": "下一张截图",
     "go_to": "截图 {index}"
+  },
+  "play": {
+    "title": "玩什么",
+    "body": "来自你的待玩清单和愿望单的建议。",
+    "empty": "暂无建议——把游戏加入待玩清单或愿望单。",
+    "another": "换一批",
+    "close": "关闭",
+    "reason_series_played": "更多来自 {title}",
+    "reason_series_planned": "你计划玩 {title}",
+    "reason_series_dropped": "你放弃了 {title}",
+    "reason_wishlist": "在你的愿望单中",
+    "reason_new_series": "全新体验"
   }
 }

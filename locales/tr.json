@@ -120,7 +120,8 @@
     "error_title": "Kitaplığınız yüklenemedi",
     "card_rating": "{value}/10",
     "community": "Topluluk {value}/10",
-    "favorite": "Favori"
+    "favorite": "Favori",
+    "cancel_sync": "Eşitlemeyi iptal et"
   },
   "game": {
     "back": "Kitaplığa dön",
@@ -322,7 +323,11 @@
     "score": "Eşleşme {score}",
     "fresh": "Sizin için yeni",
     "played": "Oynadınız",
-    "empty": "Henüz benzer oyun yok."
+    "empty": "Henüz benzer oyun yok.",
+    "signal_series": "Seri",
+    "signal_title": "Başlık",
+    "signal_tags": "Etiketler",
+    "signal_genres": "Türler"
   },
   "viewer": {
     "hint": "Ok tuşları ekran görüntülerini değiştirir, 0 yakınlaştırmayı sıfırlar, Esc kapatır.",
@@ -332,5 +337,17 @@
     "prev": "Önceki ekran görüntüsü",
     "next": "Sonraki ekran görüntüsü",
     "go_to": "Ekran görüntüsü {index}"
+  },
+  "play": {
+    "title": "Ne oynasam",
+    "body": "Backlog ve istek listenizden öneriler.",
+    "empty": "Henüz öneri yok — backlog veya istek listenize oyun ekleyin.",
+    "another": "Başka dene",
+    "close": "Kapat",
+    "reason_series_played": "{title} serisinden",
+    "reason_series_planned": "{title} oynamayı planlıyorsunuz",
+    "reason_series_dropped": "{title} oyununu bıraktınız",
+    "reason_wishlist": "İstek listenizde",
+    "reason_new_series": "Yeni bir şey"
   }
 }

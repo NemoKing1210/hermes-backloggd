@@ -66,8 +66,8 @@ export function GameCard({ game, meta, onOpen, t }) {
                   position: 'absolute',
                   top: '6px',
                   right: '6px',
-                  color: 'var(--warning-foreground, gold)',
-                  filter: 'drop-shadow(0 1px 2px rgb(0 0 0 / 0.6))',
+                  color: 'var(--warning-foreground)',
+                  filter: 'drop-shadow(0 1px 2px var(--shadow))',
                 },
               })
             : null,
@@ -81,8 +81,8 @@ export function GameCard({ game, meta, onOpen, t }) {
                   borderRadius: '999px',
                   fontSize: '11px',
                   fontWeight: 600,
-                  background: 'rgb(0 0 0 / 0.72)',
-                  color: '#fff',
+                  background: 'var(--muted)',
+                  color: 'var(--foreground)',
                 },
                 children: t('library.card_rating', { value: game.rating }),
               })

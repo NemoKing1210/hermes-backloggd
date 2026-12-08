@@ -62,3 +62,65 @@ def test_empty_library_is_valid():
 def test_library_roundtrip():
     lib = build_library(profile(), {"played": [card(1, "a", "A")]}, [], "t")
     assert Library.from_dict(lib.to_dict()).to_dict() == lib.to_dict()
+
+
+def test_from_dict_survives_wrong_shapes_everywhere():
+    lib = Library.from_dict(
+        {
+            "account": ["nope"],
+            "games": ["not", "a", "mapping"],
+            "favorites": [1, None, "kept"],
+            "counts": ["x"],
+            "synced_at": 5,
+            "version": "1",
+        }
+    )
+    assert lib.account.username == ""
+    assert lib.games == {}
+    assert lib.favorites == ["kept"]
+    assert lib.counts == {}
+    assert lib.synced_at == ""
+    assert lib.version == 1
+
+
+def test_from_dict_drops_games_whose_shape_would_crash_a_sort():
+    lib = Library.from_dict(
+        {
+            "games": {
+                "good": {
+                    "id": "1",
+                    "title": "Hades",
+                    "statuses": ["completed"],
+                    "lists": ["played"],
+                    "rating": 9,
+                    "favorite": True,
+                },
+                "no-title": {"id": "2", "statuses": ["played"]},
+                "list-fields": {
+                    "id": "3",
+                    "title": "Bastion",
+                    "statuses": "completed",
+                    "lists": 5,
+                    "rating": "nine",
+                    "played_rank": "first",
+                    "favorite": "yes",
+                },
+            }
+        }
+    )
+    assert set(lib.games) == {"good", "list-fields"}
+    good = lib.games["good"]
+    assert (good.rating, good.favorite, good.statuses, good.lists) == (
+        9,
+        True,
+        ["completed"],
+        ["played"],
+    )
+    odd = lib.games["list-fields"]
+    assert (odd.rating, odd.favorite, odd.statuses, odd.lists, odd.played_rank) == (
+        None,
+        False,
+        [],
+        [],
+        None,
+    )

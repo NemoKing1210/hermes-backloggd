@@ -120,7 +120,8 @@
     "error_title": "Não foi possível carregar sua biblioteca",
     "card_rating": "{value}/10",
     "community": "{value}/10 da comunidade",
-    "favorite": "Favorito"
+    "favorite": "Favorito",
+    "cancel_sync": "Cancelar sincronização"
   },
   "game": {
     "back": "Voltar para a biblioteca",
@@ -322,7 +323,11 @@
     "score": "Correspondência {score}",
     "fresh": "Novo para você",
     "played": "Você já jogou",
-    "empty": "Ainda não há jogos similares."
+    "empty": "Ainda não há jogos similares.",
+    "signal_series": "Série",
+    "signal_title": "Título",
+    "signal_tags": "Tags",
+    "signal_genres": "Gêneros"
   },
   "viewer": {
     "hint": "As setas trocam de captura, 0 redefine o zoom, Esc fecha.",
@@ -332,5 +337,17 @@
     "prev": "Captura anterior",
     "next": "Próxima captura",
     "go_to": "Captura {index}"
+  },
+  "play": {
+    "title": "O que jogar",
+    "body": "Sugestões do seu backlog e lista de desejos.",
+    "empty": "Ainda não há sugestões — adicione jogos ao backlog ou à lista de desejos.",
+    "another": "Outro",
+    "close": "Fechar",
+    "reason_series_played": "Mais de {title}",
+    "reason_series_planned": "Você planeja jogar {title}",
+    "reason_series_dropped": "Você abandonou {title}",
+    "reason_wishlist": "Na sua lista de desejos",
+    "reason_new_series": "Algo novo"
   }
 }

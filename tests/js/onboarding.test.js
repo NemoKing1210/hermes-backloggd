@@ -1,6 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nextOnboardingStep, validateAccountInput } from '../../desktop/src/lib/onboarding.js'
+import {
+  errorText,
+  nextOnboardingStep,
+  validateAccountInput,
+} from '../../desktop/src/lib/onboarding.js'
 import { makeT } from '../../desktop/src/lib/ui.js'
 
 test('step selection', () => {
@@ -23,4 +27,19 @@ test('makeT uses the catalog when translated and the English fallback otherwise'
   assert.equal(t('app.title'), 'Backloggd')
   assert.equal(t('onboarding.connect'), 'Continue')
   assert.equal(t('library.stale', { when: '2 h ago' }), 'Library synced 2 h ago')
+})
+
+test('errorText understands the payload a sync status carries', () => {
+  const t = makeT(
+    (key) =>
+      ({
+        'errors.profile_private': 'This profile is private',
+        'errors.unknown': 'Unknown error',
+      })[key],
+  )
+  const payload = { code: 'profile_private', params: {}, detail: 'Profile is private' }
+  assert.equal(errorText(t, payload), 'This profile is private')
+  assert.equal(errorText(t, { code: payload }), 'This profile is private')
+  assert.equal(errorText(t, 'profile_private'), 'This profile is private')
+  assert.equal(errorText(t, null), 'Unknown error')
 })

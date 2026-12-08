@@ -120,7 +120,8 @@
     "error_title": "تعذّر تحميل مكتبتك",
     "card_rating": "{value}/10",
     "community": "{value}/10 من المجتمع",
-    "favorite": "مفضلة"
+    "favorite": "مفضلة",
+    "cancel_sync": "إلغاء المزامنة"
   },
   "game": {
     "back": "العودة إلى المكتبة",
@@ -322,7 +323,11 @@
     "score": "تطابق {score}",
     "fresh": "جديد عليك",
     "played": "لقد لعبتها",
-    "empty": "لا توجد ألعاب مشابهة بعد."
+    "empty": "لا توجد ألعاب مشابهة بعد.",
+    "signal_series": "السلسلة",
+    "signal_title": "العنوان",
+    "signal_tags": "الوسوم",
+    "signal_genres": "الأنواع"
   },
   "viewer": {
     "hint": "مفاتيح الأسهم تبدّل لقطات الشاشة، و0 يعيد ضبط التكبير، وEsc يغلق.",
@@ -332,5 +337,17 @@
     "prev": "لقطة الشاشة السابقة",
     "next": "لقطة الشاشة التالية",
     "go_to": "لقطة الشاشة {index}"
+  },
+  "play": {
+    "title": "ماذا تلعب",
+    "body": "اقتراحات من قائمة الانتظار وقائمة الرغبات.",
+    "empty": "لا توجد اقتراحات بعد — أضف ألعابًا إلى قائمة الانتظار أو قائمة الرغبات.",
+    "another": "اقتراح آخر",
+    "close": "إغلاق",
+    "reason_series_played": "المزيد من {title}",
+    "reason_series_planned": "تخطط للعب {title}",
+    "reason_series_dropped": "تخلّيت عن {title}",
+    "reason_wishlist": "في قائمة رغباتك",
+    "reason_new_series": "شيء جديد"
   }
 }

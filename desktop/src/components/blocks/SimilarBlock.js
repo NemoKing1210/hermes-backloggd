@@ -1,6 +1,6 @@
 import { Badge } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
-import { similarGroups } from '../../lib/blocks.js'
+import { signalChips, similarGroups } from '../../lib/blocks.js'
 import { Chip, Note, Skeleton } from './MetaBlock.js'
 
 export function SimilarBlock({ error, items, loading, onOpen, t }) {
@@ -77,8 +77,8 @@ export function SimilarBlock({ error, items, loading, onOpen, t }) {
                     jsxs('div', {
                       style: { display: 'flex', gap: '3px', flexWrap: 'wrap' },
                       children: [
-                        ...(item.signals ?? []).map((signal) =>
-                          jsx(Chip, { children: signal }, signal),
+                        ...signalChips(item.signals, t).map((chip) =>
+                          jsx(Chip, { children: chip }, chip),
                         ),
                       ],
                     }),

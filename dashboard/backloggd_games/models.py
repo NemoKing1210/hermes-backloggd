@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field
 
 
 @dataclass
@@ -57,27 +57,80 @@ class Library:
     def from_dict(cls, raw) -> Library:
         data = raw if isinstance(raw, dict) else {}
         games: dict[str, Game] = {}
-        for slug, payload in (data.get("games") or {}).items():
-            if isinstance(payload, dict):
-                games[str(slug)] = _build(Game, payload)
+        for slug, payload in _as_dict(data.get("games")).items():
+            game = _game(payload)
+            if game is not None:
+                games[str(slug)] = game
         counts = {
             str(key): int(value)
-            for key, value in (data.get("counts") or {}).items()
-            if isinstance(value, (int, float))
+            for key, value in _as_dict(data.get("counts")).items()
+            if isinstance(value, (int, float)) and not isinstance(value, bool)
         }
         synced_at = data.get("synced_at")
         version = data.get("version")
         return cls(
-            account=_build(Account, data.get("account") or {}),
+            account=_account(data.get("account")),
             games=games,
-            favorites=[str(item) for item in data.get("favorites") or [] if isinstance(item, str)],
+            favorites=_str_list(data.get("favorites")),
             counts=counts,
             synced_at=synced_at if isinstance(synced_at, str) else "",
-            version=version if isinstance(version, int) else 1,
+            version=version if isinstance(version, int) and not isinstance(version, bool) else 1,
         )
 
 
-def _build(kind, payload: dict):
-    """Construct ``kind`` from a dict, ignoring fields it does not know."""
-    known = {item.name for item in fields(kind)}
-    return kind(**{key: value for key, value in payload.items() if key in known})
+def _as_dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _as_str(value) -> str:
+    return value if isinstance(value, str) else ""
+
+
+def _as_int(value) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return int(value)
+
+
+def _str_list(value) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [item for item in value if isinstance(item, str)]
+
+
+def _account(value) -> Account:
+    data = _as_dict(value)
+    return Account(
+        username=_as_str(data.get("username")),
+        display_name=_as_str(data.get("display_name")),
+        avatar=_as_str(data.get("avatar")),
+    )
+
+
+def _game(payload) -> Game | None:
+    """One game, or ``None`` when its title/id are missing or unusable.
+
+    Optional fields are coerced to their declared types so a hand-edited or
+    older cache can never make sorting and filtering raise later.
+    """
+    data = _as_dict(payload)
+    title = data.get("title")
+    ident = data.get("id")
+    if not isinstance(title, str) or not title:
+        return None
+    if isinstance(ident, bool) or not isinstance(ident, (str, int, float)):
+        return None
+    return Game(
+        id=str(ident),
+        title=title,
+        url=_as_str(data.get("url")),
+        cover=_as_str(data.get("cover")) or None,
+        rating=_as_int(data.get("rating")),
+        favorite=data.get("favorite") is True,
+        statuses=_str_list(data.get("statuses")),
+        lists=_str_list(data.get("lists")),
+        played_rank=_as_int(data.get("played_rank")),
+        tokens=_str_list(data.get("tokens")),
+        franchise=_as_str(data.get("franchise")),
+        hay=_as_str(data.get("hay")),
+    )

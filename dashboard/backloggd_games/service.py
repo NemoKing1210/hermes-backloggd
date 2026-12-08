@@ -184,7 +184,10 @@ class Service:
 
     def _library(self) -> Library | None:
         raw = self.library_store.read(None)
+        if raw is None:
+            return None
         if not isinstance(raw, dict):
+            self.library_store.quarantine()
             return None
         return Library.from_dict(raw)
 
@@ -307,11 +310,25 @@ class Service:
         result["account"] = asdict(library.account)
         return result
 
+    def _similar_enrichments(self, library: Library) -> dict[str, dict]:
+        """Meta data plus any Steam tags already in the cache, keyed by slug."""
+        meta = self._cache_data(self.meta_store)
+        steam = self._steam_enricher()
+        merged: dict[str, dict] = {}
+        for slug, game in library.games.items():
+            data = dict(meta.get(slug) or {})
+            tags = steam.cached_tags(game.title)
+            if tags:
+                data["tags"] = tags
+            if data:
+                merged[slug] = data
+        return merged
+
     def similar(self, game_id: str, limit: int | None = None, min_score: int | None = None) -> dict:
         library = self._require_library()
         config = self.get_config()
         target = self._find(game_id)
-        enrichments = self._cache_data(self.meta_store)
+        enrichments = self._similar_enrichments(library)
         items = similar_games(
             target,
             list(library.games.values()),
@@ -512,7 +529,7 @@ class Service:
     def chat_reply(self, raw_args: str, locale: str = "en") -> str:
         state = self.state_store.read({})
         state = state if isinstance(state, dict) else {}
-        active = i18n.resolve(state.get("chat_locale") or locale)
+        active = i18n.resolve(state.get("chat_locale") or state.get("client_locale") or locale)
         args = (raw_args or "").strip()
         words = args.split()
         command = words[0].lower() if words else ""

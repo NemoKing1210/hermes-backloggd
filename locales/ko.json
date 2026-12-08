@@ -120,7 +120,8 @@
     "error_title": "라이브러리를 불러올 수 없습니다",
     "card_rating": "{value}/10",
     "community": "커뮤니티 {value}/10",
-    "favorite": "즐겨찾기"
+    "favorite": "즐겨찾기",
+    "cancel_sync": "동기화 취소"
   },
   "game": {
     "back": "라이브러리로 돌아가기",
@@ -322,7 +323,11 @@
     "score": "일치도 {score}",
     "fresh": "새로운 발견",
     "played": "플레이함",
-    "empty": "아직 유사 게임이 없습니다."
+    "empty": "아직 유사 게임이 없습니다.",
+    "signal_series": "시리즈",
+    "signal_title": "제목",
+    "signal_tags": "태그",
+    "signal_genres": "장르"
   },
   "viewer": {
     "hint": "화살표 키로 스크린샷을 전환하고, 0으로 확대/축소를 초기화하고, Esc로 닫습니다.",
@@ -332,5 +337,17 @@
     "prev": "이전 스크린샷",
     "next": "다음 스크린샷",
     "go_to": "스크린샷 {index}"
+  },
+  "play": {
+    "title": "무엇을 플레이할까",
+    "body": "백로그와 위시리스트에서 고른 제안입니다.",
+    "empty": "아직 제안할 게 없습니다. 백로그나 위시리스트에 게임을 추가하세요.",
+    "another": "다른 제안",
+    "close": "닫기",
+    "reason_series_played": "{title} 시리즈 더 보기",
+    "reason_series_planned": "{title} 플레이 예정",
+    "reason_series_dropped": "{title} 중단함",
+    "reason_wishlist": "위시리스트에 있음",
+    "reason_new_series": "새로운 게임"
   }
 }

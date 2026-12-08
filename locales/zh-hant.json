@@ -120,7 +120,8 @@
     "error_title": "無法載入你的遊戲庫",
     "card_rating": "{value}/10",
     "community": "{value}/10 社群評分",
-    "favorite": "收藏"
+    "favorite": "收藏",
+    "cancel_sync": "取消同步"
   },
   "game": {
     "back": "返回遊戲庫",
@@ -322,7 +323,11 @@
     "score": "符合度 {score}",
     "fresh": "新發現",
     "played": "你已玩過",
-    "empty": "尚無相似遊戲。"
+    "empty": "尚無相似遊戲。",
+    "signal_series": "系列",
+    "signal_title": "標題",
+    "signal_tags": "標籤",
+    "signal_genres": "類型"
   },
   "viewer": {
     "hint": "方向鍵切換截圖，0 重設縮放，Esc 關閉。",
@@ -332,5 +337,17 @@
     "prev": "上一張截圖",
     "next": "下一張截圖",
     "go_to": "截圖 {index}"
+  },
+  "play": {
+    "title": "玩什麼",
+    "body": "來自你的待玩清單和願望清單的建議。",
+    "empty": "暫無建議——將遊戲加入待玩清單或願望清單。",
+    "another": "換一批",
+    "close": "關閉",
+    "reason_series_played": "更多來自 {title}",
+    "reason_series_planned": "你計畫玩 {title}",
+    "reason_series_dropped": "你放棄了 {title}",
+    "reason_wishlist": "在你的願望清單中",
+    "reason_new_series": "全新體驗"
   }
 }

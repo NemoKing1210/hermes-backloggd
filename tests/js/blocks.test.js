@@ -2,7 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   confidenceLabel,
+  distributionBars,
   priceParts,
+  queryBlocks,
+  signalChips,
   similarGroups,
   visibleBlocks,
 } from '../../desktop/src/lib/blocks.js'
@@ -40,6 +43,46 @@ test('confidence thresholds', () => {
   assert.equal(confidenceLabel(0.9), 'high')
   assert.equal(confidenceLabel(0.6), 'medium')
   assert.equal(confidenceLabel(0.2), 'low')
+})
+
+test('signal chips read the backend object shape', () => {
+  const t = (key) => key.split('.').pop()
+  assert.deepEqual(signalChips({ series: true, title: 0.8, tags: 0.5, genres: 0 }, t), [
+    'signal_series',
+    'signal_title 80%',
+    'signal_tags 50%',
+  ])
+  assert.deepEqual(signalChips(undefined, t), [])
+  assert.deepEqual(signalChips([], t), [])
+})
+
+test('the backloggd block drives the meta query, not the metacritic toggle', () => {
+  assert.deepEqual(queryBlocks(['backloggd', 'hltb', 'steam', 'similar']), {
+    meta: true,
+    hltb: true,
+    steam: true,
+    similar: true,
+  })
+  assert.equal(queryBlocks(['metacritic']).meta, false)
+  assert.equal(queryBlocks([]).hltb, false)
+})
+
+test('distribution bars understand the backend stars/count shape', () => {
+  const bars = distributionBars({
+    rating_count: 10,
+    distribution: [
+      { stars: 10, count: 4 },
+      { stars: 9, count: 6 },
+    ],
+  })
+  assert.deepEqual(bars, [
+    { label: 10, count: 4, share: 40 },
+    { label: 9, count: 6, share: 60 },
+  ])
+  assert.deepEqual(distributionBars({ distribution: [{ stars: 8, count: 2, share: 25 }] }), [
+    { label: 8, count: 2, share: 25 },
+  ])
+  assert.deepEqual(distributionBars({}), [])
 })
 
 test('price parts', () => {

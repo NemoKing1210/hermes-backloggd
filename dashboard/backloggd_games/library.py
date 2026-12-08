@@ -30,6 +30,8 @@ __all__ = [
 
 STATUS_LISTS: tuple[str, ...] = ("completed", "retired", "shelved", "abandoned", "played")
 PSEUDO_STATUS = "played"
+# The UI sends this for "no rating"; a score of 0 is a real score.
+NO_RATING = -1
 
 STOPWORDS: frozenset[str] = frozenset(
     {
@@ -293,7 +295,10 @@ class LibraryIndex:
         if favorites:
             items = [game for game in items if game.favorite]
         if rating is not None:
-            items = [game for game in items if game.rating == int(rating)]
+            if int(rating) == NO_RATING:
+                items = [game for game in items if game.rating is None]
+            else:
+                items = [game for game in items if game.rating == int(rating)]
         if q:
             items = [game for game in items if _matches(game, q)]
         ordered = _ordered(items, sort, seed)

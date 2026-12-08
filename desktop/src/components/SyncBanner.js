@@ -14,7 +14,7 @@ export function ageText(iso, now = Date.now()) {
   return `${Math.round(hours / 24)} d ago`
 }
 
-export function SyncBanner({ phase, running, stale, syncedAt, onRefresh, t }) {
+export function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t }) {
   if (running) {
     const label = phase ? format(t('library.sync_progress'), { phase }) : t('library.sync_running')
     return jsxs('div', {
@@ -30,6 +30,14 @@ export function SyncBanner({ phase, running, stale, syncedAt, onRefresh, t }) {
           onClick: onRefresh,
           children: t('library.refresh'),
         }),
+        onCancel
+          ? jsx(Button, {
+              variant: 'ghost',
+              size: 'xs',
+              onClick: onCancel,
+              children: t('library.cancel_sync'),
+            })
+          : null,
       ],
     })
   }

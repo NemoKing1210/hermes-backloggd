@@ -120,7 +120,8 @@
     "error_title": "Impossibile caricare la libreria",
     "card_rating": "{value}/10",
     "community": "{value}/10 dalla community",
-    "favorite": "Preferito"
+    "favorite": "Preferito",
+    "cancel_sync": "Annulla sincronizzazione"
   },
   "game": {
     "back": "Torna alla libreria",
@@ -322,7 +323,11 @@
     "score": "Corrispondenza {score}",
     "fresh": "Nuovo per te",
     "played": "L'hai già giocato",
-    "empty": "Ancora nessun gioco simile."
+    "empty": "Ancora nessun gioco simile.",
+    "signal_series": "Serie",
+    "signal_title": "Titolo",
+    "signal_tags": "Tag",
+    "signal_genres": "Generi"
   },
   "viewer": {
     "hint": "Le frecce cambiano screenshot, 0 reimposta lo zoom, Esc chiude.",
@@ -332,5 +337,17 @@
     "prev": "Screenshot precedente",
     "next": "Screenshot successivo",
     "go_to": "Screenshot {index}"
+  },
+  "play": {
+    "title": "A cosa giocare",
+    "body": "Suggerimenti dal tuo backlog e dalla lista dei desideri.",
+    "empty": "Ancora niente da suggerire: aggiungi giochi al backlog o alla lista dei desideri.",
+    "another": "Un altro",
+    "close": "Chiudi",
+    "reason_series_played": "Altro da {title}",
+    "reason_series_planned": "Hai in programma {title}",
+    "reason_series_dropped": "Hai abbandonato {title}",
+    "reason_wishlist": "Nella tua lista dei desideri",
+    "reason_new_series": "Qualcosa di nuovo"
   }
 }

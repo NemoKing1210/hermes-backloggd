@@ -45,6 +45,12 @@ def test_rating_filter():
     assert [g.slug for g in items] == ["hades"]
 
 
+def test_unrated_filter_matches_games_without_a_score():
+    items, total = LibraryIndex(build()).query(rating=-1)
+    assert [g.slug for g in items] == ["doom"]
+    assert total == 1
+
+
 def test_search_ignores_punctuation():
     items, _ = LibraryIndex(build()).query(q="stalker")
     assert [g.slug for g in items] == ["stalker"]

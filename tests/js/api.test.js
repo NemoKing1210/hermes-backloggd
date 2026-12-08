@@ -33,13 +33,20 @@ test('default filters follow config', () => {
   assert.equal(f.view, 'list')
   assert.equal(f.section, 'all')
   assert.equal(f.rating, null)
+  assert.equal(f.limit, 48)
+})
+
+test('default filters seed the page size from the configured page size', () => {
+  const f = defaultFilters({ appearance: { pageSize: 72 } })
+  assert.equal(f.limit, 72)
+  assert.equal('pageSize' in f, false)
 })
 
 test('prefs round-trip only the per-device view', () => {
   const store = new Map()
   const storage = { get: (key) => store.get(key), set: (key, value) => store.set(key, value) }
-  savePrefs(storage, { view: 'list', pageSize: 24, sort: 'rating', transient: 'x' })
-  assert.deepEqual(loadPrefs(storage), { view: 'list', pageSize: 24, sort: 'rating' })
+  savePrefs(storage, { view: 'list', limit: 24, sort: 'rating', transient: 'x' })
+  assert.deepEqual(loadPrefs(storage), { view: 'list', limit: 24, sort: 'rating' })
 })
 
 test('corrupt prefs fall back to defaults', () => {

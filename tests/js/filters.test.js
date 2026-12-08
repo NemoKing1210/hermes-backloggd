@@ -19,6 +19,11 @@ test('page label', () => {
   assert.deepEqual(pageLabel(0, 48, 0), { from: 0, to: 0, total: 0 })
 })
 
+test('page labels survive a missing page size', () => {
+  assert.deepEqual(pageLabel(0, undefined, 10), { from: 1, to: 10, total: 10 })
+  assert.deepEqual(pageLabel(Number.NaN, 0, 10), { from: 1, to: 10, total: 10 })
+})
+
 test('sort options match the backend modes', () => {
   assert.deepEqual(
     sortOptions().map((o) => o.value),

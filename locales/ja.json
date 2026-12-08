@@ -120,7 +120,8 @@
     "error_title": "ライブラリを読み込めませんでした",
     "card_rating": "{value}/10",
     "community": "コミュニティ {value}/10",
-    "favorite": "お気に入り"
+    "favorite": "お気に入り",
+    "cancel_sync": "同期をキャンセル"
   },
   "game": {
     "back": "ライブラリに戻る",
@@ -322,7 +323,11 @@
     "score": "一致度 {score}",
     "fresh": "新発見",
     "played": "プレイ済み",
-    "empty": "類似ゲームはまだありません。"
+    "empty": "類似ゲームはまだありません。",
+    "signal_series": "シリーズ",
+    "signal_title": "タイトル",
+    "signal_tags": "タグ",
+    "signal_genres": "ジャンル"
   },
   "viewer": {
     "hint": "矢印キーでスクリーンショットを切り替え、0 でズームをリセット、Esc で閉じます。",
@@ -332,5 +337,17 @@
     "prev": "前のスクリーンショット",
     "next": "次のスクリーンショット",
     "go_to": "スクリーンショット {index}"
+  },
+  "play": {
+    "title": "何を遊ぶか",
+    "body": "バックログとウィッシュリストからの提案です。",
+    "empty": "まだ提案はありません。バックログかウィッシュリストにゲームを追加してください。",
+    "another": "別の候補",
+    "close": "閉じる",
+    "reason_series_played": "{title} からもっと",
+    "reason_series_planned": "{title} をプレイ予定",
+    "reason_series_dropped": "{title} を中断しました",
+    "reason_wishlist": "ウィッシュリストにあります",
+    "reason_new_series": "新しい体験"
   }
 }

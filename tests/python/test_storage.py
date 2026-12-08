@@ -1,7 +1,7 @@
 import json
 import threading
 
-from backloggd_games.storage import JsonStore, write_json_atomic
+from backloggd_games.storage import JsonStore, read_json, write_json_atomic
 
 
 def test_roundtrip(tmp_path):
@@ -17,6 +17,29 @@ def test_corrupt_json_returns_default_and_records_error(tmp_path):
     s = JsonStore(p)
     assert s.read({"safe": True}) == {"safe": True}
     assert s.last_error and "json" in s.last_error.lower()
+
+
+def test_undecodable_file_returns_default_and_records_error(tmp_path):
+    p = tmp_path / "a.json"
+    p.write_bytes(b"\xff\xfe{\x00}")
+    s = JsonStore(p)
+    assert s.read({"safe": True}) == {"safe": True}
+    assert s.last_error and "unicode" in s.last_error.lower()
+
+
+def test_read_json_tolerates_undecodable_file(tmp_path):
+    p = tmp_path / "b.json"
+    p.write_bytes(b"\xff\xfe")
+    assert read_json(p, {"d": 1}) == {"d": 1}
+
+
+def test_quarantine_moves_the_bad_file_aside(tmp_path):
+    p = tmp_path / "e.json"
+    p.write_text("[]", encoding="utf-8")
+    s = JsonStore(p)
+    s.quarantine()
+    assert not p.exists()
+    assert (tmp_path / "e.json.corrupt").read_text(encoding="utf-8") == "[]"
 
 
 def test_atomic_write_leaves_no_temp_files(tmp_path):

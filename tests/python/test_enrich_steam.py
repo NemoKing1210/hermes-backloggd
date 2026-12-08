@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 import pytest
 
 from backloggd_games.enrich.steam import SteamEnricher, resolve_store_region
@@ -14,6 +16,28 @@ def test_resolve_store_region_auto(locale, region):
 
 def test_explicit_region_wins():
     assert resolve_store_region({"prices": {"storeRegion": "de"}}, "ru") == "de"
+
+
+def test_cached_tags_never_touch_the_network(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            raise AssertionError(f"network used for {url}")
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    assert e.cached_tags("Hades") is None
+    now = datetime.now(UTC).isoformat()
+
+    def entry(kind, data):
+        return {"v": 1, "at": now, "kind": kind, "data": data}
+
+    e.store.write(
+        {
+            "search:hades": entry("search", {"appid": 1145360, "name": "Hades", "match": 1.0}),
+            "tags:1145360": entry("tags", {"tags": ["Action", "Roguelike"]}),
+        }
+    )
+    assert e.cached_tags("Hades") == ["Action", "Roguelike"]
+    assert e.cached_tags("Hades II") is None
 
 
 def test_appdetails_parse_and_cache(tmp_path):

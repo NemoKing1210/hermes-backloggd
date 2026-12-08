@@ -2,6 +2,7 @@ const KEY = 'hermes-backloggd.prefs'
 
 export function defaultFilters(config) {
   const appearance = config?.appearance ?? {}
+  const size = Number(appearance.pageSize)
   return {
     section: 'all',
     rating: null,
@@ -9,7 +10,7 @@ export function defaultFilters(config) {
     q: '',
     sort: appearance.defaultSort ?? 'played',
     view: appearance.defaultView ?? 'grid',
-    pageSize: appearance.pageSize ?? 48,
+    limit: Number.isFinite(size) && size > 0 ? size : 48,
     offset: 0,
     seed: 0,
   }
@@ -38,7 +39,7 @@ export function loadPrefs(storage) {
 }
 
 export function savePrefs(storage, prefs) {
-  const payload = { view: prefs.view, pageSize: prefs.pageSize, sort: prefs.sort }
+  const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort }
   try {
     if (typeof storage?.setItem === 'function') storage.setItem(KEY, JSON.stringify(payload))
     else if (typeof storage?.set === 'function') storage.set(KEY, payload)

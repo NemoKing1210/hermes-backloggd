@@ -56,7 +56,7 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
         setProgress(status)
         if (!status.running) {
           if (status.error) {
-            setError(errorText(t, { code: status.error }))
+            setError(errorText(t, status.error))
             setSyncing(false)
             setBusy(false)
           } else {
@@ -129,6 +129,14 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
               disabled: busy || syncing,
               children: syncing ? t('library.sync_running') : t('onboarding.start_sync'),
             }),
+            syncing
+              ? jsx(Button, {
+                  variant: 'ghost',
+                  onClick: () => api.cancelSync().catch(() => {}),
+                  disabled: busy,
+                  children: t('library.cancel_sync'),
+                })
+              : null,
             step === 'sync' && profile
               ? jsx(Button, {
                   variant: 'ghost',

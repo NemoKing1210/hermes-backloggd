@@ -234,6 +234,22 @@ class SteamEnricher:
         self._save(cache)
         return data
 
+    def cached_tags(self, title: str) -> list[str] | None:
+        """Tags for a title from this cache only — never touches the network.
+
+        Similarity scoring runs over the whole library on a page load, so it may
+        only use Steam data a previous lookup already stored.
+        """
+        cache = self._cache()
+        search = self._cached_json(cache, f"search:{search_key(title)}", SEARCH_TTL)
+        appid = (search or {}).get("appid")
+        if not appid:
+            return None
+        tags = self._cached_json(cache, f"tags:{int(appid)}", TAGS_TTL)
+        if not tags:
+            return None
+        return list(tags.get("tags") or [])
+
     def _fx(self, price, currency: str | None) -> dict | None:
         if not self.convert or price is None or not currency:
             return None

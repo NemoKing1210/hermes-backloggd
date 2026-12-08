@@ -28,8 +28,10 @@ export function validateAccountInput(value) {
 
 /** Human sentence for a backend error code; falls back to the code itself. */
 export function errorText(t, error) {
-  const code = error?.code || error?.body?.error || 'unknown'
+  let code = typeof error === 'string' ? error : error?.code || error?.body?.error
+  if (code && typeof code === 'object') code = code.code
+  if (typeof code !== 'string' || !code) code = 'unknown'
   const key = `errors.${code}`
   const text = t(key)
-  return text === key ? t('errors.unknown') : text
+  return !text || text === key ? t('errors.unknown') : text
 }

@@ -120,7 +120,8 @@
     "error_title": "Could not load your library",
     "card_rating": "{value}/10",
     "community": "{value}/10 community",
-    "favorite": "Favorite"
+    "favorite": "Favorite",
+    "cancel_sync": "Cancel sync"
   },
   "game": {
     "back": "Back to library",
@@ -322,7 +323,11 @@
     "score": "Match {score}",
     "fresh": "New to you",
     "played": "You have played",
-    "empty": "No similar games yet."
+    "empty": "No similar games yet.",
+    "signal_series": "Series",
+    "signal_title": "Title",
+    "signal_tags": "Tags",
+    "signal_genres": "Genres"
   },
   "viewer": {
     "hint": "Arrow keys switch screenshots, 0 resets zoom, Esc closes.",
@@ -332,5 +337,17 @@
     "prev": "Previous screenshot",
     "next": "Next screenshot",
     "go_to": "Screenshot {index}"
+  },
+  "play": {
+    "title": "What to play",
+    "body": "Suggestions from your backlog and wishlist.",
+    "empty": "Nothing to suggest yet — add games to your backlog or wishlist.",
+    "another": "Try another",
+    "close": "Close",
+    "reason_series_played": "More from {title}",
+    "reason_series_planned": "You plan to play {title}",
+    "reason_series_dropped": "You dropped {title}",
+    "reason_wishlist": "On your wishlist",
+    "reason_new_series": "Something new"
   }
 }

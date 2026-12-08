@@ -57,8 +57,10 @@ export function filterChips(filters, t) {
 
 export function pageLabel(offset, limit, total) {
   if (!total) return { from: 0, to: 0, total: 0 }
-  const from = Math.min(offset + 1, total)
-  return { from, to: Math.min(offset + limit, total), total }
+  const size = Number.isFinite(limit) && limit > 0 ? limit : 48
+  const start = Number.isFinite(offset) && offset > 0 ? offset : 0
+  const from = Math.min(start + 1, total)
+  return { from, to: Math.min(start + size, total), total }
 }
 
 /** Section rows from `/overview`, in the backend's order, minus empties. */

@@ -22,6 +22,9 @@ async def _run(fn):
         return await asyncio.to_thread(fn)
     except PluginError as exc:
         return JSONResponse(status_code=exc.status, content=exc.to_payload())
+    except Exception:  # noqa: BLE001 - unexpected failures must still reach the UI
+        failure = error("unknown", status=500)
+        return JSONResponse(status_code=failure.status, content=failure.to_payload())
 
 
 def _csv_list(value: str) -> list[str]:

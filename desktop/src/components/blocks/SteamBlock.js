@@ -3,7 +3,17 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { confidenceLabel, priceParts } from '../../lib/blocks.js'
 import { Chip, Note, Skeleton } from './MetaBlock.js'
 
-export function SteamBlock({ data, error, loading, locale, onOpenShot, onRefine, t }) {
+export function SteamBlock({
+  data,
+  error,
+  loading,
+  locale,
+  onOpenShot,
+  onRefine,
+  showMetacritic = true,
+  showScreenshots = true,
+  t,
+}) {
   if (loading) return jsx(Skeleton, {})
   if (error) return jsx(Note, { text: t('errors.steam_unavailable') })
   if (!data || !data.available) return jsx(Note, { text: t('steam.empty') })
@@ -71,7 +81,7 @@ export function SteamBlock({ data, error, loading, locale, onOpenShot, onRefine,
                 }),
               })
             : null,
-          data.metacritic
+          showMetacritic && data.metacritic
             ? jsx('span', { children: t('steam.metacritic', { score: data.metacritic }) })
             : null,
           data.release
@@ -106,7 +116,7 @@ export function SteamBlock({ data, error, loading, locale, onOpenShot, onRefine,
             ],
           })
         : null,
-      data.screenshots?.length
+      showScreenshots && data.screenshots?.length
         ? jsx('div', {
             style: {
               display: 'grid',

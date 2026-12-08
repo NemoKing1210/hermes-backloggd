@@ -1,22 +1,25 @@
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { distributionBars } from '../../lib/blocks.js'
 
 export function MetaBlock({ error, loading, meta, t }) {
   if (loading) return jsx(Skeleton, {})
   if (error) return jsx(Note, { text: t('errors.meta_unavailable') })
-  if (!meta?.community_rating) return jsx(Note, { text: t('game.no_meta') })
+  if (!meta) return jsx(Note, { text: t('game.no_meta') })
 
-  const distribution = Array.isArray(meta.distribution) ? meta.distribution : []
+  const distribution = distributionBars(meta)
 
   return jsxs('div', {
     style: { display: 'grid', gap: '8px' },
     children: [
-      jsx('div', {
-        style: { fontSize: '13px' },
-        children: t('game.community', {
-          value: meta.community_rating,
-          count: meta.rating_count ?? 0,
-        }),
-      }),
+      meta.community_rating
+        ? jsx('div', {
+            style: { fontSize: '13px' },
+            children: t('game.community', {
+              value: meta.community_rating,
+              count: meta.rating_count ?? 0,
+            }),
+          })
+        : null,
       meta.year
         ? jsx('div', { style: muted, children: t('game.year', { year: meta.year }) })
         : null,
@@ -35,8 +38,6 @@ export function MetaBlock({ error, loading, meta, t }) {
 }
 
 function bar(item, index) {
-  const value = Number(item.count ?? item.value ?? 0)
-  const share = Number(item.share ?? item.percent ?? 0)
   return jsxs(
     'div',
     {
@@ -44,20 +45,20 @@ function bar(item, index) {
       children: [
         jsx('span', {
           style: { width: '18px', color: 'var(--muted-foreground)' },
-          children: item.rating ?? item.score ?? '',
+          children: item.label,
         }),
         jsx('div', {
           style: { flex: 1, height: '6px', borderRadius: '3px', background: 'var(--muted)' },
           children: jsx('div', {
             style: {
-              width: `${Math.max(0, Math.min(100, share))}%`,
+              width: `${Math.max(0, Math.min(100, item.share))}%`,
               height: '100%',
               borderRadius: '3px',
               background: 'var(--primary)',
             },
           }),
         }),
-        jsx('span', { style: { color: 'var(--muted-foreground)' }, children: value }),
+        jsx('span', { style: { color: 'var(--muted-foreground)' }, children: item.count }),
       ],
     },
     index,

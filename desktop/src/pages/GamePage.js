@@ -18,13 +18,14 @@ import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
 import { SimilarBlock } from '../components/blocks/SimilarBlock.js'
 import { SteamBlock } from '../components/blocks/SteamBlock.js'
 import { ID } from '../const.js'
-import { visibleBlocks } from '../lib/blocks.js'
+import { queryBlocks, visibleBlocks } from '../lib/blocks.js'
 import { makeT } from '../lib/ui.js'
 
 export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const blocks = visibleBlocks(config)
+  const queries = queryBlocks(blocks)
   const [shotIndex, setShotIndex] = useState(null)
 
   const detail = useQuery({
@@ -38,25 +39,25 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const meta = useQuery({
     queryKey: [ID, 'game-meta', row.slug],
     queryFn: () => api.meta([row.slug]),
-    enabled: blocks.includes('metacritic'),
+    enabled: queries.meta,
     staleTime: 10 * 60_000,
   })
   const hltb = useQuery({
     queryKey: [ID, 'game-hltb', row.title],
     queryFn: () => api.hltb([row.title]),
-    enabled: blocks.includes('hltb'),
+    enabled: queries.hltb,
     staleTime: 10 * 60_000,
   })
   const steam = useQuery({
     queryKey: [ID, 'game-steam', row.title],
     queryFn: () => api.steamGame(row.title),
-    enabled: blocks.includes('steam'),
+    enabled: queries.steam,
     staleTime: 10 * 60_000,
   })
   const similar = useQuery({
     queryKey: [ID, 'game-similar', row.id],
     queryFn: () => api.similar(row.id),
-    enabled: blocks.includes('similar'),
+    enabled: queries.similar,
     staleTime: 60_000,
   })
 
@@ -164,10 +165,10 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         children: jsxs('div', {
           style: { display: 'grid', gap: '18px', maxWidth: '880px' },
           children: [
-            section('blocks.backloggd', 'metacritic', () =>
+            section('blocks.backloggd', 'backloggd', () =>
               jsx(MetaBlock, {
                 error: meta.error,
-                loading: blocks.includes('metacritic') && meta.isPending,
+                loading: queries.meta && meta.isPending,
                 meta: meta.data?.[row.slug],
                 t,
               }),
@@ -176,7 +177,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               jsx(HltbBlock, {
                 data: hltb.data?.[row.title],
                 error: hltb.error,
-                loading: blocks.includes('hltb') && hltb.isPending,
+                loading: queries.hltb && hltb.isPending,
                 t,
               }),
             ),
@@ -184,10 +185,12 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               jsx(SteamBlock, {
                 data: steam.data,
                 error: steam.error,
-                loading: blocks.includes('steam') && steam.isPending,
+                loading: queries.steam && steam.isPending,
                 locale,
                 onOpenShot: setShotIndex,
                 onRefine: refine,
+                showMetacritic: blocks.includes('metacritic'),
+                showScreenshots: blocks.includes('screenshots'),
                 t,
               }),
             ),
@@ -195,7 +198,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               jsx(SimilarBlock, {
                 error: similar.error,
                 items: similar.data?.items,
-                loading: blocks.includes('similar') && similar.isPending,
+                loading: queries.similar && similar.isPending,
                 onOpen: onOpenGame,
                 t,
               }),

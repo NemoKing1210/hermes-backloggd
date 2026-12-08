@@ -38,6 +38,17 @@ def test_plugin_error_shape(monkeypatch):
     assert r.json() == {"code": "cache_missing", "params": {}, "detail": "Cache is missing"}
 
 
+def test_unexpected_errors_become_structured(monkeypatch):
+    class S:
+        def health(self):
+            raise RuntimeError("boom")
+
+    c = client(monkeypatch, S())
+    r = c.get("/api/plugins/hermes-backloggd/health")
+    assert r.status_code == 500
+    assert r.json()["code"] == "unknown"
+
+
 def test_games_passes_filters(monkeypatch):
     seen = {}
 

@@ -19,12 +19,14 @@ import {
   usePluginI18n,
   useQuery,
 } from '@hermes/plugin-sdk'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
 import { nextOnboardingStep } from '../lib/onboarding.js'
+import { autoSyncDue, syncKey } from '../lib/sync.js'
 import { makeT } from '../lib/ui.js'
 import { $config, $health } from '../state.js'
 import { GamePage } from './GamePage.js'
@@ -47,6 +49,10 @@ export function App({ ctx }) {
   const [debounced, setDebounced] = useState('')
   const [forceConnect, setForceConnect] = useState(false)
   const [openGame, setOpenGame] = useState(null)
+  const [playing, setPlaying] = useState(false)
+  const [sync, setSync] = useState(null)
+  const finishedSync = useRef('')
+  const autoTried = useRef(false)
 
   const health = useQuery({
     queryKey: [ID, 'health'],
@@ -74,6 +80,48 @@ export function App({ ctx }) {
     await queryClient.invalidateQueries?.({ queryKey: [ID] })
   }, [health, config])
 
+  const suggestions = useQuery({
+    queryKey: [ID, 'play'],
+    queryFn: () => api.suggest({ limit: 8 }),
+    enabled: playing,
+    staleTime: 0,
+  })
+
+  const hasLibrary = Boolean(health.data?.has_library)
+
+  useEffect(() => {
+    if (!hasLibrary || !ctx?.setInterval) return undefined
+    let alive = true
+    const tick = async () => {
+      try {
+        const status = await api.syncStatus()
+        if (alive) setSync(status)
+      } catch {
+        // a status poll is a convenience; the next one may succeed
+      }
+    }
+    tick()
+    const stop = ctx.setInterval(tick, 3000)
+    return () => {
+      alive = false
+      stop?.()
+    }
+  }, [api, ctx, hasLibrary])
+
+  useEffect(() => {
+    const key = syncKey(sync)
+    if (!key || key === finishedSync.current) return
+    finishedSync.current = key
+    refresh()
+  }, [sync, refresh])
+
+  useEffect(() => {
+    if (autoTried.current || !health.data || !config.data) return
+    if (!autoSyncDue(config.data, health.data)) return
+    autoTried.current = true
+    api.sync().catch(() => {})
+  }, [api, config.data, health.data])
+
   if (health.isPending || config.isPending) {
     return jsxs('div', {
       style: { display: 'grid', gap: '10px', padding: '32px', maxWidth: '720px' },
@@ -99,7 +147,6 @@ export function App({ ctx }) {
   }
 
   const configured = Boolean(config.data?.account?.username)
-  const hasLibrary = Boolean(health.data?.has_library)
   const step = nextOnboardingStep({ configured, hasLibrary })
 
   if (forceConnect || step !== 'ready') {
@@ -133,6 +180,20 @@ export function App({ ctx }) {
       header(),
       jsx('div', { style: { padding: '0 20px 8px' }, children: banner() }),
       jsx(ScrollArea, { style: { minHeight: 0 }, children: content() }),
+      playing
+        ? jsx(PlayDialog, {
+            error: suggestions.error,
+            items: suggestions.data?.items,
+            loading: suggestions.isPending,
+            onAnother: () => suggestions.refetch?.(),
+            onClose: () => setPlaying(false),
+            onOpen: (item) => {
+              setPlaying(false)
+              setOpenGame(item)
+            },
+            t,
+          })
+        : null,
     ],
   })
 
@@ -172,7 +233,7 @@ export function App({ ctx }) {
         jsx(Button, {
           variant: 'secondary',
           size: 'sm',
-          onClick: () => setTab('library'),
+          onClick: () => setPlaying(true),
           children: t('app.what_to_play'),
         }),
         jsx(DropdownMenu, {
@@ -213,9 +274,10 @@ export function App({ ctx }) {
       t,
       stale,
       syncedAt,
-      running: false,
-      phase: null,
+      running: Boolean(sync?.running),
+      phase: sync?.phase ?? null,
       onRefresh: syncNow,
+      onCancel: () => api.cancelSync().catch(() => {}),
     })
   }
 

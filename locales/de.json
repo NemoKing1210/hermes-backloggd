@@ -120,7 +120,8 @@
     "error_title": "Deine Bibliothek konnte nicht geladen werden",
     "card_rating": "{value}/10",
     "community": "{value}/10 Community",
-    "favorite": "Favorit"
+    "favorite": "Favorit",
+    "cancel_sync": "Sync abbrechen"
   },
   "game": {
     "back": "Zurück zur Bibliothek",
@@ -322,7 +323,11 @@
     "score": "Übereinstimmung {score}",
     "fresh": "Neu für dich",
     "played": "Hast du gespielt",
-    "empty": "Noch keine ähnlichen Spiele."
+    "empty": "Noch keine ähnlichen Spiele.",
+    "signal_series": "Serie",
+    "signal_title": "Titel",
+    "signal_tags": "Tags",
+    "signal_genres": "Genres"
   },
   "viewer": {
     "hint": "Pfeiltasten wechseln Screenshots, 0 setzt den Zoom zurück, Esc schließt.",
@@ -332,5 +337,17 @@
     "prev": "Vorheriger Screenshot",
     "next": "Nächster Screenshot",
     "go_to": "Screenshot {index}"
+  },
+  "play": {
+    "title": "Was spielen",
+    "body": "Vorschläge aus deinem Backlog und deiner Wunschliste.",
+    "empty": "Noch nichts vorzuschlagen — füge Spiele zu Backlog oder Wunschliste hinzu.",
+    "another": "Anderer Vorschlag",
+    "close": "Schließen",
+    "reason_series_played": "Mehr aus {title}",
+    "reason_series_planned": "Du planst {title}",
+    "reason_series_dropped": "Du hast {title} abgebrochen",
+    "reason_wishlist": "Auf deiner Wunschliste",
+    "reason_new_series": "Etwas Neues"
   }
 }

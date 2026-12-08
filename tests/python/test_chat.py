@@ -25,6 +25,17 @@ def test_lang_rejects_unknown(s):
     assert s.state_store.read({}).get("chat_locale") != "pl"
 
 
+def test_chat_uses_the_desktop_locale_when_none_was_chosen(s):
+    s.set_client_locale("ru")
+    assert s.chat_reply("", "en") == i18n.translate("chat.not_configured", "ru")
+
+
+def test_an_explicit_chat_locale_beats_the_desktop_locale(s):
+    s.set_client_locale("ru")
+    s.chat_reply("lang de", "en")
+    assert s.chat_reply("", "en") == i18n.translate("chat.not_configured", "de")
+
+
 def test_setup_validates_and_starts_sync(s, monkeypatch):
     monkeypatch.setattr(s, "set_account", lambda v: {"username": v})
     monkeypatch.setattr(s, "start_sync", lambda: {"running": True})

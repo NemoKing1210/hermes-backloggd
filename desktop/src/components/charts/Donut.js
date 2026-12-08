@@ -1,12 +1,12 @@
 import { jsx, jsxs } from 'react/jsx-runtime'
 
 const PALETTE = [
-  'var(--chart-1, #4e79a7)',
-  'var(--chart-2, #f28e2b)',
-  'var(--chart-3, #59a14f)',
-  'var(--chart-4, #e15759)',
-  'var(--chart-5, #b07aa1)',
-  'var(--chart-6, #76b7b2)',
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+  'var(--chart-6)',
 ]
 
 export function Donut({ labels, segments, size = 148 }) {

@@ -1,4 +1,5 @@
 import json
+from datetime import UTC, datetime
 
 import pytest
 
@@ -36,6 +37,58 @@ def test_set_account_clears_caches(tmp_path, monkeypatch):
     s.set_account("new")
     assert s.get_config()["account"]["username"] == "new"
     assert not (s.data_dir / "library.json").exists()
+
+
+def test_wrong_shaped_library_is_quarantined(tmp_path, monkeypatch):
+    s = svc(tmp_path, monkeypatch)
+    s.library_store.write(["not", "a", "library"])
+    h = s.health()
+    assert h["has_library"] is False
+    assert (s.data_dir / "library.json.corrupt").exists()
+    assert s.library_store.last_error
+
+
+def test_undecodable_library_does_not_break_health(tmp_path, monkeypatch):
+    s = svc(tmp_path, monkeypatch)
+    (s.data_dir / "library.json").write_bytes(b"\xff\xfe{}")
+    assert s.health()["has_library"] is False
+    assert s.library_store.last_error
+
+
+def test_similar_uses_cached_steam_tags(tmp_path, monkeypatch):
+    s = svc(tmp_path, monkeypatch)
+    lib = build_library(
+        Profile("u", "U", None, {}, []),
+        {
+            "played": [
+                RawCard("1", "bastion", "Bastion", 9, None),
+                RawCard("2", "transistor", "Transistor", 9, None),
+            ]
+        },
+        [],
+        "t",
+    )
+    s.library_store.write(lib.to_dict())
+    now = datetime.now(UTC).isoformat()
+
+    def entry(kind, data):
+        return {"v": 1, "at": now, "kind": kind, "data": data}
+
+    s.data_dir.mkdir(parents=True, exist_ok=True)
+    (s.data_dir / "steam_cache.json").write_text(
+        json.dumps(
+            {
+                "search:bastion": entry("search", {"appid": 1, "name": "Bastion", "match": 1.0}),
+                "search:transistor": entry("search", {"appid": 2, "name": "Transistor", "match": 1.0}),
+                "tags:1": entry("tags", {"tags": ["Action", "Indie", "RPG"]}),
+                "tags:2": entry("tags", {"tags": ["Action", "Indie", "RPG"]}),
+            }
+        ),
+        encoding="utf-8",
+    )
+    items = s.similar("bastion")["items"]
+    other = next(item for item in items if item["slug"] == "transistor")
+    assert other["signals"]["tags"] == 1.0
 
 
 def test_export_json_and_csv(tmp_path, monkeypatch):
