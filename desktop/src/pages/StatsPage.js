@@ -1,4 +1,4 @@
-import { Badge, EmptyState, Skeleton, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { EmptyState, Skeleton, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
@@ -164,7 +164,17 @@ export function StatsPage({ onOpenGame }) {
           jsx('div', {
             className: 'hg-chips',
             children: (data.recent ?? []).map((game) =>
-              jsx(Badge, { variant: 'outline', children: game.title }, game.slug),
+              jsx(
+                'button',
+                {
+                  type: 'button',
+                  className: 'hg-pill',
+                  onClick: () =>
+                    onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
+                  children: game.title,
+                },
+                game.slug,
+              ),
             ),
           }),
         ),

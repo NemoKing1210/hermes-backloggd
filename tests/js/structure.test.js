@@ -29,3 +29,14 @@ test('hltb renders stat cells instead of bars', () => {
   assert.match(source, /hg-metric/)
   assert.doesNotMatch(source, /hg-duration/)
 })
+
+test('viewer thumbnails show a focus ring', () => {
+  assert.match(read('styles.css'), /\.hg-viewer__thumb:focus-visible/)
+})
+
+test('recent titles are buttons like dropped ones', () => {
+  const source = read('pages/StatsPage.js')
+  const start = source.indexOf("'stats.recent'")
+  const recent = source.slice(start, source.indexOf("'stats.dropped_title'"))
+  assert.ok(recent.includes("className: 'hg-pill'"))
+})
