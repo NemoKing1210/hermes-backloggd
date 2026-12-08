@@ -1,5 +1,6 @@
 import { Badge, Codicon, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from './Cover.js'
 
 export function GameRow({ game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating
@@ -13,9 +14,11 @@ export function GameRow({ game, meta, onOpen, t }) {
     onClick: open,
     title: game.title,
     children: [
-      game.cover
-        ? jsx('img', { src: game.cover, alt: '', loading: 'lazy', className: 'hg-list-row__cover' })
-        : jsx('span', { className: 'hg-list-row__cover' }),
+      jsx(Cover, {
+        className: 'hg-list-row__cover',
+        fallbackClassName: 'hg-list-row__cover',
+        src: game.cover,
+      }),
       jsxs('span', {
         className: 'hg-list-row__main',
         children: [

@@ -10,6 +10,7 @@ import {
   Skeleton,
 } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from './Cover.js'
 import { reasonLabel } from '../lib/suggest.js'
 
 /** A dismissible panel that suggests what to play from the backlog and wishlist. */
@@ -65,14 +66,11 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
             className: 'hg-choice',
             onClick: () => onOpen?.(item),
             children: [
-              item.cover
-                ? jsx('img', {
-                    src: item.cover,
-                    alt: '',
-                    loading: 'lazy',
-                    className: 'hg-choice__cover',
-                  })
-                : jsx('span', { className: 'hg-choice__cover' }),
+              jsx(Cover, {
+                className: 'hg-choice__cover',
+                fallbackClassName: 'hg-choice__cover',
+                src: item.cover,
+              }),
               jsxs('span', {
                 className: 'hg-grow',
                 children: [

@@ -1,5 +1,6 @@
 import { EmptyState, Skeleton, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from '../components/Cover.js'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { BarChart } from '../components/charts/BarChart.js'
@@ -286,14 +287,11 @@ export function StatsPage({ onOpenGame }) {
             'data-focus-id': game.slug,
             onClick: () => onOpenGame?.(game),
             children: [
-              game.cover
-                ? jsx('img', {
-                    src: game.cover,
-                    alt: '',
-                    loading: 'lazy',
-                    className: 'hg-top__cover',
-                  })
-                : jsx('span', { className: 'hg-top__cover' }),
+              jsx(Cover, {
+                className: 'hg-top__cover',
+                fallbackClassName: 'hg-top__cover',
+                src: game.cover,
+              }),
               jsx('span', { className: 'hg-top__title', title: game.title, children: game.title }),
               jsx('span', {
                 className: 'hg-top__meta',

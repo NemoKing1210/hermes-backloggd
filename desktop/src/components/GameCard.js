@@ -1,12 +1,13 @@
 import { Badge, Codicon, Skeleton, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from './Cover.js'
 
 function statusLabel(game, t) {
   const first = game.statuses?.[0]
   return first ? t(`status.${first}`) : null
 }
 
-export function GameCard({ game, meta, onOpen, t }) {
+export function GameCard({ game, meta, onOpen, priority = false, t }) {
   const community = meta?.[game.slug]?.community_rating
   const open = () => (onOpen ? onOpen(game) : host.openExternal(game.url))
 
@@ -20,9 +21,13 @@ export function GameCard({ game, meta, onOpen, t }) {
       jsxs('span', {
         className: 'hg-card__poster',
         children: [
-          game.cover
-            ? jsx('img', { src: game.cover, alt: '', loading: 'lazy', className: 'hg-card__img' })
-            : jsx('span', { className: 'hg-card__fallback', children: game.title }),
+          jsx(Cover, {
+            className: 'hg-card__img',
+            fallback: game.title,
+            fallbackClassName: 'hg-card__fallback',
+            priority,
+            src: game.cover,
+          }),
           game.favorite
             ? jsx('span', {
                 className: 'hg-card__fav',

@@ -163,7 +163,9 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     return jsx('div', {
       className: 'hg-grid',
       style: { '--hg-card-width': `${cardWidth}px` },
-      children: items.map((game) => jsx(GameCard, { game, meta: meta.data, onOpen, t }, game.slug)),
+      children: items.map((game, index) =>
+        jsx(GameCard, { game, meta: meta.data, onOpen, priority: index < 8, t }, game.slug),
+      ),
     })
   }
 

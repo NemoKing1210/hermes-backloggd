@@ -1,6 +1,7 @@
 import { Badge, Button, Codicon, Tip, host, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from '../components/Cover.js'
 import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { ErrorView } from '../components/ErrorView.js'
@@ -149,7 +150,11 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               className: 'hg-hero',
               children: [
                 row.cover
-                  ? jsx('img', { src: row.cover, alt: '', className: 'hg-hero__cover' })
+                  ? jsx(Cover, {
+                      className: 'hg-hero__cover',
+                      fallbackClassName: 'hg-hero__cover',
+                      src: row.cover,
+                    })
                   : jsx('div', { className: 'hg-hero__cover' }),
                 jsx('div', {
                   className: 'hg-hero__facts',

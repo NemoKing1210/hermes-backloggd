@@ -1,5 +1,6 @@
 import { Badge, Skeleton } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { Cover } from '../Cover.js'
 import { signalChips, similarGroups } from '../../lib/blocks.js'
 import { Note } from './MetaBlock.js'
 
@@ -29,14 +30,11 @@ export function SimilarBlock({ error, items, loading, onOpen, t }) {
               className: 'hg-choice',
               onClick: () => onOpen?.(item),
               children: [
-                item.cover
-                  ? jsx('img', {
-                      src: item.cover,
-                      alt: '',
-                      loading: 'lazy',
-                      className: 'hg-choice__cover',
-                    })
-                  : jsx('span', { className: 'hg-choice__cover' }),
+                jsx(Cover, {
+                  className: 'hg-choice__cover',
+                  fallbackClassName: 'hg-choice__cover',
+                  src: item.cover,
+                }),
                 jsxs('span', {
                   className: 'hg-grow',
                   children: [

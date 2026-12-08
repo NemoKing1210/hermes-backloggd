@@ -436,6 +436,23 @@
   text-align: center;
 }
 
+/* Covers fade in once decoded; the fallback keeps the same box. */
+.hg-cover {
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+
+.hg-cover--loaded {
+  opacity: 1;
+}
+
+.hg-list-row__cover.hg-cover-fallback,
+.hg-hero__cover.hg-cover-fallback,
+.hg-choice__cover.hg-cover-fallback,
+.hg-top__cover.hg-cover-fallback {
+  display: block;
+}
+
 .hg-card__fav {
   position: absolute;
   top: 6px;
