@@ -6,9 +6,9 @@ import { Note } from './MetaBlock.js'
 export function HltbBlock({ data, error, loading, t }) {
   if (loading) return jsx(Skeleton, { style: { height: '64px' } })
   if (error) return jsx(Note, { text: t('errors.hltb_unavailable') })
-  if (!data || !data.main) return jsx(Note, { text: t('hltb.empty') })
 
   const cells = hltbCells(data)
+  if (!cells.length) return jsx(Note, { text: t('hltb.empty') })
 
   return jsxs('div', {
     className: 'hg-stack hg-stack--sm',

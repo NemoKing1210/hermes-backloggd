@@ -85,6 +85,14 @@
 
 /* ---- page header cluster ------------------------------------------------ */
 
+/* The host paints page-owned controls inside a tab slot capped at 12rem,
+   which clips a real header. While a page route shows the band belongs to
+   the page, so let that one slot span it. */
+[data-panel-page-header] > [data-slot='pane-tab'] {
+  flex: 1 1 auto;
+  max-width: none;
+}
+
 .hg-page-header {
   display: flex;
   align-items: center;

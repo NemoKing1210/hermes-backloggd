@@ -114,4 +114,8 @@ test('hltb cells keep only the playtime values that exist', () => {
     ],
   )
   assert.deepEqual(hltbCells({ main: 0, main_extra: 0 }), [])
+  assert.deepEqual(
+    hltbCells({ main: null, main_extra: 12 }).map((cell) => cell.key),
+    ['main_extra'],
+  )
 })

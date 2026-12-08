@@ -197,7 +197,8 @@ export function App({ ctx }) {
         className: 'hg-body',
         children: jsx(ErrorBoundary, {
           t,
-          key: openGame ? `game:${openGame.id}` : tab,
+          key: openGame ? `game:${openGame.id ?? openGame.slug}` : tab,
+          onBack: openGame ? () => setOpenGame(null) : undefined,
           children: content(),
         }),
       }),

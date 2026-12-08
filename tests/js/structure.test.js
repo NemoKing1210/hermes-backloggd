@@ -38,13 +38,15 @@ test('recent titles are buttons like dropped ones', () => {
   const source = read('pages/StatsPage.js')
   const start = source.indexOf("'stats.recent'")
   const recent = source.slice(start, source.indexOf("'stats.dropped_title'"))
+  assert.ok(recent.includes("type: 'button'"))
   assert.ok(recent.includes("className: 'hg-pill'"))
+  assert.ok(recent.includes('onClick'))
 })
 
 test('the account badge collapses with the header band, not the viewport', () => {
   const css = read('styles.css')
-  assert.match(css, /container-type: inline-size/)
-  assert.match(css, /@container \(max-width: 520px\)/)
+  assert.match(css, /\.hg-page-header\s*\{[^}]*container-type: inline-size/)
+  assert.match(css, /@container \(max-width: 520px\)\s*\{[^}]*\.hg-page-header__account/)
   assert.doesNotMatch(css, /@media \(max-width: 900px\) \{\s*\.hg-page-header__account/)
 })
 
@@ -54,4 +56,21 @@ test('render failures are contained at page and block level', () => {
   assert.match(boundary, /ErrorState/)
   assert.match(read('pages/App.js'), /ErrorBoundary/)
   assert.match(read('pages/GamePage.js'), /ErrorBoundary/)
+})
+
+test('the page header may use the whole band, not a tab-width cap', () => {
+  const css = read('styles.css')
+  assert.match(css, /\[data-panel-page-header\] > \[data-slot='pane-tab'\][^}]*max-width: none/)
+})
+
+test('hltb shows whatever playtime the backend returned', () => {
+  const source = read('components/blocks/HltbBlock.js')
+  assert.match(source, /cells\.length/)
+  assert.doesNotMatch(source, /!data\.main/)
+})
+
+test('the page boundary can leave a failed game', () => {
+  const source = read('pages/App.js')
+  assert.match(source, /openGame\.id \?\? openGame\.slug/)
+  assert.match(source, /onBack: openGame \?/)
 })
