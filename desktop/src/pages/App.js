@@ -28,6 +28,7 @@ import { ID } from '../const.js'
 import { nextOnboardingStep } from '../lib/onboarding.js'
 import { makeT } from '../lib/ui.js'
 import { $config, $health } from '../state.js'
+import { LibraryPage } from './LibraryPage.js'
 import { Onboarding } from './Onboarding.js'
 
 const TABS = [
@@ -224,21 +225,6 @@ export function App({ ctx }) {
         icon: jsx(Codicon, { name: 'graph' }),
       })
     }
-    return jsxs('div', {
-      style: { padding: '0 20px 24px' },
-      children: [
-        debounced
-          ? jsx('p', {
-              style: { color: 'var(--muted-foreground)', fontSize: '12px' },
-              children: `“${debounced}”`,
-            })
-          : null,
-        jsx(EmptyState, {
-          title: t('library.placeholder_title'),
-          description: t('library.placeholder_body'),
-          icon: jsx(Codicon, { name: 'library' }),
-        }),
-      ],
-    })
+    return jsx(LibraryPage, { config: config.data, ctx, query: debounced })
   }
 }

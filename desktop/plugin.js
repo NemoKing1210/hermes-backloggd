@@ -4,9 +4,9 @@ import {
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
-  host as host2
+  host as host4
 } from "@hermes/plugin-sdk";
-import { jsx as jsx4 } from "react/jsx-runtime";
+import { jsx as jsx12 } from "react/jsx-runtime";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -1416,29 +1416,29 @@ function format(template, params = {}) {
 
 // desktop/src/pages/App.js
 import {
-  Badge as Badge2,
-  Button as Button3,
-  Codicon as Codicon2,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
+  Badge as Badge4,
+  Button as Button8,
+  Codicon as Codicon8,
+  DropdownMenu as DropdownMenu2,
+  DropdownMenuContent as DropdownMenuContent2,
+  DropdownMenuItem as DropdownMenuItem2,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  EmptyState,
-  ErrorState,
+  DropdownMenuTrigger as DropdownMenuTrigger2,
+  EmptyState as EmptyState2,
+  ErrorState as ErrorState2,
   ScrollArea,
   SearchField,
-  SegmentedControl,
+  SegmentedControl as SegmentedControl2,
   Skeleton,
-  host,
+  host as host3,
   pluginSettingsHref,
   queryClient,
   useI18n,
-  usePluginI18n,
-  useQuery
+  usePluginI18n as usePluginI18n2,
+  useQuery as useQuery2
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useEffect as useEffect2, useState as useState2 } from "react";
-import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+import { useCallback as useCallback3, useEffect as useEffect3, useState as useState3 } from "react";
+import { jsx as jsx11, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/SyncBanner.js
 import { Button, Codicon } from "@hermes/plugin-sdk";
@@ -1522,8 +1522,8 @@ function validateAccountInput(value) {
     } catch {
       return false;
     }
-    const host3 = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host3 !== "backloggd.com") return false;
+    const host5 = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (host5 !== "backloggd.com") return false;
     const parts = url.pathname.split("/").filter(Boolean);
     return parts.length === 2 && parts[0].toLowerCase() === "u" && NAME.test(parts[1]);
   }
@@ -1570,6 +1570,31 @@ var FALLBACK = {
   "library.stale_unknown": "Library may be out of date",
   "library.placeholder_title": "Library view is on its way",
   "library.placeholder_body": "The shelf, filters and search land in the next step.",
+  "library.results": "{from}\u2013{to} of {total}",
+  "library.empty_title": "No games here yet",
+  "library.empty_body": "Sync your profile to fill the shelf.",
+  "library.no_match_title": "Nothing matches",
+  "library.no_match_body": "Try a different search or clear the filters.",
+  "library.clear_filters": "Clear filters",
+  "library.load_more": "Load more",
+  "library.prev": "Previous page",
+  "library.next": "Next page",
+  "library.page_size": "Per page",
+  "library.view_grid": "Grid",
+  "library.view_list": "List",
+  "library.error_title": "Could not load your library",
+  "library.card_rating": "{value}/10",
+  "library.community": "{value}/10 community",
+  "library.favorite": "Favorite",
+  "filters.no_rating": "No rating",
+  "filters.rating": "Rating",
+  "filters.favorites": "Favorites only",
+  "filters.title": "Filters",
+  "filters.show": "Filters",
+  "filters.clear": "Clear all",
+  "sort.label": "Sort",
+  "a11y.loading": "Loading games",
+  "a11y.filters": "Library filters",
   "stats.placeholder_title": "Stats are on their way",
   "stats.placeholder_body": "Charts and highlights land in a later step."
 };
@@ -1588,21 +1613,821 @@ var $health = atom(null);
 var $selectedGame = atom(null);
 var $filters = atom(null);
 
-// desktop/src/pages/Onboarding.js
-import { Badge, Button as Button2, Input } from "@hermes/plugin-sdk";
-import { useCallback, useEffect, useState } from "react";
+// desktop/src/pages/LibraryPage.js
+import { Button as Button6, Codicon as Codicon7, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { jsx as jsx9, jsxs as jsxs9 } from "react/jsx-runtime";
+
+// desktop/src/lib/prefs.js
+var KEY = "hermes-backloggd.prefs";
+function defaultFilters(config) {
+  const appearance = config?.appearance ?? {};
+  return {
+    section: "all",
+    rating: null,
+    favorites: false,
+    q: "",
+    sort: appearance.defaultSort ?? "played",
+    view: appearance.defaultView ?? "grid",
+    pageSize: appearance.pageSize ?? 48,
+    offset: 0,
+    seed: 0
+  };
+}
+function readRaw(storage) {
+  try {
+    if (typeof storage?.getItem === "function") return storage.getItem(KEY);
+    if (typeof storage?.get === "function") return storage.get(KEY);
+  } catch {
+    return null;
+  }
+  return null;
+}
+function loadPrefs(storage) {
+  const raw = readRaw(storage);
+  if (raw && typeof raw === "object") return raw;
+  if (typeof raw !== "string" || !raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+function savePrefs(storage, prefs) {
+  const payload = { view: prefs.view, pageSize: prefs.pageSize, sort: prefs.sort };
+  try {
+    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(payload));
+    else if (typeof storage?.set === "function") storage.set(KEY, payload);
+  } catch {
+  }
+  return payload;
+}
+
+// desktop/src/components/EmptyLibrary.js
+import { Button as Button2, Codicon as Codicon2, EmptyState } from "@hermes/plugin-sdk";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+function EmptyLibrary({ onClear, t, variant }) {
+  const noMatch = variant === "no-match";
+  return jsxs2("div", {
+    style: { display: "grid", gap: "10px", placeItems: "center", padding: "48px 0" },
+    children: [
+      jsx2(EmptyState, {
+        title: noMatch ? t("library.no_match_title") : t("library.empty_title"),
+        description: noMatch ? t("library.no_match_body") : t("library.empty_body"),
+        icon: jsx2(Codicon2, { name: noMatch ? "search" : "library" })
+      }),
+      noMatch ? jsx2(Button2, {
+        variant: "secondary",
+        onClick: onClear,
+        children: t("library.clear_filters")
+      }) : null
+    ]
+  });
+}
+
+// desktop/src/components/ErrorView.js
+import { Button as Button3, ErrorState } from "@hermes/plugin-sdk";
+import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+function ErrorView({ error, onRetry, t, titleKey = "library.error_title" }) {
+  return jsxs3("div", {
+    style: { display: "grid", gap: "12px", placeItems: "start", padding: "32px 0" },
+    children: [
+      jsx3(ErrorState, {
+        title: t(titleKey),
+        description: errorText(t, error)
+      }),
+      onRetry ? jsx3(Button3, { onClick: onRetry, children: t("app.retry") }) : null
+    ]
+  });
+}
+
+// desktop/src/components/FilterSidebar.js
+import { Codicon as Codicon3 } from "@hermes/plugin-sdk";
+import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+
+// desktop/src/lib/filters.js
+var SORTS = [
+  "played",
+  "played_asc",
+  "rating",
+  "rating_asc",
+  "unrated",
+  "title",
+  "title_desc",
+  "status",
+  "favorites",
+  "series",
+  "shuffle"
+];
+var PAGE_SIZES = [24, 36, 48, 72, 96];
+var SECTIONS = [
+  "all",
+  "playing",
+  "completed",
+  "backlog",
+  "wishlist",
+  "retired",
+  "shelved",
+  "abandoned",
+  "played_only",
+  "favorites"
+];
+var NO_RATING = -1;
+function sortOptions() {
+  return SORTS.map((value) => ({ value, labelKey: `sort.${value}` }));
+}
+function filterChips(filters, t) {
+  const chips = [];
+  if (filters.section && filters.section !== "all") {
+    chips.push({ key: "section", label: t(`sections.${filters.section}`) });
+  }
+  if (filters.rating !== null && filters.rating !== void 0) {
+    const label = filters.rating === NO_RATING ? t("filters.no_rating") : `${t("filters.rating")} ${filters.rating}/10`;
+    chips.push({ key: "rating", label });
+  }
+  if (filters.favorites) chips.push({ key: "favorites", label: t("filters.favorites") });
+  if (filters.q) chips.push({ key: "q", label: `\u201C${filters.q}\u201D` });
+  return chips;
+}
+function pageLabel(offset, limit, total) {
+  if (!total) return { from: 0, to: 0, total: 0 };
+  const from = Math.min(offset + 1, total);
+  return { from, to: Math.min(offset + limit, total), total };
+}
+
+// desktop/src/components/FilterSidebar.js
+function FilterSidebar({ filters, onChange, sections, t }) {
+  const counts = new Map((sections ?? []).map((item) => [item.id, item.count]));
+  return jsxs4("nav", {
+    "aria-label": t("a11y.filters"),
+    style: { display: "grid", gap: "14px", alignContent: "start", padding: "4px 0" },
+    children: [
+      jsxs4("div", {
+        style: { display: "grid", gap: "2px" },
+        children: SECTIONS.map((id) => {
+          const active = filters.section === id;
+          const count = counts.get(id) ?? 0;
+          return jsxs4("button", {
+            type: "button",
+            "aria-pressed": active,
+            onClick: () => onChange({ section: id }),
+            style: rowStyle(active),
+            children: [
+              jsx4("span", { children: t(`sections.${id}`) }),
+              jsx4("span", {
+                style: { color: "var(--muted-foreground)", fontSize: "11px" },
+                children: count
+              })
+            ]
+          });
+        })
+      }),
+      jsx4("div", { style: sectionTitleStyle, children: t("filters.rating") }),
+      jsxs4("div", {
+        style: { display: "flex", flexWrap: "wrap", gap: "4px" },
+        children: [
+          ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
+            (value) => jsx4(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": filters.rating === value,
+                onClick: () => onChange({ rating: filters.rating === value ? null : value }),
+                style: pillStyle(filters.rating === value),
+                children: value
+              },
+              value
+            )
+          ),
+          jsx4("button", {
+            type: "button",
+            "aria-pressed": filters.rating === NO_RATING,
+            onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
+            style: pillStyle(filters.rating === NO_RATING),
+            children: t("filters.no_rating")
+          })
+        ]
+      }),
+      jsxs4("button", {
+        type: "button",
+        "aria-pressed": filters.favorites,
+        onClick: () => onChange({ favorites: !filters.favorites }),
+        style: rowStyle(filters.favorites),
+        children: [
+          jsx4(Codicon3, { name: "star-full" }),
+          jsx4("span", { children: t("filters.favorites") })
+        ]
+      })
+    ]
+  });
+}
+var sectionTitleStyle = {
+  fontSize: "11px",
+  textTransform: "uppercase",
+  letterSpacing: "0.04em",
+  color: "var(--muted-foreground)"
+};
+function rowStyle(active) {
+  return {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    border: "none",
+    cursor: "pointer",
+    textAlign: "left",
+    fontSize: "12px",
+    background: active ? "var(--accent)" : "transparent",
+    color: "var(--foreground)"
+  };
+}
+function pillStyle(active) {
+  return {
+    minWidth: "26px",
+    padding: "2px 6px",
+    borderRadius: "4px",
+    border: "1px solid var(--border)",
+    cursor: "pointer",
+    fontSize: "11px",
+    background: active ? "var(--accent)" : "transparent",
+    color: "var(--foreground)"
+  };
+}
+
+// desktop/src/components/GameCard.js
+import { Badge, Codicon as Codicon4, host } from "@hermes/plugin-sdk";
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+function statusLabel(game, t) {
+  const first = game.statuses?.[0];
+  return first ? t(`status.${first}`) : null;
+}
+function GameCard({ game, meta, onOpen, t }) {
+  const community = meta?.[game.slug]?.community_rating;
+  const open = () => onOpen ? onOpen(game) : host.openExternal(game.url);
+  return jsxs5("article", {
+    onClick: open,
+    onKeyDown: (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    },
+    role: "button",
+    tabIndex: 0,
+    title: game.title,
+    style: {
+      display: "grid",
+      gap: "6px",
+      cursor: "pointer",
+      outlineOffset: "2px",
+      minWidth: 0
+    },
+    children: [
+      jsxs5("div", {
+        style: {
+          position: "relative",
+          aspectRatio: "3 / 4",
+          borderRadius: "6px",
+          overflow: "hidden",
+          background: "var(--muted)",
+          border: "1px solid var(--border)"
+        },
+        children: [
+          game.cover ? jsx5("img", {
+            src: game.cover,
+            alt: "",
+            loading: "lazy",
+            style: { width: "100%", height: "100%", objectFit: "cover" }
+          }) : jsx5("div", {
+            style: {
+              display: "grid",
+              placeItems: "center",
+              height: "100%",
+              color: "var(--muted-foreground)",
+              fontSize: "11px",
+              padding: "8px",
+              textAlign: "center"
+            },
+            children: game.title
+          }),
+          game.favorite ? jsx5(Codicon4, {
+            name: "star-full",
+            title: t("library.favorite"),
+            style: {
+              position: "absolute",
+              top: "6px",
+              right: "6px",
+              color: "var(--warning-foreground, gold)",
+              filter: "drop-shadow(0 1px 2px rgb(0 0 0 / 0.6))"
+            }
+          }) : null,
+          game.rating !== null && game.rating !== void 0 ? jsx5("span", {
+            style: {
+              position: "absolute",
+              left: "6px",
+              bottom: "6px",
+              padding: "1px 6px",
+              borderRadius: "999px",
+              fontSize: "11px",
+              fontWeight: 600,
+              background: "rgb(0 0 0 / 0.72)",
+              color: "#fff"
+            },
+            children: t("library.card_rating", { value: game.rating })
+          }) : null
+        ]
+      }),
+      jsx5("div", {
+        style: {
+          fontSize: "12px",
+          fontWeight: 500,
+          lineHeight: "1.3",
+          display: "-webkit-box",
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: "vertical",
+          overflow: "hidden"
+        },
+        children: game.title
+      }),
+      jsxs5("div", {
+        style: { display: "flex", gap: "4px", flexWrap: "wrap", alignItems: "center" },
+        children: [
+          statusLabel(game, t) ? jsx5(Badge, { variant: "secondary", children: statusLabel(game, t) }) : null,
+          community ? jsx5(Badge, {
+            variant: "outline",
+            children: t("library.community", { value: community })
+          }) : null
+        ]
+      })
+    ]
+  });
+}
+function GameCardSkeleton() {
+  return jsxs5("div", {
+    style: { display: "grid", gap: "6px" },
+    children: [
+      jsx5("div", {
+        style: {
+          aspectRatio: "3 / 4",
+          borderRadius: "6px",
+          background: "var(--muted)",
+          animation: "pulse 1.6s ease-in-out infinite"
+        }
+      }),
+      jsx5("div", {
+        style: { height: "12px", width: "80%", borderRadius: "3px", background: "var(--muted)" }
+      })
+    ]
+  });
+}
+
+// desktop/src/components/GameRow.js
+import { Badge as Badge2, Codicon as Codicon5, host as host2 } from "@hermes/plugin-sdk";
+import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+function GameRow({ game, meta, onOpen, t }) {
+  const community = meta?.[game.slug]?.community_rating;
+  const open = () => onOpen ? onOpen(game) : host2.openExternal(game.url);
+  const status = game.statuses?.[0];
+  return jsxs6("div", {
+    onClick: open,
+    onKeyDown: (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    },
+    role: "button",
+    tabIndex: 0,
+    title: game.title,
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "10px",
+      padding: "6px 8px",
+      borderRadius: "6px",
+      cursor: "pointer",
+      border: "1px solid transparent"
+    },
+    children: [
+      game.cover ? jsx6("img", {
+        src: game.cover,
+        alt: "",
+        loading: "lazy",
+        style: {
+          width: "36px",
+          height: "48px",
+          objectFit: "cover",
+          borderRadius: "4px",
+          background: "var(--muted)",
+          flex: "none"
+        }
+      }) : jsx6("div", {
+        style: {
+          width: "36px",
+          height: "48px",
+          borderRadius: "4px",
+          background: "var(--muted)",
+          flex: "none"
+        }
+      }),
+      jsxs6("div", {
+        style: { display: "grid", gap: "2px", minWidth: 0, flex: 1 },
+        children: [
+          jsxs6("div", {
+            style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 },
+            children: [
+              jsx6("span", {
+                style: {
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap"
+                },
+                children: game.title
+              }),
+              game.favorite ? jsx6(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
+            ]
+          }),
+          jsxs6("div", {
+            style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+            children: [
+              status ? jsx6(Badge2, { variant: "secondary", children: t(`status.${status}`) }) : null,
+              community ? jsx6(Badge2, {
+                variant: "outline",
+                children: t("library.community", { value: community })
+              }) : null
+            ]
+          })
+        ]
+      }),
+      game.rating !== null && game.rating !== void 0 ? jsx6("span", {
+        style: { fontSize: "12px", fontWeight: 600, color: "var(--muted-foreground)" },
+        children: t("library.card_rating", { value: game.rating })
+      }) : null
+    ]
+  });
+}
+
+// desktop/src/components/Pagination.js
+import { Button as Button4 } from "@hermes/plugin-sdk";
+import { jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
+function Pagination({ limit, offset, onChange, t, total }) {
+  const { from, to } = pageLabel(offset, limit, total);
+  const prev = Math.max(0, offset - limit);
+  const next = offset + limit;
+  return jsxs7("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      flexWrap: "wrap",
+      padding: "14px 0 4px"
+    },
+    children: [
+      jsxs7("span", {
+        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        children: [t("library.page_size"), " "]
+      }),
+      jsx7("select", {
+        value: limit,
+        "aria-label": t("library.page_size"),
+        onChange: (event) => onChange({ limit: Number(event.target.value), offset: 0 }),
+        style: selectStyle,
+        children: PAGE_SIZES.map((size) => jsx7("option", { value: size, children: size }, size))
+      }),
+      jsx7("div", { style: { flex: 1 } }),
+      jsx7("span", {
+        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        children: t("library.results", { from, to, total })
+      }),
+      jsx7(Button4, {
+        variant: "secondary",
+        size: "xs",
+        disabled: offset <= 0,
+        onClick: () => onChange({ offset: prev }),
+        children: t("library.prev")
+      }),
+      jsx7(Button4, {
+        variant: "secondary",
+        size: "xs",
+        disabled: next >= total,
+        onClick: () => onChange({ offset: next }),
+        children: t("library.next")
+      }),
+      next < total ? jsx7(Button4, {
+        variant: "ghost",
+        size: "xs",
+        onClick: () => onChange({ limit: limit + PAGE_SIZES[0], offset: 0 }),
+        children: t("library.load_more")
+      }) : null
+    ]
+  });
+}
+var selectStyle = {
+  background: "transparent",
+  border: "1px solid var(--border)",
+  borderRadius: "4px",
+  color: "var(--foreground)",
+  fontSize: "11px",
+  padding: "2px 4px"
+};
+
+// desktop/src/components/Toolbar.js
+import {
+  Button as Button5,
+  Codicon as Codicon6,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  SegmentedControl
+} from "@hermes/plugin-sdk";
+import { jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
+function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, view }) {
+  const chips = filterChips(filters, t);
+  const options = sortOptions();
+  const clear = (key) => {
+    if (key === "section") onChange({ section: "all" });
+    if (key === "rating") onChange({ rating: null });
+    if (key === "favorites") onChange({ favorites: false });
+    if (key === "q") onChange({ q: "" });
+  };
+  return jsxs8("div", {
+    style: {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      flexWrap: "wrap",
+      padding: "4px 0 10px"
+    },
+    children: [
+      jsx8(Button5, {
+        variant: "ghost",
+        size: "xs",
+        onClick: onOpenFilters,
+        children: [jsx8(Codicon6, { name: "filter" }), jsx8("span", { children: t("filters.show") })]
+      }),
+      ...chips.map(
+        (chip) => jsxs8(
+          "button",
+          {
+            type: "button",
+            onClick: () => clear(chip.key),
+            style: chipStyle,
+            children: [jsx8("span", { children: chip.label }), jsx8(Codicon6, { name: "close" })]
+          },
+          chip.key
+        )
+      ),
+      chips.length ? jsx8(Button5, {
+        variant: "text",
+        size: "xs",
+        onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
+        children: t("filters.clear")
+      }) : null,
+      jsx8("div", { style: { flex: 1 } }),
+      jsx8("span", {
+        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        children: String(total ?? 0)
+      }),
+      jsx8(DropdownMenu, {
+        children: [
+          jsx8(DropdownMenuTrigger, {
+            asChild: true,
+            children: jsx8(Button5, {
+              variant: "secondary",
+              size: "xs",
+              children: [
+                jsx8(Codicon6, { name: "sort-precedence" }),
+                jsx8("span", { children: t(`sort.${filters.sort}`) })
+              ]
+            })
+          }),
+          jsx8(DropdownMenuContent, {
+            align: "end",
+            children: options.map(
+              (option) => jsx8(
+                DropdownMenuItem,
+                {
+                  onSelect: () => onChange({ sort: option.value, offset: 0 }),
+                  children: t(option.labelKey)
+                },
+                option.value
+              )
+            )
+          })
+        ]
+      }),
+      jsx8(SegmentedControl, {
+        value: view,
+        onChange: onViewChange,
+        options: [
+          { id: "grid", label: t("library.view_grid") },
+          { id: "list", label: t("library.view_list") }
+        ]
+      })
+    ]
+  });
+}
+var chipStyle = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "4px",
+  padding: "2px 6px",
+  borderRadius: "999px",
+  border: "1px solid var(--border)",
+  background: "var(--muted)",
+  color: "var(--foreground)",
+  fontSize: "11px",
+  cursor: "pointer"
+};
+
+// desktop/src/pages/LibraryPage.js
+function LibraryPage({ config, ctx, onOpen, query }) {
+  const t = makeT(usePluginI18n(ID));
+  const api = getApi();
+  const storage = ctx?.storage;
+  const [filters, setFilters] = useState(() => ({
+    ...defaultFilters(config),
+    ...loadPrefs(storage)
+  }));
+  const [drawer, setDrawer] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const onResize = () => setNarrow(typeof window !== "undefined" && window.innerWidth < 900);
+    onResize();
+    if (typeof window === "undefined") return void 0;
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  useEffect(() => {
+    setFilters(
+      (current) => current.q === query ? current : { ...current, q: query ?? "", offset: 0 }
+    );
+  }, [query]);
+  const update = useCallback((patch) => {
+    setFilters((current) => {
+      const next = { ...current, ...patch };
+      if (!("offset" in patch)) next.offset = 0;
+      return next;
+    });
+  }, []);
+  useEffect(() => {
+    savePrefs(storage, filters);
+  }, [filters, storage]);
+  const overview = useQuery({
+    queryKey: [ID, "overview"],
+    queryFn: () => api.overview(),
+    staleTime: 3e4
+  });
+  const games = useQuery({
+    queryKey: [ID, "games", filters],
+    queryFn: () => api.games({
+      section: filters.section,
+      rating: filters.rating,
+      favorites: filters.favorites || void 0,
+      q: filters.q || void 0,
+      sort: filters.sort,
+      offset: filters.offset,
+      limit: filters.limit,
+      seed: filters.seed
+    }),
+    staleTime: 3e4
+  });
+  const items = games.data?.items ?? [];
+  const slugs = useMemo(() => items.map((game) => game.slug), [items]);
+  const meta = useQuery({
+    queryKey: [ID, "meta", slugs.join(",")],
+    queryFn: () => api.meta(slugs),
+    enabled: slugs.length > 0,
+    staleTime: 10 * 6e4
+  });
+  const clear = () => update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
+  if (games.error) {
+    return jsx9(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t });
+  }
+  const total = games.data?.total ?? 0;
+  const libraryTotal = overview.data?.total ?? 0;
+  const loading = games.isPending;
+  const cardWidth = Number(config?.appearance?.cardWidth ?? 150);
+  const sidebar = jsx9(FilterSidebar, {
+    filters,
+    onChange: update,
+    sections: overview.data?.sections,
+    t
+  });
+  return jsxs9("div", {
+    style: {
+      display: "grid",
+      gridTemplateColumns: narrow ? "1fr" : "200px 1fr",
+      gap: "20px",
+      minHeight: 0,
+      padding: "0 20px 24px"
+    },
+    children: [
+      narrow ? null : sidebar,
+      jsxs9("div", {
+        style: { minWidth: 0 },
+        children: [
+          jsx9(Toolbar, {
+            filters,
+            onChange: update,
+            onOpenFilters: () => setDrawer((open) => !open),
+            onViewChange: (view) => update({ view }),
+            t,
+            total,
+            view: filters.view
+          }),
+          narrow && drawer ? jsxs9("div", {
+            style: {
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              padding: "10px",
+              marginBottom: "10px",
+              position: "relative"
+            },
+            children: [
+              jsx9(Button6, {
+                variant: "ghost",
+                size: "icon-xs",
+                "aria-label": t("filters.clear"),
+                onClick: () => setDrawer(false),
+                style: { position: "absolute", top: "6px", right: "6px" },
+                children: jsx9(Codicon7, { name: "close" })
+              }),
+              sidebar
+            ]
+          }) : null,
+          body(),
+          total ? jsx9(Pagination, {
+            limit: filters.limit,
+            offset: filters.offset,
+            onChange: update,
+            t,
+            total
+          }) : null
+        ]
+      })
+    ]
+  });
+  function body() {
+    if (loading) return skeletons(cardWidth);
+    if (!items.length) {
+      return jsx9(EmptyLibrary, {
+        variant: libraryTotal > 0 || filters.q ? "no-match" : "empty",
+        onClear: clear,
+        t
+      });
+    }
+    if (filters.view === "list") {
+      return jsx9("div", {
+        style: { display: "grid", gap: "2px" },
+        children: items.map(
+          (game) => jsx9(GameRow, { game, meta: meta.data, onOpen, t }, game.slug)
+        )
+      });
+    }
+    return jsx9("div", {
+      style: {
+        display: "grid",
+        gap: "12px",
+        gridTemplateColumns: `repeat(auto-fill, minmax(${cardWidth}px, 1fr))`
+      },
+      children: items.map((game) => jsx9(GameCard, { game, meta: meta.data, onOpen, t }, game.slug))
+    });
+  }
+  function skeletons(width) {
+    return jsx9("div", {
+      "aria-label": t("a11y.loading"),
+      style: {
+        display: "grid",
+        gap: "12px",
+        gridTemplateColumns: `repeat(auto-fill, minmax(${width}px, 1fr))`
+      },
+      children: Array.from({ length: 12 }, (_, index) => jsx9(GameCardSkeleton, {}, index))
+    });
+  }
+}
+
+// desktop/src/pages/Onboarding.js
+import { Badge as Badge3, Button as Button7, Input } from "@hermes/plugin-sdk";
+import { useCallback as useCallback2, useEffect as useEffect2, useState as useState2 } from "react";
+import { jsx as jsx10, jsxs as jsxs10 } from "react/jsx-runtime";
 function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   const api = getApi();
-  const [step, setStep] = useState(initialStep ?? "connect");
-  const [value, setValue] = useState("");
-  const [profile, setProfile] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  const [syncing, setSyncing] = useState(false);
-  const [progress, setProgress] = useState(null);
+  const [step, setStep] = useState2(initialStep ?? "connect");
+  const [value, setValue] = useState2("");
+  const [profile, setProfile] = useState2(null);
+  const [busy, setBusy] = useState2(false);
+  const [error, setError] = useState2(null);
+  const [syncing, setSyncing] = useState2(false);
+  const [progress, setProgress] = useState2(null);
   const valid = validateAccountInput(value);
-  const connect = useCallback(async () => {
+  const connect = useCallback2(async () => {
     if (!valid || busy) return;
     setBusy(true);
     setError(null);
@@ -1616,7 +2441,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       setBusy(false);
     }
   }, [api, busy, t, valid, value]);
-  const startSync = useCallback(async () => {
+  const startSync = useCallback2(async () => {
     const name = profile?.username || username;
     setBusy(true);
     setError(null);
@@ -1629,7 +2454,7 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       setBusy(false);
     }
   }, [api, profile, t, username]);
-  useEffect(() => {
+  useEffect2(() => {
     if (!syncing || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -1660,50 +2485,50 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   if (step === "sync") {
     const name = profile?.username || username;
     const total = profile?.counts?.total;
-    return jsxs2("section", {
+    return jsxs10("section", {
       style: screenStyle,
       children: [
-        jsx2("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
-        jsx2("p", {
+        jsx10("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
+        jsx10("p", {
           style: mutedStyle,
           children: t("onboarding.sync_body")
         }),
-        jsxs2("div", {
+        jsxs10("div", {
           style: cardStyle,
           children: [
-            profile?.avatar ? jsx2("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
-            jsxs2("div", {
+            profile?.avatar ? jsx10("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
+            jsxs10("div", {
               children: [
-                jsx2("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
-                jsx2("div", { style: mutedStyle, children: `@${name}` }),
-                total ? jsx2(Badge, { variant: "secondary", children: String(total) }) : null
+                jsx10("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
+                jsx10("div", { style: mutedStyle, children: `@${name}` }),
+                total ? jsx10(Badge3, { variant: "secondary", children: String(total) }) : null
               ]
             })
           ]
         }),
-        error ? jsx2("p", { role: "alert", style: errorStyle, children: error }) : null,
-        syncing ? jsxs2("div", {
+        error ? jsx10("p", { role: "alert", style: errorStyle, children: error }) : null,
+        syncing ? jsxs10("div", {
           role: "status",
           "aria-live": "polite",
           style: mutedStyle,
           children: [
-            jsx2("div", {
+            jsx10("div", {
               children: progress?.phase ? format(t("library.sync_progress"), { phase: progress.phase }) : t("library.sync_running")
             }),
-            progress?.games ? jsx2("div", {
+            progress?.games ? jsx10("div", {
               children: format(t("onboarding.sync_games"), { count: progress.games })
             }) : null
           ]
         }) : null,
-        jsxs2("div", {
+        jsxs10("div", {
           style: { display: "flex", gap: "8px" },
           children: [
-            jsx2(Button2, {
+            jsx10(Button7, {
               onClick: startSync,
               disabled: busy || syncing,
               children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
             }),
-            step === "sync" && profile ? jsx2(Button2, {
+            step === "sync" && profile ? jsx10(Button7, {
               variant: "ghost",
               onClick: () => {
                 setProfile(null);
@@ -1717,34 +2542,34 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       ]
     });
   }
-  return jsxs2("section", {
+  return jsxs10("section", {
     style: screenStyle,
     children: [
-      jsx2("h2", { style: titleStyle, children: t("onboarding.title") }),
-      jsx2("p", { style: mutedStyle, children: t("onboarding.body") }),
-      jsxs2("form", {
+      jsx10("h2", { style: titleStyle, children: t("onboarding.title") }),
+      jsx10("p", { style: mutedStyle, children: t("onboarding.body") }),
+      jsxs10("form", {
         style: { display: "flex", gap: "8px", width: "100%", maxWidth: "420px" },
         onSubmit: (event) => {
           event.preventDefault();
           connect();
         },
         children: [
-          jsx2(Input, {
+          jsx10(Input, {
             value,
             placeholder: t("onboarding.placeholder"),
             "aria-label": t("onboarding.placeholder"),
             onChange: (event) => setValue(event.target.value),
             autoFocus: true
           }),
-          jsx2(Button2, {
+          jsx10(Button7, {
             type: "submit",
             disabled: !valid || busy,
             children: t("onboarding.connect")
           })
         ]
       }),
-      error ? jsx2("p", { role: "alert", style: errorStyle, children: error }) : null,
-      jsx2("p", { style: mutedStyle, children: t("onboarding.hint") })
+      error ? jsx10("p", { role: "alert", style: errorStyle, children: error }) : null,
+      jsx10("p", { style: mutedStyle, children: t("onboarding.hint") })
     ]
   });
 }
@@ -1775,56 +2600,56 @@ var TABS = [
   { id: "stats", labelKey: "app.tab_stats" }
 ];
 function App({ ctx }) {
-  const t = makeT(usePluginI18n(ID));
+  const t = makeT(usePluginI18n2(ID));
   const { locale } = useI18n();
   const api = getApi();
-  const [tab, setTab] = useState2("library");
-  const [search, setSearch] = useState2("");
-  const [debounced, setDebounced] = useState2("");
-  const [forceConnect, setForceConnect] = useState2(false);
-  const health = useQuery({
+  const [tab, setTab] = useState3("library");
+  const [search, setSearch] = useState3("");
+  const [debounced, setDebounced] = useState3("");
+  const [forceConnect, setForceConnect] = useState3(false);
+  const health = useQuery2({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
-  const config = useQuery({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  useEffect2(() => {
+  const config = useQuery2({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  useEffect3(() => {
     if (health.data) $health.set(health.data);
   }, [health.data]);
-  useEffect2(() => {
+  useEffect3(() => {
     if (config.data) $config.set(config.data);
   }, [config.data]);
-  useEffect2(() => {
+  useEffect3(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
-  useEffect2(() => {
+  useEffect3(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250);
     return () => clearTimeout(id);
   }, [search]);
-  const refresh = useCallback2(async () => {
+  const refresh = useCallback3(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()]);
     await queryClient.invalidateQueries?.({ queryKey: [ID] });
   }, [health, config]);
   if (health.isPending || config.isPending) {
-    return jsxs3("div", {
+    return jsxs11("div", {
       style: { display: "grid", gap: "10px", padding: "32px", maxWidth: "720px" },
       children: [
-        jsx3(Skeleton, { style: { height: "28px", width: "220px" } }),
-        jsx3(Skeleton, { style: { height: "120px" } }),
-        jsx3(Skeleton, { style: { height: "120px" } })
+        jsx11(Skeleton, { style: { height: "28px", width: "220px" } }),
+        jsx11(Skeleton, { style: { height: "120px" } }),
+        jsx11(Skeleton, { style: { height: "120px" } })
       ]
     });
   }
   if (health.error || config.error) {
-    return jsxs3("div", {
+    return jsxs11("div", {
       style: { padding: "32px" },
       children: [
-        jsx3(ErrorState, {
+        jsx11(ErrorState2, {
           title: t("app.error_title"),
           description: String((health.error || config.error)?.message ?? "")
         }),
-        jsx3(Button3, { onClick: refresh, children: t("app.retry") })
+        jsx11(Button8, { onClick: refresh, children: t("app.retry") })
       ]
     });
   }
@@ -1832,7 +2657,7 @@ function App({ ctx }) {
   const hasLibrary = Boolean(health.data?.has_library);
   const step = nextOnboardingStep({ configured, hasLibrary });
   if (forceConnect || step !== "ready") {
-    return jsx3(Onboarding, {
+    return jsx11(Onboarding, {
       ctx,
       t,
       step: step === "ready" ? "connect" : step,
@@ -1853,16 +2678,16 @@ function App({ ctx }) {
       refresh();
     }
   };
-  return jsxs3("div", {
+  return jsxs11("div", {
     style: { display: "grid", gridTemplateRows: "auto auto 1fr", height: "100%", minHeight: 0 },
     children: [
       header(),
-      jsx3("div", { style: { padding: "0 20px 8px" }, children: banner() }),
-      jsx3(ScrollArea, { style: { minHeight: 0 }, children: content() })
+      jsx11("div", { style: { padding: "0 20px 8px" }, children: banner() }),
+      jsx11(ScrollArea, { style: { minHeight: 0 }, children: content() })
     ]
   });
   function header() {
-    return jsxs3("header", {
+    return jsxs11("header", {
       style: {
         display: "flex",
         alignItems: "center",
@@ -1871,57 +2696,57 @@ function App({ ctx }) {
         padding: "16px 20px 12px"
       },
       children: [
-        jsx3(Codicon2, { name: "game" }),
-        jsx3("h1", {
+        jsx11(Codicon8, { name: "game" }),
+        jsx11("h1", {
           style: { fontSize: "16px", fontWeight: 600, margin: 0 },
           children: t("app.title")
         }),
-        jsx3(Badge2, { variant: "secondary", children: config.data?.account?.username }),
-        jsx3("span", {
+        jsx11(Badge4, { variant: "secondary", children: config.data?.account?.username }),
+        jsx11("span", {
           style: { color: "var(--muted-foreground)", fontSize: "12px" },
           children: t("app.games_total", { count: health.data?.games ?? 0 })
         }),
-        jsx3("div", { style: { flex: 1 } }),
-        jsx3(SearchField, {
+        jsx11("div", { style: { flex: 1 } }),
+        jsx11(SearchField, {
           placeholder: t("app.search"),
           value: search,
           onChange: setSearch,
           onClear: () => setSearch(""),
           "aria-label": t("app.search")
         }),
-        jsx3(SegmentedControl, {
+        jsx11(SegmentedControl2, {
           value: tab,
           onChange: setTab,
           options: TABS.map((item) => ({ id: item.id, label: t(item.labelKey) }))
         }),
-        jsx3(Button3, {
+        jsx11(Button8, {
           variant: "secondary",
           size: "sm",
           onClick: () => setTab("library"),
           children: t("app.what_to_play")
         }),
-        jsx3(DropdownMenu, {
+        jsx11(DropdownMenu2, {
           children: [
-            jsx3(DropdownMenuTrigger, {
+            jsx11(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx3(Button3, {
+              children: jsx11(Button8, {
                 variant: "ghost",
                 size: "icon-sm",
                 "aria-label": t("app.more"),
-                children: jsx3(Codicon2, { name: "ellipsis" })
+                children: jsx11(Codicon8, { name: "ellipsis" })
               })
             }),
-            jsxs3(DropdownMenuContent, {
+            jsxs11(DropdownMenuContent2, {
               align: "end",
               children: [
-                jsx3(DropdownMenuItem, { onSelect: syncNow, children: t("app.menu_sync") }),
-                jsx3(DropdownMenuItem, { onSelect: refresh, children: t("app.menu_reload") }),
-                jsx3(DropdownMenuSeparator, {}),
-                jsx3(DropdownMenuItem, {
-                  onSelect: () => host.navigate(pluginSettingsHref(ID)),
+                jsx11(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
+                jsx11(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
+                jsx11(DropdownMenuSeparator, {}),
+                jsx11(DropdownMenuItem2, {
+                  onSelect: () => host3.navigate(pluginSettingsHref(ID)),
                   children: t("app.menu_settings")
                 }),
-                jsx3(DropdownMenuItem, {
+                jsx11(DropdownMenuItem2, {
                   onSelect: () => setForceConnect(true),
                   children: t("app.menu_change_account")
                 })
@@ -1933,7 +2758,7 @@ function App({ ctx }) {
     });
   }
   function banner() {
-    return jsx3(SyncBanner, {
+    return jsx11(SyncBanner, {
       t,
       stale,
       syncedAt,
@@ -1944,26 +2769,13 @@ function App({ ctx }) {
   }
   function content() {
     if (tab === "stats") {
-      return jsx3(EmptyState, {
+      return jsx11(EmptyState2, {
         title: t("stats.placeholder_title"),
         description: t("stats.placeholder_body"),
-        icon: jsx3(Codicon2, { name: "graph" })
+        icon: jsx11(Codicon8, { name: "graph" })
       });
     }
-    return jsxs3("div", {
-      style: { padding: "0 20px 24px" },
-      children: [
-        debounced ? jsx3("p", {
-          style: { color: "var(--muted-foreground)", fontSize: "12px" },
-          children: `\u201C${debounced}\u201D`
-        }) : null,
-        jsx3(EmptyState, {
-          title: t("library.placeholder_title"),
-          description: t("library.placeholder_body"),
-          icon: jsx3(Codicon2, { name: "library" })
-        })
-      ]
-    });
+    return jsx11(LibraryPage, { config: config.data, ctx, query: debounced });
   }
 }
 
@@ -1981,7 +2793,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx4(App, { ctx })
+      render: () => jsx12(App, { ctx })
     },
     {
       id: "nav",
@@ -1996,7 +2808,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.open",
         label: pick("palette.open", "Games: open library"),
         keywords: ["games", "backloggd"],
-        run: () => host2.navigate(PAGE_PATH)
+        run: () => host4.navigate(PAGE_PATH)
       }
     },
     {
@@ -2006,7 +2818,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.suggest",
         label: pick("palette.suggest", "Games: what to play"),
         keywords: ["suggest", "play"],
-        run: () => host2.navigate(PAGE_PATH)
+        run: () => host4.navigate(PAGE_PATH)
       }
     },
     {
@@ -2026,13 +2838,13 @@ function contributions(ctx) {
         id: "hermes-backloggd.settings",
         label: pick("palette.settings", "Games: settings"),
         keywords: ["settings"],
-        run: () => host2.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
+        run: () => host4.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx4("span", {})
+      render: () => jsx12("span", {})
     }
   ];
 }
@@ -2054,7 +2866,7 @@ var index_default = {
         title: translate(ctx)("meta.name", "Backloggd"),
         icon: "game",
         order: 41,
-        render: () => jsx4("div", { children: "Settings" })
+        render: () => jsx12("div", { children: "Settings" })
       });
     };
     contribute();
