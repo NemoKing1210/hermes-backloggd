@@ -45,19 +45,6 @@
   gap: 4px;
 }
 
-.hg-duration {
-  display: grid;
-  gap: 3px;
-}
-
-.hg-duration__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-  color: var(--ui-text-secondary);
-}
-
 .hg-row {
   display: flex;
   align-items: center;

@@ -9,6 +9,7 @@ import {
   similarGroups,
   visibleBlocks,
 } from '../../desktop/src/lib/blocks.js'
+import { hltbCells } from '../../desktop/src/lib/hltb.js'
 
 test('blocks respect config toggles', () => {
   const on = {
@@ -98,4 +99,19 @@ test('price parts', () => {
     }),
     { native: '€9.99', converted: '₽899.10' },
   )
+})
+
+test('hltb cells keep only the playtime values that exist', () => {
+  assert.deepEqual(hltbCells(null), [])
+  assert.deepEqual(
+    hltbCells({ main: 8, main_extra: 12, completionist: null }).map((cell) => [
+      cell.key,
+      cell.hours,
+    ]),
+    [
+      ['main', 8],
+      ['main_extra', 12],
+    ],
+  )
+  assert.deepEqual(hltbCells({ main: 0, main_extra: 0 }), [])
 })

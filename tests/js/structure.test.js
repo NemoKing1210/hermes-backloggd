@@ -23,3 +23,9 @@ test('steam screenshots are keyboard reachable', () => {
   assert.match(source, /type: 'button'/)
   assert.match(source, /aria-label/)
 })
+
+test('hltb renders stat cells instead of bars', () => {
+  const source = read('components/blocks/HltbBlock.js')
+  assert.match(source, /hg-metric/)
+  assert.doesNotMatch(source, /hg-duration/)
+})
