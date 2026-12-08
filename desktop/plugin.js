@@ -6,7 +6,7 @@ import {
   SIDEBAR_NAV_AREA,
   host as host6
 } from "@hermes/plugin-sdk";
-import { jsx as jsx19 } from "react/jsx-runtime";
+import { jsx as jsx24 } from "react/jsx-runtime";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -1416,15 +1416,14 @@ function format(template, params = {}) {
 
 // desktop/src/pages/App.js
 import {
-  Badge as Badge8,
+  Badge as Badge9,
   Button as Button11,
-  Codicon as Codicon10,
+  Codicon as Codicon11,
   DropdownMenu as DropdownMenu2,
   DropdownMenuContent as DropdownMenuContent2,
   DropdownMenuItem as DropdownMenuItem2,
   DropdownMenuSeparator,
   DropdownMenuTrigger as DropdownMenuTrigger2,
-  EmptyState as EmptyState2,
   ErrorState as ErrorState2,
   ScrollArea as ScrollArea2,
   SearchField,
@@ -1434,11 +1433,11 @@ import {
   pluginSettingsHref,
   queryClient,
   useI18n,
-  usePluginI18n as usePluginI18n3,
-  useQuery as useQuery3
+  usePluginI18n as usePluginI18n4,
+  useQuery as useQuery4
 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback5, useEffect as useEffect4, useState as useState5 } from "react";
-import { jsx as jsx18, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx23, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/components/SyncBanner.js
 import { Button, Codicon } from "@hermes/plugin-sdk";
@@ -1649,7 +1648,40 @@ var FALLBACK = {
   "viewer.next": "Next screenshot",
   "viewer.go_to": "Screenshot {index}",
   "stats.placeholder_title": "Stats are on their way",
-  "stats.placeholder_body": "Charts and highlights land in a later step."
+  "stats.placeholder_body": "Charts and highlights land in a later step.",
+  "stats.total": "Games",
+  "stats.rated": "Rated",
+  "stats.unrated": "Unrated",
+  "stats.average": "Average",
+  "stats.favorites": "Favorites",
+  "stats.completed": "Completed",
+  "stats.dropped": "Dropped",
+  "stats.partition": "Status mix",
+  "stats.partition_total": "games",
+  "stats.bands": "Rating bands",
+  "stats.high": "8\u201310",
+  "stats.mid": "6\u20137",
+  "stats.low": "1\u20135",
+  "stats.histogram": "Ratings 10 to 1",
+  "stats.genres": "Top genres",
+  "stats.coverage": "Community data for {count} of {total}",
+  "stats.series": "Series",
+  "stats.series_count": "Games",
+  "stats.series_completed": "Done",
+  "stats.series_avg": "Avg",
+  "stats.series_best": "Best",
+  "stats.top": "Top rated",
+  "stats.recent": "Recently played",
+  "stats.lengths": "How long to beat",
+  "stats.short": "Under 10 h",
+  "stats.medium": "10\u201320 h",
+  "stats.long": "Over 20 h",
+  "stats.years": "Release years",
+  "stats.dropped_title": "Dropped games",
+  "stats.empty": "No statistics yet",
+  "stats.empty_body": "Sync your library to see the numbers.",
+  "stats.error_title": "Could not load statistics",
+  "stats.avg_rating": "{value}/10"
 };
 function makeT(t) {
   return (key, params) => {
@@ -3419,10 +3451,546 @@ function LibraryPage({ config, ctx, onOpen, query }) {
   }
 }
 
-// desktop/src/pages/Onboarding.js
-import { Badge as Badge7, Button as Button10, Input } from "@hermes/plugin-sdk";
-import { useCallback as useCallback4, useEffect as useEffect3, useState as useState4 } from "react";
+// desktop/src/pages/StatsPage.js
+import { Badge as Badge7, Codicon as Codicon10, EmptyState as EmptyState2, usePluginI18n as usePluginI18n3, useQuery as useQuery3 } from "@hermes/plugin-sdk";
+import { jsx as jsx21, jsxs as jsxs21 } from "react/jsx-runtime";
+
+// desktop/src/components/charts/BarChart.js
 import { jsx as jsx17, jsxs as jsxs17 } from "react/jsx-runtime";
+
+// desktop/src/lib/charts.js
+function donutSegments(partition) {
+  const items = (partition ?? []).filter((item) => Number(item.count) > 0);
+  const total = items.reduce((sum, item) => sum + Number(item.count), 0);
+  if (!total) return [];
+  let offset = 0;
+  return items.map((item) => {
+    const pct = round(Number(item.count) / total * 100);
+    const segment = { id: item.id, count: Number(item.count), pct, offset };
+    offset = round(offset + pct);
+    return segment;
+  });
+}
+function barScale(values) {
+  const numbers = (values ?? []).map((value) => Number(value) || 0);
+  const max = Math.max(1, ...numbers);
+  return { max, bars: numbers.map((value) => value / max) };
+}
+function round(value) {
+  return Math.round(value * 10) / 10;
+}
+
+// desktop/src/components/charts/BarChart.js
+function BarChart({ items }) {
+  const { bars } = barScale(items.map((item) => item.value));
+  return jsx17("div", {
+    style: { display: "grid", gap: "5px" },
+    children: items.map(
+      (item, index) => jsxs17(
+        "div",
+        {
+          style: {
+            display: "grid",
+            gridTemplateColumns: "110px 1fr 34px",
+            gap: "6px",
+            alignItems: "center"
+          },
+          children: [
+            jsx17("span", {
+              style: {
+                fontSize: "11px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap"
+              },
+              title: item.label,
+              children: item.label
+            }),
+            jsx17("div", {
+              style: { height: "8px", borderRadius: "4px", background: "var(--muted)" },
+              children: jsx17("div", {
+                style: {
+                  width: `${Math.round(bars[index] * 100)}%`,
+                  height: "100%",
+                  borderRadius: "4px",
+                  background: item.color ?? "var(--primary)"
+                }
+              })
+            }),
+            jsx17("span", {
+              style: { fontSize: "11px", color: "var(--muted-foreground)", textAlign: "right" },
+              children: item.value
+            })
+          ]
+        },
+        item.key ?? item.label
+      )
+    )
+  });
+}
+
+// desktop/src/components/charts/Donut.js
+import { jsx as jsx18, jsxs as jsxs18 } from "react/jsx-runtime";
+var PALETTE = [
+  "var(--chart-1, #4e79a7)",
+  "var(--chart-2, #f28e2b)",
+  "var(--chart-3, #59a14f)",
+  "var(--chart-4, #e15759)",
+  "var(--chart-5, #b07aa1)",
+  "var(--chart-6, #76b7b2)"
+];
+function Donut({ labels, segments, size = 148 }) {
+  const radius = 46;
+  const circumference = 2 * Math.PI * radius;
+  const total = segments.reduce((sum, item) => sum + item.count, 0);
+  return jsxs18("figure", {
+    style: { display: "flex", gap: "14px", alignItems: "center", margin: 0, flexWrap: "wrap" },
+    children: [
+      jsxs18("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 120 120",
+        role: "img",
+        "aria-label": labels.aria,
+        children: [
+          jsx18("circle", {
+            cx: 60,
+            cy: 60,
+            r: radius,
+            fill: "none",
+            stroke: "var(--muted)",
+            strokeWidth: 14
+          }),
+          ...segments.map(
+            (segment, index) => jsx18(
+              "circle",
+              {
+                cx: 60,
+                cy: 60,
+                r: radius,
+                fill: "none",
+                stroke: PALETTE[index % PALETTE.length],
+                strokeWidth: 14,
+                strokeDasharray: `${segment.pct / 100 * circumference} ${circumference}`,
+                strokeDashoffset: `${-(segment.offset / 100) * circumference}`,
+                transform: "rotate(-90 60 60)"
+              },
+              segment.id
+            )
+          ),
+          jsx18("text", {
+            x: 60,
+            y: 58,
+            textAnchor: "middle",
+            fontSize: "16",
+            fontWeight: "600",
+            fill: "var(--foreground)",
+            children: total
+          }),
+          jsx18("text", {
+            x: 60,
+            y: 72,
+            textAnchor: "middle",
+            fontSize: "8",
+            fill: "var(--muted-foreground)",
+            children: labels.total
+          })
+        ]
+      }),
+      jsx18("figcaption", {
+        style: { display: "grid", gap: "3px", fontSize: "11px" },
+        children: segments.map(
+          (segment, index) => jsxs18(
+            "div",
+            {
+              style: { display: "flex", alignItems: "center", gap: "6px" },
+              children: [
+                jsx18("span", {
+                  style: {
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "2px",
+                    background: PALETTE[index % PALETTE.length],
+                    flex: "none"
+                  }
+                }),
+                jsx18("span", { children: labels.byId[segment.id] ?? segment.id }),
+                jsx18("span", {
+                  style: { color: "var(--muted-foreground)" },
+                  children: `${segment.count} \xB7 ${segment.pct}%`
+                })
+              ]
+            },
+            segment.id
+          )
+        )
+      })
+    ]
+  });
+}
+
+// desktop/src/components/charts/Histogram.js
+import { jsx as jsx19, jsxs as jsxs19 } from "react/jsx-runtime";
+function Histogram({ items, label }) {
+  const values = items.map((item) => item.count);
+  const { max } = barScale(values);
+  const height = 72;
+  return jsx19("figure", {
+    style: { margin: 0 },
+    children: jsxs19("div", {
+      style: {
+        display: "flex",
+        alignItems: "flex-end",
+        gap: "4px",
+        height: `${height + 18}px`,
+        borderBottom: "1px solid var(--border)",
+        paddingBottom: "2px"
+      },
+      role: "img",
+      "aria-label": label,
+      children: items.map(
+        (item) => jsxs19(
+          "div",
+          {
+            style: { display: "grid", gap: "2px", justifyItems: "center", flex: 1 },
+            children: [
+              jsx19("div", {
+                title: `${item.rating}: ${item.count}`,
+                style: {
+                  width: "100%",
+                  height: `${Math.round(item.count / max * height)}px`,
+                  minHeight: item.count ? "2px" : "0",
+                  borderRadius: "2px 2px 0 0",
+                  background: "var(--primary)",
+                  opacity: 0.85
+                }
+              }),
+              jsx19("span", {
+                style: { fontSize: "9px", color: "var(--muted-foreground)" },
+                children: item.rating === "unrated" ? "\u2014" : item.rating
+              })
+            ]
+          },
+          item.rating
+        )
+      )
+    })
+  });
+}
+
+// desktop/src/components/charts/StatTile.js
+import { jsx as jsx20, jsxs as jsxs20 } from "react/jsx-runtime";
+function StatTile({ hint, label, value }) {
+  return jsxs20("div", {
+    style: {
+      display: "grid",
+      gap: "2px",
+      padding: "10px 12px",
+      border: "1px solid var(--border)",
+      borderRadius: "6px",
+      minWidth: "96px"
+    },
+    children: [
+      jsx20("span", {
+        style: { fontSize: "11px", color: "var(--muted-foreground)" },
+        children: label
+      }),
+      jsx20("span", {
+        style: { fontSize: "20px", fontWeight: 600, lineHeight: 1.1 },
+        children: value
+      }),
+      hint ? jsx20("span", {
+        style: { fontSize: "10px", color: "var(--muted-foreground)" },
+        children: hint
+      }) : null
+    ]
+  });
+}
+
+// desktop/src/pages/StatsPage.js
+function StatsPage({ onOpenGame }) {
+  const t = makeT(usePluginI18n3(ID));
+  const api = getApi();
+  const stats = useQuery3({
+    queryKey: [ID, "stats"],
+    queryFn: () => api.stats(),
+    staleTime: 3e4
+  });
+  if (stats.error) {
+    return jsx21(ErrorView, {
+      error: stats.error,
+      onRetry: () => stats.refetch?.(),
+      t,
+      titleKey: "stats.error_title"
+    });
+  }
+  if (stats.isPending) {
+    return jsx21("div", {
+      style: { padding: "32px 20px", color: "var(--muted-foreground)", fontSize: "12px" },
+      children: t("app.loading")
+    });
+  }
+  const data = stats.data ?? {};
+  const totals = data.totals ?? {};
+  if (!totals.total) {
+    return jsx21("div", {
+      style: { padding: "32px 20px" },
+      children: jsx21(EmptyState2, {
+        title: t("stats.empty"),
+        description: t("stats.empty_body"),
+        icon: jsx21(Codicon10, { name: "graph" })
+      })
+    });
+  }
+  const dropped = (data.status_partition ?? []).find((item) => item.id === "dropped")?.count ?? 0;
+  const segments = donutSegments(data.status_partition);
+  const bandItems = [
+    { key: "high", label: t("stats.high"), value: data.rating_bands?.high ?? 0 },
+    { key: "mid", label: t("stats.mid"), value: data.rating_bands?.mid ?? 0 },
+    { key: "low", label: t("stats.low"), value: data.rating_bands?.low ?? 0 }
+  ];
+  return jsxs21("div", {
+    style: { display: "grid", gap: "20px", padding: "0 20px 28px", maxWidth: "1000px" },
+    children: [
+      jsxs21("div", {
+        style: { display: "flex", gap: "8px", flexWrap: "wrap" },
+        children: [
+          tile("stats.total", totals.total),
+          tile("stats.rated", totals.rated, t("stats.unrated", { count: totals.unrated })),
+          tile("stats.average", t("stats.avg_rating", { value: totals.average_rating ?? 0 })),
+          tile("stats.favorites", totals.favorites),
+          tile("stats.completed", totals.completed),
+          tile("stats.dropped", dropped)
+        ]
+      }),
+      section(
+        "stats.partition",
+        jsx21(Donut, {
+          segments,
+          labels: {
+            aria: t("stats.partition"),
+            total: t("stats.partition_total"),
+            byId: Object.fromEntries(
+              (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)])
+            )
+          }
+        })
+      ),
+      section(
+        "stats.bands",
+        jsx21(BarChart, {
+          items: bandItems.map((item) => ({ key: item.key, label: item.label, value: item.value }))
+        })
+      ),
+      section(
+        "stats.histogram",
+        jsx21(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
+      ),
+      section(
+        "stats.genres",
+        jsxs21("div", {
+          style: { display: "grid", gap: "8px" },
+          children: [
+            jsx21(BarChart, {
+              items: (data.genres ?? []).slice(0, 12).map((item) => ({
+                key: item.name,
+                label: item.name,
+                value: item.count
+              }))
+            }),
+            jsx21("div", {
+              style: { fontSize: "11px", color: "var(--muted-foreground)" },
+              children: t("stats.coverage", {
+                count: data.coverage?.meta ?? 0,
+                total: data.coverage?.total ?? totals.total
+              })
+            })
+          ]
+        })
+      ),
+      section("stats.series", seriesTable(data.series ?? [])),
+      section("stats.top", topPodium(data.top_games ?? [])),
+      section(
+        "stats.recent",
+        jsx21("div", {
+          style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+          children: (data.recent ?? []).map(
+            (game) => jsx21(Badge7, { variant: "outline", children: game.title }, game.slug)
+          )
+        })
+      ),
+      section(
+        "stats.lengths",
+        jsx21(BarChart, {
+          items: (data.lengths ?? []).map((item) => ({
+            key: item.id,
+            label: t(`stats.${item.id}`),
+            value: item.count
+          }))
+        })
+      ),
+      section(
+        "stats.years",
+        jsx21(BarChart, {
+          items: (data.years ?? []).slice(0, 12).map((item) => ({
+            key: String(item.year),
+            label: String(item.year),
+            value: item.count
+          }))
+        })
+      ),
+      data.dropped?.length ? section(
+        "stats.dropped_title",
+        jsx21("div", {
+          style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+          children: data.dropped.map(
+            (game) => jsx21(
+              "button",
+              {
+                type: "button",
+                onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
+                style: {
+                  border: "1px solid var(--border)",
+                  borderRadius: "4px",
+                  background: "transparent",
+                  color: "var(--foreground)",
+                  fontSize: "11px",
+                  padding: "2px 6px",
+                  cursor: "pointer"
+                },
+                children: game.title
+              },
+              game.slug
+            )
+          )
+        })
+      ) : null
+    ]
+  });
+  function tile(labelKey, value, hint) {
+    return jsx21(StatTile, { label: t(labelKey), value, hint }, labelKey);
+  }
+  function section(labelKey, children) {
+    return jsxs21(
+      "section",
+      {
+        style: { display: "grid", gap: "8px" },
+        children: [
+          jsx21("h3", {
+            style: {
+              margin: 0,
+              fontSize: "11px",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              color: "var(--muted-foreground)"
+            },
+            children: t(labelKey)
+          }),
+          children
+        ]
+      },
+      labelKey
+    );
+  }
+  function seriesTable(rows) {
+    if (!rows.length)
+      return jsx21("span", {
+        style: { fontSize: "12px", color: "var(--muted-foreground)" },
+        children: "\u2014"
+      });
+    return jsx21("div", {
+      style: { display: "grid", gap: "4px" },
+      children: rows.slice(0, 12).map(
+        (row) => jsxs21(
+          "div",
+          {
+            style: {
+              display: "grid",
+              gridTemplateColumns: "1fr 48px 48px 60px",
+              gap: "6px",
+              fontSize: "12px",
+              alignItems: "center"
+            },
+            children: [
+              jsx21("span", {
+                style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+                children: row.name
+              }),
+              jsx21("span", { style: { color: "var(--muted-foreground)" }, children: row.count }),
+              jsx21("span", { style: { color: "var(--muted-foreground)" }, children: row.completed }),
+              jsx21("span", {
+                style: { color: "var(--muted-foreground)" },
+                children: row.avg ? `${row.avg}/10` : "\u2014"
+              })
+            ]
+          },
+          row.name
+        )
+      )
+    });
+  }
+  function topPodium(games) {
+    return jsx21("div", {
+      style: {
+        display: "grid",
+        gap: "8px",
+        gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))"
+      },
+      children: games.slice(0, 6).map(
+        (game) => jsxs21(
+          "button",
+          {
+            type: "button",
+            onClick: () => onOpenGame?.(game),
+            style: {
+              display: "grid",
+              gap: "4px",
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              background: "transparent",
+              color: "var(--foreground)",
+              padding: "6px",
+              cursor: "pointer",
+              textAlign: "left"
+            },
+            children: [
+              game.cover ? jsx21("img", {
+                src: game.cover,
+                alt: "",
+                loading: "lazy",
+                style: {
+                  width: "100%",
+                  aspectRatio: "3 / 4",
+                  objectFit: "cover",
+                  borderRadius: "4px"
+                }
+              }) : null,
+              jsx21("span", {
+                style: {
+                  fontSize: "11px",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap"
+                },
+                children: game.title
+              }),
+              jsx21("span", {
+                style: { fontSize: "11px", color: "var(--muted-foreground)" },
+                children: t("library.card_rating", { value: game.rating })
+              })
+            ]
+          },
+          game.slug
+        )
+      )
+    });
+  }
+}
+
+// desktop/src/pages/Onboarding.js
+import { Badge as Badge8, Button as Button10, Input } from "@hermes/plugin-sdk";
+import { useCallback as useCallback4, useEffect as useEffect3, useState as useState4 } from "react";
+import { jsx as jsx22, jsxs as jsxs22 } from "react/jsx-runtime";
 function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   const api = getApi();
   const [step, setStep] = useState4(initialStep ?? "connect");
@@ -3491,50 +4059,50 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   if (step === "sync") {
     const name = profile?.username || username;
     const total = profile?.counts?.total;
-    return jsxs17("section", {
+    return jsxs22("section", {
       style: screenStyle,
       children: [
-        jsx17("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
-        jsx17("p", {
+        jsx22("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
+        jsx22("p", {
           style: mutedStyle,
           children: t("onboarding.sync_body")
         }),
-        jsxs17("div", {
+        jsxs22("div", {
           style: cardStyle,
           children: [
-            profile?.avatar ? jsx17("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
-            jsxs17("div", {
+            profile?.avatar ? jsx22("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
+            jsxs22("div", {
               children: [
-                jsx17("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
-                jsx17("div", { style: mutedStyle, children: `@${name}` }),
-                total ? jsx17(Badge7, { variant: "secondary", children: String(total) }) : null
+                jsx22("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
+                jsx22("div", { style: mutedStyle, children: `@${name}` }),
+                total ? jsx22(Badge8, { variant: "secondary", children: String(total) }) : null
               ]
             })
           ]
         }),
-        error ? jsx17("p", { role: "alert", style: errorStyle, children: error }) : null,
-        syncing ? jsxs17("div", {
+        error ? jsx22("p", { role: "alert", style: errorStyle, children: error }) : null,
+        syncing ? jsxs22("div", {
           role: "status",
           "aria-live": "polite",
           style: mutedStyle,
           children: [
-            jsx17("div", {
+            jsx22("div", {
               children: progress?.phase ? format(t("library.sync_progress"), { phase: progress.phase }) : t("library.sync_running")
             }),
-            progress?.games ? jsx17("div", {
+            progress?.games ? jsx22("div", {
               children: format(t("onboarding.sync_games"), { count: progress.games })
             }) : null
           ]
         }) : null,
-        jsxs17("div", {
+        jsxs22("div", {
           style: { display: "flex", gap: "8px" },
           children: [
-            jsx17(Button10, {
+            jsx22(Button10, {
               onClick: startSync,
               disabled: busy || syncing,
               children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
             }),
-            step === "sync" && profile ? jsx17(Button10, {
+            step === "sync" && profile ? jsx22(Button10, {
               variant: "ghost",
               onClick: () => {
                 setProfile(null);
@@ -3548,34 +4116,34 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
       ]
     });
   }
-  return jsxs17("section", {
+  return jsxs22("section", {
     style: screenStyle,
     children: [
-      jsx17("h2", { style: titleStyle, children: t("onboarding.title") }),
-      jsx17("p", { style: mutedStyle, children: t("onboarding.body") }),
-      jsxs17("form", {
+      jsx22("h2", { style: titleStyle, children: t("onboarding.title") }),
+      jsx22("p", { style: mutedStyle, children: t("onboarding.body") }),
+      jsxs22("form", {
         style: { display: "flex", gap: "8px", width: "100%", maxWidth: "420px" },
         onSubmit: (event) => {
           event.preventDefault();
           connect();
         },
         children: [
-          jsx17(Input, {
+          jsx22(Input, {
             value,
             placeholder: t("onboarding.placeholder"),
             "aria-label": t("onboarding.placeholder"),
             onChange: (event) => setValue(event.target.value),
             autoFocus: true
           }),
-          jsx17(Button10, {
+          jsx22(Button10, {
             type: "submit",
             disabled: !valid || busy,
             children: t("onboarding.connect")
           })
         ]
       }),
-      error ? jsx17("p", { role: "alert", style: errorStyle, children: error }) : null,
-      jsx17("p", { style: mutedStyle, children: t("onboarding.hint") })
+      error ? jsx22("p", { role: "alert", style: errorStyle, children: error }) : null,
+      jsx22("p", { style: mutedStyle, children: t("onboarding.hint") })
     ]
   });
 }
@@ -3606,7 +4174,7 @@ var TABS = [
   { id: "stats", labelKey: "app.tab_stats" }
 ];
 function App({ ctx }) {
-  const t = makeT(usePluginI18n3(ID));
+  const t = makeT(usePluginI18n4(ID));
   const { locale } = useI18n();
   const api = getApi();
   const [tab, setTab] = useState5("library");
@@ -3614,12 +4182,12 @@ function App({ ctx }) {
   const [debounced, setDebounced] = useState5("");
   const [forceConnect, setForceConnect] = useState5(false);
   const [openGame, setOpenGame] = useState5(null);
-  const health = useQuery3({
+  const health = useQuery4({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
-  const config = useQuery3({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery4({ queryKey: [ID, "config"], queryFn: () => api.config() });
   useEffect4(() => {
     if (health.data) $health.set(health.data);
   }, [health.data]);
@@ -3639,24 +4207,24 @@ function App({ ctx }) {
     await queryClient.invalidateQueries?.({ queryKey: [ID] });
   }, [health, config]);
   if (health.isPending || config.isPending) {
-    return jsxs18("div", {
+    return jsxs23("div", {
       style: { display: "grid", gap: "10px", padding: "32px", maxWidth: "720px" },
       children: [
-        jsx18(Skeleton2, { style: { height: "28px", width: "220px" } }),
-        jsx18(Skeleton2, { style: { height: "120px" } }),
-        jsx18(Skeleton2, { style: { height: "120px" } })
+        jsx23(Skeleton2, { style: { height: "28px", width: "220px" } }),
+        jsx23(Skeleton2, { style: { height: "120px" } }),
+        jsx23(Skeleton2, { style: { height: "120px" } })
       ]
     });
   }
   if (health.error || config.error) {
-    return jsxs18("div", {
+    return jsxs23("div", {
       style: { padding: "32px" },
       children: [
-        jsx18(ErrorState2, {
+        jsx23(ErrorState2, {
           title: t("app.error_title"),
           description: String((health.error || config.error)?.message ?? "")
         }),
-        jsx18(Button11, { onClick: refresh, children: t("app.retry") })
+        jsx23(Button11, { onClick: refresh, children: t("app.retry") })
       ]
     });
   }
@@ -3664,7 +4232,7 @@ function App({ ctx }) {
   const hasLibrary = Boolean(health.data?.has_library);
   const step = nextOnboardingStep({ configured, hasLibrary });
   if (forceConnect || step !== "ready") {
-    return jsx18(Onboarding, {
+    return jsx23(Onboarding, {
       ctx,
       t,
       step: step === "ready" ? "connect" : step,
@@ -3685,16 +4253,16 @@ function App({ ctx }) {
       refresh();
     }
   };
-  return jsxs18("div", {
+  return jsxs23("div", {
     style: { display: "grid", gridTemplateRows: "auto auto 1fr", height: "100%", minHeight: 0 },
     children: [
       header(),
-      jsx18("div", { style: { padding: "0 20px 8px" }, children: banner() }),
-      jsx18(ScrollArea2, { style: { minHeight: 0 }, children: content() })
+      jsx23("div", { style: { padding: "0 20px 8px" }, children: banner() }),
+      jsx23(ScrollArea2, { style: { minHeight: 0 }, children: content() })
     ]
   });
   function header() {
-    return jsxs18("header", {
+    return jsxs23("header", {
       style: {
         display: "flex",
         alignItems: "center",
@@ -3703,57 +4271,57 @@ function App({ ctx }) {
         padding: "16px 20px 12px"
       },
       children: [
-        jsx18(Codicon10, { name: "game" }),
-        jsx18("h1", {
+        jsx23(Codicon11, { name: "game" }),
+        jsx23("h1", {
           style: { fontSize: "16px", fontWeight: 600, margin: 0 },
           children: t("app.title")
         }),
-        jsx18(Badge8, { variant: "secondary", children: config.data?.account?.username }),
-        jsx18("span", {
+        jsx23(Badge9, { variant: "secondary", children: config.data?.account?.username }),
+        jsx23("span", {
           style: { color: "var(--muted-foreground)", fontSize: "12px" },
           children: t("app.games_total", { count: health.data?.games ?? 0 })
         }),
-        jsx18("div", { style: { flex: 1 } }),
-        jsx18(SearchField, {
+        jsx23("div", { style: { flex: 1 } }),
+        jsx23(SearchField, {
           placeholder: t("app.search"),
           value: search,
           onChange: setSearch,
           onClear: () => setSearch(""),
           "aria-label": t("app.search")
         }),
-        jsx18(SegmentedControl2, {
+        jsx23(SegmentedControl2, {
           value: tab,
           onChange: setTab,
           options: TABS.map((item) => ({ id: item.id, label: t(item.labelKey) }))
         }),
-        jsx18(Button11, {
+        jsx23(Button11, {
           variant: "secondary",
           size: "sm",
           onClick: () => setTab("library"),
           children: t("app.what_to_play")
         }),
-        jsx18(DropdownMenu2, {
+        jsx23(DropdownMenu2, {
           children: [
-            jsx18(DropdownMenuTrigger2, {
+            jsx23(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx18(Button11, {
+              children: jsx23(Button11, {
                 variant: "ghost",
                 size: "icon-sm",
                 "aria-label": t("app.more"),
-                children: jsx18(Codicon10, { name: "ellipsis" })
+                children: jsx23(Codicon11, { name: "ellipsis" })
               })
             }),
-            jsxs18(DropdownMenuContent2, {
+            jsxs23(DropdownMenuContent2, {
               align: "end",
               children: [
-                jsx18(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
-                jsx18(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
-                jsx18(DropdownMenuSeparator, {}),
-                jsx18(DropdownMenuItem2, {
+                jsx23(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
+                jsx23(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
+                jsx23(DropdownMenuSeparator, {}),
+                jsx23(DropdownMenuItem2, {
                   onSelect: () => host5.navigate(pluginSettingsHref(ID)),
                   children: t("app.menu_settings")
                 }),
-                jsx18(DropdownMenuItem2, {
+                jsx23(DropdownMenuItem2, {
                   onSelect: () => setForceConnect(true),
                   children: t("app.menu_change_account")
                 })
@@ -3765,7 +4333,7 @@ function App({ ctx }) {
     });
   }
   function banner() {
-    return jsx18(SyncBanner, {
+    return jsx23(SyncBanner, {
       t,
       stale,
       syncedAt,
@@ -3775,15 +4343,8 @@ function App({ ctx }) {
     });
   }
   function content() {
-    if (tab === "stats") {
-      return jsx18(EmptyState2, {
-        title: t("stats.placeholder_title"),
-        description: t("stats.placeholder_body"),
-        icon: jsx18(Codicon10, { name: "graph" })
-      });
-    }
     if (openGame) {
-      return jsx18(GamePage, {
+      return jsx23(GamePage, {
         config: config.data,
         ctx,
         game: openGame,
@@ -3792,7 +4353,10 @@ function App({ ctx }) {
         onOpenGame: setOpenGame
       });
     }
-    return jsx18(LibraryPage, {
+    if (tab === "stats") {
+      return jsx23(StatsPage, { onOpenGame: setOpenGame });
+    }
+    return jsx23(LibraryPage, {
       config: config.data,
       ctx,
       onOpen: setOpenGame,
@@ -3815,7 +4379,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx19(App, { ctx })
+      render: () => jsx24(App, { ctx })
     },
     {
       id: "nav",
@@ -3866,7 +4430,7 @@ function contributions(ctx) {
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx19("span", {})
+      render: () => jsx24("span", {})
     }
   ];
 }
@@ -3888,7 +4452,7 @@ var index_default = {
         title: translate(ctx)("meta.name", "Backloggd"),
         icon: "game",
         order: 41,
-        render: () => jsx19("div", { children: "Settings" })
+        render: () => jsx24("div", { children: "Settings" })
       });
     };
     contribute();

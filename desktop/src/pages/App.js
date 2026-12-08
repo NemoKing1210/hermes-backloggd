@@ -7,7 +7,6 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  EmptyState,
   ErrorState,
   ScrollArea,
   SearchField,
@@ -30,6 +29,7 @@ import { makeT } from '../lib/ui.js'
 import { $config, $health } from '../state.js'
 import { GamePage } from './GamePage.js'
 import { LibraryPage } from './LibraryPage.js'
+import { StatsPage } from './StatsPage.js'
 import { Onboarding } from './Onboarding.js'
 
 const TABS = [
@@ -220,13 +220,6 @@ export function App({ ctx }) {
   }
 
   function content() {
-    if (tab === 'stats') {
-      return jsx(EmptyState, {
-        title: t('stats.placeholder_title'),
-        description: t('stats.placeholder_body'),
-        icon: jsx(Codicon, { name: 'graph' }),
-      })
-    }
     if (openGame) {
       return jsx(GamePage, {
         config: config.data,
@@ -236,6 +229,9 @@ export function App({ ctx }) {
         onBack: () => setOpenGame(null),
         onOpenGame: setOpenGame,
       })
+    }
+    if (tab === 'stats') {
+      return jsx(StatsPage, { onOpenGame: setOpenGame })
     }
     return jsx(LibraryPage, {
       config: config.data,
