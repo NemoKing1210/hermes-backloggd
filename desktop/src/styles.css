@@ -558,6 +558,14 @@
   max-width: 1040px;
 }
 
+.hg-game-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  container-type: inline-size;
+}
+
 .hg-hero {
   display: flex;
   flex-wrap: wrap;

@@ -1,16 +1,9 @@
-import {
-  Badge,
-  Button,
-  Codicon,
-  ScrollArea,
-  host,
-  usePluginI18n,
-  useQuery,
-} from '@hermes/plugin-sdk'
+import { Badge, Button, Codicon, Tip, host, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
+import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
 import { HltbBlock } from '../components/blocks/HltbBlock.js'
 import { MetaBlock } from '../components/blocks/MetaBlock.js'
@@ -76,52 +69,91 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     host.notify({ kind: ok ? 'info' : 'error', message: ok ? t('game.copied') : row.title })
   }
 
-  if (detail.error) {
-    return jsx(ErrorView, {
-      error: detail.error,
-      onRetry: () => detail.refetch?.(),
-      t,
-      titleKey: 'game.not_found',
+  return jsxs('div', {
+    className: 'hg-game-page',
+    children: [
+      header(),
+      detail.error
+        ? jsx('div', {
+            className: 'hg-scroll hg-content',
+            children: jsx(ErrorView, {
+              error: detail.error,
+              onRetry: () => detail.refetch?.(),
+              t,
+              titleKey: 'game.not_found',
+            }),
+          })
+        : body(),
+      shotIndex !== null && steam.data?.screenshots?.length
+        ? jsx(ScreenshotViewer, {
+            ctx,
+            index: shotIndex,
+            onClose: () => setShotIndex(null),
+            onIndex: setShotIndex,
+            shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
+            t,
+          })
+        : null,
+    ],
+  })
+
+  function header() {
+    return jsx(PageHeader, {
+      id: 'hermes-backloggd:game-header',
+      children: [
+        jsx(Button, {
+          variant: 'ghost',
+          size: 'icon-xs',
+          'aria-label': t('game.back'),
+          onClick: onBack,
+          children: jsx(Codicon, { name: 'arrow-left' }),
+        }),
+        jsx('span', { className: 'hg-page-header__title', children: row.title }),
+        jsx('div', { className: 'hg-grow' }),
+        row.url
+          ? jsx(Tip, {
+              label: t('game.open'),
+              children: jsx(Button, {
+                variant: 'ghost',
+                size: 'icon-xs',
+                'aria-label': t('game.open'),
+                onClick: () => host.openExternal(row.url),
+                children: jsx(Codicon, { name: 'link-external' }),
+              }),
+            })
+          : null,
+        jsx(Tip, {
+          label: t('game.copy'),
+          children: jsx(Button, {
+            variant: 'ghost',
+            size: 'icon-xs',
+            'aria-label': t('game.copy'),
+            onClick: copyTitle,
+            children: jsx(Codicon, { name: 'copy' }),
+          }),
+        }),
+      ],
     })
   }
 
-  return jsxs('div', {
-    style: { display: 'grid', gridTemplateRows: 'auto 1fr', minHeight: 0 },
-    children: [
-      jsxs('header', {
-        style: { display: 'grid', gap: '12px', padding: '0 20px 10px' },
-        children: [
-          jsx(Button, {
-            variant: 'ghost',
-            size: 'xs',
-            onClick: onBack,
-            children: [jsx(Codicon, { name: 'arrow-left' }), t('game.back')],
-          }),
-          jsxs('div', {
-            style: { display: 'flex', gap: '14px', alignItems: 'flex-start', flexWrap: 'wrap' },
-            children: [
-              row.cover
-                ? jsx('img', {
-                    src: row.cover,
-                    alt: '',
-                    style: {
-                      width: '96px',
-                      height: '128px',
-                      objectFit: 'cover',
-                      borderRadius: '6px',
-                      border: '1px solid var(--ui-stroke-secondary)',
-                    },
-                  })
-                : null,
-              jsxs('div', {
-                style: { display: 'grid', gap: '6px', minWidth: 0, flex: 1 },
-                children: [
-                  jsx('h2', {
-                    style: { margin: 0, fontSize: '18px', fontWeight: 600 },
-                    children: row.title,
-                  }),
-                  jsxs('div', {
-                    style: { display: 'flex', gap: '4px', flexWrap: 'wrap' },
+  function body() {
+    return jsx('div', {
+      className: 'hg-scroll',
+      children: jsx('div', {
+        className: 'hg-content',
+        children: jsxs('div', {
+          className: 'hg-game',
+          children: [
+            jsx('section', {
+              className: 'hg-hero',
+              children: [
+                row.cover
+                  ? jsx('img', { src: row.cover, alt: '', className: 'hg-hero__cover' })
+                  : jsx('div', { className: 'hg-hero__cover' }),
+                jsx('div', {
+                  className: 'hg-hero__facts',
+                  children: jsxs('div', {
+                    className: 'hg-row hg-row--wrap',
                     children: [
                       row.rating !== null && row.rating !== undefined
                         ? jsx(Badge, {
@@ -137,107 +169,81 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         : null,
                     ],
                   }),
-                  jsxs('div', {
-                    style: { display: 'flex', gap: '6px', flexWrap: 'wrap' },
-                    children: [
-                      jsx(Button, {
-                        variant: 'secondary',
-                        size: 'xs',
-                        onClick: () => host.openExternal(row.url),
-                        children: [jsx(Codicon, { name: 'link-external' }), t('game.open')],
+                }),
+              ],
+            }),
+            jsxs('div', {
+              className: 'hg-split',
+              children: [
+                jsxs('div', {
+                  className: 'hg-stack',
+                  children: [
+                    section('blocks.backloggd', 'backloggd', () =>
+                      jsx(MetaBlock, {
+                        error: meta.error,
+                        loading: queries.meta && meta.isPending,
+                        meta: meta.data?.[row.slug],
+                        t,
                       }),
-                      jsx(Button, {
-                        variant: 'ghost',
-                        size: 'xs',
-                        onClick: copyTitle,
-                        children: [jsx(Codicon, { name: 'copy' }), t('game.copy')],
+                    ),
+                    section('blocks.steam', 'steam', () =>
+                      jsx(SteamBlock, {
+                        data: steam.data,
+                        error: steam.error,
+                        loading: queries.steam && steam.isPending,
+                        locale,
+                        onOpenShot: setShotIndex,
+                        onRefine: refine,
+                        showMetacritic: blocks.includes('metacritic'),
+                        showScreenshots: blocks.includes('screenshots'),
+                        t,
                       }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ],
-      }),
-      jsx(ScrollArea, {
-        style: { minHeight: 0, padding: '0 20px 24px' },
-        children: jsxs('div', {
-          style: { display: 'grid', gap: '18px', maxWidth: '880px' },
-          children: [
-            section('blocks.backloggd', 'backloggd', () =>
-              jsx(MetaBlock, {
-                error: meta.error,
-                loading: queries.meta && meta.isPending,
-                meta: meta.data?.[row.slug],
-                t,
-              }),
-            ),
-            section('blocks.hltb', 'hltb', () =>
-              jsx(HltbBlock, {
-                data: hltb.data?.[row.title],
-                error: hltb.error,
-                loading: queries.hltb && hltb.isPending,
-                t,
-              }),
-            ),
-            section('blocks.steam', 'steam', () =>
-              jsx(SteamBlock, {
-                data: steam.data,
-                error: steam.error,
-                loading: queries.steam && steam.isPending,
-                locale,
-                onOpenShot: setShotIndex,
-                onRefine: refine,
-                showMetacritic: blocks.includes('metacritic'),
-                showScreenshots: blocks.includes('screenshots'),
-                t,
-              }),
-            ),
-            section('blocks.similar', 'similar', () =>
-              jsx(SimilarBlock, {
-                error: similar.error,
-                items: similar.data?.items,
-                loading: queries.similar && similar.isPending,
-                onOpen: onOpenGame,
-                t,
-              }),
-            ),
-            section('blocks.series', 'series', () =>
-              jsx(SeriesBlock, { items: series, onOpen: onOpenGame, t }),
-            ),
-            shotIndex !== null && steam.data?.screenshots?.length
-              ? jsx(ScreenshotViewer, {
-                  ctx,
-                  index: shotIndex,
-                  onClose: () => setShotIndex(null),
-                  onIndex: setShotIndex,
-                  shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
-                  t,
-                })
-              : null,
+                    ),
+                    section('blocks.similar', 'similar', () =>
+                      jsx(SimilarBlock, {
+                        error: similar.error,
+                        items: similar.data?.items,
+                        loading: queries.similar && similar.isPending,
+                        onOpen: onOpenGame,
+                        t,
+                      }),
+                    ),
+                  ],
+                }),
+                jsxs('div', {
+                  className: 'hg-stack',
+                  children: [
+                    section('blocks.hltb', 'hltb', () =>
+                      jsx(HltbBlock, {
+                        data: hltb.data?.[row.title],
+                        error: hltb.error,
+                        loading: queries.hltb && hltb.isPending,
+                        t,
+                      }),
+                    ),
+                    section('blocks.series', 'series', () =>
+                      jsx(SeriesBlock, { items: series, onOpen: onOpenGame, t }),
+                    ),
+                  ],
+                }),
+              ],
+            }),
           ],
         }),
       }),
-    ],
-  })
+    })
+  }
 
   function section(labelKey, id, render) {
     if (!blocks.includes(id)) return null
     return jsxs('section', {
-      style: { display: 'grid', gap: '8px' },
+      className: 'hg-section',
       children: [
-        jsx('h3', {
-          style: {
-            margin: 0,
-            fontSize: '11px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            color: 'var(--ui-text-tertiary)',
-          },
-          children: t(labelKey),
+        jsx('div', {
+          className: 'hg-section__head',
+          children: jsx('h3', { className: 'hg-label', children: t(labelKey) }),
         }),
-        render(),
+        jsx('div', { className: 'hg-panel', children: render() }),
       ],
     })
   }

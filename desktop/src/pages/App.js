@@ -8,10 +8,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   ErrorState,
-  ScrollArea,
-  SearchField,
   SegmentedControl,
   Skeleton,
+  Tip,
   host,
   pluginSettingsHref,
   queryClient,
@@ -22,6 +21,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { PageHeader } from '../components/PageHeader.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
@@ -123,26 +123,30 @@ export function App({ ctx }) {
   }, [api, config.data, health.data])
 
   if (health.isPending || config.isPending) {
-    return jsxs('div', {
-      style: { display: 'grid', gap: '10px', padding: '32px', maxWidth: '720px' },
-      children: [
-        jsx(Skeleton, { style: { height: '28px', width: '220px' } }),
-        jsx(Skeleton, { style: { height: '120px' } }),
-        jsx(Skeleton, { style: { height: '120px' } }),
-      ],
+    return jsx('div', {
+      className: 'hg-page',
+      children: jsxs('div', {
+        className: 'hg-scroll hg-content hg-stack',
+        children: [
+          jsx(Skeleton, { style: { height: '28px', width: '220px' } }),
+          jsx(Skeleton, { style: { height: '120px' } }),
+          jsx(Skeleton, { style: { height: '120px' } }),
+        ],
+      }),
     })
   }
 
   if (health.error || config.error) {
-    return jsxs('div', {
-      style: { padding: '32px' },
-      children: [
-        jsx(ErrorState, {
+    return jsx('div', {
+      className: 'hg-page',
+      children: jsx('div', {
+        className: 'hg-scroll hg-content',
+        children: jsx(ErrorState, {
           title: t('app.error_title'),
           description: String((health.error || config.error)?.message ?? ''),
+          children: jsx(Button, { onClick: refresh, children: t('app.retry') }),
         }),
-        jsx(Button, { onClick: refresh, children: t('app.retry') }),
-      ],
+      }),
     })
   }
 
@@ -175,11 +179,19 @@ export function App({ ctx }) {
   }
 
   return jsxs('div', {
-    style: { display: 'grid', gridTemplateRows: 'auto auto 1fr', height: '100%', minHeight: 0 },
+    className: 'hg-page',
     children: [
-      header(),
-      jsx('div', { style: { padding: '0 20px 8px' }, children: banner() }),
-      jsx(ScrollArea, { style: { minHeight: 0 }, children: content() }),
+      openGame ? null : pageHeader(),
+      jsx(SyncBanner, {
+        t,
+        stale,
+        syncedAt,
+        running: Boolean(sync?.running),
+        phase: sync?.phase ?? null,
+        onRefresh: syncNow,
+        onCancel: () => api.cancelSync().catch(() => {}),
+      }),
+      jsx('div', { className: 'hg-body', children: content() }),
       playing
         ? jsx(PlayDialog, {
             error: suggestions.error,
@@ -197,52 +209,44 @@ export function App({ ctx }) {
     ],
   })
 
-  function header() {
-    return jsxs('header', {
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
-        flexWrap: 'wrap',
-        padding: '16px 20px 12px',
-      },
+  function pageHeader() {
+    return jsx(PageHeader, {
       children: [
-        jsx(Codicon, { name: 'game' }),
-        jsx('h1', {
-          style: { fontSize: '16px', fontWeight: 600, margin: 0 },
-          children: t('app.title'),
-        }),
-        jsx(Badge, { variant: 'secondary', children: config.data?.account?.username }),
         jsx('span', {
-          style: { color: 'var(--ui-text-tertiary)', fontSize: '12px' },
-          children: t('app.games_total', { count: health.data?.games ?? 0 }),
+          className: 'hg-page-header__icon',
+          children: jsx(Codicon, { name: 'game' }),
         }),
-        jsx('div', { style: { flex: 1 } }),
-        jsx(SearchField, {
-          placeholder: t('app.search'),
-          value: search,
-          onChange: setSearch,
-          onClear: () => setSearch(''),
-          'aria-label': t('app.search'),
-        }),
+        jsx('span', { className: 'hg-page-header__title', children: t('app.title') }),
+        config.data?.account?.username
+          ? jsx(Badge, {
+              className: 'hg-page-header__account',
+              variant: 'secondary',
+              children: config.data.account.username,
+            })
+          : null,
         jsx(SegmentedControl, {
           value: tab,
           onChange: setTab,
           options: TABS.map((item) => ({ id: item.id, label: t(item.labelKey) })),
         }),
-        jsx(Button, {
-          variant: 'secondary',
-          size: 'sm',
-          onClick: () => setPlaying(true),
-          children: t('app.what_to_play'),
+        jsx('div', { className: 'hg-grow' }),
+        jsx(Tip, {
+          label: t('app.what_to_play'),
+          children: jsx(Button, {
+            variant: 'secondary',
+            size: 'icon-xs',
+            'aria-label': t('app.what_to_play'),
+            onClick: () => setPlaying(true),
+            children: jsx(Codicon, { name: 'play' }),
+          }),
         }),
-        jsx(DropdownMenu, {
+        jsxs(DropdownMenu, {
           children: [
             jsx(DropdownMenuTrigger, {
               asChild: true,
               children: jsx(Button, {
                 variant: 'ghost',
-                size: 'icon-sm',
+                size: 'icon-xs',
                 'aria-label': t('app.more'),
                 children: jsx(Codicon, { name: 'ellipsis' }),
               }),
@@ -269,18 +273,6 @@ export function App({ ctx }) {
     })
   }
 
-  function banner() {
-    return jsx(SyncBanner, {
-      t,
-      stale,
-      syncedAt,
-      running: Boolean(sync?.running),
-      phase: sync?.phase ?? null,
-      onRefresh: syncNow,
-      onCancel: () => api.cancelSync().catch(() => {}),
-    })
-  }
-
   function content() {
     if (openGame) {
       return jsx(GamePage, {
@@ -299,7 +291,9 @@ export function App({ ctx }) {
       config: config.data,
       ctx,
       onOpen: setOpenGame,
+      onSearch: setSearch,
       query: debounced,
+      search,
     })
   }
 }

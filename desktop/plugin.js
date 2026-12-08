@@ -9,10 +9,10 @@ import {
   host as host8,
   useValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx32 } from "react/jsx-runtime";
+import { jsx as jsx33 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: flex;\n  flex-shrink: 0;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    left: -35%;\n  }\n  to {\n    left: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-right: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-left: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: 14px 12px;\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 6px;\n  right: 6px;\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--ui-base) 70%, transparent);\n  color: var(--ui-yellow);\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  left: 6px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-base) 72%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  max-width: 1040px;\n}\n\n.hg-hero {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n\n.hg-hero__cover {\n  flex: none;\n  width: 120px;\n  height: 160px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__facts {\n  display: grid;\n  gap: 6px;\n  flex: 1;\n  min-width: 200px;\n}\n\n.hg-hero__line {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-split {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n}\n\n.hg-shot {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  cursor: zoom-in;\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: 40px minmax(0, 1fr);\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-tiles {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n}\n\n.hg-tile {\n  display: grid;\n  gap: 2px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-tile__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-tile__value {\n  font-size: 20px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-charts {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 6px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-top {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 4px;\n  padding: 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-top__item:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-top__item:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-top__cover {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: grid;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  gap: 8px;\n  height: 100%;\n  min-height: 0;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transform-origin: center;\n}\n\n.hg-viewer__image img {\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain;\n  user-select: none;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  gap: 6px;\n  padding: 2px;\n  overflow-x: auto;\n}\n\n.hg-viewer__thumb {\n  flex: none;\n  width: 72px;\n  height: 40px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 3px;\n  cursor: pointer;\n  object-fit: cover;\n  opacity: 0.6;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n\n  .hg-hero__cover {\n    width: 96px;\n    height: 128px;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-split {\n    grid-template-columns: minmax(0, 1fr) 280px;\n  }\n}\n\n@media (max-width: 900px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n";
+var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: flex;\n  flex-shrink: 0;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    left: -35%;\n  }\n  to {\n    left: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-right: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-left: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: 14px 12px;\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 6px;\n  right: 6px;\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: color-mix(in srgb, var(--ui-base) 70%, transparent);\n  color: var(--ui-yellow);\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  left: 6px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-base) 72%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  max-width: 1040px;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-hero {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n\n.hg-hero__cover {\n  flex: none;\n  width: 120px;\n  height: 160px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__facts {\n  display: grid;\n  gap: 6px;\n  flex: 1;\n  min-width: 200px;\n}\n\n.hg-hero__line {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-split {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n}\n\n.hg-shot {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  cursor: zoom-in;\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: 40px minmax(0, 1fr);\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 20px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-tiles {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n}\n\n.hg-tile {\n  display: grid;\n  gap: 2px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-tile__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-tile__value {\n  font-size: 20px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-charts {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 6px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-top {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 4px;\n  padding: 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hg-top__item:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-top__item:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-top__cover {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: grid;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  gap: 8px;\n  height: 100%;\n  min-height: 0;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transform-origin: center;\n}\n\n.hg-viewer__image img {\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain;\n  user-select: none;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  gap: 6px;\n  padding: 2px;\n  overflow-x: auto;\n}\n\n.hg-viewer__thumb {\n  flex: none;\n  width: 72px;\n  height: 40px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 3px;\n  cursor: pointer;\n  object-fit: cover;\n  opacity: 0.6;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n\n  .hg-hero__cover {\n    width: 96px;\n    height: 128px;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-split {\n    grid-template-columns: minmax(0, 1fr) 280px;\n  }\n}\n\n@media (max-width: 900px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -5090,10 +5090,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger as DropdownMenuTrigger2,
   ErrorState as ErrorState2,
-  ScrollArea as ScrollArea2,
-  SearchField,
   SegmentedControl as SegmentedControl2,
   Skeleton as Skeleton2,
+  Tip as Tip2,
   host as host5,
   pluginSettingsHref,
   queryClient,
@@ -5102,12 +5101,23 @@ import {
   useQuery as useQuery4
 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback5, useEffect as useEffect5, useRef as useRef2, useState as useState5 } from "react";
-import { jsx as jsx24, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs24 } from "react/jsx-runtime";
+
+// desktop/src/components/PageHeader.js
+import * as sdk from "@hermes/plugin-sdk";
+import { jsx } from "react/jsx-runtime";
+function PageHeader({ children, id = "hermes-backloggd:page-header" }) {
+  const Host = sdk.WorkspacePageHeaderControl;
+  if (!Host) {
+    return jsx("div", { className: "hg-page-header hg-page-header--inline", children });
+  }
+  return jsx(Host, { id, children: jsx("div", { className: "hg-page-header", children }) });
+}
 
 // desktop/src/components/PlayDialog.js
 import { Badge, Button, Codicon } from "@hermes/plugin-sdk";
 import { useEffect } from "react";
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 
 // desktop/src/lib/suggest.js
 function reasonLabel(reason, t) {
@@ -5120,7 +5130,7 @@ function reasonLabel(reason, t) {
 }
 
 // desktop/src/components/blocks/MetaBlock.js
-import { jsx, jsxs } from "react/jsx-runtime";
+import { jsx as jsx2, jsxs } from "react/jsx-runtime";
 
 // desktop/src/lib/blocks.js
 var BLOCKS = [
@@ -5212,27 +5222,27 @@ function priceParts(steam, locale = "en-US") {
 
 // desktop/src/components/blocks/MetaBlock.js
 function MetaBlock({ error, loading, meta, t }) {
-  if (loading) return jsx(Skeleton, {});
-  if (error) return jsx(Note, { text: t("errors.meta_unavailable") });
-  if (!meta) return jsx(Note, { text: t("game.no_meta") });
+  if (loading) return jsx2(Skeleton, {});
+  if (error) return jsx2(Note, { text: t("errors.meta_unavailable") });
+  if (!meta) return jsx2(Note, { text: t("game.no_meta") });
   const distribution = distributionBars(meta);
   return jsxs("div", {
     style: { display: "grid", gap: "8px" },
     children: [
-      meta.community_rating ? jsx("div", {
+      meta.community_rating ? jsx2("div", {
         style: { fontSize: "13px" },
         children: t("game.community", {
           value: meta.community_rating,
           count: meta.rating_count ?? 0
         })
       }) : null,
-      meta.year ? jsx("div", { style: muted, children: t("game.year", { year: meta.year }) }) : null,
-      meta.plays ? jsx("div", { style: muted, children: t("game.plays", { count: meta.plays }) }) : null,
-      meta.genres?.length ? jsx("div", {
+      meta.year ? jsx2("div", { style: muted, children: t("game.year", { year: meta.year }) }) : null,
+      meta.plays ? jsx2("div", { style: muted, children: t("game.plays", { count: meta.plays }) }) : null,
+      meta.genres?.length ? jsx2("div", {
         style: { display: "flex", gap: "4px", flexWrap: "wrap" },
-        children: meta.genres.map((genre) => jsx(Chip, { children: genre }, genre))
+        children: meta.genres.map((genre) => jsx2(Chip, { children: genre }, genre))
       }) : null,
-      distribution.length ? jsx("div", { children: distribution.map(bar) }) : null
+      distribution.length ? jsx2("div", { children: distribution.map(bar) }) : null
     ]
   });
 }
@@ -5242,13 +5252,13 @@ function bar(item, index) {
     {
       style: { display: "flex", alignItems: "center", gap: "6px", fontSize: "11px" },
       children: [
-        jsx("span", {
+        jsx2("span", {
           style: { width: "18px", color: "var(--ui-text-tertiary)" },
           children: item.label
         }),
-        jsx("div", {
+        jsx2("div", {
           style: { flex: 1, height: "6px", borderRadius: "3px", background: "var(--ui-bg-tertiary)" },
-          children: jsx("div", {
+          children: jsx2("div", {
             style: {
               width: `${Math.max(0, Math.min(100, item.share))}%`,
               height: "100%",
@@ -5257,25 +5267,25 @@ function bar(item, index) {
             }
           })
         }),
-        jsx("span", { style: { color: "var(--ui-text-tertiary)" }, children: item.count })
+        jsx2("span", { style: { color: "var(--ui-text-tertiary)" }, children: item.count })
       ]
     },
     index
   );
 }
 function Skeleton() {
-  return jsx("div", {
+  return jsx2("div", {
     style: { height: "64px", borderRadius: "6px", background: "var(--ui-bg-tertiary)" }
   });
 }
 function Note({ text }) {
-  return jsx("p", {
+  return jsx2("p", {
     style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
     children: text
   });
 }
 function Chip({ children }) {
-  return jsx("span", {
+  return jsx2("span", {
     style: {
       padding: "1px 6px",
       borderRadius: "999px",
@@ -5298,7 +5308,7 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
-  return jsx2("div", {
+  return jsx3("div", {
     style: {
       position: "fixed",
       inset: 0,
@@ -5329,21 +5339,21 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
         jsxs2("header", {
           style: { display: "flex", alignItems: "center", gap: "8px" },
           children: [
-            jsx2("h2", {
+            jsx3("h2", {
               style: { margin: 0, fontSize: "16px", fontWeight: 600 },
               children: t("play.title")
             }),
-            jsx2("div", { style: { flex: 1 } }),
-            jsx2(Button, {
+            jsx3("div", { style: { flex: 1 } }),
+            jsx3(Button, {
               variant: "ghost",
               size: "icon-sm",
               "aria-label": t("play.close"),
               onClick: onClose,
-              children: jsx2(Codicon, { name: "close" })
+              children: jsx3(Codicon, { name: "close" })
             })
           ]
         }),
-        jsx2("p", {
+        jsx3("p", {
           style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
           children: t("play.body")
         }),
@@ -5351,14 +5361,14 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
         jsxs2("footer", {
           style: { display: "flex", gap: "8px", justifyContent: "flex-end" },
           children: [
-            jsx2(Button, {
+            jsx3(Button, {
               variant: "secondary",
               size: "sm",
               onClick: onAnother,
               disabled: loading,
               children: t("play.another")
             }),
-            jsx2(Button, {
+            jsx3(Button, {
               variant: "ghost",
               size: "sm",
               onClick: onClose,
@@ -5370,10 +5380,10 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
     })
   });
   function body() {
-    if (loading) return jsx2(Skeleton, {});
-    if (error) return jsx2(Note, { text: t("errors.unknown") });
-    if (!items?.length) return jsx2(Note, { text: t("play.empty") });
-    return jsx2("div", {
+    if (loading) return jsx3(Skeleton, {});
+    if (error) return jsx3(Note, { text: t("errors.unknown") });
+    if (!items?.length) return jsx3(Note, { text: t("play.empty") });
+    return jsx3("div", {
       style: { display: "grid", gap: "6px" },
       children: items.map(
         (item) => jsxs2(
@@ -5396,14 +5406,14 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
               jsxs2("span", {
                 style: { display: "flex", alignItems: "center", gap: "6px", fontSize: "13px" },
                 children: [
-                  jsx2("span", { style: { fontWeight: 500 }, children: item.title }),
-                  item.rating !== null && item.rating !== void 0 ? jsx2(Badge, {
+                  jsx3("span", { style: { fontWeight: 500 }, children: item.title }),
+                  item.rating !== null && item.rating !== void 0 ? jsx3(Badge, {
                     variant: "secondary",
                     children: t("library.card_rating", { value: item.rating })
                   }) : null
                 ]
               }),
-              item.reasons?.length ? jsx2("span", {
+              item.reasons?.length ? jsx3("span", {
                 style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
                 children: item.reasons.map((reason) => reasonLabel(reason, t)).filter(Boolean).join(" \xB7 ")
               }) : null
@@ -5418,7 +5428,7 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
 
 // desktop/src/components/SyncBanner.js
 import { Button as Button2, Codicon as Codicon2 } from "@hermes/plugin-sdk";
-import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 var HOUR = 36e5;
 function ageText(iso, now = Date.now()) {
   if (!iso) return "";
@@ -5437,15 +5447,15 @@ function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t })
       "aria-live": "polite",
       style: bannerStyle("var(--ui-bg-tertiary)"),
       children: [
-        jsx3(Codicon2, { name: "sync~spin" }),
-        jsx3("span", { children: label2 }),
-        jsx3(Button2, {
+        jsx4(Codicon2, { name: "sync~spin" }),
+        jsx4("span", { children: label2 }),
+        jsx4(Button2, {
           variant: "ghost",
           size: "xs",
           onClick: onRefresh,
           children: t("library.refresh")
         }),
-        onCancel ? jsx3(Button2, {
+        onCancel ? jsx4(Button2, {
           variant: "ghost",
           size: "xs",
           onClick: onCancel,
@@ -5461,9 +5471,9 @@ function SyncBanner({ phase, running, stale, syncedAt, onCancel, onRefresh, t })
     role: "status",
     style: bannerStyle("var(--ui-row-active-background)"),
     children: [
-      jsx3(Codicon2, { name: "clock" }),
-      jsx3("span", { children: label }),
-      jsx3(Button2, {
+      jsx4(Codicon2, { name: "clock" }),
+      jsx4("span", { children: label }),
+      jsx4(Button2, {
         variant: "ghost",
         size: "xs",
         onClick: onRefresh,
@@ -5786,30 +5796,22 @@ var $selectedGame = atom(null);
 var $filters = atom(null);
 
 // desktop/src/pages/GamePage.js
-import {
-  Badge as Badge5,
-  Button as Button6,
-  Codicon as Codicon4,
-  ScrollArea,
-  host as host2,
-  usePluginI18n,
-  useQuery
-} from "@hermes/plugin-sdk";
+import { Badge as Badge5, Button as Button6, Codicon as Codicon4, Tip, host as host2, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useState as useState2 } from "react";
-import { jsx as jsx10, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
 
 // desktop/src/components/ErrorView.js
 import { Button as Button3, ErrorState } from "@hermes/plugin-sdk";
-import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
 function ErrorView({ error, onRetry, t, titleKey = "library.error_title" }) {
   return jsxs4("div", {
     style: { display: "grid", gap: "12px", placeItems: "start", padding: "32px 0" },
     children: [
-      jsx4(ErrorState, {
+      jsx5(ErrorState, {
         title: t(titleKey),
         description: errorText(t, error)
       }),
-      onRetry ? jsx4(Button3, { onClick: onRetry, children: t("app.retry") }) : null
+      onRetry ? jsx5(Button3, { onClick: onRetry, children: t("app.retry") }) : null
     ]
   });
 }
@@ -5824,7 +5826,7 @@ import {
   DialogTitle
 } from "@hermes/plugin-sdk";
 import { useCallback, useEffect as useEffect2, useRef, useState } from "react";
-import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
 
 // desktop/src/lib/viewer.js
 var KEYS = {
@@ -5889,7 +5891,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
   const width = frame.current?.clientWidth ?? 800;
   const height = frame.current?.clientHeight ?? 600;
   const transformed = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
-  return jsx5(Dialog, {
+  return jsx6(Dialog, {
     open: true,
     onOpenChange: (open) => {
       if (!open) onClose();
@@ -5903,11 +5905,11 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
         gridTemplateRows: "1fr auto"
       },
       children: [
-        jsx5(DialogTitle, {
+        jsx6(DialogTitle, {
           style: { position: "absolute", left: "-9999px" },
           children: shot.alt ?? t("blocks.screenshots")
         }),
-        jsx5(DialogDescription, {
+        jsx6(DialogDescription, {
           style: { position: "absolute", left: "-9999px" },
           children: t("viewer.hint")
         }),
@@ -5945,7 +5947,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
             touchAction: "none"
           },
           children: [
-            jsx5("img", {
+            jsx6("img", {
               src: shot.full,
               alt: shot.alt ?? "",
               draggable: false,
@@ -5965,7 +5967,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 gap: "4px"
               },
               children: [
-                jsx5(Button4, {
+                jsx6(Button4, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.open_original"),
@@ -5974,25 +5976,25 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                     if (opened === void 0)
                       window.open(shot.full, "_blank", "noopener,noreferrer");
                   },
-                  children: jsx5(Codicon3, { name: "link-external" })
+                  children: jsx6(Codicon3, { name: "link-external" })
                 }),
-                jsx5(Button4, {
+                jsx6(Button4, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.reset"),
                   onClick: reset,
-                  children: jsx5(Codicon3, { name: "screen-normal" })
+                  children: jsx6(Codicon3, { name: "screen-normal" })
                 }),
-                jsx5(Button4, {
+                jsx6(Button4, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.close"),
                   onClick: onClose,
-                  children: jsx5(Codicon3, { name: "close" })
+                  children: jsx6(Codicon3, { name: "close" })
                 })
               ]
             }),
-            jsx5(Button4, {
+            jsx6(Button4, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.prev"),
@@ -6003,9 +6005,9 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 top: "50%",
                 transform: "translateY(-50%)"
               },
-              children: jsx5(Codicon3, { name: "chevron-left" })
+              children: jsx6(Codicon3, { name: "chevron-left" })
             }),
-            jsx5(Button4, {
+            jsx6(Button4, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.next"),
@@ -6016,11 +6018,11 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 top: "50%",
                 transform: "translateY(-50%)"
               },
-              children: jsx5(Codicon3, { name: "chevron-right" })
+              children: jsx6(Codicon3, { name: "chevron-right" })
             })
           ]
         }),
-        jsx5("div", {
+        jsx6("div", {
           role: "list",
           "aria-label": t("blocks.screenshots"),
           style: {
@@ -6030,7 +6032,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
             padding: "8px 2px 2px"
           },
           children: shots.map(
-            (item, i) => jsx5(
+            (item, i) => jsx6(
               "button",
               {
                 type: "button",
@@ -6049,7 +6051,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                   cursor: "pointer",
                   flex: "none"
                 },
-                children: jsx5("img", {
+                children: jsx6("img", {
                   src: item.thumbnail,
                   alt: "",
                   loading: "lazy",
@@ -6066,16 +6068,16 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
 }
 
 // desktop/src/components/blocks/HltbBlock.js
-import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
 var ROWS = [
   ["main", "hltb.main"],
   ["main_extra", "hltb.main_extra"],
   ["completionist", "hltb.completionist"]
 ];
 function HltbBlock({ data, error, loading, t }) {
-  if (loading) return jsx6(Skeleton, {});
-  if (error) return jsx6(Note, { text: t("errors.hltb_unavailable") });
-  if (!data || !data.main) return jsx6(Note, { text: t("hltb.empty") });
+  if (loading) return jsx7(Skeleton, {});
+  if (error) return jsx7(Note, { text: t("errors.hltb_unavailable") });
+  if (!data || !data.main) return jsx7(Note, { text: t("hltb.empty") });
   const max = Math.max(
     Number(data.main ?? 0),
     Number(data.main_extra ?? 0),
@@ -6098,20 +6100,20 @@ function HltbBlock({ data, error, loading, t }) {
                   fontSize: "11px"
                 },
                 children: [
-                  jsx6("span", { children: t(labelKey) }),
-                  jsx6("span", {
+                  jsx7("span", { children: t(labelKey) }),
+                  jsx7("span", {
                     style: { color: "var(--ui-text-tertiary)" },
                     children: t("hltb.hours", { hours: data[key] })
                   })
                 ]
               }),
-              jsx6("svg", {
+              jsx7("svg", {
                 width: "100%",
                 height: "8",
                 role: "img",
                 "aria-label": `${t(labelKey)}: ${data[key]} h`,
                 children: [
-                  jsx6("rect", {
+                  jsx7("rect", {
                     x: 0,
                     y: 0,
                     width: "100%",
@@ -6119,7 +6121,7 @@ function HltbBlock({ data, error, loading, t }) {
                     rx: 4,
                     fill: "var(--ui-bg-tertiary)"
                   }),
-                  jsx6("rect", {
+                  jsx7("rect", {
                     x: 0,
                     y: 0,
                     width: `${Math.round(Number(data[key]) / max * 100)}%`,
@@ -6134,7 +6136,7 @@ function HltbBlock({ data, error, loading, t }) {
           key
         ) : null
       ),
-      data.matched ? jsx6("div", {
+      data.matched ? jsx7("div", {
         style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: `${data.matched} \xB7 ${Math.round((data.match ?? 0) * 100)}%`
       }) : null
@@ -6144,10 +6146,10 @@ function HltbBlock({ data, error, loading, t }) {
 
 // desktop/src/components/blocks/SeriesBlock.js
 import { Badge as Badge2 } from "@hermes/plugin-sdk";
-import { jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
 function SeriesBlock({ items, onOpen, t }) {
-  if (!items?.length) return jsx7(Note, { text: t("similar.empty") });
-  return jsx7("div", {
+  if (!items?.length) return jsx8(Note, { text: t("similar.empty") });
+  return jsx8("div", {
     style: { display: "grid", gap: "6px" },
     children: items.map(
       (game) => jsxs7(
@@ -6168,13 +6170,13 @@ function SeriesBlock({ items, onOpen, t }) {
             textAlign: "left"
           },
           children: [
-            game.cover ? jsx7("img", {
+            game.cover ? jsx8("img", {
               src: game.cover,
               alt: "",
               loading: "lazy",
               style: { width: "28px", height: "38px", objectFit: "cover", borderRadius: "3px" }
             }) : null,
-            jsx7("span", {
+            jsx8("span", {
               style: {
                 fontSize: "12px",
                 flex: 1,
@@ -6184,7 +6186,7 @@ function SeriesBlock({ items, onOpen, t }) {
               },
               children: game.title
             }),
-            game.rating !== null && game.rating !== void 0 ? jsx7(Badge2, { variant: "secondary", children: `${game.rating}/10` }) : null
+            game.rating !== null && game.rating !== void 0 ? jsx8(Badge2, { variant: "secondary", children: `${game.rating}/10` }) : null
           ]
         },
         game.slug
@@ -6195,11 +6197,11 @@ function SeriesBlock({ items, onOpen, t }) {
 
 // desktop/src/components/blocks/SimilarBlock.js
 import { Badge as Badge3 } from "@hermes/plugin-sdk";
-import { jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
 function SimilarBlock({ error, items, loading, onOpen, t }) {
-  if (loading) return jsx8(Skeleton, {});
-  if (error) return jsx8(Note, { text: t("errors.unknown") });
-  if (!items?.length) return jsx8(Note, { text: t("similar.empty") });
+  if (loading) return jsx9(Skeleton, {});
+  if (error) return jsx9(Note, { text: t("errors.unknown") });
+  if (!items?.length) return jsx9(Note, { text: t("similar.empty") });
   const groups = similarGroups(items);
   return jsxs8("div", {
     style: { display: "grid", gap: "12px" },
@@ -6210,7 +6212,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
     return jsxs8("div", {
       style: { display: "grid", gap: "6px" },
       children: [
-        jsx8("div", {
+        jsx9("div", {
           style: {
             fontSize: "11px",
             textTransform: "uppercase",
@@ -6238,7 +6240,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                 textAlign: "left"
               },
               children: [
-                item.cover ? jsx8("img", {
+                item.cover ? jsx9("img", {
                   src: item.cover,
                   alt: "",
                   loading: "lazy",
@@ -6252,7 +6254,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                 jsxs8("div", {
                   style: { display: "grid", gap: "2px", minWidth: 0, flex: 1 },
                   children: [
-                    jsx8("span", {
+                    jsx9("span", {
                       style: {
                         fontSize: "12px",
                         fontWeight: 500,
@@ -6266,13 +6268,13 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
                       style: { display: "flex", gap: "3px", flexWrap: "wrap" },
                       children: [
                         ...signalChips(item.signals, t).map(
-                          (chip) => jsx8(Chip, { children: chip }, chip)
+                          (chip) => jsx9(Chip, { children: chip }, chip)
                         )
                       ]
                     })
                   ]
                 }),
-                jsx8(Badge3, {
+                jsx9(Badge3, {
                   variant: "secondary",
                   children: t("similar.score", { score: item.score })
                 })
@@ -6288,7 +6290,7 @@ function SimilarBlock({ error, items, loading, onOpen, t }) {
 
 // desktop/src/components/blocks/SteamBlock.js
 import { Badge as Badge4, Button as Button5, host } from "@hermes/plugin-sdk";
-import { jsx as jsx9, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
 function SteamBlock({
   data,
   error,
@@ -6300,9 +6302,9 @@ function SteamBlock({
   showScreenshots = true,
   t
 }) {
-  if (loading) return jsx9(Skeleton, {});
-  if (error) return jsx9(Note, { text: t("errors.steam_unavailable") });
-  if (!data || !data.available) return jsx9(Note, { text: t("steam.empty") });
+  if (loading) return jsx10(Skeleton, {});
+  if (error) return jsx10(Note, { text: t("errors.steam_unavailable") });
+  if (!data || !data.available) return jsx10(Note, { text: t("steam.empty") });
   const { native, converted } = priceParts(data, locale);
   const level = confidenceLabel(data.match);
   const reviews = data.reviews ?? {};
@@ -6314,13 +6316,13 @@ function SteamBlock({
       jsxs9("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" },
         children: [
-          jsx9("strong", { style: { fontSize: "13px" }, children: data.name }),
-          jsx9(Badge4, { variant: "outline", children: t("steam.appid", { appid: data.appid }) }),
-          jsx9(Badge4, {
+          jsx10("strong", { style: { fontSize: "13px" }, children: data.name }),
+          jsx10(Badge4, { variant: "outline", children: t("steam.appid", { appid: data.appid }) }),
+          jsx10(Badge4, {
             variant: "secondary",
             children: t("steam.region", { region: data.region })
           }),
-          jsx9(Badge4, {
+          jsx10(Badge4, {
             variant: level === "high" ? "secondary" : "outline",
             title: t("steam.confidence", { level: t(`steam.confidence_${level}`) }),
             children: t(`steam.confidence_${level}`)
@@ -6330,12 +6332,12 @@ function SteamBlock({
       jsxs9("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "baseline" },
         children: [
-          data.price === 0 ? jsx9("span", { style: { fontWeight: 600 }, children: t("steam.free") }) : native ? jsx9("span", { style: { fontWeight: 600 }, children: native }) : null,
-          data.discount ? jsx9(Badge4, {
+          data.price === 0 ? jsx10("span", { style: { fontWeight: 600 }, children: t("steam.free") }) : native ? jsx10("span", { style: { fontWeight: 600 }, children: native }) : null,
+          data.discount ? jsx10(Badge4, {
             variant: "secondary",
             children: t("steam.discount", { percent: data.discount })
           }) : null,
-          converted ? jsx9("span", {
+          converted ? jsx10("span", {
             style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
             children: t("steam.converted", {
               amount: converted,
@@ -6349,41 +6351,41 @@ function SteamBlock({
       jsxs9("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "12px" },
         children: [
-          total ? jsx9("span", {
+          total ? jsx10("span", {
             children: t("steam.reviews", {
               percent: Math.round(positive / total * 100),
               total
             })
           }) : null,
-          showMetacritic && data.metacritic ? jsx9("span", { children: t("steam.metacritic", { score: data.metacritic }) }) : null,
-          data.release ? jsx9("span", { children: t("steam.release", { date: data.release }) }) : null,
-          data.developer ? jsx9("span", { children: t("steam.developer", { name: data.developer }) }) : null,
-          data.owners ? jsx9("span", { children: t("steam.owners", { range: data.owners }) }) : null,
-          data.average_playtime ? jsx9("span", {
+          showMetacritic && data.metacritic ? jsx10("span", { children: t("steam.metacritic", { score: data.metacritic }) }) : null,
+          data.release ? jsx10("span", { children: t("steam.release", { date: data.release }) }) : null,
+          data.developer ? jsx10("span", { children: t("steam.developer", { name: data.developer }) }) : null,
+          data.owners ? jsx10("span", { children: t("steam.owners", { range: data.owners }) }) : null,
+          data.average_playtime ? jsx10("span", {
             children: t("steam.playtime", { hours: Math.round(data.average_playtime / 60) })
           }) : null
         ]
       }),
-      data.description ? jsx9("p", {
+      data.description ? jsx10("p", {
         style: { margin: 0, fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: data.description
       }) : null,
       data.genres?.length || data.categories?.length || data.tags?.length ? jsxs9("div", {
         style: { display: "flex", gap: "4px", flexWrap: "wrap" },
         children: [
-          ...(data.genres ?? []).map((item) => jsx9(Chip, { children: item }, `g:${item}`)),
-          ...(data.categories ?? []).map((item) => jsx9(Chip, { children: item }, `c:${item}`)),
-          ...(data.tags ?? []).slice(0, 12).map((item) => jsx9(Chip, { children: item }, `t:${item}`))
+          ...(data.genres ?? []).map((item) => jsx10(Chip, { children: item }, `g:${item}`)),
+          ...(data.categories ?? []).map((item) => jsx10(Chip, { children: item }, `c:${item}`)),
+          ...(data.tags ?? []).slice(0, 12).map((item) => jsx10(Chip, { children: item }, `t:${item}`))
         ]
       }) : null,
-      showScreenshots && data.screenshots?.length ? jsx9("div", {
+      showScreenshots && data.screenshots?.length ? jsx10("div", {
         style: {
           display: "grid",
           gap: "6px",
           gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))"
         },
         children: data.screenshots.slice(0, 6).map(
-          (shot, index) => jsx9(
+          (shot, index) => jsx10(
             "img",
             {
               src: shot.thumbnail,
@@ -6402,7 +6404,7 @@ function SteamBlock({
           )
         )
       }) : null,
-      onRefine ? jsx9(Button5, {
+      onRefine ? jsx10(Button5, {
         variant: "ghost",
         size: "xs",
         onClick: onRefine,
@@ -6463,177 +6465,185 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     const ok = await ctx?.os?.writeClipboard?.(row.title);
     host2.notify({ kind: ok ? "info" : "error", message: ok ? t("game.copied") : row.title });
   };
-  if (detail.error) {
-    return jsx10(ErrorView, {
-      error: detail.error,
-      onRetry: () => detail.refetch?.(),
-      t,
-      titleKey: "game.not_found"
+  return jsxs10("div", {
+    className: "hg-game-page",
+    children: [
+      header(),
+      detail.error ? jsx11("div", {
+        className: "hg-scroll hg-content",
+        children: jsx11(ErrorView, {
+          error: detail.error,
+          onRetry: () => detail.refetch?.(),
+          t,
+          titleKey: "game.not_found"
+        })
+      }) : body(),
+      shotIndex !== null && steam.data?.screenshots?.length ? jsx11(ScreenshotViewer, {
+        ctx,
+        index: shotIndex,
+        onClose: () => setShotIndex(null),
+        onIndex: setShotIndex,
+        shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
+        t
+      }) : null
+    ]
+  });
+  function header() {
+    return jsx11(PageHeader, {
+      id: "hermes-backloggd:game-header",
+      children: [
+        jsx11(Button6, {
+          variant: "ghost",
+          size: "icon-xs",
+          "aria-label": t("game.back"),
+          onClick: onBack,
+          children: jsx11(Codicon4, { name: "arrow-left" })
+        }),
+        jsx11("span", { className: "hg-page-header__title", children: row.title }),
+        jsx11("div", { className: "hg-grow" }),
+        row.url ? jsx11(Tip, {
+          label: t("game.open"),
+          children: jsx11(Button6, {
+            variant: "ghost",
+            size: "icon-xs",
+            "aria-label": t("game.open"),
+            onClick: () => host2.openExternal(row.url),
+            children: jsx11(Codicon4, { name: "link-external" })
+          })
+        }) : null,
+        jsx11(Tip, {
+          label: t("game.copy"),
+          children: jsx11(Button6, {
+            variant: "ghost",
+            size: "icon-xs",
+            "aria-label": t("game.copy"),
+            onClick: copyTitle,
+            children: jsx11(Codicon4, { name: "copy" })
+          })
+        })
+      ]
     });
   }
-  return jsxs10("div", {
-    style: { display: "grid", gridTemplateRows: "auto 1fr", minHeight: 0 },
-    children: [
-      jsxs10("header", {
-        style: { display: "grid", gap: "12px", padding: "0 20px 10px" },
-        children: [
-          jsx10(Button6, {
-            variant: "ghost",
-            size: "xs",
-            onClick: onBack,
-            children: [jsx10(Codicon4, { name: "arrow-left" }), t("game.back")]
-          }),
-          jsxs10("div", {
-            style: { display: "flex", gap: "14px", alignItems: "flex-start", flexWrap: "wrap" },
-            children: [
-              row.cover ? jsx10("img", {
-                src: row.cover,
-                alt: "",
-                style: {
-                  width: "96px",
-                  height: "128px",
-                  objectFit: "cover",
-                  borderRadius: "6px",
-                  border: "1px solid var(--ui-stroke-secondary)"
-                }
-              }) : null,
-              jsxs10("div", {
-                style: { display: "grid", gap: "6px", minWidth: 0, flex: 1 },
-                children: [
-                  jsx10("h2", {
-                    style: { margin: 0, fontSize: "18px", fontWeight: 600 },
-                    children: row.title
-                  }),
-                  jsxs10("div", {
-                    style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+  function body() {
+    return jsx11("div", {
+      className: "hg-scroll",
+      children: jsx11("div", {
+        className: "hg-content",
+        children: jsxs10("div", {
+          className: "hg-game",
+          children: [
+            jsx11("section", {
+              className: "hg-hero",
+              children: [
+                row.cover ? jsx11("img", { src: row.cover, alt: "", className: "hg-hero__cover" }) : jsx11("div", { className: "hg-hero__cover" }),
+                jsx11("div", {
+                  className: "hg-hero__facts",
+                  children: jsxs10("div", {
+                    className: "hg-row hg-row--wrap",
                     children: [
-                      row.rating !== null && row.rating !== void 0 ? jsx10(Badge5, {
+                      row.rating !== null && row.rating !== void 0 ? jsx11(Badge5, {
                         variant: "secondary",
                         children: t("library.card_rating", { value: row.rating })
                       }) : null,
                       ...(row.statuses ?? []).map(
-                        (status) => jsx10(Badge5, { variant: "outline", children: t(`status.${status}`) }, status)
+                        (status) => jsx11(Badge5, { variant: "outline", children: t(`status.${status}`) }, status)
                       ),
-                      row.favorite ? jsx10(Badge5, { variant: "secondary", children: t("library.favorite") }) : null
-                    ]
-                  }),
-                  jsxs10("div", {
-                    style: { display: "flex", gap: "6px", flexWrap: "wrap" },
-                    children: [
-                      jsx10(Button6, {
-                        variant: "secondary",
-                        size: "xs",
-                        onClick: () => host2.openExternal(row.url),
-                        children: [jsx10(Codicon4, { name: "link-external" }), t("game.open")]
-                      }),
-                      jsx10(Button6, {
-                        variant: "ghost",
-                        size: "xs",
-                        onClick: copyTitle,
-                        children: [jsx10(Codicon4, { name: "copy" }), t("game.copy")]
-                      })
+                      row.favorite ? jsx11(Badge5, { variant: "secondary", children: t("library.favorite") }) : null
                     ]
                   })
-                ]
-              })
-            ]
-          })
-        ]
-      }),
-      jsx10(ScrollArea, {
-        style: { minHeight: 0, padding: "0 20px 24px" },
-        children: jsxs10("div", {
-          style: { display: "grid", gap: "18px", maxWidth: "880px" },
-          children: [
-            section(
-              "blocks.backloggd",
-              "backloggd",
-              () => jsx10(MetaBlock, {
-                error: meta.error,
-                loading: queries.meta && meta.isPending,
-                meta: meta.data?.[row.slug],
-                t
-              })
-            ),
-            section(
-              "blocks.hltb",
-              "hltb",
-              () => jsx10(HltbBlock, {
-                data: hltb.data?.[row.title],
-                error: hltb.error,
-                loading: queries.hltb && hltb.isPending,
-                t
-              })
-            ),
-            section(
-              "blocks.steam",
-              "steam",
-              () => jsx10(SteamBlock, {
-                data: steam.data,
-                error: steam.error,
-                loading: queries.steam && steam.isPending,
-                locale,
-                onOpenShot: setShotIndex,
-                onRefine: refine,
-                showMetacritic: blocks.includes("metacritic"),
-                showScreenshots: blocks.includes("screenshots"),
-                t
-              })
-            ),
-            section(
-              "blocks.similar",
-              "similar",
-              () => jsx10(SimilarBlock, {
-                error: similar.error,
-                items: similar.data?.items,
-                loading: queries.similar && similar.isPending,
-                onOpen: onOpenGame,
-                t
-              })
-            ),
-            section(
-              "blocks.series",
-              "series",
-              () => jsx10(SeriesBlock, { items: series, onOpen: onOpenGame, t })
-            ),
-            shotIndex !== null && steam.data?.screenshots?.length ? jsx10(ScreenshotViewer, {
-              ctx,
-              index: shotIndex,
-              onClose: () => setShotIndex(null),
-              onIndex: setShotIndex,
-              shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
-              t
-            }) : null
+                })
+              ]
+            }),
+            jsxs10("div", {
+              className: "hg-split",
+              children: [
+                jsxs10("div", {
+                  className: "hg-stack",
+                  children: [
+                    section(
+                      "blocks.backloggd",
+                      "backloggd",
+                      () => jsx11(MetaBlock, {
+                        error: meta.error,
+                        loading: queries.meta && meta.isPending,
+                        meta: meta.data?.[row.slug],
+                        t
+                      })
+                    ),
+                    section(
+                      "blocks.steam",
+                      "steam",
+                      () => jsx11(SteamBlock, {
+                        data: steam.data,
+                        error: steam.error,
+                        loading: queries.steam && steam.isPending,
+                        locale,
+                        onOpenShot: setShotIndex,
+                        onRefine: refine,
+                        showMetacritic: blocks.includes("metacritic"),
+                        showScreenshots: blocks.includes("screenshots"),
+                        t
+                      })
+                    ),
+                    section(
+                      "blocks.similar",
+                      "similar",
+                      () => jsx11(SimilarBlock, {
+                        error: similar.error,
+                        items: similar.data?.items,
+                        loading: queries.similar && similar.isPending,
+                        onOpen: onOpenGame,
+                        t
+                      })
+                    )
+                  ]
+                }),
+                jsxs10("div", {
+                  className: "hg-stack",
+                  children: [
+                    section(
+                      "blocks.hltb",
+                      "hltb",
+                      () => jsx11(HltbBlock, {
+                        data: hltb.data?.[row.title],
+                        error: hltb.error,
+                        loading: queries.hltb && hltb.isPending,
+                        t
+                      })
+                    ),
+                    section(
+                      "blocks.series",
+                      "series",
+                      () => jsx11(SeriesBlock, { items: series, onOpen: onOpenGame, t })
+                    )
+                  ]
+                })
+              ]
+            })
           ]
         })
       })
-    ]
-  });
+    });
+  }
   function section(labelKey, id, render) {
     if (!blocks.includes(id)) return null;
     return jsxs10("section", {
-      style: { display: "grid", gap: "8px" },
+      className: "hg-section",
       children: [
-        jsx10("h3", {
-          style: {
-            margin: 0,
-            fontSize: "11px",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-            color: "var(--ui-text-tertiary)"
-          },
-          children: t(labelKey)
+        jsx11("div", {
+          className: "hg-section__head",
+          children: jsx11("h3", { className: "hg-label", children: t(labelKey) })
         }),
-        render()
+        jsx11("div", { className: "hg-panel", children: render() })
       ]
     });
   }
 }
 
 // desktop/src/pages/LibraryPage.js
-import { Button as Button10, Codicon as Codicon10, usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
+import { Button as Button10, Codicon as Codicon10, SearchField, usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback3, useEffect as useEffect3, useMemo, useState as useState3 } from "react";
-import { jsx as jsx17, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/lib/prefs.js
 var KEY = "hermes-backloggd.prefs";
@@ -6684,18 +6694,18 @@ function savePrefs(storage, prefs) {
 
 // desktop/src/components/EmptyLibrary.js
 import { Button as Button7, Codicon as Codicon5, EmptyState } from "@hermes/plugin-sdk";
-import { jsx as jsx11, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
 function EmptyLibrary({ onClear, t, variant }) {
   const noMatch = variant === "no-match";
   return jsxs11("div", {
     style: { display: "grid", gap: "10px", placeItems: "center", padding: "48px 0" },
     children: [
-      jsx11(EmptyState, {
+      jsx12(EmptyState, {
         title: noMatch ? t("library.no_match_title") : t("library.empty_title"),
         description: noMatch ? t("library.no_match_body") : t("library.empty_body"),
-        icon: jsx11(Codicon5, { name: noMatch ? "search" : "library" })
+        icon: jsx12(Codicon5, { name: noMatch ? "search" : "library" })
       }),
-      noMatch ? jsx11(Button7, {
+      noMatch ? jsx12(Button7, {
         variant: "secondary",
         onClick: onClear,
         children: t("library.clear_filters")
@@ -6706,7 +6716,7 @@ function EmptyLibrary({ onClear, t, variant }) {
 
 // desktop/src/components/FilterSidebar.js
 import { Codicon as Codicon6 } from "@hermes/plugin-sdk";
-import { jsx as jsx12, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
 
 // desktop/src/lib/filters.js
 var SORTS = [
@@ -6778,8 +6788,8 @@ function FilterSidebar({ filters, onChange, sections, t }) {
             onClick: () => onChange({ section: id }),
             style: rowStyle(active),
             children: [
-              jsx12("span", { children: t(`sections.${id}`) }),
-              jsx12("span", {
+              jsx13("span", { children: t(`sections.${id}`) }),
+              jsx13("span", {
                 style: { color: "var(--ui-text-tertiary)", fontSize: "11px" },
                 children: count
               })
@@ -6787,12 +6797,12 @@ function FilterSidebar({ filters, onChange, sections, t }) {
           });
         })
       }),
-      jsx12("div", { style: sectionTitleStyle, children: t("filters.rating") }),
+      jsx13("div", { style: sectionTitleStyle, children: t("filters.rating") }),
       jsxs12("div", {
         style: { display: "flex", flexWrap: "wrap", gap: "4px" },
         children: [
           ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
-            (value) => jsx12(
+            (value) => jsx13(
               "button",
               {
                 type: "button",
@@ -6804,7 +6814,7 @@ function FilterSidebar({ filters, onChange, sections, t }) {
               value
             )
           ),
-          jsx12("button", {
+          jsx13("button", {
             type: "button",
             "aria-pressed": filters.rating === NO_RATING,
             onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
@@ -6819,8 +6829,8 @@ function FilterSidebar({ filters, onChange, sections, t }) {
         onClick: () => onChange({ favorites: !filters.favorites }),
         style: rowStyle(filters.favorites),
         children: [
-          jsx12(Codicon6, { name: "star-full" }),
-          jsx12("span", { children: t("filters.favorites") })
+          jsx13(Codicon6, { name: "star-full" }),
+          jsx13("span", { children: t("filters.favorites") })
         ]
       })
     ]
@@ -6863,7 +6873,7 @@ function pillStyle(active) {
 
 // desktop/src/components/GameCard.js
 import { Badge as Badge6, Codicon as Codicon7, host as host3 } from "@hermes/plugin-sdk";
-import { jsx as jsx13, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
 function statusLabel(game, t) {
   const first = game.statuses?.[0];
   return first ? t(`status.${first}`) : null;
@@ -6900,12 +6910,12 @@ function GameCard({ game, meta, onOpen, t }) {
           border: "1px solid var(--ui-stroke-secondary)"
         },
         children: [
-          game.cover ? jsx13("img", {
+          game.cover ? jsx14("img", {
             src: game.cover,
             alt: "",
             loading: "lazy",
             style: { width: "100%", height: "100%", objectFit: "cover" }
-          }) : jsx13("div", {
+          }) : jsx14("div", {
             style: {
               display: "grid",
               placeItems: "center",
@@ -6917,7 +6927,7 @@ function GameCard({ game, meta, onOpen, t }) {
             },
             children: game.title
           }),
-          game.favorite ? jsx13(Codicon7, {
+          game.favorite ? jsx14(Codicon7, {
             name: "star-full",
             title: t("library.favorite"),
             style: {
@@ -6928,7 +6938,7 @@ function GameCard({ game, meta, onOpen, t }) {
               filter: "drop-shadow(0 1px 2px var(--shadow-sm))"
             }
           }) : null,
-          game.rating !== null && game.rating !== void 0 ? jsx13("span", {
+          game.rating !== null && game.rating !== void 0 ? jsx14("span", {
             style: {
               position: "absolute",
               left: "6px",
@@ -6944,7 +6954,7 @@ function GameCard({ game, meta, onOpen, t }) {
           }) : null
         ]
       }),
-      jsx13("div", {
+      jsx14("div", {
         style: {
           fontSize: "12px",
           fontWeight: 500,
@@ -6959,8 +6969,8 @@ function GameCard({ game, meta, onOpen, t }) {
       jsxs13("div", {
         style: { display: "flex", gap: "4px", flexWrap: "wrap", alignItems: "center" },
         children: [
-          statusLabel(game, t) ? jsx13(Badge6, { variant: "secondary", children: statusLabel(game, t) }) : null,
-          community ? jsx13(Badge6, {
+          statusLabel(game, t) ? jsx14(Badge6, { variant: "secondary", children: statusLabel(game, t) }) : null,
+          community ? jsx14(Badge6, {
             variant: "outline",
             children: t("library.community", { value: community })
           }) : null
@@ -6973,7 +6983,7 @@ function GameCardSkeleton() {
   return jsxs13("div", {
     style: { display: "grid", gap: "6px" },
     children: [
-      jsx13("div", {
+      jsx14("div", {
         style: {
           aspectRatio: "3 / 4",
           borderRadius: "6px",
@@ -6981,7 +6991,7 @@ function GameCardSkeleton() {
           animation: "pulse 1.6s ease-in-out infinite"
         }
       }),
-      jsx13("div", {
+      jsx14("div", {
         style: { height: "12px", width: "80%", borderRadius: "3px", background: "var(--ui-bg-tertiary)" }
       })
     ]
@@ -6990,7 +7000,7 @@ function GameCardSkeleton() {
 
 // desktop/src/components/GameRow.js
 import { Badge as Badge7, Codicon as Codicon8, host as host4 } from "@hermes/plugin-sdk";
-import { jsx as jsx14, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
 function GameRow({ game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host4.openExternal(game.url);
@@ -7016,7 +7026,7 @@ function GameRow({ game, meta, onOpen, t }) {
       border: "1px solid transparent"
     },
     children: [
-      game.cover ? jsx14("img", {
+      game.cover ? jsx15("img", {
         src: game.cover,
         alt: "",
         loading: "lazy",
@@ -7028,7 +7038,7 @@ function GameRow({ game, meta, onOpen, t }) {
           background: "var(--ui-bg-tertiary)",
           flex: "none"
         }
-      }) : jsx14("div", {
+      }) : jsx15("div", {
         style: {
           width: "36px",
           height: "48px",
@@ -7043,7 +7053,7 @@ function GameRow({ game, meta, onOpen, t }) {
           jsxs14("div", {
             style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 },
             children: [
-              jsx14("span", {
+              jsx15("span", {
                 style: {
                   fontSize: "13px",
                   fontWeight: 500,
@@ -7053,14 +7063,14 @@ function GameRow({ game, meta, onOpen, t }) {
                 },
                 children: game.title
               }),
-              game.favorite ? jsx14(Codicon8, { name: "star-full", title: t("library.favorite") }) : null
+              game.favorite ? jsx15(Codicon8, { name: "star-full", title: t("library.favorite") }) : null
             ]
           }),
           jsxs14("div", {
             style: { display: "flex", gap: "4px", flexWrap: "wrap" },
             children: [
-              status ? jsx14(Badge7, { variant: "secondary", children: t(`status.${status}`) }) : null,
-              community ? jsx14(Badge7, {
+              status ? jsx15(Badge7, { variant: "secondary", children: t(`status.${status}`) }) : null,
+              community ? jsx15(Badge7, {
                 variant: "outline",
                 children: t("library.community", { value: community })
               }) : null
@@ -7068,7 +7078,7 @@ function GameRow({ game, meta, onOpen, t }) {
           })
         ]
       }),
-      game.rating !== null && game.rating !== void 0 ? jsx14("span", {
+      game.rating !== null && game.rating !== void 0 ? jsx15("span", {
         style: { fontSize: "12px", fontWeight: 600, color: "var(--ui-text-tertiary)" },
         children: t("library.card_rating", { value: game.rating })
       }) : null
@@ -7078,7 +7088,7 @@ function GameRow({ game, meta, onOpen, t }) {
 
 // desktop/src/components/Pagination.js
 import { Button as Button8 } from "@hermes/plugin-sdk";
-import { jsx as jsx15, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
 function Pagination({ limit, offset, onChange, t, total }) {
   const { from, to } = pageLabel(offset, limit, total);
   const prev = Math.max(0, offset - limit);
@@ -7096,33 +7106,33 @@ function Pagination({ limit, offset, onChange, t, total }) {
         style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: [t("library.page_size"), " "]
       }),
-      jsx15("select", {
+      jsx16("select", {
         value: limit,
         "aria-label": t("library.page_size"),
         onChange: (event) => onChange({ limit: Number(event.target.value), offset: 0 }),
         style: selectStyle,
-        children: PAGE_SIZES.map((size) => jsx15("option", { value: size, children: size }, size))
+        children: PAGE_SIZES.map((size) => jsx16("option", { value: size, children: size }, size))
       }),
-      jsx15("div", { style: { flex: 1 } }),
-      jsx15("span", {
+      jsx16("div", { style: { flex: 1 } }),
+      jsx16("span", {
         style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: t("library.results", { from, to, total })
       }),
-      jsx15(Button8, {
+      jsx16(Button8, {
         variant: "secondary",
         size: "xs",
         disabled: offset <= 0,
         onClick: () => onChange({ offset: prev }),
         children: t("library.prev")
       }),
-      jsx15(Button8, {
+      jsx16(Button8, {
         variant: "secondary",
         size: "xs",
         disabled: next >= total,
         onClick: () => onChange({ offset: next }),
         children: t("library.next")
       }),
-      next < total ? jsx15(Button8, {
+      next < total ? jsx16(Button8, {
         variant: "ghost",
         size: "xs",
         onClick: () => onChange({ limit: limit + PAGE_SIZES[0], offset: 0 }),
@@ -7150,7 +7160,7 @@ import {
   DropdownMenuTrigger,
   SegmentedControl
 } from "@hermes/plugin-sdk";
-import { jsx as jsx16, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
 function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, view }) {
   const chips = filterChips(filters, t);
   const options = sortOptions();
@@ -7169,11 +7179,11 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
       padding: "4px 0 10px"
     },
     children: [
-      jsx16(Button9, {
+      jsx17(Button9, {
         variant: "ghost",
         size: "xs",
         onClick: onOpenFilters,
-        children: [jsx16(Codicon9, { name: "filter" }), jsx16("span", { children: t("filters.show") })]
+        children: [jsx17(Codicon9, { name: "filter" }), jsx17("span", { children: t("filters.show") })]
       }),
       ...chips.map(
         (chip) => jsxs16(
@@ -7182,39 +7192,39 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
             type: "button",
             onClick: () => clear(chip.key),
             style: chipStyle,
-            children: [jsx16("span", { children: chip.label }), jsx16(Codicon9, { name: "close" })]
+            children: [jsx17("span", { children: chip.label }), jsx17(Codicon9, { name: "close" })]
           },
           chip.key
         )
       ),
-      chips.length ? jsx16(Button9, {
+      chips.length ? jsx17(Button9, {
         variant: "text",
         size: "xs",
         onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
         children: t("filters.clear")
       }) : null,
-      jsx16("div", { style: { flex: 1 } }),
-      jsx16("span", {
+      jsx17("div", { style: { flex: 1 } }),
+      jsx17("span", {
         style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: String(total ?? 0)
       }),
-      jsx16(DropdownMenu, {
+      jsx17(DropdownMenu, {
         children: [
-          jsx16(DropdownMenuTrigger, {
+          jsx17(DropdownMenuTrigger, {
             asChild: true,
-            children: jsx16(Button9, {
+            children: jsx17(Button9, {
               variant: "secondary",
               size: "xs",
               children: [
-                jsx16(Codicon9, { name: "sort-precedence" }),
-                jsx16("span", { children: t(`sort.${filters.sort}`) })
+                jsx17(Codicon9, { name: "sort-precedence" }),
+                jsx17("span", { children: t(`sort.${filters.sort}`) })
               ]
             })
           }),
-          jsx16(DropdownMenuContent, {
+          jsx17(DropdownMenuContent, {
             align: "end",
             children: options.map(
-              (option) => jsx16(
+              (option) => jsx17(
                 DropdownMenuItem,
                 {
                   onSelect: () => onChange({ sort: option.value, offset: 0 }),
@@ -7226,7 +7236,7 @@ function Toolbar({ filters, onChange, onOpenFilters, onViewChange, t, total, vie
           })
         ]
       }),
-      jsx16(SegmentedControl, {
+      jsx17(SegmentedControl, {
         value: view,
         onChange: onViewChange,
         options: [
@@ -7251,7 +7261,7 @@ var chipStyle = {
 };
 
 // desktop/src/pages/LibraryPage.js
-function LibraryPage({ config, ctx, onOpen, query }) {
+function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n2(ID));
   const api = getApi();
   const storage = ctx?.storage;
@@ -7312,13 +7322,13 @@ function LibraryPage({ config, ctx, onOpen, query }) {
   });
   const clear = () => update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
   if (games.error) {
-    return jsx17(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t });
+    return jsx18(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t });
   }
   const total = games.data?.total ?? 0;
   const libraryTotal = overview.data?.total ?? 0;
   const loading = games.isPending;
   const cardWidth = Number(config?.appearance?.cardWidth ?? 150);
-  const sidebar = jsx17(FilterSidebar, {
+  const sidebar = jsx18(FilterSidebar, {
     filters,
     onChange: update,
     sections: overview.data?.sections,
@@ -7337,7 +7347,17 @@ function LibraryPage({ config, ctx, onOpen, query }) {
       jsxs17("div", {
         style: { minWidth: 0 },
         children: [
-          jsx17(Toolbar, {
+          jsxs17("div", {
+            style: { padding: "8px 0" },
+            children: jsx18(SearchField, {
+              placeholder: t("app.search"),
+              value: search,
+              onChange: onSearch,
+              onClear: () => onSearch(""),
+              "aria-label": t("app.search")
+            })
+          }),
+          jsx18(Toolbar, {
             filters,
             onChange: update,
             onOpenFilters: () => setDrawer((open) => !open),
@@ -7355,19 +7375,19 @@ function LibraryPage({ config, ctx, onOpen, query }) {
               position: "relative"
             },
             children: [
-              jsx17(Button10, {
+              jsx18(Button10, {
                 variant: "ghost",
                 size: "icon-xs",
                 "aria-label": t("filters.clear"),
                 onClick: () => setDrawer(false),
                 style: { position: "absolute", top: "6px", right: "6px" },
-                children: jsx17(Codicon10, { name: "close" })
+                children: jsx18(Codicon10, { name: "close" })
               }),
               sidebar
             ]
           }) : null,
           body(),
-          total ? jsx17(Pagination, {
+          total ? jsx18(Pagination, {
             limit: filters.limit,
             offset: filters.offset,
             onChange: update,
@@ -7381,48 +7401,48 @@ function LibraryPage({ config, ctx, onOpen, query }) {
   function body() {
     if (loading) return skeletons(cardWidth);
     if (!items.length) {
-      return jsx17(EmptyLibrary, {
+      return jsx18(EmptyLibrary, {
         variant: libraryTotal > 0 || filters.q ? "no-match" : "empty",
         onClear: clear,
         t
       });
     }
     if (filters.view === "list") {
-      return jsx17("div", {
+      return jsx18("div", {
         style: { display: "grid", gap: "2px" },
         children: items.map(
-          (game) => jsx17(GameRow, { game, meta: meta.data, onOpen, t }, game.slug)
+          (game) => jsx18(GameRow, { game, meta: meta.data, onOpen, t }, game.slug)
         )
       });
     }
-    return jsx17("div", {
+    return jsx18("div", {
       style: {
         display: "grid",
         gap: "12px",
         gridTemplateColumns: `repeat(auto-fill, minmax(${cardWidth}px, 1fr))`
       },
-      children: items.map((game) => jsx17(GameCard, { game, meta: meta.data, onOpen, t }, game.slug))
+      children: items.map((game) => jsx18(GameCard, { game, meta: meta.data, onOpen, t }, game.slug))
     });
   }
   function skeletons(width) {
-    return jsx17("div", {
+    return jsx18("div", {
       "aria-label": t("a11y.loading"),
       style: {
         display: "grid",
         gap: "12px",
         gridTemplateColumns: `repeat(auto-fill, minmax(${width}px, 1fr))`
       },
-      children: Array.from({ length: 12 }, (_, index) => jsx17(GameCardSkeleton, {}, index))
+      children: Array.from({ length: 12 }, (_, index) => jsx18(GameCardSkeleton, {}, index))
     });
   }
 }
 
 // desktop/src/pages/StatsPage.js
 import { Badge as Badge8, Codicon as Codicon11, EmptyState as EmptyState2, usePluginI18n as usePluginI18n3, useQuery as useQuery3 } from "@hermes/plugin-sdk";
-import { jsx as jsx22, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx23, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/BarChart.js
-import { jsx as jsx18, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
 
 // desktop/src/lib/charts.js
 function donutSegments(partition) {
@@ -7449,7 +7469,7 @@ function round(value) {
 // desktop/src/components/charts/BarChart.js
 function BarChart({ items }) {
   const { bars } = barScale(items.map((item) => item.value));
-  return jsx18("div", {
+  return jsx19("div", {
     style: { display: "grid", gap: "5px" },
     children: items.map(
       (item, index) => jsxs18(
@@ -7462,7 +7482,7 @@ function BarChart({ items }) {
             alignItems: "center"
           },
           children: [
-            jsx18("span", {
+            jsx19("span", {
               style: {
                 fontSize: "11px",
                 overflow: "hidden",
@@ -7472,9 +7492,9 @@ function BarChart({ items }) {
               title: item.label,
               children: item.label
             }),
-            jsx18("div", {
+            jsx19("div", {
               style: { height: "8px", borderRadius: "4px", background: "var(--ui-bg-tertiary)" },
-              children: jsx18("div", {
+              children: jsx19("div", {
                 style: {
                   width: `${Math.round(bars[index] * 100)}%`,
                   height: "100%",
@@ -7483,7 +7503,7 @@ function BarChart({ items }) {
                 }
               })
             }),
-            jsx18("span", {
+            jsx19("span", {
               style: { fontSize: "11px", color: "var(--ui-text-tertiary)", textAlign: "right" },
               children: item.value
             })
@@ -7496,7 +7516,7 @@ function BarChart({ items }) {
 }
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx19, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
 var PALETTE = [
   "var(--ui-accent)",
   "var(--ui-blue)",
@@ -7521,7 +7541,7 @@ function Donut({ labels, segments, size = 148 }) {
         role: "img",
         "aria-label": labels.aria,
         children: [
-          jsx19("circle", {
+          jsx20("circle", {
             cx: 60,
             cy: 60,
             r: radius,
@@ -7530,7 +7550,7 @@ function Donut({ labels, segments, size = 148 }) {
             strokeWidth: 14
           }),
           ...segments.map(
-            (segment, index) => jsx19(
+            (segment, index) => jsx20(
               "circle",
               {
                 cx: 60,
@@ -7546,7 +7566,7 @@ function Donut({ labels, segments, size = 148 }) {
               segment.id
             )
           ),
-          jsx19("text", {
+          jsx20("text", {
             x: 60,
             y: 58,
             textAnchor: "middle",
@@ -7555,7 +7575,7 @@ function Donut({ labels, segments, size = 148 }) {
             fill: "var(--ui-text-primary)",
             children: total
           }),
-          jsx19("text", {
+          jsx20("text", {
             x: 60,
             y: 72,
             textAnchor: "middle",
@@ -7565,7 +7585,7 @@ function Donut({ labels, segments, size = 148 }) {
           })
         ]
       }),
-      jsx19("figcaption", {
+      jsx20("figcaption", {
         style: { display: "grid", gap: "3px", fontSize: "11px" },
         children: segments.map(
           (segment, index) => jsxs19(
@@ -7573,7 +7593,7 @@ function Donut({ labels, segments, size = 148 }) {
             {
               style: { display: "flex", alignItems: "center", gap: "6px" },
               children: [
-                jsx19("span", {
+                jsx20("span", {
                   style: {
                     width: "8px",
                     height: "8px",
@@ -7582,8 +7602,8 @@ function Donut({ labels, segments, size = 148 }) {
                     flex: "none"
                   }
                 }),
-                jsx19("span", { children: labels.byId[segment.id] ?? segment.id }),
-                jsx19("span", {
+                jsx20("span", { children: labels.byId[segment.id] ?? segment.id }),
+                jsx20("span", {
                   style: { color: "var(--ui-text-tertiary)" },
                   children: `${segment.count} \xB7 ${segment.pct}%`
                 })
@@ -7598,12 +7618,12 @@ function Donut({ labels, segments, size = 148 }) {
 }
 
 // desktop/src/components/charts/Histogram.js
-import { jsx as jsx20, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs20 } from "react/jsx-runtime";
 function Histogram({ items, label }) {
   const values = items.map((item) => item.count);
   const { max } = barScale(values);
   const height = 72;
-  return jsx20("figure", {
+  return jsx21("figure", {
     style: { margin: 0 },
     children: jsxs20("div", {
       style: {
@@ -7622,7 +7642,7 @@ function Histogram({ items, label }) {
           {
             style: { display: "grid", gap: "2px", justifyItems: "center", flex: 1 },
             children: [
-              jsx20("div", {
+              jsx21("div", {
                 title: `${item.rating}: ${item.count}`,
                 style: {
                   width: "100%",
@@ -7633,7 +7653,7 @@ function Histogram({ items, label }) {
                   opacity: 0.85
                 }
               }),
-              jsx20("span", {
+              jsx21("span", {
                 style: { fontSize: "9px", color: "var(--ui-text-tertiary)" },
                 children: item.rating === "unrated" ? "\u2014" : item.rating
               })
@@ -7647,7 +7667,7 @@ function Histogram({ items, label }) {
 }
 
 // desktop/src/components/charts/StatTile.js
-import { jsx as jsx21, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs21 } from "react/jsx-runtime";
 function StatTile({ hint, label, value }) {
   return jsxs21("div", {
     style: {
@@ -7659,15 +7679,15 @@ function StatTile({ hint, label, value }) {
       minWidth: "96px"
     },
     children: [
-      jsx21("span", {
+      jsx22("span", {
         style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
         children: label
       }),
-      jsx21("span", {
+      jsx22("span", {
         style: { fontSize: "20px", fontWeight: 600, lineHeight: 1.1 },
         children: value
       }),
-      hint ? jsx21("span", {
+      hint ? jsx22("span", {
         style: { fontSize: "10px", color: "var(--ui-text-tertiary)" },
         children: hint
       }) : null
@@ -7685,7 +7705,7 @@ function StatsPage({ onOpenGame }) {
     staleTime: 3e4
   });
   if (stats.error) {
-    return jsx22(ErrorView, {
+    return jsx23(ErrorView, {
       error: stats.error,
       onRetry: () => stats.refetch?.(),
       t,
@@ -7693,7 +7713,7 @@ function StatsPage({ onOpenGame }) {
     });
   }
   if (stats.isPending) {
-    return jsx22("div", {
+    return jsx23("div", {
       style: { padding: "32px 20px", color: "var(--ui-text-tertiary)", fontSize: "12px" },
       children: t("app.loading")
     });
@@ -7701,12 +7721,12 @@ function StatsPage({ onOpenGame }) {
   const data = stats.data ?? {};
   const totals = data.totals ?? {};
   if (!totals.total) {
-    return jsx22("div", {
+    return jsx23("div", {
       style: { padding: "32px 20px" },
-      children: jsx22(EmptyState2, {
+      children: jsx23(EmptyState2, {
         title: t("stats.empty"),
         description: t("stats.empty_body"),
-        icon: jsx22(Codicon11, { name: "graph" })
+        icon: jsx23(Codicon11, { name: "graph" })
       })
     });
   }
@@ -7733,7 +7753,7 @@ function StatsPage({ onOpenGame }) {
       }),
       section(
         "stats.partition",
-        jsx22(Donut, {
+        jsx23(Donut, {
           segments,
           labels: {
             aria: t("stats.partition"),
@@ -7746,27 +7766,27 @@ function StatsPage({ onOpenGame }) {
       ),
       section(
         "stats.bands",
-        jsx22(BarChart, {
+        jsx23(BarChart, {
           items: bandItems.map((item) => ({ key: item.key, label: item.label, value: item.value }))
         })
       ),
       section(
         "stats.histogram",
-        jsx22(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
+        jsx23(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
       ),
       section(
         "stats.genres",
         jsxs22("div", {
           style: { display: "grid", gap: "8px" },
           children: [
-            jsx22(BarChart, {
+            jsx23(BarChart, {
               items: (data.genres ?? []).slice(0, 12).map((item) => ({
                 key: item.name,
                 label: item.name,
                 value: item.count
               }))
             }),
-            jsx22("div", {
+            jsx23("div", {
               style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
               children: t("stats.coverage", {
                 count: data.coverage?.meta ?? 0,
@@ -7780,16 +7800,16 @@ function StatsPage({ onOpenGame }) {
       section("stats.top", topPodium(data.top_games ?? [])),
       section(
         "stats.recent",
-        jsx22("div", {
+        jsx23("div", {
           style: { display: "flex", gap: "4px", flexWrap: "wrap" },
           children: (data.recent ?? []).map(
-            (game) => jsx22(Badge8, { variant: "outline", children: game.title }, game.slug)
+            (game) => jsx23(Badge8, { variant: "outline", children: game.title }, game.slug)
           )
         })
       ),
       section(
         "stats.lengths",
-        jsx22(BarChart, {
+        jsx23(BarChart, {
           items: (data.lengths ?? []).map((item) => ({
             key: item.id,
             label: t(`stats.${item.id}`),
@@ -7799,7 +7819,7 @@ function StatsPage({ onOpenGame }) {
       ),
       section(
         "stats.years",
-        jsx22(BarChart, {
+        jsx23(BarChart, {
           items: (data.years ?? []).slice(0, 12).map((item) => ({
             key: String(item.year),
             label: String(item.year),
@@ -7809,10 +7829,10 @@ function StatsPage({ onOpenGame }) {
       ),
       data.dropped?.length ? section(
         "stats.dropped_title",
-        jsx22("div", {
+        jsx23("div", {
           style: { display: "flex", gap: "4px", flexWrap: "wrap" },
           children: data.dropped.map(
-            (game) => jsx22(
+            (game) => jsx23(
               "button",
               {
                 type: "button",
@@ -7836,7 +7856,7 @@ function StatsPage({ onOpenGame }) {
     ]
   });
   function tile(labelKey, value, hint) {
-    return jsx22(StatTile, { label: t(labelKey), value, hint }, labelKey);
+    return jsx23(StatTile, { label: t(labelKey), value, hint }, labelKey);
   }
   function section(labelKey, children) {
     return jsxs22(
@@ -7844,7 +7864,7 @@ function StatsPage({ onOpenGame }) {
       {
         style: { display: "grid", gap: "8px" },
         children: [
-          jsx22("h3", {
+          jsx23("h3", {
             style: {
               margin: 0,
               fontSize: "11px",
@@ -7862,11 +7882,11 @@ function StatsPage({ onOpenGame }) {
   }
   function seriesTable(rows) {
     if (!rows.length)
-      return jsx22("span", {
+      return jsx23("span", {
         style: { fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: "\u2014"
       });
-    return jsx22("div", {
+    return jsx23("div", {
       style: { display: "grid", gap: "4px" },
       children: rows.slice(0, 12).map(
         (row) => jsxs22(
@@ -7880,13 +7900,13 @@ function StatsPage({ onOpenGame }) {
               alignItems: "center"
             },
             children: [
-              jsx22("span", {
+              jsx23("span", {
                 style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
                 children: row.name
               }),
-              jsx22("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.count }),
-              jsx22("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.completed }),
-              jsx22("span", {
+              jsx23("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.count }),
+              jsx23("span", { style: { color: "var(--ui-text-tertiary)" }, children: row.completed }),
+              jsx23("span", {
                 style: { color: "var(--ui-text-tertiary)" },
                 children: row.avg ? `${row.avg}/10` : "\u2014"
               })
@@ -7898,7 +7918,7 @@ function StatsPage({ onOpenGame }) {
     });
   }
   function topPodium(games) {
-    return jsx22("div", {
+    return jsx23("div", {
       style: {
         display: "grid",
         gap: "8px",
@@ -7922,7 +7942,7 @@ function StatsPage({ onOpenGame }) {
               textAlign: "left"
             },
             children: [
-              game.cover ? jsx22("img", {
+              game.cover ? jsx23("img", {
                 src: game.cover,
                 alt: "",
                 loading: "lazy",
@@ -7933,7 +7953,7 @@ function StatsPage({ onOpenGame }) {
                   borderRadius: "4px"
                 }
               }) : null,
-              jsx22("span", {
+              jsx23("span", {
                 style: {
                   fontSize: "11px",
                   overflow: "hidden",
@@ -7942,7 +7962,7 @@ function StatsPage({ onOpenGame }) {
                 },
                 children: game.title
               }),
-              jsx22("span", {
+              jsx23("span", {
                 style: { fontSize: "11px", color: "var(--ui-text-tertiary)" },
                 children: t("library.card_rating", { value: game.rating })
               })
@@ -7958,7 +7978,7 @@ function StatsPage({ onOpenGame }) {
 // desktop/src/pages/Onboarding.js
 import { Badge as Badge9, Button as Button11, Input } from "@hermes/plugin-sdk";
 import { useCallback as useCallback4, useEffect as useEffect4, useState as useState4 } from "react";
-import { jsx as jsx23, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs23 } from "react/jsx-runtime";
 function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   const api = getApi();
   const [step, setStep] = useState4(initialStep ?? "connect");
@@ -8030,34 +8050,34 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
     return jsxs23("section", {
       style: screenStyle,
       children: [
-        jsx23("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
-        jsx23("p", {
+        jsx24("h2", { style: titleStyle, children: t("onboarding.sync_title") }),
+        jsx24("p", {
           style: mutedStyle,
           children: t("onboarding.sync_body")
         }),
         jsxs23("div", {
           style: cardStyle,
           children: [
-            profile?.avatar ? jsx23("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
+            profile?.avatar ? jsx24("img", { src: profile.avatar, alt: "", style: avatarStyle }) : null,
             jsxs23("div", {
               children: [
-                jsx23("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
-                jsx23("div", { style: mutedStyle, children: `@${name}` }),
-                total ? jsx23(Badge9, { variant: "secondary", children: String(total) }) : null
+                jsx24("div", { style: { fontWeight: 600 }, children: profile?.display_name || name }),
+                jsx24("div", { style: mutedStyle, children: `@${name}` }),
+                total ? jsx24(Badge9, { variant: "secondary", children: String(total) }) : null
               ]
             })
           ]
         }),
-        error ? jsx23("p", { role: "alert", style: errorStyle, children: error }) : null,
+        error ? jsx24("p", { role: "alert", style: errorStyle, children: error }) : null,
         syncing ? jsxs23("div", {
           role: "status",
           "aria-live": "polite",
           style: mutedStyle,
           children: [
-            jsx23("div", {
+            jsx24("div", {
               children: progress?.phase ? format(t("library.sync_progress"), { phase: progress.phase }) : t("library.sync_running")
             }),
-            progress?.games ? jsx23("div", {
+            progress?.games ? jsx24("div", {
               children: format(t("onboarding.sync_games"), { count: progress.games })
             }) : null
           ]
@@ -8065,19 +8085,19 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
         jsxs23("div", {
           style: { display: "flex", gap: "8px" },
           children: [
-            jsx23(Button11, {
+            jsx24(Button11, {
               onClick: startSync,
               disabled: busy || syncing,
               children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
             }),
-            syncing ? jsx23(Button11, {
+            syncing ? jsx24(Button11, {
               variant: "ghost",
               onClick: () => api.cancelSync().catch(() => {
               }),
               disabled: busy,
               children: t("library.cancel_sync")
             }) : null,
-            step === "sync" && profile ? jsx23(Button11, {
+            step === "sync" && profile ? jsx24(Button11, {
               variant: "ghost",
               onClick: () => {
                 setProfile(null);
@@ -8094,8 +8114,8 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
   return jsxs23("section", {
     style: screenStyle,
     children: [
-      jsx23("h2", { style: titleStyle, children: t("onboarding.title") }),
-      jsx23("p", { style: mutedStyle, children: t("onboarding.body") }),
+      jsx24("h2", { style: titleStyle, children: t("onboarding.title") }),
+      jsx24("p", { style: mutedStyle, children: t("onboarding.body") }),
       jsxs23("form", {
         style: { display: "flex", gap: "8px", width: "100%", maxWidth: "420px" },
         onSubmit: (event) => {
@@ -8103,22 +8123,22 @@ function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
           connect();
         },
         children: [
-          jsx23(Input, {
+          jsx24(Input, {
             value,
             placeholder: t("onboarding.placeholder"),
             "aria-label": t("onboarding.placeholder"),
             onChange: (event) => setValue(event.target.value),
             autoFocus: true
           }),
-          jsx23(Button11, {
+          jsx24(Button11, {
             type: "submit",
             disabled: !valid || busy,
             children: t("onboarding.connect")
           })
         ]
       }),
-      error ? jsx23("p", { role: "alert", style: errorStyle, children: error }) : null,
-      jsx23("p", { style: mutedStyle, children: t("onboarding.hint") })
+      error ? jsx24("p", { role: "alert", style: errorStyle, children: error }) : null,
+      jsx24("p", { style: mutedStyle, children: t("onboarding.hint") })
     ]
   });
 }
@@ -8223,31 +8243,35 @@ function App({ ctx }) {
     });
   }, [api, config.data, health.data]);
   if (health.isPending || config.isPending) {
-    return jsxs24("div", {
-      style: { display: "grid", gap: "10px", padding: "32px", maxWidth: "720px" },
-      children: [
-        jsx24(Skeleton2, { style: { height: "28px", width: "220px" } }),
-        jsx24(Skeleton2, { style: { height: "120px" } }),
-        jsx24(Skeleton2, { style: { height: "120px" } })
-      ]
+    return jsx25("div", {
+      className: "hg-page",
+      children: jsxs24("div", {
+        className: "hg-scroll hg-content hg-stack",
+        children: [
+          jsx25(Skeleton2, { style: { height: "28px", width: "220px" } }),
+          jsx25(Skeleton2, { style: { height: "120px" } }),
+          jsx25(Skeleton2, { style: { height: "120px" } })
+        ]
+      })
     });
   }
   if (health.error || config.error) {
-    return jsxs24("div", {
-      style: { padding: "32px" },
-      children: [
-        jsx24(ErrorState2, {
+    return jsx25("div", {
+      className: "hg-page",
+      children: jsx25("div", {
+        className: "hg-scroll hg-content",
+        children: jsx25(ErrorState2, {
           title: t("app.error_title"),
-          description: String((health.error || config.error)?.message ?? "")
-        }),
-        jsx24(Button12, { onClick: refresh, children: t("app.retry") })
-      ]
+          description: String((health.error || config.error)?.message ?? ""),
+          children: jsx25(Button12, { onClick: refresh, children: t("app.retry") })
+        })
+      })
     });
   }
   const configured = Boolean(config.data?.account?.username);
   const step = nextOnboardingStep({ configured, hasLibrary });
   if (forceConnect || step !== "ready") {
-    return jsx24(Onboarding, {
+    return jsx25(Onboarding, {
       ctx,
       t,
       step: step === "ready" ? "connect" : step,
@@ -8269,12 +8293,21 @@ function App({ ctx }) {
     }
   };
   return jsxs24("div", {
-    style: { display: "grid", gridTemplateRows: "auto auto 1fr", height: "100%", minHeight: 0 },
+    className: "hg-page",
     children: [
-      header(),
-      jsx24("div", { style: { padding: "0 20px 8px" }, children: banner() }),
-      jsx24(ScrollArea2, { style: { minHeight: 0 }, children: content() }),
-      playing ? jsx24(PlayDialog, {
+      openGame ? null : pageHeader(),
+      jsx25(SyncBanner, {
+        t,
+        stale,
+        syncedAt,
+        running: Boolean(sync?.running),
+        phase: sync?.phase ?? null,
+        onRefresh: syncNow,
+        onCancel: () => api.cancelSync().catch(() => {
+        })
+      }),
+      jsx25("div", { className: "hg-body", children: content() }),
+      playing ? jsx25(PlayDialog, {
         error: suggestions.error,
         items: suggestions.data?.items,
         loading: suggestions.isPending,
@@ -8288,67 +8321,57 @@ function App({ ctx }) {
       }) : null
     ]
   });
-  function header() {
-    return jsxs24("header", {
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: "12px",
-        flexWrap: "wrap",
-        padding: "16px 20px 12px"
-      },
+  function pageHeader() {
+    return jsx25(PageHeader, {
       children: [
-        jsx24(Codicon12, { name: "game" }),
-        jsx24("h1", {
-          style: { fontSize: "16px", fontWeight: 600, margin: 0 },
-          children: t("app.title")
+        jsx25("span", {
+          className: "hg-page-header__icon",
+          children: jsx25(Codicon12, { name: "game" })
         }),
-        jsx24(Badge10, { variant: "secondary", children: config.data?.account?.username }),
-        jsx24("span", {
-          style: { color: "var(--ui-text-tertiary)", fontSize: "12px" },
-          children: t("app.games_total", { count: health.data?.games ?? 0 })
-        }),
-        jsx24("div", { style: { flex: 1 } }),
-        jsx24(SearchField, {
-          placeholder: t("app.search"),
-          value: search,
-          onChange: setSearch,
-          onClear: () => setSearch(""),
-          "aria-label": t("app.search")
-        }),
-        jsx24(SegmentedControl2, {
+        jsx25("span", { className: "hg-page-header__title", children: t("app.title") }),
+        config.data?.account?.username ? jsx25(Badge10, {
+          className: "hg-page-header__account",
+          variant: "secondary",
+          children: config.data.account.username
+        }) : null,
+        jsx25(SegmentedControl2, {
           value: tab,
           onChange: setTab,
           options: TABS.map((item) => ({ id: item.id, label: t(item.labelKey) }))
         }),
-        jsx24(Button12, {
-          variant: "secondary",
-          size: "sm",
-          onClick: () => setPlaying(true),
-          children: t("app.what_to_play")
+        jsx25("div", { className: "hg-grow" }),
+        jsx25(Tip2, {
+          label: t("app.what_to_play"),
+          children: jsx25(Button12, {
+            variant: "secondary",
+            size: "icon-xs",
+            "aria-label": t("app.what_to_play"),
+            onClick: () => setPlaying(true),
+            children: jsx25(Codicon12, { name: "play" })
+          })
         }),
-        jsx24(DropdownMenu2, {
+        jsxs24(DropdownMenu2, {
           children: [
-            jsx24(DropdownMenuTrigger2, {
+            jsx25(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx24(Button12, {
+              children: jsx25(Button12, {
                 variant: "ghost",
-                size: "icon-sm",
+                size: "icon-xs",
                 "aria-label": t("app.more"),
-                children: jsx24(Codicon12, { name: "ellipsis" })
+                children: jsx25(Codicon12, { name: "ellipsis" })
               })
             }),
             jsxs24(DropdownMenuContent2, {
               align: "end",
               children: [
-                jsx24(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
-                jsx24(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
-                jsx24(DropdownMenuSeparator, {}),
-                jsx24(DropdownMenuItem2, {
+                jsx25(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
+                jsx25(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
+                jsx25(DropdownMenuSeparator, {}),
+                jsx25(DropdownMenuItem2, {
                   onSelect: () => host5.navigate(pluginSettingsHref(ID)),
                   children: t("app.menu_settings")
                 }),
-                jsx24(DropdownMenuItem2, {
+                jsx25(DropdownMenuItem2, {
                   onSelect: () => setForceConnect(true),
                   children: t("app.menu_change_account")
                 })
@@ -8359,21 +8382,9 @@ function App({ ctx }) {
       ]
     });
   }
-  function banner() {
-    return jsx24(SyncBanner, {
-      t,
-      stale,
-      syncedAt,
-      running: Boolean(sync?.running),
-      phase: sync?.phase ?? null,
-      onRefresh: syncNow,
-      onCancel: () => api.cancelSync().catch(() => {
-      })
-    });
-  }
   function content() {
     if (openGame) {
-      return jsx24(GamePage, {
+      return jsx25(GamePage, {
         config: config.data,
         ctx,
         game: openGame,
@@ -8383,13 +8394,15 @@ function App({ ctx }) {
       });
     }
     if (tab === "stats") {
-      return jsx24(StatsPage, { onOpenGame: setOpenGame });
+      return jsx25(StatsPage, { onOpenGame: setOpenGame });
     }
-    return jsx24(LibraryPage, {
+    return jsx25(LibraryPage, {
       config: config.data,
       ctx,
       onOpen: setOpenGame,
-      query: debounced
+      onSearch: setSearch,
+      query: debounced,
+      search
     });
   }
 }
@@ -8397,7 +8410,7 @@ function App({ ctx }) {
 // desktop/src/pages/SettingsPage.js
 import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as queryClient2 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback6, useEffect as useEffect6, useRef as useRef3, useState as useState8 } from "react";
-import { jsx as jsx31, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs31 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
@@ -8477,7 +8490,7 @@ var SORT_IDS = [
 // desktop/src/pages/settings/AccountSection.js
 import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
 import { useState as useState6 } from "react";
-import { jsx as jsx25, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs25 } from "react/jsx-runtime";
 function AccountSection({ api, config, t }) {
   const [open, setOpen] = useState6(false);
   const [value, setValue] = useState6("");
@@ -8500,26 +8513,26 @@ function AccountSection({ api, config, t }) {
   return jsxs25("div", {
     style: { display: "grid", gap: "4px" },
     children: [
-      jsx25(ListRow, {
+      jsx26(ListRow, {
         title: account.username || "\u2014",
         description: account.display_name || t("onboarding.title"),
         action: jsxs25("div", {
           style: { display: "flex", gap: "6px", flexWrap: "wrap" },
           children: [
-            account.profile_url ? jsx25(Button13, {
+            account.profile_url ? jsx26(Button13, {
               variant: "secondary",
               size: "xs",
               onClick: () => host6.openExternal(account.profile_url),
               children: t("settings.open_profile")
             }) : null,
-            jsx25(Button13, {
+            jsx26(Button13, {
               variant: "secondary",
               size: "xs",
               onClick: () => api.sync().catch(() => {
               }),
               children: t("settings.resync")
             }),
-            jsx25(Button13, {
+            jsx26(Button13, {
               variant: "ghost",
               size: "xs",
               onClick: () => setOpen(true),
@@ -8528,7 +8541,7 @@ function AccountSection({ api, config, t }) {
           ]
         })
       }),
-      jsx25(ConfirmDialog, {
+      jsx26(ConfirmDialog, {
         open,
         onClose: () => setOpen(false),
         onConfirm: confirm,
@@ -8540,13 +8553,13 @@ function AccountSection({ api, config, t }) {
         children: jsxs25("div", {
           style: { display: "grid", gap: "6px" },
           children: [
-            jsx25(Input2, {
+            jsx26(Input2, {
               value,
               autoFocus: true,
               placeholder: t("onboarding.placeholder"),
               onChange: (event) => setValue(event.target.value)
             }),
-            error ? jsx25("p", {
+            error ? jsx26("p", {
               style: { color: "var(--dt-destructive)", fontSize: "12px", margin: 0 },
               children: error
             }) : null
@@ -8569,7 +8582,7 @@ import {
   SegmentedControl as SegmentedControl3,
   ToggleRow
 } from "@hermes/plugin-sdk";
-import { jsx as jsx26, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs26 } from "react/jsx-runtime";
 function AppearanceSection({ config, save, t }) {
   const appearance = config?.appearance ?? {};
   const blocks = config?.blocks ?? {};
@@ -8586,17 +8599,17 @@ function AppearanceSection({ config, save, t }) {
   return jsxs26("div", {
     style: { display: "grid", gap: "2px" },
     children: [
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.preset"),
-        action: jsx26(SegmentedControl3, {
+        action: jsx27(SegmentedControl3, {
           value: appearance.preset ?? "default",
           onChange: choosePreset,
           options: PRESET_IDS.map((id) => ({ id, label: t(`settings.preset_${id}`) }))
         })
       }),
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.card_width"),
-        action: jsx26(Input3, {
+        action: jsx27(Input3, {
           type: "number",
           min: 120,
           max: 240,
@@ -8605,9 +8618,9 @@ function AppearanceSection({ config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.gap"),
-        action: jsx26(Input3, {
+        action: jsx27(Input3, {
           type: "number",
           min: 0,
           max: 32,
@@ -8616,7 +8629,7 @@ function AppearanceSection({ config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.page_size"),
         action: select(
           String(appearance.pageSize ?? 48),
@@ -8624,7 +8637,7 @@ function AppearanceSection({ config, save, t }) {
           (value) => patch({ pageSize: Number(value) })
         )
       }),
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.default_sort"),
         action: select(
           appearance.defaultSort ?? "played",
@@ -8632,9 +8645,9 @@ function AppearanceSection({ config, save, t }) {
           (value) => patch({ defaultSort: value })
         )
       }),
-      jsx26(ListRow2, {
+      jsx27(ListRow2, {
         title: t("settings.default_view"),
-        action: jsx26(SegmentedControl3, {
+        action: jsx27(SegmentedControl3, {
           value: appearance.defaultView ?? "grid",
           onChange: (value) => patch({ defaultView: value }),
           options: [
@@ -8643,7 +8656,7 @@ function AppearanceSection({ config, save, t }) {
           ]
         })
       }),
-      jsx26(ToggleRow, {
+      jsx27(ToggleRow, {
         label: t("settings.chat_button"),
         checked: blocks.chatButton !== false,
         onChange: (checked) => save({ blocks: { ...blocks, chatButton: checked } })
@@ -8656,9 +8669,9 @@ function select(value, options, onChange) {
     value,
     onValueChange: onChange,
     children: [
-      jsx26(SelectTrigger, { style: { minWidth: "150px" }, children: jsx26(SelectValue, {}) }),
-      jsx26(SelectContent, {
-        children: options.map(([id, label]) => jsx26(SelectItem, { value: id, children: label }, id))
+      jsx27(SelectTrigger, { style: { minWidth: "150px" }, children: jsx27(SelectValue, {}) }),
+      jsx27(SelectContent, {
+        children: options.map(([id, label]) => jsx27(SelectItem, { value: id, children: label }, id))
       })
     ]
   });
@@ -8666,7 +8679,7 @@ function select(value, options, onChange) {
 
 // desktop/src/pages/settings/AboutSection.js
 import { Button as Button14, ListRow as ListRow3, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
-import { jsx as jsx27, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs27 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
   const diagnostics = useQuery5({
@@ -8678,22 +8691,22 @@ function AboutSection({ api, t }) {
   return jsxs27("div", {
     style: { display: "grid", gap: "2px" },
     children: [
-      jsx27(ListRow3, {
+      jsx28(ListRow3, {
         title: t("settings.version", { version: data?.version ?? "\u2014" }),
         description: t("settings.license"),
-        action: jsx27(Button14, {
+        action: jsx28(Button14, {
           variant: "secondary",
           size: "xs",
           onClick: () => host7.openExternal(REPO),
           children: t("settings.repo")
         })
       }),
-      jsx27(ListRow3, {
+      jsx28(ListRow3, {
         title: t("settings.data_path", { path: data?.data_dir ?? "\u2014" })
       }),
-      jsx27(ListRow3, {
+      jsx28(ListRow3, {
         title: t("settings.diagnostics"),
-        below: jsx27("pre", {
+        below: jsx28("pre", {
           style: {
             margin: 0,
             padding: "8px",
@@ -8713,7 +8726,7 @@ function AboutSection({ api, t }) {
 // desktop/src/pages/settings/DataSection.js
 import { Button as Button15, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow as ListRow4, useQuery as useQuery6 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
-import { jsx as jsx28, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs28 } from "react/jsx-runtime";
 var CACHE_KINDS = [
   ["library", "settings.clear_library"],
   ["meta", "settings.clear_meta"],
@@ -8739,7 +8752,7 @@ function DataSection({ api, config, save, t }) {
   return jsxs28("div", {
     style: { display: "grid", gap: "2px" },
     children: [
-      jsx28(ListRow4, {
+      jsx29(ListRow4, {
         title: t("settings.auto_sync"),
         action: select(
           data.autoSync ?? "daily",
@@ -8747,9 +8760,9 @@ function DataSection({ api, config, save, t }) {
           (value) => patch({ autoSync: value })
         )
       }),
-      jsx28(ListRow4, {
+      jsx29(ListRow4, {
         title: t("settings.stale_hours"),
-        action: jsx28(Input4, {
+        action: jsx29(Input4, {
           type: "number",
           min: 1,
           max: 8760,
@@ -8758,9 +8771,9 @@ function DataSection({ api, config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsx28(ListRow4, {
+      jsx29(ListRow4, {
         title: t("settings.meta_batch"),
-        action: jsx28(Input4, {
+        action: jsx29(Input4, {
           type: "number",
           min: 1,
           max: 48,
@@ -8774,7 +8787,7 @@ function DataSection({ api, config, save, t }) {
         action: jsxs28("div", {
           style: { display: "flex", gap: "4px", flexWrap: "wrap" },
           children: CACHE_KINDS.map(
-            ([kind, labelKey]) => jsx28(
+            ([kind, labelKey]) => jsx29(
               Button15,
               {
                 variant: "secondary",
@@ -8787,18 +8800,18 @@ function DataSection({ api, config, save, t }) {
           )
         })
       }),
-      jsx28(ListRow4, {
+      jsx29(ListRow4, {
         title: t("settings.export_json"),
         action: jsxs28("div", {
           style: { display: "flex", gap: "4px" },
           children: [
-            jsx28(Button15, {
+            jsx29(Button15, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               children: "JSON"
             }),
-            jsx28(Button15, {
+            jsx29(Button15, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
@@ -8807,12 +8820,12 @@ function DataSection({ api, config, save, t }) {
           ]
         })
       }),
-      legacy?.present ? jsx28("p", {
+      legacy?.present ? jsx29("p", {
         role: "status",
         style: { fontSize: "12px", color: "var(--ui-text-tertiary)", margin: "8px 0 0" },
         children: t("settings.legacy", { path: legacy.path })
       }) : null,
-      jsx28(ConfirmDialog2, {
+      jsx29(ConfirmDialog2, {
         open: confirm !== null,
         onClose: () => setConfirm(null),
         onConfirm: async () => {
@@ -8830,7 +8843,7 @@ function DataSection({ api, config, save, t }) {
 
 // desktop/src/pages/settings/GamePageSection.js
 import { Input as Input5, ListRow as ListRow5, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx29, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs29 } from "react/jsx-runtime";
 var BLOCK_LABELS = {
   backloggd: "blocks.backloggd",
   hltb: "blocks.hltb",
@@ -8853,7 +8866,7 @@ function GamePageSection({ config, save, t }) {
     style: { display: "grid", gap: "2px" },
     children: [
       ...BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
-        (key) => jsx29(
+        (key) => jsx30(
           ToggleRow2,
           {
             label: t(BLOCK_LABELS[key]),
@@ -8863,9 +8876,9 @@ function GamePageSection({ config, save, t }) {
           key
         )
       ),
-      jsx29(ListRow5, {
+      jsx30(ListRow5, {
         title: t("settings.similar_limit"),
-        action: jsx29(Input5, {
+        action: jsx30(Input5, {
           type: "number",
           min: 1,
           max: 24,
@@ -8874,9 +8887,9 @@ function GamePageSection({ config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsx29(ListRow5, {
+      jsx30(ListRow5, {
         title: t("settings.similar_min"),
-        action: jsx29(Input5, {
+        action: jsx30(Input5, {
           type: "number",
           min: 1,
           max: 100,
@@ -8885,7 +8898,7 @@ function GamePageSection({ config, save, t }) {
           style: { width: "90px" }
         })
       }),
-      jsx29(ListRow5, {
+      jsx30(ListRow5, {
         title: t("settings.suggest_source"),
         action: select(
           suggest.source ?? "both",
@@ -8893,9 +8906,9 @@ function GamePageSection({ config, save, t }) {
           (value) => setSuggest({ source: value })
         )
       }),
-      jsx29(ListRow5, {
+      jsx30(ListRow5, {
         title: t("settings.suggest_limit"),
-        action: jsx29(Input5, {
+        action: jsx30(Input5, {
           type: "number",
           min: 1,
           max: 10,
@@ -8910,7 +8923,7 @@ function GamePageSection({ config, save, t }) {
 
 // desktop/src/pages/settings/PricesSection.js
 import { ListRow as ListRow6, ToggleRow as ToggleRow3 } from "@hermes/plugin-sdk";
-import { jsx as jsx30, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs30 } from "react/jsx-runtime";
 var LANGUAGES = ["en", "ru", "es", "pt", "de", "fr", "it", "uk", "tr", "zh", "ja", "ko", "ar"];
 function PricesSection({ config, save, t }) {
   const prices = config?.prices ?? {};
@@ -8918,12 +8931,12 @@ function PricesSection({ config, save, t }) {
   return jsxs30("div", {
     style: { display: "grid", gap: "2px" },
     children: [
-      jsx30(ToggleRow3, {
+      jsx31(ToggleRow3, {
         label: t("settings.show_native"),
         checked: prices.showNative !== false,
         onChange: (checked) => patch({ showNative: checked })
       }),
-      jsx30(ListRow6, {
+      jsx31(ListRow6, {
         title: t("settings.store_region"),
         action: select(
           prices.storeRegion ?? "auto",
@@ -8934,7 +8947,7 @@ function PricesSection({ config, save, t }) {
           (value) => patch({ storeRegion: value })
         )
       }),
-      jsx30(ListRow6, {
+      jsx31(ListRow6, {
         title: t("settings.store_language"),
         action: select(
           prices.storeLanguage ?? "auto",
@@ -8942,12 +8955,12 @@ function PricesSection({ config, save, t }) {
           (value) => patch({ storeLanguage: value })
         )
       }),
-      jsx30(ToggleRow3, {
+      jsx31(ToggleRow3, {
         label: t("settings.convert"),
         checked: Boolean(prices.convert),
         onChange: (checked) => patch({ convert: checked })
       }),
-      jsx30(ListRow6, {
+      jsx31(ListRow6, {
         title: t("settings.currency"),
         action: select(
           prices.currency ?? "USD",
@@ -9011,12 +9024,12 @@ function SettingsPage({ section = "account" }) {
     };
   }, [flush]);
   if (config.error) {
-    return jsx31(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx32(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   return jsxs31("div", {
     style: { display: "grid", gap: "10px", padding: "4px 0 24px" },
     children: [
-      status !== "idle" ? jsx31("div", {
+      status !== "idle" ? jsx32("div", {
         role: "status",
         "aria-live": "polite",
         style: {
@@ -9030,18 +9043,18 @@ function SettingsPage({ section = "account" }) {
   });
   function body() {
     if (config.isPending) {
-      return jsx31("div", {
+      return jsx32("div", {
         style: { fontSize: "12px", color: "var(--ui-text-tertiary)" },
         children: t("app.loading")
       });
     }
     const shared = { api, config: config.data, save, t };
-    if (section === "appearance") return jsx31(AppearanceSection, shared);
-    if (section === "game") return jsx31(GamePageSection, shared);
-    if (section === "prices") return jsx31(PricesSection, shared);
-    if (section === "data") return jsx31(DataSection, shared);
-    if (section === "about") return jsx31(AboutSection, { api, t });
-    return jsx31(AccountSection, shared);
+    if (section === "appearance") return jsx32(AppearanceSection, shared);
+    if (section === "game") return jsx32(GamePageSection, shared);
+    if (section === "prices") return jsx32(PricesSection, shared);
+    if (section === "data") return jsx32(DataSection, shared);
+    if (section === "about") return jsx32(AboutSection, { api, t });
+    return jsx32(AccountSection, shared);
   }
 }
 function settingsPage(ctx, pick) {
@@ -9050,11 +9063,11 @@ function settingsPage(ctx, pick) {
     title: pick("settings.title", "Backloggd"),
     icon: "game",
     order: 41,
-    render: () => jsx31(SettingsPage, { section: "account" }),
+    render: () => jsx32(SettingsPage, { section: "account" }),
     children: SECTION_IDS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx31(SettingsPage, { section: id })
+      render: () => jsx32(SettingsPage, { section: id })
     }))
   };
 }
@@ -9063,13 +9076,13 @@ function settingsPage(ctx, pick) {
 function ComposerButton({ label }) {
   const config = useValue($config);
   if (config?.blocks?.chatButton === false) return null;
-  return jsx32(Button16, {
+  return jsx33(Button16, {
     variant: "ghost",
     size: "icon-sm",
     "aria-label": label,
     title: label,
     onClick: () => host8.navigate(PAGE_PATH),
-    children: jsx32(Codicon13, { name: "game" })
+    children: jsx33(Codicon13, { name: "game" })
   });
 }
 function translate(ctx) {
@@ -9085,7 +9098,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx32(App, { ctx })
+      render: () => jsx33(App, { ctx })
     },
     {
       id: "nav",
@@ -9136,7 +9149,7 @@ function contributions(ctx) {
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx32(ComposerButton, { label: pick("composer.games", "Games") })
+      render: () => jsx33(ComposerButton, { label: pick("composer.games", "Games") })
     }
   ];
 }

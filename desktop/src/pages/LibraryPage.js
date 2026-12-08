@@ -1,4 +1,4 @@
-import { Button, Codicon, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { Button, Codicon, SearchField, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
@@ -13,7 +13,7 @@ import { GameRow } from '../components/GameRow.js'
 import { Pagination } from '../components/Pagination.js'
 import { Toolbar } from '../components/Toolbar.js'
 
-export function LibraryPage({ config, ctx, onOpen, query }) {
+export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const storage = ctx?.storage
@@ -113,6 +113,16 @@ export function LibraryPage({ config, ctx, onOpen, query }) {
       jsxs('div', {
         style: { minWidth: 0 },
         children: [
+          jsxs('div', {
+            style: { padding: '8px 0' },
+            children: jsx(SearchField, {
+              placeholder: t('app.search'),
+              value: search,
+              onChange: onSearch,
+              onClear: () => onSearch(''),
+              'aria-label': t('app.search'),
+            }),
+          }),
           jsx(Toolbar, {
             filters,
             onChange: update,
