@@ -1,0 +1,12 @@
+name: hermes-backloggd
+version: 1.0.0
+manifest_version: 2
+api_version: 1
+kind: standalone
+description: "Backloggd library in Hermes: sections, search, ratings, stats, Steam/HLTB/Metacritic enrichment, similar games, what-to-play, and a /games chat command. Self-contained, any public profile, 14 languages."
+author: NemoKing1210
+license: MIT
+homepage: https://github.com/NemoKing1210/hermes-backloggd
+tags: [desktop, backloggd, games, library, ui, i18n]
+provides_commands:
+  - games

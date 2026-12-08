@@ -1,0 +1,40 @@
+# Superpowers working artifacts are local, never committed.
+docs/superpowers/
+superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+.eslintcache
+
+# Plugin runtime data (never inside the repo)
+plugin-data/
+*.tmp
+
+# Environment and secrets
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build scratch
+dist/
+build/
+coverage/
+
+# Superpowers executor workspace (plan ledgers, briefs, reviews)
+.superpowers/
