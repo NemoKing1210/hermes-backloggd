@@ -1,12 +1,15 @@
 // desktop/src/index.js
 import {
+  Button as Button15,
+  Codicon as Codicon12,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
-  host as host6
+  host as host8,
+  useValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx24 } from "react/jsx-runtime";
+import { jsx as jsx31 } from "react/jsx-runtime";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -1521,8 +1524,8 @@ function validateAccountInput(value) {
     } catch {
       return false;
     }
-    const host7 = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host7 !== "backloggd.com") return false;
+    const host9 = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (host9 !== "backloggd.com") return false;
     const parts = url.pathname.split("/").filter(Boolean);
     return parts.length === 2 && parts[0].toLowerCase() === "u" && NAME.test(parts[1]);
   }
@@ -1681,7 +1684,73 @@ var FALLBACK = {
   "stats.empty": "No statistics yet",
   "stats.empty_body": "Sync your library to see the numbers.",
   "stats.error_title": "Could not load statistics",
-  "stats.avg_rating": "{value}/10"
+  "stats.avg_rating": "{value}/10",
+  "settings.title": "Backloggd",
+  "settings.account": "Account",
+  "settings.appearance": "Appearance",
+  "settings.game": "Game page",
+  "settings.prices": "Prices",
+  "settings.data": "Data & sync",
+  "settings.about": "About",
+  "settings.saved": "Saved",
+  "settings.saving": "Saving\u2026",
+  "settings.save_failed": "Could not save",
+  "settings.current_account": "Current account",
+  "settings.change_account": "Change account",
+  "settings.change_account_body": "Enter another Backloggd nickname or profile link. The cached library is cleared and re-synced.",
+  "settings.resync": "Resync library",
+  "settings.open_profile": "Open profile",
+  "settings.preset": "Preset",
+  "settings.preset_default": "Default",
+  "settings.preset_compact": "Compact",
+  "settings.preset_large": "Large",
+  "settings.preset_quiet": "Quiet",
+  "settings.preset_custom": "Custom",
+  "settings.card_width": "Card width",
+  "settings.gap": "Grid gap",
+  "settings.page_size": "Page size",
+  "settings.default_sort": "Default sort",
+  "settings.default_view": "Default view",
+  "settings.chat_button": "Show a Games button above the composer",
+  "settings.blocks": "Blocks on the game page",
+  "settings.similar_limit": "Similar games shown",
+  "settings.similar_min": "Minimum similarity score",
+  "settings.suggest_source": "What-to-play source",
+  "settings.suggest_limit": "What-to-play suggestions",
+  "settings.source_backlog": "Backlog",
+  "settings.source_wishlist": "Wishlist",
+  "settings.source_both": "Both",
+  "settings.show_native": "Show the store price",
+  "settings.store_region": "Store region",
+  "settings.store_language": "Store language",
+  "settings.convert": "Convert prices to another currency",
+  "settings.currency": "Target currency",
+  "settings.auto_sync": "Automatic sync",
+  "settings.stale_hours": "Mark the library stale after (hours)",
+  "settings.meta_batch": "Metadata batch size",
+  "settings.cache": "Cache",
+  "settings.clear_library": "Clear the library cache",
+  "settings.clear_meta": "Clear Backloggd metadata",
+  "settings.clear_steam": "Clear Steam data",
+  "settings.clear_hltb": "Clear How Long To Beat data",
+  "settings.clear_all": "Clear every cache",
+  "settings.clear": "Clear",
+  "settings.export_json": "Export JSON",
+  "settings.export_csv": "Export CSV",
+  "settings.legacy": "The old backloggd-games plugin is still installed at {path}. You can remove it.",
+  "settings.version": "Version {version}",
+  "settings.license": "MIT license",
+  "settings.repo": "Open the repository",
+  "settings.data_path": "Data folder: {path}",
+  "settings.diagnostics": "Diagnostics",
+  "settings.confirm_clear": "Clear {kind}?",
+  "settings.confirm_clear_body": "The cache is rebuilt on the next sync or page visit.",
+  "settings.confirm_change": "Switch account?",
+  "settings.auto_off": "Off",
+  "settings.auto_6h": "Every 6 hours",
+  "settings.auto_daily": "Daily",
+  "settings.auto_weekly": "Weekly",
+  "settings.language_auto": "Match the app language"
 };
 function makeT(t) {
   return (key, params) => {
@@ -4365,7 +4434,684 @@ function App({ ctx }) {
   }
 }
 
+// desktop/src/pages/SettingsPage.js
+import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as queryClient2 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback6, useEffect as useEffect5, useRef as useRef2, useState as useState8 } from "react";
+import { jsx as jsx30, jsxs as jsxs30 } from "react/jsx-runtime";
+
+// desktop/src/lib/settings.js
+var PRESETS = {
+  default: { cardWidth: 160, gap: 12, pageSize: 48 },
+  compact: { cardWidth: 120, gap: 8, pageSize: 72 },
+  large: { cardWidth: 220, gap: 16, pageSize: 36 },
+  quiet: { cardWidth: 150, gap: 10, pageSize: 48 }
+};
+function presetValues(preset) {
+  const values = PRESETS[preset];
+  return values ? { ...values } : null;
+}
+var SECTION_IDS = ["account", "appearance", "game", "prices", "data", "about"];
+var STORE_REGIONS = [
+  "auto",
+  "us",
+  "gb",
+  "de",
+  "fr",
+  "es",
+  "it",
+  "pt",
+  "br",
+  "pl",
+  "ru",
+  "tr",
+  "ua",
+  "jp",
+  "kr",
+  "cn",
+  "au",
+  "ca"
+];
+var CURRENCIES = [
+  "USD",
+  "EUR",
+  "GBP",
+  "RUB",
+  "UAH",
+  "TRY",
+  "PLN",
+  "BRL",
+  "JPY",
+  "KRW",
+  "CNY",
+  "AUD",
+  "CAD"
+];
+var PRESET_IDS = ["default", "compact", "large", "quiet", "custom"];
+var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
+var SUGGEST_SOURCES = ["backlog", "wishlist", "both"];
+var PAGE_SIZES2 = [24, 36, 48, 72, 96];
+var BLOCK_KEYS = [
+  "backloggd",
+  "hltb",
+  "steam",
+  "screenshots",
+  "metacritic",
+  "similar",
+  "series",
+  "chatButton"
+];
+var SORT_IDS = [
+  "played",
+  "played_asc",
+  "rating",
+  "rating_asc",
+  "unrated",
+  "title",
+  "title_desc",
+  "status",
+  "favorites",
+  "series",
+  "shuffle"
+];
+
+// desktop/src/pages/settings/AccountSection.js
+import { Button as Button12, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
+import { useState as useState6 } from "react";
+import { jsx as jsx24, jsxs as jsxs24 } from "react/jsx-runtime";
+function AccountSection({ api, config, t }) {
+  const [open, setOpen] = useState6(false);
+  const [value, setValue] = useState6("");
+  const [error, setError] = useState6(null);
+  const account = config?.account ?? {};
+  const confirm = async () => {
+    const next = value.trim();
+    if (!next) return;
+    setError(null);
+    try {
+      await api.setAccount(next);
+      await api.clearCache("library");
+      await api.sync();
+      setOpen(false);
+      setValue("");
+    } catch (exc) {
+      setError(String(exc?.message ?? exc));
+    }
+  };
+  return jsxs24("div", {
+    style: { display: "grid", gap: "4px" },
+    children: [
+      jsx24(ListRow, {
+        title: account.username || "\u2014",
+        description: account.display_name || t("onboarding.title"),
+        action: jsxs24("div", {
+          style: { display: "flex", gap: "6px", flexWrap: "wrap" },
+          children: [
+            account.profile_url ? jsx24(Button12, {
+              variant: "secondary",
+              size: "xs",
+              onClick: () => host6.openExternal(account.profile_url),
+              children: t("settings.open_profile")
+            }) : null,
+            jsx24(Button12, {
+              variant: "secondary",
+              size: "xs",
+              onClick: () => api.sync().catch(() => {
+              }),
+              children: t("settings.resync")
+            }),
+            jsx24(Button12, {
+              variant: "ghost",
+              size: "xs",
+              onClick: () => setOpen(true),
+              children: t("settings.change_account")
+            })
+          ]
+        })
+      }),
+      jsx24(ConfirmDialog, {
+        open,
+        onClose: () => setOpen(false),
+        onConfirm: confirm,
+        title: t("settings.change_account"),
+        description: t("settings.change_account_body"),
+        confirmLabel: t("settings.change_account"),
+        busyLabel: t("settings.saving"),
+        destructive: true,
+        children: jsxs24("div", {
+          style: { display: "grid", gap: "6px" },
+          children: [
+            jsx24(Input2, {
+              value,
+              autoFocus: true,
+              placeholder: t("onboarding.placeholder"),
+              onChange: (event) => setValue(event.target.value)
+            }),
+            error ? jsx24("p", {
+              style: { color: "var(--destructive)", fontSize: "12px", margin: 0 },
+              children: error
+            }) : null
+          ]
+        })
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/AppearanceSection.js
+import {
+  Input as Input3,
+  ListRow as ListRow2,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SegmentedControl as SegmentedControl3,
+  ToggleRow
+} from "@hermes/plugin-sdk";
+import { jsx as jsx25, jsxs as jsxs25 } from "react/jsx-runtime";
+function AppearanceSection({ config, save, t }) {
+  const appearance = config?.appearance ?? {};
+  const blocks = config?.blocks ?? {};
+  const patch = (values) => save({ appearance: { ...appearance, ...values } });
+  const number = (key, lo, hi) => (event) => {
+    const value = Number(event.target.value);
+    if (!Number.isFinite(value)) return;
+    patch({ [key]: Math.max(lo, Math.min(hi, Math.round(value))) });
+  };
+  const choosePreset = (preset) => {
+    const values = presetValues(preset);
+    patch(values ? { preset, ...values } : { preset });
+  };
+  return jsxs25("div", {
+    style: { display: "grid", gap: "2px" },
+    children: [
+      jsx25(ListRow2, {
+        title: t("settings.preset"),
+        action: jsx25(SegmentedControl3, {
+          value: appearance.preset ?? "default",
+          onChange: choosePreset,
+          options: PRESET_IDS.map((id) => ({ id, label: t(`settings.preset_${id}`) }))
+        })
+      }),
+      jsx25(ListRow2, {
+        title: t("settings.card_width"),
+        action: jsx25(Input3, {
+          type: "number",
+          min: 120,
+          max: 240,
+          value: appearance.cardWidth ?? 160,
+          onChange: number("cardWidth", 120, 240),
+          style: { width: "90px" }
+        })
+      }),
+      jsx25(ListRow2, {
+        title: t("settings.gap"),
+        action: jsx25(Input3, {
+          type: "number",
+          min: 0,
+          max: 32,
+          value: appearance.gap ?? 12,
+          onChange: number("gap", 0, 32),
+          style: { width: "90px" }
+        })
+      }),
+      jsx25(ListRow2, {
+        title: t("settings.page_size"),
+        action: select(
+          String(appearance.pageSize ?? 48),
+          PAGE_SIZES2.map((size) => [String(size), String(size)]),
+          (value) => patch({ pageSize: Number(value) })
+        )
+      }),
+      jsx25(ListRow2, {
+        title: t("settings.default_sort"),
+        action: select(
+          appearance.defaultSort ?? "played",
+          SORT_IDS.map((id) => [id, t(`sort.${id}`)]),
+          (value) => patch({ defaultSort: value })
+        )
+      }),
+      jsx25(ListRow2, {
+        title: t("settings.default_view"),
+        action: jsx25(SegmentedControl3, {
+          value: appearance.defaultView ?? "grid",
+          onChange: (value) => patch({ defaultView: value }),
+          options: [
+            { id: "grid", label: t("library.view_grid") },
+            { id: "list", label: t("library.view_list") }
+          ]
+        })
+      }),
+      jsx25(ToggleRow, {
+        label: t("settings.chat_button"),
+        checked: blocks.chatButton !== false,
+        onChange: (checked) => save({ blocks: { ...blocks, chatButton: checked } })
+      })
+    ]
+  });
+}
+function select(value, options, onChange) {
+  return jsxs25(Select, {
+    value,
+    onValueChange: onChange,
+    children: [
+      jsx25(SelectTrigger, { style: { minWidth: "150px" }, children: jsx25(SelectValue, {}) }),
+      jsx25(SelectContent, {
+        children: options.map(([id, label]) => jsx25(SelectItem, { value: id, children: label }, id))
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/AboutSection.js
+import { Button as Button13, ListRow as ListRow3, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { jsx as jsx26, jsxs as jsxs26 } from "react/jsx-runtime";
+var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
+function AboutSection({ api, t }) {
+  const diagnostics = useQuery5({
+    queryKey: [ID, "diagnostics"],
+    queryFn: () => api.diagnostics(),
+    staleTime: 3e4
+  });
+  const data = diagnostics.data;
+  return jsxs26("div", {
+    style: { display: "grid", gap: "2px" },
+    children: [
+      jsx26(ListRow3, {
+        title: t("settings.version", { version: data?.version ?? "\u2014" }),
+        description: t("settings.license"),
+        action: jsx26(Button13, {
+          variant: "secondary",
+          size: "xs",
+          onClick: () => host7.openExternal(REPO),
+          children: t("settings.repo")
+        })
+      }),
+      jsx26(ListRow3, {
+        title: t("settings.data_path", { path: data?.data_dir ?? "\u2014" })
+      }),
+      jsx26(ListRow3, {
+        title: t("settings.diagnostics"),
+        below: jsx26("pre", {
+          style: {
+            margin: 0,
+            padding: "8px",
+            borderRadius: "6px",
+            background: "var(--muted)",
+            fontSize: "10px",
+            overflow: "auto",
+            maxHeight: "220px"
+          },
+          children: JSON.stringify(data ?? {}, null, 2)
+        })
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/DataSection.js
+import { Button as Button14, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow as ListRow4, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { useState as useState7 } from "react";
+import { jsx as jsx27, jsxs as jsxs27 } from "react/jsx-runtime";
+var CACHE_KINDS = [
+  ["library", "settings.clear_library"],
+  ["meta", "settings.clear_meta"],
+  ["steam", "settings.clear_steam"],
+  ["hltb", "settings.clear_hltb"],
+  ["all", "settings.clear_all"]
+];
+function DataSection({ api, config, save, t }) {
+  const data = config?.data ?? {};
+  const [confirm, setConfirm] = useState7(null);
+  const diagnostics = useQuery6({
+    queryKey: [ID, "diagnostics"],
+    queryFn: () => api.diagnostics(),
+    staleTime: 3e4
+  });
+  const patch = (values) => save({ data: { ...data, ...values } });
+  const number = (key, lo, hi) => (event) => {
+    const value = Number(event.target.value);
+    if (!Number.isFinite(value)) return;
+    patch({ [key]: Math.max(lo, Math.min(hi, Math.round(value))) });
+  };
+  const legacy = diagnostics.data?.legacy_plugin;
+  return jsxs27("div", {
+    style: { display: "grid", gap: "2px" },
+    children: [
+      jsx27(ListRow4, {
+        title: t("settings.auto_sync"),
+        action: select(
+          data.autoSync ?? "daily",
+          AUTO_SYNC.map((id) => [id, t(`settings.auto_${id}`)]),
+          (value) => patch({ autoSync: value })
+        )
+      }),
+      jsx27(ListRow4, {
+        title: t("settings.stale_hours"),
+        action: jsx27(Input4, {
+          type: "number",
+          min: 1,
+          max: 8760,
+          value: data.staleAfterHours ?? 168,
+          onChange: number("staleAfterHours", 1, 8760),
+          style: { width: "90px" }
+        })
+      }),
+      jsx27(ListRow4, {
+        title: t("settings.meta_batch"),
+        action: jsx27(Input4, {
+          type: "number",
+          min: 1,
+          max: 48,
+          value: data.metaBatch ?? 24,
+          onChange: number("metaBatch", 1, 48),
+          style: { width: "90px" }
+        })
+      }),
+      jsxs27(ListRow4, {
+        title: t("settings.cache"),
+        action: jsxs27("div", {
+          style: { display: "flex", gap: "4px", flexWrap: "wrap" },
+          children: CACHE_KINDS.map(
+            ([kind, labelKey]) => jsx27(
+              Button14,
+              {
+                variant: "secondary",
+                size: "xs",
+                onClick: () => setConfirm(kind),
+                children: t(labelKey)
+              },
+              kind
+            )
+          )
+        })
+      }),
+      jsx27(ListRow4, {
+        title: t("settings.export_json"),
+        action: jsxs27("div", {
+          style: { display: "flex", gap: "4px" },
+          children: [
+            jsx27(Button14, {
+              variant: "secondary",
+              size: "xs",
+              onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
+              children: "JSON"
+            }),
+            jsx27(Button14, {
+              variant: "secondary",
+              size: "xs",
+              onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
+              children: "CSV"
+            })
+          ]
+        })
+      }),
+      legacy?.present ? jsx27("p", {
+        role: "status",
+        style: { fontSize: "12px", color: "var(--muted-foreground)", margin: "8px 0 0" },
+        children: t("settings.legacy", { path: legacy.path })
+      }) : null,
+      jsx27(ConfirmDialog2, {
+        open: confirm !== null,
+        onClose: () => setConfirm(null),
+        onConfirm: async () => {
+          await api.clearCache(confirm);
+          setConfirm(null);
+        },
+        title: t("settings.confirm_clear", { kind: confirm ?? "" }),
+        description: t("settings.confirm_clear_body"),
+        confirmLabel: t("settings.clear"),
+        destructive: true
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/GamePageSection.js
+import { Input as Input5, ListRow as ListRow5, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
+import { jsx as jsx28, jsxs as jsxs28 } from "react/jsx-runtime";
+var BLOCK_LABELS = {
+  backloggd: "blocks.backloggd",
+  hltb: "blocks.hltb",
+  steam: "blocks.steam",
+  screenshots: "blocks.screenshots",
+  metacritic: "blocks.metacritic",
+  similar: "blocks.similar",
+  series: "blocks.series"
+};
+function GamePageSection({ config, save, t }) {
+  const blocks = config?.blocks ?? {};
+  const similar = config?.similar ?? {};
+  const suggest = config?.suggest ?? {};
+  const setBlock = (key, checked) => save({ blocks: { ...blocks, [key]: checked } });
+  const setSimilar = (key, value) => save({
+    similar: { ...similar, [key]: Math.max(1, Math.min(key === "limit" ? 24 : 100, value)) }
+  });
+  const setSuggest = (values) => save({ suggest: { ...suggest, ...values } });
+  return jsxs28("div", {
+    style: { display: "grid", gap: "2px" },
+    children: [
+      ...BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
+        (key) => jsx28(
+          ToggleRow2,
+          {
+            label: t(BLOCK_LABELS[key]),
+            checked: blocks[key] !== false,
+            onChange: (checked) => setBlock(key, checked)
+          },
+          key
+        )
+      ),
+      jsx28(ListRow5, {
+        title: t("settings.similar_limit"),
+        action: jsx28(Input5, {
+          type: "number",
+          min: 1,
+          max: 24,
+          value: similar.limit ?? 8,
+          onChange: (event) => setSimilar("limit", Number(event.target.value)),
+          style: { width: "90px" }
+        })
+      }),
+      jsx28(ListRow5, {
+        title: t("settings.similar_min"),
+        action: jsx28(Input5, {
+          type: "number",
+          min: 1,
+          max: 100,
+          value: similar.minScore ?? 10,
+          onChange: (event) => setSimilar("minScore", Number(event.target.value)),
+          style: { width: "90px" }
+        })
+      }),
+      jsx28(ListRow5, {
+        title: t("settings.suggest_source"),
+        action: select(
+          suggest.source ?? "both",
+          SUGGEST_SOURCES.map((id) => [id, t(`settings.source_${id}`)]),
+          (value) => setSuggest({ source: value })
+        )
+      }),
+      jsx28(ListRow5, {
+        title: t("settings.suggest_limit"),
+        action: jsx28(Input5, {
+          type: "number",
+          min: 1,
+          max: 10,
+          value: suggest.limit ?? 5,
+          onChange: (event) => setSuggest({ limit: Number(event.target.value) }),
+          style: { width: "90px" }
+        })
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/PricesSection.js
+import { ListRow as ListRow6, ToggleRow as ToggleRow3 } from "@hermes/plugin-sdk";
+import { jsx as jsx29, jsxs as jsxs29 } from "react/jsx-runtime";
+var LANGUAGES = ["en", "ru", "es", "pt", "de", "fr", "it", "uk", "tr", "zh", "ja", "ko", "ar"];
+function PricesSection({ config, save, t }) {
+  const prices = config?.prices ?? {};
+  const patch = (values) => save({ prices: { ...prices, ...values } });
+  return jsxs29("div", {
+    style: { display: "grid", gap: "2px" },
+    children: [
+      jsx29(ToggleRow3, {
+        label: t("settings.show_native"),
+        checked: prices.showNative !== false,
+        onChange: (checked) => patch({ showNative: checked })
+      }),
+      jsx29(ListRow6, {
+        title: t("settings.store_region"),
+        action: select(
+          prices.storeRegion ?? "auto",
+          STORE_REGIONS.map((id) => [
+            id,
+            id === "auto" ? t("settings.language_auto") : id.toUpperCase()
+          ]),
+          (value) => patch({ storeRegion: value })
+        )
+      }),
+      jsx29(ListRow6, {
+        title: t("settings.store_language"),
+        action: select(
+          prices.storeLanguage ?? "auto",
+          [["auto", t("settings.language_auto")], ...LANGUAGES.map((id) => [id, id])],
+          (value) => patch({ storeLanguage: value })
+        )
+      }),
+      jsx29(ToggleRow3, {
+        label: t("settings.convert"),
+        checked: Boolean(prices.convert),
+        onChange: (checked) => patch({ convert: checked })
+      }),
+      jsx29(ListRow6, {
+        title: t("settings.currency"),
+        action: select(
+          prices.currency ?? "USD",
+          CURRENCIES.map((id) => [id, id]),
+          (value) => patch({ currency: value })
+        )
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/SettingsPage.js
+var TITLES = {
+  account: "settings.account",
+  appearance: "settings.appearance",
+  game: "settings.game",
+  prices: "settings.prices",
+  data: "settings.data",
+  about: "settings.about"
+};
+function mergeDeep(base, patch) {
+  const result = { ...base };
+  for (const [key, value] of Object.entries(patch)) {
+    const previous = result[key];
+    result[key] = previous && typeof previous === "object" && value && typeof value === "object" ? mergeDeep(previous, value) : value;
+  }
+  return result;
+}
+function SettingsPage({ section = "account" }) {
+  const t = makeT(usePluginI18n5(ID));
+  const api = getApi();
+  const config = useQuery7({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const pending = useRef2({});
+  const timer = useRef2(null);
+  const [status, setStatus] = useState8("idle");
+  const flush = useCallback6(async () => {
+    const patch = pending.current;
+    pending.current = {};
+    if (!Object.keys(patch).length) return;
+    try {
+      const updated = await api.saveConfig(patch);
+      queryClient2.setQueryData?.([ID, "config"], updated);
+      setStatus("saved");
+    } catch {
+      setStatus("error");
+    }
+  }, [api]);
+  const save = useCallback6(
+    (patch) => {
+      pending.current = mergeDeep(pending.current, patch);
+      setStatus("saving");
+      clearTimeout(timer.current);
+      timer.current = setTimeout(flush, 400);
+    },
+    [flush]
+  );
+  useEffect5(() => {
+    return () => {
+      clearTimeout(timer.current);
+      if (Object.keys(pending.current).length) flush();
+    };
+  }, [flush]);
+  if (config.error) {
+    return jsx30(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+  }
+  return jsxs30("div", {
+    style: { display: "grid", gap: "10px", padding: "4px 0 24px" },
+    children: [
+      status !== "idle" ? jsx30("div", {
+        role: "status",
+        "aria-live": "polite",
+        style: {
+          fontSize: "11px",
+          color: status === "error" ? "var(--destructive)" : "var(--muted-foreground)"
+        },
+        children: status === "error" ? t("settings.save_failed") : status === "saving" ? t("settings.saving") : t("settings.saved")
+      }) : null,
+      body()
+    ]
+  });
+  function body() {
+    if (config.isPending) {
+      return jsx30("div", {
+        style: { fontSize: "12px", color: "var(--muted-foreground)" },
+        children: t("app.loading")
+      });
+    }
+    const shared = { api, config: config.data, save, t };
+    if (section === "appearance") return jsx30(AppearanceSection, shared);
+    if (section === "game") return jsx30(GamePageSection, shared);
+    if (section === "prices") return jsx30(PricesSection, shared);
+    if (section === "data") return jsx30(DataSection, shared);
+    if (section === "about") return jsx30(AboutSection, { api, t });
+    return jsx30(AccountSection, shared);
+  }
+}
+function settingsPage(ctx, pick) {
+  return {
+    id: "settings",
+    title: pick("settings.title", "Backloggd"),
+    icon: "game",
+    order: 41,
+    render: () => jsx30(SettingsPage, { section: "account" }),
+    children: SECTION_IDS.map((id) => ({
+      id,
+      title: pick(TITLES[id], id),
+      render: () => jsx30(SettingsPage, { section: id })
+    }))
+  };
+}
+
 // desktop/src/index.js
+function ComposerButton({ label }) {
+  const config = useValue($config);
+  if (config?.blocks?.chatButton === false) return null;
+  return jsx31(Button15, {
+    variant: "ghost",
+    size: "icon-sm",
+    "aria-label": label,
+    title: label,
+    onClick: () => host8.navigate(PAGE_PATH),
+    children: jsx31(Codicon12, { name: "game" })
+  });
+}
 function translate(ctx) {
   return (key, fallback) => {
     const value = ctx.i18n?.t?.(key);
@@ -4379,7 +5125,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx24(App, { ctx })
+      render: () => jsx31(App, { ctx })
     },
     {
       id: "nav",
@@ -4394,7 +5140,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.open",
         label: pick("palette.open", "Games: open library"),
         keywords: ["games", "backloggd"],
-        run: () => host6.navigate(PAGE_PATH)
+        run: () => host8.navigate(PAGE_PATH)
       }
     },
     {
@@ -4404,7 +5150,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.suggest",
         label: pick("palette.suggest", "Games: what to play"),
         keywords: ["suggest", "play"],
-        run: () => host6.navigate(PAGE_PATH)
+        run: () => host8.navigate(PAGE_PATH)
       }
     },
     {
@@ -4424,13 +5170,13 @@ function contributions(ctx) {
         id: "hermes-backloggd.settings",
         label: pick("palette.settings", "Games: settings"),
         keywords: ["settings"],
-        run: () => host6.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
+        run: () => host8.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx24("span", {})
+      render: () => jsx31(ComposerButton, { label: pick("composer.games", "Games") })
     }
   ];
 }
@@ -4447,13 +5193,7 @@ var index_default = {
       disposeContributions?.();
       disposeSettings?.();
       disposeContributions = ctx.registerMany(contributions(ctx));
-      disposeSettings = ctx.registerSettingsPage?.({
-        id: "settings",
-        title: translate(ctx)("meta.name", "Backloggd"),
-        icon: "game",
-        order: 41,
-        render: () => jsx24("div", { children: "Settings" })
-      });
+      disposeSettings = ctx.registerSettingsPage?.(settingsPage(ctx, translate(ctx)));
     };
     contribute();
     ctx.i18n?.onLocaleChange?.(contribute);

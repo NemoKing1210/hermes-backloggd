@@ -1,15 +1,33 @@
 import {
+  Button,
+  Codicon,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   host,
+  useValue,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
 import { setRest } from './api.js'
 import { PAGE_PATH } from './const.js'
 import { BUNDLES } from './i18n.js'
 import { App } from './pages/App.js'
+import { settingsPage } from './pages/SettingsPage.js'
+import { $config } from './state.js'
+
+function ComposerButton({ label }) {
+  const config = useValue($config)
+  if (config?.blocks?.chatButton === false) return null
+  return jsx(Button, {
+    variant: 'ghost',
+    size: 'icon-sm',
+    'aria-label': label,
+    title: label,
+    onClick: () => host.navigate(PAGE_PATH),
+    children: jsx(Codicon, { name: 'game' }),
+  })
+}
 
 function translate(ctx) {
   return (key, fallback) => {
@@ -76,7 +94,7 @@ function contributions(ctx) {
     {
       id: 'composer',
       area: COMPOSER_AREAS.actions,
-      render: () => jsx('span', {}),
+      render: () => jsx(ComposerButton, { label: pick('composer.games', 'Games') }),
     },
   ]
 }
@@ -96,13 +114,7 @@ export default {
       disposeContributions?.()
       disposeSettings?.()
       disposeContributions = ctx.registerMany(contributions(ctx))
-      disposeSettings = ctx.registerSettingsPage?.({
-        id: 'settings',
-        title: translate(ctx)('meta.name', 'Backloggd'),
-        icon: 'game',
-        order: 41,
-        render: () => jsx('div', { children: 'Settings' }),
-      })
+      disposeSettings = ctx.registerSettingsPage?.(settingsPage(ctx, translate(ctx)))
     }
 
     contribute()
