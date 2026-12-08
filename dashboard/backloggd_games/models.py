@@ -27,6 +27,12 @@ class Game:
     franchise: str = ""
     hay: str = ""
 
+    @property
+    def slug(self) -> str:
+        if not self.url:
+            return ""
+        return self.url.rstrip("/").rsplit("/", 1)[-1]
+
 
 @dataclass
 class Library:

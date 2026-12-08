@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 import re
 
 from .constants import (
@@ -20,6 +21,7 @@ __all__ = [
     "SORT_MODES",
     "STATUS_LISTS",
     "STATUS_ORDER",
+    "LibraryIndex",
     "build_library",
     "franchise",
     "search_key",
@@ -192,3 +194,110 @@ def _counts(games: dict[str, Game], lists: dict[str, list]) -> dict[str, int]:
         else:
             counts[section] = sum(1 for game in games.values() if section in game.lists)
     return counts
+
+
+def _title_key(game: Game) -> tuple[str, str]:
+    return ((game.title or "").lower(), game.id)
+
+
+def _status_rank(game: Game) -> int:
+    ranks = [STATUS_ORDER.index(status) for status in game.statuses if status in STATUS_ORDER]
+    return min(ranks, default=len(STATUS_ORDER))
+
+
+def _matches(game: Game, query: str) -> bool:
+    key = search_key(query)
+    if not key:
+        return True
+    wanted = key.split()
+    if all(any(token.startswith(part) for token in game.tokens) for part in wanted):
+        return True
+    return key in game.hay
+
+
+def _ordered(games: list[Game], sort: str, seed: int) -> list[Game]:
+    if sort == "shuffle":
+        items = sorted(games, key=_title_key)
+        random.Random(seed).shuffle(items)
+        return items
+    if sort == "title":
+        return sorted(games, key=_title_key)
+    if sort == "title_desc":
+        return sorted(games, key=_title_key, reverse=True)
+    if sort == "rating":
+        return sorted(
+            games,
+            key=lambda g: (g.rating is None, -(g.rating or 0), *_title_key(g)),
+        )
+    if sort == "rating_asc":
+        return sorted(games, key=lambda g: (g.rating is None, g.rating or 0, *_title_key(g)))
+    if sort == "unrated":
+        return sorted(games, key=lambda g: (g.rating is not None, *_title_key(g)))
+    if sort == "played":
+        return sorted(
+            games,
+            key=lambda g: (g.played_rank is None, g.played_rank or 0, *_title_key(g)),
+        )
+    if sort == "played_asc":
+        return sorted(
+            games,
+            key=lambda g: (g.played_rank is None, -(g.played_rank or 0), *_title_key(g)),
+        )
+    if sort == "status":
+        return sorted(games, key=lambda g: (_status_rank(g), *_title_key(g)))
+    if sort == "favorites":
+        return sorted(games, key=lambda g: (not g.favorite, *_title_key(g)))
+    if sort == "series":
+        return sorted(games, key=lambda g: (g.franchise, *_title_key(g)))
+    return sorted(games, key=_title_key)
+
+
+class LibraryIndex:
+    """Read-only views over a Library: sections, filters, sorting, pages."""
+
+    def __init__(self, library: Library):
+        self.library = library
+        self._sections: dict[str, list[Game]] = {}
+
+    def section(self, name: str) -> list[Game]:
+        selected = name if name in SECTION_IDS else "all"
+        if selected not in self._sections:
+            self._sections[selected] = self._select(selected)
+        return list(self._sections[selected])
+
+    def _select(self, name: str) -> list[Game]:
+        games = list(self.library.games.values())
+        if name == "all":
+            return games
+        if name == "favorites":
+            return [game for game in games if game.favorite]
+        if name == "played_only":
+            return [game for game in games if PSEUDO_STATUS in game.lists and not game.statuses]
+        if name in STATUS_ORDER:
+            return [game for game in games if name in game.statuses]
+        return [game for game in games if name in game.lists]
+
+    def query(
+        self,
+        *,
+        section: str = "all",
+        rating: int | None = None,
+        favorites: bool = False,
+        q: str = "",
+        sort: str = "played",
+        offset: int = 0,
+        limit: int = 48,
+        seed: int = 0,
+    ) -> tuple[list[Game], int]:
+        items = self.section(section)
+        if favorites:
+            items = [game for game in items if game.favorite]
+        if rating is not None:
+            items = [game for game in items if game.rating == int(rating)]
+        if q:
+            items = [game for game in items if _matches(game, q)]
+        ordered = _ordered(items, sort, seed)
+        total = len(ordered)
+        start = max(0, int(offset))
+        size = max(1, min(200, int(limit)))
+        return ordered[start : start + size], total
