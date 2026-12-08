@@ -1,0 +1,96 @@
+import json
+
+import pytest
+
+from backloggd_games.errors import PluginError
+from backloggd_games.http import Response
+from backloggd_games.scraper import Profile, RawCard
+from backloggd_games.storage import JsonStore
+from backloggd_games.sync import SyncEngine
+
+
+class FakeScraperClient:
+    def __init__(self, pages):
+        self.pages = pages
+        self.urls = []
+
+    def get(self, url, headers=None):
+        self.urls.append(url)
+        for key, body in self.pages.items():
+            if key in url:
+                return Response(200, url, body, {})
+        return Response(404, url, "", {})
+
+
+PROFILE = Profile("u", "U", None, {"played": 1}, [])
+
+
+def make_engine(tmp_path, monkeypatch, pages, profile=None):
+    events = []
+    eng = SyncEngine(
+        tmp_path,
+        client_factory=lambda: FakeScraperClient(pages),
+        library_store=JsonStore(tmp_path / "library.json"),
+        state_store=JsonStore(tmp_path / "state.json"),
+        emit=events.append,
+    )
+    monkeypatch.setattr("backloggd_games.sync.fetch_profile", lambda c, u: profile or PROFILE)
+    return eng, events
+
+
+def test_successful_sync_writes_library(tmp_path, monkeypatch):
+    pages = {"game_status:completed": "<html></html>"}
+    eng, events = make_engine(tmp_path, monkeypatch, pages)
+    monkeypatch.setattr(
+        "backloggd_games.sync.fetch_list", lambda *a, **k: [RawCard("1", "hades", "Hades", 9, None)]
+    )
+    eng.start()
+    eng._thread.join(timeout=5)
+    lib = json.loads((tmp_path / "library.json").read_text())
+    assert lib["games"]["hades"]["title"] == "Hades"
+    assert eng.status()["phase"] == "done"
+    assert any(e["event"] == "sync.done" for e in events)
+
+
+def test_failure_keeps_previous_library(tmp_path, monkeypatch):
+    store = JsonStore(tmp_path / "library.json")
+    store.write({"version": 1, "games": {"old": {"title": "Old"}}})
+    eng = SyncEngine(
+        tmp_path,
+        client_factory=lambda: None,
+        library_store=store,
+        state_store=JsonStore(tmp_path / "state.json"),
+        emit=lambda e: None,
+    )
+    monkeypatch.setattr(
+        "backloggd_games.sync.fetch_profile",
+        lambda c, u: (_ for _ in ()).throw(PluginError("network_error")),
+    )
+    eng.start()
+    eng._thread.join(timeout=5)
+    assert json.loads((tmp_path / "library.json").read_text())["games"]["old"]["title"] == "Old"
+    assert eng.status()["phase"] == "error"
+
+
+def test_second_start_rejected(tmp_path, monkeypatch):
+    eng, _ = make_engine(tmp_path, monkeypatch, {})
+    monkeypatch.setattr("backloggd_games.sync.fetch_list", lambda *a, **k: [])
+    eng.start()
+    with pytest.raises(PluginError) as e:
+        eng.start()
+    assert e.value.code == "sync_in_progress"
+    eng._thread.join(timeout=5)
+
+
+def test_cancel_stops_between_lists(tmp_path, monkeypatch):
+    eng, _ = make_engine(tmp_path, monkeypatch, {})
+
+    def slow_fetch(*a, **k):
+        eng.request_cancel()
+        return []
+
+    monkeypatch.setattr("backloggd_games.sync.fetch_list", slow_fetch)
+    eng.start()
+    eng._thread.join(timeout=5)
+    assert eng.status()["phase"] == "error"
+    assert eng.status()["error"]["code"] in ("sync_cancelled", "network_error")
