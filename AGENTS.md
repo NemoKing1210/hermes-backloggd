@@ -61,9 +61,11 @@ agree; editing one is never enough.
 
 1. **Pick the number with SemVer.** MAJOR for a breaking change to stored data or to a public route,
    MINOR for a new feature, PATCH for fixes only.
-2. **Update the test first.** `tests/python/test_service.py` asserts the version the health endpoint
-   reports — change the expectation, run it, watch it fail, then bump the source.
+2. **Update the tests first.** `tests/python/test_service.py` asserts the version the health endpoint
+   reports, and `tests/python/test_manifest.py` asserts that every version source agrees. Change the
+   expectation, run it, watch it fail, then bump the sources.
 3. **Bump every version source:**
+   - `plugin.yaml` (`version:` — this is what Hermes shows in the plugins list),
    - `package.json` and `package-lock.json` (`npm install --package-lock-only` rewrites the lockfile),
    - `pyproject.toml`,
    - `dashboard/backloggd_games/service.py` (`VERSION`, reported by health and diagnostics).

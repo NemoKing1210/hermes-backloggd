@@ -28,10 +28,10 @@ The full gate is `just ci`, or all of the above on Windows. A change is not done
 
 ## Releasing
 
-The release procedure is in [AGENTS.md](AGENTS.md#releasing): bump `package.json`,
-`package-lock.json`, `pyproject.toml` and `VERSION` in `dashboard/backloggd_games/service.py`, add a
-`CHANGELOG.md` entry, rebuild the bundle, run the gate, commit `chore(release): x.y.z`, then create
-the annotated tag `vx.y.z`.
+The release procedure is in [AGENTS.md](AGENTS.md#releasing): bump `plugin.yaml` (Hermes displays
+this one), `package.json`, `package-lock.json`, `pyproject.toml` and `VERSION` in
+`dashboard/backloggd_games/service.py`, add a `CHANGELOG.md` entry, rebuild the bundle, run the gate,
+commit `chore(release): x.y.z`, then create the annotated tag `vx.y.z`.
 
 Pushing the tag triggers the GitHub release workflow, so **do not push tags, push to a shared
 branch, or publish a release unless the maintainer explicitly asks**. A local tag is fine when asked
