@@ -9,6 +9,7 @@ import { Histogram } from '../components/charts/Histogram.js'
 import { StatTile } from '../components/charts/StatTile.js'
 import { ID } from '../const.js'
 import { donutSegments } from '../lib/charts.js'
+import { statLimits, visibleStatCards } from '../lib/stats.js'
 import { makeT } from '../lib/ui.js'
 
 const BANDS = [
@@ -17,7 +18,7 @@ const BANDS = [
   { key: 'low', labelKey: 'stats.low', color: 'var(--ui-red)' },
 ]
 
-export function StatsPage({ onOpenGame }) {
+export function StatsPage({ config, onOpenGame }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const stats = useQuery({
@@ -25,6 +26,8 @@ export function StatsPage({ onOpenGame }) {
     queryFn: () => api.stats(),
     staleTime: 30_000,
   })
+  const visible = new Set(visibleStatCards(config))
+  const limits = statLimits(config)
 
   if (stats.error) {
     return jsx('div', {
@@ -42,6 +45,21 @@ export function StatsPage({ onOpenGame }) {
   }
 
   if (stats.isPending) return skeleton()
+
+  if (visible.size === 0) {
+    return jsx('div', {
+      className: 'hg-scroll',
+      children: jsx('div', {
+        className: 'hg-content',
+        children: jsx('div', {
+          className: 'hg-empty',
+          children: jsx(EmptyState, {
+            title: t('stats.all_hidden'),
+          }),
+        }),
+      }),
+    })
+  }
 
   const data = stats.data ?? {}
   const totals = data.totals ?? {}
@@ -64,122 +82,149 @@ export function StatsPage({ onOpenGame }) {
   const dropped = (data.status_partition ?? []).find((item) => item.id === 'dropped')?.count ?? 0
   const segments = donutSegments(data.status_partition)
 
+  const charts = []
+  if (visible.has('partition')) {
+    charts.push(
+      card(
+        'stats.partition',
+        jsx(Donut, {
+          segments,
+          labels: {
+            aria: t('stats.partition'),
+            total: t('stats.partition_total'),
+            byId: Object.fromEntries(
+              (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)]),
+            ),
+          },
+        }),
+      ),
+    )
+  }
+  if (visible.has('bands')) {
+    charts.push(
+      card(
+        'stats.bands',
+        jsx(BarChart, {
+          items: BANDS.map((band) => ({
+            key: band.key,
+            label: t(band.labelKey),
+            value: data.rating_bands?.[band.key] ?? 0,
+            color: band.color,
+          })),
+        }),
+      ),
+    )
+  }
+  if (visible.has('histogram')) {
+    charts.push(
+      card(
+        'stats.histogram',
+        jsx(Histogram, { items: data.rating_histogram ?? [], label: t('stats.histogram') }),
+      ),
+    )
+  }
+  if (visible.has('genres')) {
+    charts.push(
+      card(
+        'stats.genres',
+        jsxs('div', {
+          className: 'hg-stack hg-stack--sm',
+          children: [
+            jsx(BarChart, {
+              items: (data.genres ?? []).slice(0, limits.genres).map((item) => ({
+                key: item.name,
+                label: item.name,
+                value: item.count,
+              })),
+            }),
+            jsx('p', {
+              className: 'hg-note',
+              children: t('stats.coverage', {
+                count: data.coverage?.meta ?? 0,
+                total: data.coverage?.total ?? totals.total,
+              }),
+            }),
+          ],
+        }),
+      ),
+    )
+  }
+  if (visible.has('lengths')) {
+    charts.push(
+      card(
+        'stats.lengths',
+        jsx(BarChart, {
+          items: (data.lengths ?? []).map((item) => ({
+            key: item.id,
+            label: t(`stats.${item.id}`),
+            value: item.count,
+          })),
+        }),
+      ),
+    )
+  }
+  if (visible.has('years')) {
+    charts.push(
+      card(
+        'stats.years',
+        jsx(BarChart, {
+          items: (data.years ?? []).slice(0, limits.years).map((item) => ({
+            key: String(item.year),
+            label: String(item.year),
+            value: item.count,
+          })),
+        }),
+      ),
+    )
+  }
+
   return jsx('div', {
     className: 'hg-scroll',
     children: jsxs('div', {
       className: 'hg-content hg-stack',
       children: [
-        jsxs('div', {
-          className: 'hg-tiles',
-          children: [
-            tile('stats.total', totals.total),
-            tile('stats.rated', totals.rated, t('stats.unrated', { count: totals.unrated })),
-            tile('stats.average', t('stats.avg_rating', { value: totals.average_rating ?? 0 })),
-            tile('stats.favorites', totals.favorites),
-            tile('stats.completed', totals.completed),
-            tile('stats.dropped', dropped),
-          ],
-        }),
-        jsxs('div', {
-          className: 'hg-charts',
-          children: [
-            card(
-              'stats.partition',
-              jsx(Donut, {
-                segments,
-                labels: {
-                  aria: t('stats.partition'),
-                  total: t('stats.partition_total'),
-                  byId: Object.fromEntries(
-                    (data.status_partition ?? []).map((item) => [
-                      item.id,
-                      t(`sections.${item.id}`),
-                    ]),
+        visible.has('tiles')
+          ? jsxs('div', {
+              className: 'hg-tiles',
+              children: [
+                tile('stats.total', totals.total),
+                tile('stats.rated', totals.rated, t('stats.unrated', { count: totals.unrated })),
+                tile('stats.average', t('stats.avg_rating', { value: totals.average_rating ?? 0 })),
+                tile('stats.favorites', totals.favorites),
+                tile('stats.completed', totals.completed),
+                tile('stats.dropped', dropped),
+              ],
+            })
+          : null,
+        charts.length ? jsx('div', { className: 'hg-charts', children: charts }) : null,
+        visible.has('series')
+          ? section('stats.series', seriesTable(data.series ?? [], limits.series))
+          : null,
+        visible.has('top')
+          ? section('stats.top', topPodium(data.top_games ?? [], limits.top))
+          : null,
+        visible.has('recent')
+          ? section(
+              'stats.recent',
+              jsx('div', {
+                className: 'hg-chips',
+                children: (data.recent ?? []).map((game) =>
+                  jsx(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'hg-pill',
+                      onClick: () =>
+                        onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
+                      children: game.title,
+                    },
+                    game.slug,
                   ),
-                },
+                ),
               }),
-            ),
-            card(
-              'stats.bands',
-              jsx(BarChart, {
-                items: BANDS.map((band) => ({
-                  key: band.key,
-                  label: t(band.labelKey),
-                  value: data.rating_bands?.[band.key] ?? 0,
-                  color: band.color,
-                })),
-              }),
-            ),
-            card(
-              'stats.histogram',
-              jsx(Histogram, { items: data.rating_histogram ?? [], label: t('stats.histogram') }),
-            ),
-            card(
-              'stats.genres',
-              jsxs('div', {
-                className: 'hg-stack hg-stack--sm',
-                children: [
-                  jsx(BarChart, {
-                    items: (data.genres ?? []).slice(0, 12).map((item) => ({
-                      key: item.name,
-                      label: item.name,
-                      value: item.count,
-                    })),
-                  }),
-                  jsx('p', {
-                    className: 'hg-note',
-                    children: t('stats.coverage', {
-                      count: data.coverage?.meta ?? 0,
-                      total: data.coverage?.total ?? totals.total,
-                    }),
-                  }),
-                ],
-              }),
-            ),
-            card(
-              'stats.lengths',
-              jsx(BarChart, {
-                items: (data.lengths ?? []).map((item) => ({
-                  key: item.id,
-                  label: t(`stats.${item.id}`),
-                  value: item.count,
-                })),
-              }),
-            ),
-            card(
-              'stats.years',
-              jsx(BarChart, {
-                items: (data.years ?? []).slice(0, 12).map((item) => ({
-                  key: String(item.year),
-                  label: String(item.year),
-                  value: item.count,
-                })),
-              }),
-            ),
-          ],
-        }),
-        section('stats.series', seriesTable(data.series ?? [])),
-        section('stats.top', topPodium(data.top_games ?? [])),
-        section(
-          'stats.recent',
-          jsx('div', {
-            className: 'hg-chips',
-            children: (data.recent ?? []).map((game) =>
-              jsx(
-                'button',
-                {
-                  type: 'button',
-                  className: 'hg-pill',
-                  onClick: () =>
-                    onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
-                  children: game.title,
-                },
-                game.slug,
-              ),
-            ),
-          }),
-        ),
-        data.dropped?.length
+            )
+          : null,
+        visible.has('dropped') && data.dropped?.length
           ? section(
               'stats.dropped_title',
               jsx('div', {
@@ -233,7 +278,7 @@ export function StatsPage({ onOpenGame }) {
     )
   }
 
-  function seriesTable(rows) {
+  function seriesTable(rows, limit) {
     if (!rows.length) return jsx('p', { className: 'hg-note', children: '—' })
     return jsxs('div', {
       className: 'hg-table hg-table--series',
@@ -248,7 +293,7 @@ export function StatsPage({ onOpenGame }) {
             jsx('span', { children: t('stats.series_best') }),
           ],
         }),
-        ...rows.slice(0, 12).map((row) =>
+        ...rows.slice(0, limit).map((row) =>
           jsxs(
             'div',
             {
@@ -275,10 +320,10 @@ export function StatsPage({ onOpenGame }) {
     })
   }
 
-  function topPodium(games) {
+  function topPodium(games, limit) {
     return jsx('div', {
       className: 'hg-top',
-      children: games.slice(0, 6).map((game) =>
+      children: games.slice(0, limit).map((game) =>
         jsxs(
           'button',
           {

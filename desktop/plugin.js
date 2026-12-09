@@ -6733,6 +6733,19 @@ var BLOCK_DETAIL_KEYS = [
   "metaDistribution",
   "similarPlayed"
 ];
+var STATS_CARD_IDS = [
+  "tiles",
+  "partition",
+  "bands",
+  "histogram",
+  "genres",
+  "lengths",
+  "years",
+  "series",
+  "top",
+  "recent",
+  "dropped"
+];
 var PRESET_IDS = ["default", "compact", "large", "quiet", "custom"];
 var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
 var SUGGEST_SOURCES = ["backlog", "wishlist", "both"];
@@ -8316,13 +8329,33 @@ function StatTile({ hint, label, value }) {
   });
 }
 
+// desktop/src/lib/stats.js
+function visibleStatCards(config) {
+  const hidden = new Set(config?.stats?.hidden ?? []);
+  return STATS_CARD_IDS.filter((id) => !hidden.has(id));
+}
+function clamp(value, lo, hi, fallback) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.max(lo, Math.min(hi, Math.round(number)));
+}
+function statLimits(config) {
+  const stats = config?.stats ?? {};
+  return {
+    top: clamp(stats.topCount, 1, 10, 6),
+    genres: clamp(stats.genreCount, 1, 24, 12),
+    years: clamp(stats.yearCount, 1, 24, 12),
+    series: clamp(stats.seriesCount, 1, 24, 12)
+  };
+}
+
 // desktop/src/pages/StatsPage.js
 var BANDS = [
   { key: "high", labelKey: "stats.high", color: "var(--ui-green)" },
   { key: "mid", labelKey: "stats.mid", color: "var(--ui-yellow)" },
   { key: "low", labelKey: "stats.low", color: "var(--ui-red)" }
 ];
-function StatsPage({ onOpenGame }) {
+function StatsPage({ config, onOpenGame }) {
   const t = makeT(usePluginI18n3(ID));
   const api = getApi();
   const stats = useQuery3({
@@ -8330,6 +8363,8 @@ function StatsPage({ onOpenGame }) {
     queryFn: () => api.stats(),
     staleTime: 3e4
   });
+  const visible = new Set(visibleStatCards(config));
+  const limits = statLimits(config);
   if (stats.error) {
     return jsx25("div", {
       className: "hg-scroll",
@@ -8345,6 +8380,20 @@ function StatsPage({ onOpenGame }) {
     });
   }
   if (stats.isPending) return skeleton();
+  if (visible.size === 0) {
+    return jsx25("div", {
+      className: "hg-scroll",
+      children: jsx25("div", {
+        className: "hg-content",
+        children: jsx25("div", {
+          className: "hg-empty",
+          children: jsx25(EmptyState2, {
+            title: t("stats.all_hidden")
+          })
+        })
+      })
+    });
+  }
   const data = stats.data ?? {};
   const totals = data.totals ?? {};
   if (!totals.total) {
@@ -8364,12 +8413,107 @@ function StatsPage({ onOpenGame }) {
   }
   const dropped = (data.status_partition ?? []).find((item) => item.id === "dropped")?.count ?? 0;
   const segments = donutSegments(data.status_partition);
+  const charts = [];
+  if (visible.has("partition")) {
+    charts.push(
+      card(
+        "stats.partition",
+        jsx25(Donut, {
+          segments,
+          labels: {
+            aria: t("stats.partition"),
+            total: t("stats.partition_total"),
+            byId: Object.fromEntries(
+              (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)])
+            )
+          }
+        })
+      )
+    );
+  }
+  if (visible.has("bands")) {
+    charts.push(
+      card(
+        "stats.bands",
+        jsx25(BarChart, {
+          items: BANDS.map((band) => ({
+            key: band.key,
+            label: t(band.labelKey),
+            value: data.rating_bands?.[band.key] ?? 0,
+            color: band.color
+          }))
+        })
+      )
+    );
+  }
+  if (visible.has("histogram")) {
+    charts.push(
+      card(
+        "stats.histogram",
+        jsx25(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
+      )
+    );
+  }
+  if (visible.has("genres")) {
+    charts.push(
+      card(
+        "stats.genres",
+        jsxs22("div", {
+          className: "hg-stack hg-stack--sm",
+          children: [
+            jsx25(BarChart, {
+              items: (data.genres ?? []).slice(0, limits.genres).map((item) => ({
+                key: item.name,
+                label: item.name,
+                value: item.count
+              }))
+            }),
+            jsx25("p", {
+              className: "hg-note",
+              children: t("stats.coverage", {
+                count: data.coverage?.meta ?? 0,
+                total: data.coverage?.total ?? totals.total
+              })
+            })
+          ]
+        })
+      )
+    );
+  }
+  if (visible.has("lengths")) {
+    charts.push(
+      card(
+        "stats.lengths",
+        jsx25(BarChart, {
+          items: (data.lengths ?? []).map((item) => ({
+            key: item.id,
+            label: t(`stats.${item.id}`),
+            value: item.count
+          }))
+        })
+      )
+    );
+  }
+  if (visible.has("years")) {
+    charts.push(
+      card(
+        "stats.years",
+        jsx25(BarChart, {
+          items: (data.years ?? []).slice(0, limits.years).map((item) => ({
+            key: String(item.year),
+            label: String(item.year),
+            value: item.count
+          }))
+        })
+      )
+    );
+  }
   return jsx25("div", {
     className: "hg-scroll",
     children: jsxs22("div", {
       className: "hg-content hg-stack",
       children: [
-        jsxs22("div", {
+        visible.has("tiles") ? jsxs22("div", {
           className: "hg-tiles",
           children: [
             tile("stats.total", totals.total),
@@ -8379,88 +8523,11 @@ function StatsPage({ onOpenGame }) {
             tile("stats.completed", totals.completed),
             tile("stats.dropped", dropped)
           ]
-        }),
-        jsxs22("div", {
-          className: "hg-charts",
-          children: [
-            card(
-              "stats.partition",
-              jsx25(Donut, {
-                segments,
-                labels: {
-                  aria: t("stats.partition"),
-                  total: t("stats.partition_total"),
-                  byId: Object.fromEntries(
-                    (data.status_partition ?? []).map((item) => [
-                      item.id,
-                      t(`sections.${item.id}`)
-                    ])
-                  )
-                }
-              })
-            ),
-            card(
-              "stats.bands",
-              jsx25(BarChart, {
-                items: BANDS.map((band) => ({
-                  key: band.key,
-                  label: t(band.labelKey),
-                  value: data.rating_bands?.[band.key] ?? 0,
-                  color: band.color
-                }))
-              })
-            ),
-            card(
-              "stats.histogram",
-              jsx25(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
-            ),
-            card(
-              "stats.genres",
-              jsxs22("div", {
-                className: "hg-stack hg-stack--sm",
-                children: [
-                  jsx25(BarChart, {
-                    items: (data.genres ?? []).slice(0, 12).map((item) => ({
-                      key: item.name,
-                      label: item.name,
-                      value: item.count
-                    }))
-                  }),
-                  jsx25("p", {
-                    className: "hg-note",
-                    children: t("stats.coverage", {
-                      count: data.coverage?.meta ?? 0,
-                      total: data.coverage?.total ?? totals.total
-                    })
-                  })
-                ]
-              })
-            ),
-            card(
-              "stats.lengths",
-              jsx25(BarChart, {
-                items: (data.lengths ?? []).map((item) => ({
-                  key: item.id,
-                  label: t(`stats.${item.id}`),
-                  value: item.count
-                }))
-              })
-            ),
-            card(
-              "stats.years",
-              jsx25(BarChart, {
-                items: (data.years ?? []).slice(0, 12).map((item) => ({
-                  key: String(item.year),
-                  label: String(item.year),
-                  value: item.count
-                }))
-              })
-            )
-          ]
-        }),
-        section("stats.series", seriesTable(data.series ?? [])),
-        section("stats.top", topPodium(data.top_games ?? [])),
-        section(
+        }) : null,
+        charts.length ? jsx25("div", { className: "hg-charts", children: charts }) : null,
+        visible.has("series") ? section("stats.series", seriesTable(data.series ?? [], limits.series)) : null,
+        visible.has("top") ? section("stats.top", topPodium(data.top_games ?? [], limits.top)) : null,
+        visible.has("recent") ? section(
           "stats.recent",
           jsx25("div", {
             className: "hg-chips",
@@ -8477,8 +8544,8 @@ function StatsPage({ onOpenGame }) {
               )
             )
           })
-        ),
-        data.dropped?.length ? section(
+        ) : null,
+        visible.has("dropped") && data.dropped?.length ? section(
           "stats.dropped_title",
           jsx25("div", {
             className: "hg-chips",
@@ -8525,7 +8592,7 @@ function StatsPage({ onOpenGame }) {
       labelKey
     );
   }
-  function seriesTable(rows) {
+  function seriesTable(rows, limit) {
     if (!rows.length) return jsx25("p", { className: "hg-note", children: "\u2014" });
     return jsxs22("div", {
       className: "hg-table hg-table--series",
@@ -8540,7 +8607,7 @@ function StatsPage({ onOpenGame }) {
             jsx25("span", { children: t("stats.series_best") })
           ]
         }),
-        ...rows.slice(0, 12).map(
+        ...rows.slice(0, limit).map(
           (row) => jsxs22(
             "div",
             {
@@ -8566,10 +8633,10 @@ function StatsPage({ onOpenGame }) {
       ]
     });
   }
-  function topPodium(games) {
+  function topPodium(games, limit) {
     return jsx25("div", {
       className: "hg-top",
-      children: games.slice(0, 6).map(
+      children: games.slice(0, limit).map(
         (game) => jsxs22(
           "button",
           {
@@ -9064,7 +9131,7 @@ function App({ ctx }) {
       });
     }
     if (tab === "stats") {
-      return jsx27(StatsPage, { onOpenGame: openGameFrom });
+      return jsx27(StatsPage, { config: config.data, onOpenGame: openGameFrom });
     }
     return jsx27(LibraryPage, {
       config: config.data,

@@ -316,7 +316,7 @@ export function App({ ctx }) {
       })
     }
     if (tab === 'stats') {
-      return jsx(StatsPage, { onOpenGame: openGameFrom })
+      return jsx(StatsPage, { config: config.data, onOpenGame: openGameFrom })
     }
     return jsx(LibraryPage, {
       config: config.data,

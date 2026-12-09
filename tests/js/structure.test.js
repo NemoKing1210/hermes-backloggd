@@ -150,3 +150,12 @@ test('the blocks gate the requested fragments', () => {
   assert.match(read('components/blocks/SimilarBlock.js'), /showPlayed/)
   assert.match(read('components/blocks/SeriesBlock.js'), /limit/)
 })
+
+test('statistics cards come from the config', () => {
+  const page = read('pages/StatsPage.js')
+  assert.match(page, /visibleStatCards/)
+  assert.match(page, /statLimits/)
+  assert.match(page, /all_hidden/)
+  assert.match(page, /config/)
+  assert.match(read('pages/App.js'), /StatsPage,\s*\{\s*config:/)
+})
