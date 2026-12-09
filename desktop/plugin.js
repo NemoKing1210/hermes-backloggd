@@ -7638,6 +7638,7 @@ function GameRow({ flags, game, meta, onOpen, t }) {
   };
   const showStatus = show.status && Boolean(status);
   const showCommunity = show.community && Boolean(community);
+  const showFavorite = show.favorite && Boolean(game.favorite);
   return jsxs14("button", {
     type: "button",
     className: "hg-list-row",
@@ -7654,14 +7655,14 @@ function GameRow({ flags, game, meta, onOpen, t }) {
       jsxs14("span", {
         className: "hg-list-row__main",
         children: [
-          show.title ? jsxs14("span", {
+          show.title || showFavorite ? jsxs14("span", {
             className: "hg-list-row__title",
             children: [
-              jsx17("span", { children: game.title }),
-              show.favorite && game.favorite ? jsx17(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
+              show.title ? jsx17("span", { children: game.title }) : null,
+              showFavorite ? jsx17(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
             ]
           }) : null,
-          showStatus || showCommunity ? jsxs14("span", {
+          jsxs14("span", {
             className: "hg-card__badges",
             children: [
               showStatus ? jsx17(Badge8, { variant: "secondary", children: t(`status.${status}`) }) : null,
@@ -7670,7 +7671,7 @@ function GameRow({ flags, game, meta, onOpen, t }) {
                 children: t("library.community", { value: community })
               }) : null
             ]
-          }) : null
+          })
         ]
       }),
       show.rating && game.rating !== null && game.rating !== void 0 ? jsx17("span", {

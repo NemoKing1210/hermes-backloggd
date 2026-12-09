@@ -111,3 +111,14 @@ test('the sidebar orders and filters sections from config', () => {
   assert.match(read('components/FilterSidebar.js'), /showSectionCounts/)
   assert.match(read('pages/LibraryPage.js'), /orderedSections/)
 })
+
+test('a hidden title does not hide the row favorite star', () => {
+  const source = read('components/GameRow.js')
+  // The star shares the title line, but that line must render for either the
+  // title or the favorite; the star must not sit inside a `show.title` ternary.
+  assert.doesNotMatch(
+    source,
+    /show\.title\s*\?\s*jsxs\(\s*'span',\s*\{\s*className:\s*'hg-list-row__title',\s*children:\s*\[[^\]]*star-full/,
+  )
+  assert.match(source, /showFavorite/)
+})

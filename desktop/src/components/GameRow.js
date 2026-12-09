@@ -16,6 +16,7 @@ export function GameRow({ flags, game, meta, onOpen, t }) {
   }
   const showStatus = show.status && Boolean(status)
   const showCommunity = show.community && Boolean(community)
+  const showFavorite = show.favorite && Boolean(game.favorite)
 
   return jsxs('button', {
     type: 'button',
@@ -33,33 +34,31 @@ export function GameRow({ flags, game, meta, onOpen, t }) {
       jsxs('span', {
         className: 'hg-list-row__main',
         children: [
-          show.title
+          show.title || showFavorite
             ? jsxs('span', {
                 className: 'hg-list-row__title',
                 children: [
-                  jsx('span', { children: game.title }),
-                  show.favorite && game.favorite
+                  show.title ? jsx('span', { children: game.title }) : null,
+                  showFavorite
                     ? jsx(Codicon, { name: 'star-full', title: t('library.favorite') })
                     : null,
                 ],
               })
             : null,
-          showStatus || showCommunity
-            ? jsxs('span', {
-                className: 'hg-card__badges',
-                children: [
-                  showStatus
-                    ? jsx(Badge, { variant: 'secondary', children: t(`status.${status}`) })
-                    : null,
-                  showCommunity
-                    ? jsx(Badge, {
-                        variant: 'outline',
-                        children: t('library.community', { value: community }),
-                      })
-                    : null,
-                ],
-              })
-            : null,
+          jsxs('span', {
+            className: 'hg-card__badges',
+            children: [
+              showStatus
+                ? jsx(Badge, { variant: 'secondary', children: t(`status.${status}`) })
+                : null,
+              showCommunity
+                ? jsx(Badge, {
+                    variant: 'outline',
+                    children: t('library.community', { value: community }),
+                  })
+                : null,
+            ],
+          }),
         ],
       }),
       show.rating && game.rating !== null && game.rating !== undefined
