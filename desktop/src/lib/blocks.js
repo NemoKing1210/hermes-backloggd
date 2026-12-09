@@ -1,3 +1,5 @@
+import { BLOCK_DETAIL_KEYS } from './options.js'
+
 export const BLOCKS = [
   'backloggd',
   'screenshots',
@@ -11,6 +13,11 @@ export const BLOCKS = [
 export function visibleBlocks(config) {
   const toggles = config?.blocks ?? {}
   return BLOCKS.filter((id) => toggles[id] !== false)
+}
+
+export function blockDetails(config) {
+  const stored = config?.blocks?.details ?? {}
+  return Object.fromEntries(BLOCK_DETAIL_KEYS.map((key) => [key, stored[key] !== false]))
 }
 
 /**

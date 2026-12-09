@@ -1,6 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { filterChips, pageLabel, sortOptions } from '../../desktop/src/lib/filters.js'
+import {
+  filterChips,
+  orderedSections,
+  pageLabel,
+  sortOptions,
+} from '../../desktop/src/lib/filters.js'
+import { defaultFilters } from '../../desktop/src/lib/prefs.js'
 
 const t = (k) => k.split('.').pop()
 
@@ -22,6 +28,67 @@ test('page label', () => {
 test('page labels survive a missing page size', () => {
   assert.deepEqual(pageLabel(0, undefined, 10), { from: 1, to: 10, total: 10 })
   assert.deepEqual(pageLabel(Number.NaN, 0, 10), { from: 1, to: 10, total: 10 })
+})
+
+const ALL_SECTIONS = [
+  'all',
+  'playing',
+  'completed',
+  'backlog',
+  'wishlist',
+  'retired',
+  'shelved',
+  'abandoned',
+  'played_only',
+  'favorites',
+]
+
+test('section order pins all first and appends unmentioned ids', () => {
+  const config = { appearance: { sections: { order: ['backlog', 'playing'] } } }
+  assert.deepEqual(orderedSections(config), [
+    'all',
+    'backlog',
+    'playing',
+    'completed',
+    'wishlist',
+    'retired',
+    'shelved',
+    'abandoned',
+    'played_only',
+    'favorites',
+  ])
+  assert.deepEqual(orderedSections({}), ALL_SECTIONS)
+})
+
+test('hidden sections disappear but all never does', () => {
+  const config = { appearance: { sections: { hidden: ['playing', 'all'] } } }
+  const ids = orderedSections(config)
+  assert.equal(ids[0], 'all')
+  assert.ok(!ids.includes('playing'))
+})
+
+test('hide empty removes only explicit zero counts', () => {
+  const config = { appearance: { hideEmptySections: true } }
+  const counts = new Map([
+    ['playing', 0],
+    ['backlog', 3],
+  ])
+  const ids = orderedSections(config, counts)
+  assert.ok(!ids.includes('playing'))
+  assert.ok(ids.includes('backlog'))
+  assert.ok(ids.includes('completed'))
+  assert.deepEqual(orderedSections(config, new Map()), ALL_SECTIONS)
+})
+
+test('default filters seed the configured section and page size', () => {
+  const filters = defaultFilters({
+    appearance: { defaultSection: 'backlog', defaultSort: 'title', defaultView: 'list', pageSize: 72 },
+  })
+  assert.equal(filters.section, 'backlog')
+  assert.equal(filters.sort, 'title')
+  assert.equal(filters.view, 'list')
+  assert.equal(filters.limit, 72)
+  assert.equal(defaultFilters({}).section, 'all')
 })
 
 test('sort options match the backend modes', () => {

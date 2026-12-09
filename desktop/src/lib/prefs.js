@@ -5,8 +5,9 @@ const TABS = new Set(['library', 'stats'])
 export function defaultFilters(config) {
   const appearance = config?.appearance ?? {}
   const size = Number(appearance.pageSize)
+  const section = appearance.defaultSection ?? 'all'
   return {
-    section: 'all',
+    section,
     rating: null,
     favorites: false,
     q: '',
@@ -38,6 +39,18 @@ export function loadPrefs(storage) {
   } catch {
     return {}
   }
+}
+
+export function clearPrefs(storage, keys = []) {
+  const current = loadPrefs(storage)
+  for (const key of keys) delete current[key]
+  try {
+    if (typeof storage?.setItem === 'function') storage.setItem(KEY, JSON.stringify(current))
+    else if (typeof storage?.set === 'function') storage.set(KEY, current)
+  } catch {
+    // preferences are a convenience; a failing store must not break the page
+  }
+  return current
 }
 
 export function savePrefs(storage, prefs) {

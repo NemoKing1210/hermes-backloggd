@@ -1,31 +1,8 @@
-export const SORTS = [
-  'played',
-  'played_asc',
-  'rating',
-  'rating_asc',
-  'unrated',
-  'title',
-  'title_desc',
-  'status',
-  'favorites',
-  'series',
-  'shuffle',
-]
+import { PAGE_SIZES, SECTIONS, SORT_IDS } from './options.js'
 
-export const PAGE_SIZES = [24, 36, 48, 72, 96]
+export { PAGE_SIZES, SECTIONS }
 
-export const SECTIONS = [
-  'all',
-  'playing',
-  'completed',
-  'backlog',
-  'wishlist',
-  'retired',
-  'shelved',
-  'abandoned',
-  'played_only',
-  'favorites',
-]
+export const SORTS = SORT_IDS
 
 export const NO_RATING = -1
 
@@ -74,4 +51,23 @@ export function sectionCounts(overview) {
 
 export function clearFilters(filters) {
   return { ...filters, section: 'all', rating: null, favorites: false, q: '', offset: 0 }
+}
+
+export function sectionOrder(config) {
+  const order = config?.appearance?.sections?.order ?? []
+  const rest = SECTIONS.filter((id) => id !== 'all')
+  const ranked = [
+    ...order.filter((id) => rest.includes(id)),
+    ...rest.filter((id) => !order.includes(id)),
+  ]
+  return [...new Set(ranked)]
+}
+
+export function orderedSections(config, counts) {
+  const hidden = new Set(config?.appearance?.sections?.hidden ?? [])
+  let ids = ['all', ...sectionOrder(config).filter((id) => !hidden.has(id))]
+  if (config?.appearance?.hideEmptySections && counts && counts.size) {
+    ids = ids.filter((id) => id === 'all' || counts.get(id) !== 0)
+  }
+  return ids
 }

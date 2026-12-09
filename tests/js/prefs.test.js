@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadTab, saveTab } from '../../desktop/src/lib/prefs.js'
+import { clearPrefs, loadPrefs, loadTab, saveTab } from '../../desktop/src/lib/prefs.js'
 
 function memoryStorage(initial = {}) {
   const map = new Map(Object.entries(initial))
@@ -28,6 +28,23 @@ test('the tab works with object-shaped plugin storage', () => {
   const storage = { get: (key) => map.get(key), set: (key, value) => map.set(key, value) }
   saveTab(storage, 'stats')
   assert.equal(loadTab(storage), 'stats')
+})
+
+test('clearPrefs removes only the named overrides', () => {
+  const storage = memoryStorage({
+    'hermes-backloggd.prefs': JSON.stringify({ view: 'list', sort: 'title', limit: 72 }),
+  })
+  assert.deepEqual(clearPrefs(storage, ['view']), { sort: 'title', limit: 72 })
+  assert.deepEqual(loadPrefs(storage), { sort: 'title', limit: 72 })
+})
+
+test('clearPrefs survives object storage, missing storage and a throwing store', () => {
+  const map = new Map([['hermes-backloggd.prefs', { view: 'grid' }]])
+  const objectStore = { get: (key) => map.get(key), set: (key, value) => map.set(key, value) }
+  assert.deepEqual(clearPrefs(objectStore, ['view']), {})
+  assert.doesNotThrow(() => clearPrefs(null, ['view']))
+  const throwing = { getItem: () => { throw new Error('denied') }, setItem: () => { throw new Error('denied') } }
+  assert.doesNotThrow(() => clearPrefs(throwing, ['view']))
 })
 
 test('a throwing store never breaks the page', () => {

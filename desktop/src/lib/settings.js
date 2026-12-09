@@ -1,8 +1,19 @@
+export {
+  AUTO_SYNC,
+  BLOCK_KEYS,
+  CURRENCIES,
+  PAGE_SIZES,
+  PRESET_IDS,
+  SORT_IDS,
+  STORE_REGIONS,
+  SUGGEST_SOURCES,
+} from './options.js'
+
 const PRESETS = {
-  default: { cardWidth: 160, gap: 12, pageSize: 48 },
-  compact: { cardWidth: 120, gap: 8, pageSize: 72 },
-  large: { cardWidth: 220, gap: 16, pageSize: 36 },
-  quiet: { cardWidth: 150, gap: 10, pageSize: 48 },
+  default: { cardWidth: 160, gap: 12, cardRadius: 8, coverRadius: 4, pageSize: 48 },
+  compact: { cardWidth: 120, gap: 8, cardRadius: 6, coverRadius: 3, pageSize: 72 },
+  large: { cardWidth: 220, gap: 16, cardRadius: 10, coverRadius: 6, pageSize: 36 },
+  quiet: { cardWidth: 150, gap: 10, cardRadius: 6, coverRadius: 4, pageSize: 48 },
 }
 
 export function patchFor(section, value) {
@@ -26,68 +37,3 @@ export function presetValues(preset) {
 }
 
 export const SECTION_IDS = ['account', 'appearance', 'game', 'prices', 'data', 'about']
-
-export const STORE_REGIONS = [
-  'auto',
-  'us',
-  'gb',
-  'de',
-  'fr',
-  'es',
-  'it',
-  'pt',
-  'br',
-  'pl',
-  'ru',
-  'tr',
-  'ua',
-  'jp',
-  'kr',
-  'cn',
-  'au',
-  'ca',
-]
-
-export const CURRENCIES = [
-  'USD',
-  'EUR',
-  'GBP',
-  'RUB',
-  'UAH',
-  'TRY',
-  'PLN',
-  'BRL',
-  'JPY',
-  'KRW',
-  'CNY',
-  'AUD',
-  'CAD',
-]
-
-export const PRESET_IDS = ['default', 'compact', 'large', 'quiet', 'custom']
-export const AUTO_SYNC = ['off', '6h', 'daily', 'weekly']
-export const SUGGEST_SOURCES = ['backlog', 'wishlist', 'both']
-export const PAGE_SIZES = [24, 36, 48, 72, 96]
-export const BLOCK_KEYS = [
-  'backloggd',
-  'hltb',
-  'steam',
-  'screenshots',
-  'metacritic',
-  'similar',
-  'series',
-  'chatButton',
-]
-export const SORT_IDS = [
-  'played',
-  'played_asc',
-  'rating',
-  'rating_asc',
-  'unrated',
-  'title',
-  'title_desc',
-  'status',
-  'favorites',
-  'series',
-  'shuffle',
-]

@@ -1,6 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { patchFor, isAccountChange, presetValues } from '../../desktop/src/lib/settings.js'
+import {
+  PAGE_SIZES,
+  patchFor,
+  isAccountChange,
+  presetValues,
+} from '../../desktop/src/lib/settings.js'
 
 test('patch shape per section', () => {
   assert.deepEqual(patchFor('appearance', { gap: 4 }), { appearance: { gap: 4 } })
@@ -13,6 +18,16 @@ test('account change detection is case-insensitive', () => {
 })
 
 test('presets match the documented values', () => {
-  assert.deepEqual(presetValues('compact'), { cardWidth: 120, gap: 8, pageSize: 72 })
+  assert.deepEqual(presetValues('compact'), {
+    cardWidth: 120,
+    gap: 8,
+    cardRadius: 6,
+    coverRadius: 3,
+    pageSize: 72,
+  })
   assert.equal(presetValues('custom'), null)
+})
+
+test('page sizes include the small and large presets', () => {
+  assert.deepEqual(PAGE_SIZES, [12, 24, 36, 48, 72, 96, 120])
 })

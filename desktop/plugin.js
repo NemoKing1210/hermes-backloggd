@@ -5454,8 +5454,9 @@ var TABS = /* @__PURE__ */ new Set(["library", "stats"]);
 function defaultFilters(config) {
   const appearance = config?.appearance ?? {};
   const size = Number(appearance.pageSize);
+  const section = appearance.defaultSection ?? "all";
   return {
-    section: "all",
+    section,
     rating: null,
     favorites: false,
     q: "",
@@ -6025,6 +6026,82 @@ function hltbCells(data) {
 // desktop/src/components/blocks/MetaBlock.js
 import { Badge as Badge2, Skeleton as Skeleton2 } from "@hermes/plugin-sdk";
 import { jsx as jsx8, jsxs as jsxs5 } from "react/jsx-runtime";
+
+// desktop/src/lib/options.js
+var PAGE_SIZES = [12, 24, 36, 48, 72, 96, 120];
+var SORT_IDS = [
+  "played",
+  "played_asc",
+  "rating",
+  "rating_asc",
+  "unrated",
+  "title",
+  "title_desc",
+  "status",
+  "favorites",
+  "series",
+  "shuffle"
+];
+var SECTIONS = [
+  "all",
+  "playing",
+  "completed",
+  "backlog",
+  "wishlist",
+  "retired",
+  "shelved",
+  "abandoned",
+  "played_only",
+  "favorites"
+];
+var BLOCK_KEYS = [
+  "backloggd",
+  "hltb",
+  "steam",
+  "screenshots",
+  "metacritic",
+  "similar",
+  "series",
+  "chatButton"
+];
+var PRESET_IDS = ["default", "compact", "large", "quiet", "custom"];
+var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
+var SUGGEST_SOURCES = ["backlog", "wishlist", "both"];
+var STORE_REGIONS = [
+  "auto",
+  "us",
+  "gb",
+  "de",
+  "fr",
+  "es",
+  "it",
+  "pt",
+  "br",
+  "pl",
+  "ru",
+  "tr",
+  "ua",
+  "jp",
+  "kr",
+  "cn",
+  "au",
+  "ca"
+];
+var CURRENCIES = [
+  "USD",
+  "EUR",
+  "GBP",
+  "RUB",
+  "UAH",
+  "TRY",
+  "PLN",
+  "BRL",
+  "JPY",
+  "KRW",
+  "CNY",
+  "AUD",
+  "CAD"
+];
 
 // desktop/src/lib/blocks.js
 var BLOCKS = [
@@ -6685,32 +6762,7 @@ import { Codicon as Codicon3 } from "@hermes/plugin-sdk";
 import { jsx as jsx15, jsxs as jsxs12 } from "react/jsx-runtime";
 
 // desktop/src/lib/filters.js
-var SORTS = [
-  "played",
-  "played_asc",
-  "rating",
-  "rating_asc",
-  "unrated",
-  "title",
-  "title_desc",
-  "status",
-  "favorites",
-  "series",
-  "shuffle"
-];
-var PAGE_SIZES = [24, 36, 48, 72, 96];
-var SECTIONS = [
-  "all",
-  "playing",
-  "completed",
-  "backlog",
-  "wishlist",
-  "retired",
-  "shelved",
-  "abandoned",
-  "played_only",
-  "favorites"
-];
+var SORTS = SORT_IDS;
 var NO_RATING = -1;
 function sortOptions() {
   return SORTS.map((value) => ({ value, labelKey: `sort.${value}` }));
@@ -8268,78 +8320,16 @@ import { jsx as jsx34, jsxs as jsxs31 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
-  default: { cardWidth: 160, gap: 12, pageSize: 48 },
-  compact: { cardWidth: 120, gap: 8, pageSize: 72 },
-  large: { cardWidth: 220, gap: 16, pageSize: 36 },
-  quiet: { cardWidth: 150, gap: 10, pageSize: 48 }
+  default: { cardWidth: 160, gap: 12, cardRadius: 8, coverRadius: 4, pageSize: 48 },
+  compact: { cardWidth: 120, gap: 8, cardRadius: 6, coverRadius: 3, pageSize: 72 },
+  large: { cardWidth: 220, gap: 16, cardRadius: 10, coverRadius: 6, pageSize: 36 },
+  quiet: { cardWidth: 150, gap: 10, cardRadius: 6, coverRadius: 4, pageSize: 48 }
 };
 function presetValues(preset) {
   const values = PRESETS[preset];
   return values ? { ...values } : null;
 }
 var SECTION_IDS = ["account", "appearance", "game", "prices", "data", "about"];
-var STORE_REGIONS = [
-  "auto",
-  "us",
-  "gb",
-  "de",
-  "fr",
-  "es",
-  "it",
-  "pt",
-  "br",
-  "pl",
-  "ru",
-  "tr",
-  "ua",
-  "jp",
-  "kr",
-  "cn",
-  "au",
-  "ca"
-];
-var CURRENCIES = [
-  "USD",
-  "EUR",
-  "GBP",
-  "RUB",
-  "UAH",
-  "TRY",
-  "PLN",
-  "BRL",
-  "JPY",
-  "KRW",
-  "CNY",
-  "AUD",
-  "CAD"
-];
-var PRESET_IDS = ["default", "compact", "large", "quiet", "custom"];
-var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
-var SUGGEST_SOURCES = ["backlog", "wishlist", "both"];
-var PAGE_SIZES2 = [24, 36, 48, 72, 96];
-var BLOCK_KEYS = [
-  "backloggd",
-  "hltb",
-  "steam",
-  "screenshots",
-  "metacritic",
-  "similar",
-  "series",
-  "chatButton"
-];
-var SORT_IDS = [
-  "played",
-  "played_asc",
-  "rating",
-  "rating_asc",
-  "unrated",
-  "title",
-  "title_desc",
-  "status",
-  "favorites",
-  "series",
-  "shuffle"
-];
 
 // desktop/src/pages/settings/AccountSection.js
 import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
@@ -8487,7 +8477,7 @@ function AppearanceSection({ config, save, t }) {
         title: t("settings.page_size"),
         action: select(
           String(appearance.pageSize ?? 48),
-          PAGE_SIZES2.map((size) => [String(size), String(size)]),
+          PAGE_SIZES.map((size) => [String(size), String(size)]),
           (value) => patch({ pageSize: Number(value) })
         )
       }),

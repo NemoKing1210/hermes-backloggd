@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  blockDetails,
   confidenceLabel,
   distributionBars,
   priceParts,
@@ -10,6 +11,7 @@ import {
   visibleBlocks,
 } from '../../desktop/src/lib/blocks.js'
 import { hltbCells } from '../../desktop/src/lib/hltb.js'
+import { BLOCK_DETAIL_KEYS } from '../../desktop/src/lib/options.js'
 
 test('blocks respect config toggles', () => {
   const on = {
@@ -32,6 +34,14 @@ test('blocks respect config toggles', () => {
     'similar',
     'series',
   ])
+})
+
+test('block details default on and respect explicit false', () => {
+  const details = blockDetails({ blocks: { details: { steamTags: false } } })
+  assert.equal(details.steamTags, false)
+  assert.equal(details.steamReviews, true)
+  assert.deepEqual(Object.keys(details).sort(), [...BLOCK_DETAIL_KEYS].sort())
+  assert.deepEqual(blockDetails({}), Object.fromEntries(BLOCK_DETAIL_KEYS.map((key) => [key, true])))
 })
 
 test('similar groups keep order', () => {
