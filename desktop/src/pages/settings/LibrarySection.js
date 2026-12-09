@@ -38,6 +38,7 @@ export function LibrarySection({ config, save, t, ctx }) {
   const choosePreset = (preset) => {
     const values = presetValues(preset)
     layout(values ? { preset, ...values } : { preset })
+    clearPrefs(ctx?.storage, ['limit'])
   }
 
   const order = sectionOrder(config)

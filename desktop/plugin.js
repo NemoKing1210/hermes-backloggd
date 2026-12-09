@@ -9161,6 +9161,26 @@ import { usePluginI18n as usePluginI18n5, useQuery as useQuery7, queryClient as 
 import { useCallback as useCallback6, useEffect as useEffect7, useRef as useRef6, useState as useState9 } from "react";
 import { jsx as jsx36, jsxs as jsxs33 } from "react/jsx-runtime";
 
+// desktop/src/lib/settings.js
+var PRESETS = {
+  default: { cardWidth: 160, gap: 12, cardRadius: 8, coverRadius: 4, pageSize: 48 },
+  compact: { cardWidth: 120, gap: 8, cardRadius: 6, coverRadius: 3, pageSize: 72 },
+  large: { cardWidth: 220, gap: 16, cardRadius: 10, coverRadius: 6, pageSize: 36 },
+  quiet: { cardWidth: 150, gap: 10, cardRadius: 6, coverRadius: 4, pageSize: 48 }
+};
+function presetValues(preset) {
+  const values = PRESETS[preset];
+  return values ? { ...values } : null;
+}
+function mergeDeep(base, patch) {
+  if (Array.isArray(patch)) return [...patch];
+  const result = base && typeof base === "object" && !Array.isArray(base) ? { ...base } : {};
+  for (const [key, value] of Object.entries(patch ?? {})) {
+    result[key] = value && typeof value === "object" && !Array.isArray(value) ? mergeDeep(result[key], value) : value;
+  }
+  return result;
+}
+
 // desktop/src/pages/settings/AccountSection.js
 import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
@@ -9286,18 +9306,6 @@ function AboutSection({ api, t }) {
 import { Button as Button15, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow as ListRow3, useQuery as useQuery6 } from "@hermes/plugin-sdk";
 import { useState as useState8 } from "react";
 import { jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
-
-// desktop/src/lib/settings.js
-var PRESETS = {
-  default: { cardWidth: 160, gap: 12, cardRadius: 8, coverRadius: 4, pageSize: 48 },
-  compact: { cardWidth: 120, gap: 8, cardRadius: 6, coverRadius: 3, pageSize: 72 },
-  large: { cardWidth: 220, gap: 16, cardRadius: 10, coverRadius: 6, pageSize: 36 },
-  quiet: { cardWidth: 150, gap: 10, cardRadius: 6, coverRadius: 4, pageSize: 48 }
-};
-function presetValues(preset) {
-  const values = PRESETS[preset];
-  return values ? { ...values } : null;
-}
 
 // desktop/src/pages/settings/controls.js
 import {
@@ -9614,6 +9622,7 @@ function LibrarySection({ config, save, t, ctx }) {
   const choosePreset = (preset) => {
     const values = presetValues(preset);
     layout(values ? { preset, ...values } : { preset });
+    clearPrefs(ctx?.storage, ["limit"]);
   };
   const order = sectionOrder(config);
   const orderItems = [
@@ -9842,14 +9851,6 @@ var TITLES = {
   data: "settings.data",
   about: "settings.about"
 };
-function mergeDeep(base, patch) {
-  const result = { ...base };
-  for (const [key, value] of Object.entries(patch)) {
-    const previous = result[key];
-    result[key] = previous && typeof previous === "object" && value && typeof value === "object" ? mergeDeep(previous, value) : value;
-  }
-  return result;
-}
 function SettingsPage({ section = "account", ctx }) {
   const t = makeT(usePluginI18n5(ID));
   const api = getApi();
@@ -9866,12 +9867,14 @@ function SettingsPage({ section = "account", ctx }) {
       queryClient2.setQueryData?.([ID, "config"], updated);
       setStatus("saved");
     } catch {
+      queryClient2.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback6(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
+      queryClient2.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(flush, 400);

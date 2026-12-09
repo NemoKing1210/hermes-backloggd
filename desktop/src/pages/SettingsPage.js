@@ -4,6 +4,7 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
+import { mergeDeep } from '../lib/settings.js'
 import { makeT } from '../lib/ui.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
 import { AccountSection } from './settings/AccountSection.js'
@@ -20,18 +21,6 @@ const TITLES = {
   prices: 'settings.prices',
   data: 'settings.data',
   about: 'settings.about',
-}
-
-function mergeDeep(base, patch) {
-  const result = { ...base }
-  for (const [key, value] of Object.entries(patch)) {
-    const previous = result[key]
-    result[key] =
-      previous && typeof previous === 'object' && value && typeof value === 'object'
-        ? mergeDeep(previous, value)
-        : value
-  }
-  return result
 }
 
 export function SettingsPage({ section = 'account', ctx }) {
@@ -51,6 +40,7 @@ export function SettingsPage({ section = 'account', ctx }) {
       queryClient.setQueryData?.([ID, 'config'], updated)
       setStatus('saved')
     } catch {
+      queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
       setStatus('error')
     }
   }, [api])
@@ -58,6 +48,7 @@ export function SettingsPage({ section = 'account', ctx }) {
   const save = useCallback(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch)
+      queryClient.setQueryData?.([ID, 'config'], (current) => mergeDeep(current ?? {}, patch))
       setStatus('saving')
       clearTimeout(timer.current)
       timer.current = setTimeout(flush, 400)

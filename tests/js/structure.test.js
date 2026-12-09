@@ -182,3 +182,12 @@ test('the composer button toggle moves with the game blocks', () => {
   assert.match(read('pages/settings/GamePageSection.js'), /chat_button/)
   assert.doesNotMatch(read('pages/settings/LibrarySection.js'), /chat_button/)
 })
+
+test('a settings save updates the config cache optimistically', () => {
+  const page = read('pages/SettingsPage.js')
+  const start = page.indexOf('const save = useCallback(')
+  assert.ok(start >= 0, 'SettingsPage must define a save callback')
+  const end = page.indexOf('useEffect(', start)
+  const save = page.slice(start, end > start ? end : undefined)
+  assert.match(save, /queryClient\.setQueryData\?\.\(\[ID, 'config'\]/)
+})
