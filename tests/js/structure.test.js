@@ -122,3 +122,31 @@ test('a hidden title does not hide the row favorite star', () => {
   )
   assert.match(source, /showFavorite/)
 })
+
+test('the game page passes every block detail flag', () => {
+  const page = read('pages/GamePage.js')
+  for (const token of [
+    'blockDetails',
+    'showGenres',
+    'showDistribution',
+    'showReviews',
+    'showTags',
+    'showDescription',
+    'showPlayed',
+    'seriesLimit',
+  ]) {
+    assert.ok(page.includes(token), `GamePage must pass ${token}`)
+  }
+  assert.match(page, /prices\?\.showNative/)
+})
+
+test('the blocks gate the requested fragments', () => {
+  assert.match(read('components/blocks/MetaBlock.js'), /showGenres/)
+  assert.match(read('components/blocks/MetaBlock.js'), /showDistribution/)
+  assert.match(read('components/blocks/SteamBlock.js'), /showPrice/)
+  assert.match(read('components/blocks/SteamBlock.js'), /showReviews/)
+  assert.match(read('components/blocks/SteamBlock.js'), /showTags/)
+  assert.match(read('components/blocks/SteamBlock.js'), /showDescription/)
+  assert.match(read('components/blocks/SimilarBlock.js'), /showPlayed/)
+  assert.match(read('components/blocks/SeriesBlock.js'), /limit/)
+})

@@ -4,16 +4,18 @@ import { Cover } from '../Cover.js'
 import { signalChips, similarGroups } from '../../lib/blocks.js'
 import { Note } from './MetaBlock.js'
 
-export function SimilarBlock({ error, items, loading, onOpen, t }) {
+export function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
   if (loading) return jsx(Skeleton, { style: { height: '96px' } })
   if (error) return jsx(Note, { text: t('errors.unknown') })
   if (!items?.length) return jsx(Note, { text: t('similar.empty') })
 
   const groups = similarGroups(items)
+  const played = showPlayed ? groups.played : []
+  if (!groups.fresh.length && !played.length) return jsx(Note, { text: t('similar.empty') })
 
   return jsxs('div', {
     className: 'hg-stack hg-stack--sm',
-    children: [group(t('similar.fresh'), groups.fresh), group(t('similar.played'), groups.played)],
+    children: [group(t('similar.fresh'), groups.fresh), group(t('similar.played'), played)],
   })
 
   function group(label, list) {

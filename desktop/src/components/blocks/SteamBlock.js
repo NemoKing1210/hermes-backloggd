@@ -10,8 +10,12 @@ export function SteamBlock({
   locale,
   onOpenShot,
   onRefine,
+  showDescription = true,
   showMetacritic = true,
+  showPrice = true,
+  showReviews = true,
   showScreenshots = true,
+  showTags = true,
   t,
 }) {
   if (loading) return jsx(Skeleton, { style: { height: '120px' } })
@@ -24,6 +28,32 @@ export function SteamBlock({
   const total = Number(reviews.total_reviews ?? 0)
   const positive = Number(reviews.total_positive ?? 0)
   const positiveShare = total ? Math.round((positive / total) * 100) : 0
+  const priceContent = [
+    showPrice
+      ? data.price === 0
+        ? jsx('span', { className: 'hg-price__native', children: t('steam.free') })
+        : native
+          ? jsx('span', { className: 'hg-price__native', children: native })
+          : null
+      : null,
+    showPrice && data.discount
+      ? jsx(Badge, {
+          variant: 'secondary',
+          children: t('steam.discount', { percent: data.discount }),
+        })
+      : null,
+    converted
+      ? jsx('span', {
+          className: 'hg-note',
+          children: t('steam.converted', {
+            amount: converted,
+            rate: data.fx.rate,
+            date: data.fx.date,
+            source: data.fx.source,
+          }),
+        })
+      : null,
+  ].filter(Boolean)
 
   return jsxs('div', {
     className: 'hg-stack hg-stack--sm',
@@ -44,34 +74,13 @@ export function SteamBlock({
           }),
         ],
       }),
-      jsxs('div', {
-        className: 'hg-price',
-        children: [
-          data.price === 0
-            ? jsx('span', { className: 'hg-price__native', children: t('steam.free') })
-            : native
-              ? jsx('span', { className: 'hg-price__native', children: native })
-              : null,
-          data.discount
-            ? jsx(Badge, {
-                variant: 'secondary',
-                children: t('steam.discount', { percent: data.discount }),
-              })
-            : null,
-          converted
-            ? jsx('span', {
-                className: 'hg-note',
-                children: t('steam.converted', {
-                  amount: converted,
-                  rate: data.fx.rate,
-                  date: data.fx.date,
-                  source: data.fx.source,
-                }),
-              })
-            : null,
-        ],
-      }),
-      total
+      priceContent.length
+        ? jsxs('div', {
+            className: 'hg-price',
+            children: priceContent,
+          })
+        : null,
+      showReviews && total
         ? jsxs('div', {
             className: 'hg-meter',
             children: [
@@ -111,8 +120,10 @@ export function SteamBlock({
             : null,
         ],
       }),
-      data.description ? jsx('p', { className: 'hg-note', children: data.description }) : null,
-      data.genres?.length || data.categories?.length || data.tags?.length
+      showDescription && data.description
+        ? jsx('p', { className: 'hg-note', children: data.description })
+        : null,
+      showTags && (data.genres?.length || data.categories?.length || data.tags?.length)
         ? jsx('div', {
             className: 'hg-chips',
             children: [

@@ -2,7 +2,7 @@ import { Badge, Skeleton } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { distributionBars } from '../../lib/blocks.js'
 
-export function MetaBlock({ error, loading, meta, t }) {
+export function MetaBlock({ error, loading, meta, showDistribution = true, showGenres = true, t }) {
   if (loading) return jsx(Skeleton, { style: { height: '64px' } })
   if (error) return jsx(Note, { text: t('errors.meta_unavailable') })
   if (!meta) return jsx(Note, { text: t('game.no_meta') })
@@ -27,7 +27,7 @@ export function MetaBlock({ error, loading, meta, t }) {
       meta.plays
         ? jsx('div', { className: 'hg-note', children: t('game.plays', { count: meta.plays }) })
         : null,
-      meta.genres?.length
+      showGenres && meta.genres?.length
         ? jsx('div', {
             className: 'hg-chips',
             children: meta.genres.map((genre) =>
@@ -35,7 +35,7 @@ export function MetaBlock({ error, loading, meta, t }) {
             ),
           })
         : null,
-      distribution.length
+      showDistribution && distribution.length
         ? jsx('div', {
             className: 'hg-stack hg-stack--xs',
             children: distribution.map(bar),

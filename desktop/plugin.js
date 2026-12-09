@@ -6725,6 +6725,14 @@ var BLOCK_KEYS = [
   "chatButton"
 ];
 var CARD_KEYS = ["title", "rating", "favorite", "status", "community"];
+var BLOCK_DETAIL_KEYS = [
+  "steamReviews",
+  "steamTags",
+  "steamDescription",
+  "metaGenres",
+  "metaDistribution",
+  "similarPlayed"
+];
 var PRESET_IDS = ["default", "compact", "large", "quiet", "custom"];
 var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
 var SUGGEST_SOURCES = ["backlog", "wishlist", "both"];
@@ -6777,6 +6785,10 @@ var BLOCKS = [
 function visibleBlocks(config) {
   const toggles = config?.blocks ?? {};
   return BLOCKS.filter((id) => toggles[id] !== false);
+}
+function blockDetails(config) {
+  const stored = config?.blocks?.details ?? {};
+  return Object.fromEntries(BLOCK_DETAIL_KEYS.map((key) => [key, stored[key] !== false]));
 }
 function queryBlocks(blocks) {
   return {
@@ -6853,7 +6865,7 @@ function priceParts(steam, locale = "en-US") {
 }
 
 // desktop/src/components/blocks/MetaBlock.js
-function MetaBlock({ error, loading, meta, t }) {
+function MetaBlock({ error, loading, meta, showDistribution = true, showGenres = true, t }) {
   if (loading) return jsx8(Skeleton2, { style: { height: "64px" } });
   if (error) return jsx8(Note, { text: t("errors.meta_unavailable") });
   if (!meta) return jsx8(Note, { text: t("game.no_meta") });
@@ -6870,13 +6882,13 @@ function MetaBlock({ error, loading, meta, t }) {
       }) : null,
       meta.year ? jsx8("div", { className: "hg-note", children: t("game.year", { year: meta.year }) }) : null,
       meta.plays ? jsx8("div", { className: "hg-note", children: t("game.plays", { count: meta.plays }) }) : null,
-      meta.genres?.length ? jsx8("div", {
+      showGenres && meta.genres?.length ? jsx8("div", {
         className: "hg-chips",
         children: meta.genres.map(
           (genre) => jsx8(Badge2, { variant: "outline", children: genre }, genre)
         )
       }) : null,
-      distribution.length ? jsx8("div", {
+      showDistribution && distribution.length ? jsx8("div", {
         className: "hg-stack hg-stack--xs",
         children: distribution.map(bar)
       }) : null
@@ -6944,11 +6956,12 @@ function HltbBlock({ data, error, loading, t }) {
 // desktop/src/components/blocks/SeriesBlock.js
 import { Badge as Badge3 } from "@hermes/plugin-sdk";
 import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
-function SeriesBlock({ items, onOpen, t }) {
+function SeriesBlock({ items, limit = 0, onOpen, t }) {
   if (!items?.length) return jsx10(Note, { text: t("similar.empty") });
+  const shown = limit > 0 ? items.slice(0, limit) : items;
   return jsx10("div", {
     className: "hg-stack hg-stack--xs",
-    children: items.map(
+    children: shown.map(
       (game, index) => jsxs7(
         "button",
         {
@@ -6970,14 +6983,16 @@ function SeriesBlock({ items, onOpen, t }) {
 // desktop/src/components/blocks/SimilarBlock.js
 import { Badge as Badge4, Skeleton as Skeleton4 } from "@hermes/plugin-sdk";
 import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
-function SimilarBlock({ error, items, loading, onOpen, t }) {
+function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
   if (loading) return jsx11(Skeleton4, { style: { height: "96px" } });
   if (error) return jsx11(Note, { text: t("errors.unknown") });
   if (!items?.length) return jsx11(Note, { text: t("similar.empty") });
   const groups = similarGroups(items);
+  const played = showPlayed ? groups.played : [];
+  if (!groups.fresh.length && !played.length) return jsx11(Note, { text: t("similar.empty") });
   return jsxs8("div", {
     className: "hg-stack hg-stack--sm",
-    children: [group(t("similar.fresh"), groups.fresh), group(t("similar.played"), groups.played)]
+    children: [group(t("similar.fresh"), groups.fresh), group(t("similar.played"), played)]
   });
   function group(label, list) {
     if (!list.length) return null;
@@ -7034,8 +7049,12 @@ function SteamBlock({
   locale,
   onOpenShot,
   onRefine,
+  showDescription = true,
   showMetacritic = true,
+  showPrice = true,
+  showReviews = true,
   showScreenshots = true,
+  showTags = true,
   t
 }) {
   if (loading) return jsx12(Skeleton5, { style: { height: "120px" } });
@@ -7047,6 +7066,22 @@ function SteamBlock({
   const total = Number(reviews.total_reviews ?? 0);
   const positive = Number(reviews.total_positive ?? 0);
   const positiveShare = total ? Math.round(positive / total * 100) : 0;
+  const priceContent = [
+    showPrice ? data.price === 0 ? jsx12("span", { className: "hg-price__native", children: t("steam.free") }) : native ? jsx12("span", { className: "hg-price__native", children: native }) : null : null,
+    showPrice && data.discount ? jsx12(Badge5, {
+      variant: "secondary",
+      children: t("steam.discount", { percent: data.discount })
+    }) : null,
+    converted ? jsx12("span", {
+      className: "hg-note",
+      children: t("steam.converted", {
+        amount: converted,
+        rate: data.fx.rate,
+        date: data.fx.date,
+        source: data.fx.source
+      })
+    }) : null
+  ].filter(Boolean);
   return jsxs9("div", {
     className: "hg-stack hg-stack--sm",
     children: [
@@ -7066,26 +7101,11 @@ function SteamBlock({
           })
         ]
       }),
-      jsxs9("div", {
+      priceContent.length ? jsxs9("div", {
         className: "hg-price",
-        children: [
-          data.price === 0 ? jsx12("span", { className: "hg-price__native", children: t("steam.free") }) : native ? jsx12("span", { className: "hg-price__native", children: native }) : null,
-          data.discount ? jsx12(Badge5, {
-            variant: "secondary",
-            children: t("steam.discount", { percent: data.discount })
-          }) : null,
-          converted ? jsx12("span", {
-            className: "hg-note",
-            children: t("steam.converted", {
-              amount: converted,
-              rate: data.fx.rate,
-              date: data.fx.date,
-              source: data.fx.source
-            })
-          }) : null
-        ]
-      }),
-      total ? jsxs9("div", {
+        children: priceContent
+      }) : null,
+      showReviews && total ? jsxs9("div", {
         className: "hg-meter",
         children: [
           jsx12("span", {
@@ -7115,8 +7135,8 @@ function SteamBlock({
           }) : null
         ]
       }),
-      data.description ? jsx12("p", { className: "hg-note", children: data.description }) : null,
-      data.genres?.length || data.categories?.length || data.tags?.length ? jsx12("div", {
+      showDescription && data.description ? jsx12("p", { className: "hg-note", children: data.description }) : null,
+      showTags && (data.genres?.length || data.categories?.length || data.tags?.length) ? jsx12("div", {
         className: "hg-chips",
         children: [
           ...(data.genres ?? []).map(
@@ -7164,7 +7184,9 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const t = makeT(usePluginI18n(ID));
   const api = getApi();
   const blocks = visibleBlocks(config);
+  const details = blockDetails(config);
   const queries = queryBlocks(blocks);
+  const seriesLimit = Number(config?.series?.limit ?? 0);
   const [shotIndex, setShotIndex] = useState3(null);
   const detail = useQuery({
     queryKey: [ID, "game", game.id],
@@ -7316,6 +7338,8 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         error: meta.error,
                         loading: queries.meta && meta.isPending,
                         meta: meta.data?.[row.slug],
+                        showDistribution: details.metaDistribution,
+                        showGenres: details.metaGenres,
                         t
                       })
                     ),
@@ -7329,8 +7353,12 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         locale,
                         onOpenShot: setShotIndex,
                         onRefine: refine,
+                        showDescription: details.steamDescription,
                         showMetacritic: blocks.includes("metacritic"),
+                        showPrice: config?.prices?.showNative !== false,
+                        showReviews: details.steamReviews,
                         showScreenshots: blocks.includes("screenshots"),
+                        showTags: details.steamTags,
                         t
                       })
                     ),
@@ -7342,6 +7370,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         items: similar.data?.items,
                         loading: queries.similar && similar.isPending,
                         onOpen: onOpenGame,
+                        showPlayed: details.similarPlayed,
                         t
                       })
                     )
@@ -7363,7 +7392,12 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                     section(
                       "blocks.series",
                       "series",
-                      () => jsx13(SeriesBlock, { items: series, onOpen: onOpenGame, t })
+                      () => jsx13(SeriesBlock, {
+                        items: series,
+                        limit: seriesLimit,
+                        onOpen: onOpenGame,
+                        t
+                      })
                     )
                   ]
                 })

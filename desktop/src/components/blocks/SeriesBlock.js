@@ -2,12 +2,14 @@ import { Badge } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Note } from './MetaBlock.js'
 
-export function SeriesBlock({ items, onOpen, t }) {
+export function SeriesBlock({ items, limit = 0, onOpen, t }) {
   if (!items?.length) return jsx(Note, { text: t('similar.empty') })
+
+  const shown = limit > 0 ? items.slice(0, limit) : items
 
   return jsx('div', {
     className: 'hg-stack hg-stack--xs',
-    children: items.map((game, index) =>
+    children: shown.map((game, index) =>
       jsxs(
         'button',
         {

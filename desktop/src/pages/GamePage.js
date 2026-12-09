@@ -13,14 +13,16 @@ import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
 import { SimilarBlock } from '../components/blocks/SimilarBlock.js'
 import { SteamBlock } from '../components/blocks/SteamBlock.js'
 import { ID } from '../const.js'
-import { queryBlocks, visibleBlocks } from '../lib/blocks.js'
+import { blockDetails, queryBlocks, visibleBlocks } from '../lib/blocks.js'
 import { makeT } from '../lib/ui.js'
 
 export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const blocks = visibleBlocks(config)
+  const details = blockDetails(config)
   const queries = queryBlocks(blocks)
+  const seriesLimit = Number(config?.series?.limit ?? 0)
   const [shotIndex, setShotIndex] = useState(null)
 
   const detail = useQuery({
@@ -189,6 +191,8 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         error: meta.error,
                         loading: queries.meta && meta.isPending,
                         meta: meta.data?.[row.slug],
+                        showDistribution: details.metaDistribution,
+                        showGenres: details.metaGenres,
                         t,
                       }),
                     ),
@@ -200,8 +204,12 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         locale,
                         onOpenShot: setShotIndex,
                         onRefine: refine,
+                        showDescription: details.steamDescription,
                         showMetacritic: blocks.includes('metacritic'),
+                        showPrice: config?.prices?.showNative !== false,
+                        showReviews: details.steamReviews,
                         showScreenshots: blocks.includes('screenshots'),
+                        showTags: details.steamTags,
                         t,
                       }),
                     ),
@@ -211,6 +219,7 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                         items: similar.data?.items,
                         loading: queries.similar && similar.isPending,
                         onOpen: onOpenGame,
+                        showPlayed: details.similarPlayed,
                         t,
                       }),
                     ),
@@ -228,7 +237,12 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
                       }),
                     ),
                     section('blocks.series', 'series', () =>
-                      jsx(SeriesBlock, { items: series, onOpen: onOpenGame, t }),
+                      jsx(SeriesBlock, {
+                        items: series,
+                        limit: seriesLimit,
+                        onOpen: onOpenGame,
+                        t,
+                      }),
                     ),
                   ],
                 }),
