@@ -31,6 +31,9 @@ include `bad_request`, `invalid_username`, `not_configured`, `cache_missing`, `g
 | `PUT` | `/config` | `{ "patch": { ... } }` | the configuration after the merge |
 | `POST` | `/client-locale` | `{ "locale": "ru" }` | `{ locale }` — remembered for chat replies |
 
+`GET /config` returns the normalized groups `account`, `appearance`, `cards`, `blocks`, `series`,
+`similar`, `suggest`, `stats`, `prices` and `data`.
+
 `PUT /config` deep-merges a patch, then normalizes every field (enums clamped to known values,
 numbers range-checked, unknown keys dropped). A malformed patch is a `400 bad_request`.
 

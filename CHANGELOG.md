@@ -7,6 +7,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A grouped, seven-section settings page: library layout and card contents, sidebar section
+  visibility and order, per-block details on the game page, statistics card visibility and list
+  limits, and the previously hidden request delay and page cap.
+- Library defaults now apply the next time the library opens; saving one clears the matching
+  local override.
+- The store-price switch on the Prices page now controls the native Steam price.
+
 ## [1.1.0] - 2026-12-09
 
 The desktop half moves onto the current Hermes design system, and the page becomes harder to

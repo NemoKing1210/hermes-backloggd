@@ -75,7 +75,7 @@ Everything lives in `plugin_data_dir("hermes-backloggd")`:
 
 | File | Contents |
 | --- | --- |
-| `config.json` | versioned settings, normalized on read |
+| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`) |
 | `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
 | `state.json` | sync status, chat locale, migration flags |
 | `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
@@ -90,7 +90,7 @@ truncated or older-schema files by returning an empty store and recording a diag
 - a route at `/backloggd` and a sidebar entry (order 61, `game` codicon),
 - four command-palette entries (open library, what to play, sync now, settings),
 - a composer button (skippable via `blocks.chatButton`),
-- one settings page with six child sections.
+- one settings page with seven child sections.
 
 Locale changes re-register the contributions so labels follow the app language. Every registration
 returns a disposer, and the plugin disposes them all on unload.

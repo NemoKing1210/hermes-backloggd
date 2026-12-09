@@ -72,7 +72,7 @@ Keep the folder name `hermes-backloggd`: the desktop bundle's `id` must match it
 
 The page registers at `/backloggd`, a **Games** entry in the sidebar, four command-palette
 commands and a composer button. If you prefer a quieter setup, turn off the composer button or the
-whole page in **Settings → Plugins → Backloggd → Game page blocks**.
+whole page in **Settings → Plugins → Backloggd → Game page**.
 
 ## First run
 
@@ -88,14 +88,16 @@ Your profile must be **public**. Private profiles cannot be read and are reporte
 | Section | What it controls |
 | --- | --- |
 | **Account** | Nickname or profile link, preview, change account, re-sync, sign out of the local library |
-| **Appearance** | Preset (default, compact, large, quiet, custom), card width, gap, card and cover corner radius, page size, default sort and view |
-| **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, composer button |
+| **Library** | Preset and layout (card width, gap, card and cover corners, cover shape), what each card shows, sidebar section visibility and order, and the default section, sort, view and page size |
+| **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, composer button; details inside the blocks, similar-games and series limits, and what to play |
+| **Statistics** | Which statistics cards appear, and the size limits for the top, genre, year and series lists |
 | **Prices** | Show native store price, store region, store language, currency conversion and target currency |
-| **Data** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, clear caches, export library (JSON/CSV), diagnostics |
+| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, clear caches, export library (JSON/CSV), diagnostics |
 | **About** | Version, license, links, outbound hosts |
 
-All settings are stored as versioned JSON in the plugin's data directory and normalized on load, so
-hand edits and older versions never break the page.
+The library defaults apply the next time the library opens; the toolbar keeps a per-device
+view, sort and page-size choice. All settings are stored as versioned JSON in the plugin's data
+directory and normalized on load, so hand edits and older versions never break the page.
 
 ## Chat
 
@@ -126,7 +128,7 @@ The plugin talks only to these hosts, and only when you ask it to:
 
 No credentials are sent anywhere. Your library, settings and caches stay in
 `~/.hermes/plugin-data/hermes-backloggd/` (or the active Hermes profile's data directory) and can
-be deleted at any time from **Settings → Data**.
+be deleted at any time from **Settings → Data & sync**.
 
 See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.
 
