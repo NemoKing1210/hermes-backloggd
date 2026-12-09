@@ -82,7 +82,12 @@ test('hide empty removes only explicit zero counts', () => {
 
 test('default filters seed the configured section and page size', () => {
   const filters = defaultFilters({
-    appearance: { defaultSection: 'backlog', defaultSort: 'title', defaultView: 'list', pageSize: 72 },
+    appearance: {
+      defaultSection: 'backlog',
+      defaultSort: 'title',
+      defaultView: 'list',
+      pageSize: 72,
+    },
   })
   assert.equal(filters.section, 'backlog')
   assert.equal(filters.sort, 'title')

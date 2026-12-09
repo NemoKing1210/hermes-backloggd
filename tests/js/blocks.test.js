@@ -41,7 +41,10 @@ test('block details default on and respect explicit false', () => {
   assert.equal(details.steamTags, false)
   assert.equal(details.steamReviews, true)
   assert.deepEqual(Object.keys(details).sort(), [...BLOCK_DETAIL_KEYS].sort())
-  assert.deepEqual(blockDetails({}), Object.fromEntries(BLOCK_DETAIL_KEYS.map((key) => [key, true])))
+  assert.deepEqual(
+    blockDetails({}),
+    Object.fromEntries(BLOCK_DETAIL_KEYS.map((key) => [key, true])),
+  )
 })
 
 test('similar groups keep order', () => {

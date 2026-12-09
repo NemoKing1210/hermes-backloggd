@@ -43,7 +43,14 @@ test('clearPrefs survives object storage, missing storage and a throwing store',
   const objectStore = { get: (key) => map.get(key), set: (key, value) => map.set(key, value) }
   assert.deepEqual(clearPrefs(objectStore, ['view']), {})
   assert.doesNotThrow(() => clearPrefs(null, ['view']))
-  const throwing = { getItem: () => { throw new Error('denied') }, setItem: () => { throw new Error('denied') } }
+  const throwing = {
+    getItem: () => {
+      throw new Error('denied')
+    },
+    setItem: () => {
+      throw new Error('denied')
+    },
+  }
   assert.doesNotThrow(() => clearPrefs(throwing, ['view']))
 })
 
