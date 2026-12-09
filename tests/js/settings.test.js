@@ -7,6 +7,7 @@ import {
   isAccountChange,
   presetValues,
 } from '../../desktop/src/lib/settings.js'
+import { SETTINGS_SECTIONS } from '../../desktop/src/lib/options.js'
 
 test('patch shape per section', () => {
   assert.deepEqual(patchFor('appearance', { gap: 4 }), { appearance: { gap: 4 } })
@@ -36,6 +37,18 @@ test('page sizes include the small and large presets', () => {
 test('mergeDeep replaces arrays instead of merging their indexes', () => {
   assert.deepEqual(mergeDeep({ order: ['a', 'b'] }, { order: ['c'] }), { order: ['c'] })
   assert.deepEqual(mergeDeep({ order: ['a'] }, { order: [] }), { order: [] })
+})
+
+test('settings sections follow the grouped layout', () => {
+  assert.deepEqual(SETTINGS_SECTIONS, [
+    'account',
+    'library',
+    'game',
+    'stats',
+    'prices',
+    'data',
+    'about',
+  ])
 })
 
 test('successive list patches compose instead of colliding', () => {

@@ -160,6 +160,14 @@ test('statistics cards come from the config', () => {
   assert.match(read('pages/App.js'), /StatsPage,\s*\{\s*config:/)
 })
 
+test('the statistics settings section covers every card and limit', () => {
+  const section = read('pages/settings/StatsSection.js')
+  assert.match(section, /STATS_CARD_IDS/)
+  assert.match(section, /settings\.stats_tiles/)
+  assert.match(section, /stats_top_count/)
+  assert.match(read('pages/SettingsPage.js'), /StatsSection/)
+})
+
 test('the settings page wires the library section and passes ctx', () => {
   const page = read('pages/SettingsPage.js')
   assert.match(page, /LibrarySection/)
