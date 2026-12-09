@@ -8,9 +8,18 @@ function statusLabel(game, t) {
   return first ? t(`status.${first}`) : null
 }
 
-export function GameCard({ game, meta, onOpen, priority = false, t }) {
+export function GameCard({ flags, game, meta, onOpen, priority = false, ratio = 'poster', t }) {
   const community = meta?.[game.slug]?.community_rating
   const open = () => (onOpen ? onOpen(game) : host.openExternal(game.url))
+  const show = {
+    title: flags?.title !== false,
+    rating: flags?.rating !== false,
+    favorite: flags?.favorite !== false,
+    status: flags?.status !== false,
+    community: flags?.community !== false,
+  }
+  const status = show.status ? statusLabel(game, t) : null
+  const showCommunity = show.community && Boolean(community)
 
   return jsxs('button', {
     type: 'button',
@@ -20,7 +29,7 @@ export function GameCard({ game, meta, onOpen, priority = false, t }) {
     title: game.title,
     children: [
       jsxs('span', {
-        className: 'hg-card__poster',
+        className: `hg-card__poster hg-card__poster--${ratio}`,
         children: [
           jsx(Cover, {
             className: 'hg-card__img',
@@ -29,14 +38,14 @@ export function GameCard({ game, meta, onOpen, priority = false, t }) {
             priority,
             src: game.cover,
           }),
-          game.favorite
+          show.favorite && game.favorite
             ? jsx('span', {
                 className: 'hg-card__fav',
                 title: t('library.favorite'),
                 children: jsx(Codicon, { name: 'star-full' }),
               })
             : null,
-          game.rating !== null && game.rating !== undefined
+          show.rating && game.rating !== null && game.rating !== undefined
             ? jsx('span', {
                 className: `hg-card__rating ${ratingTone(game.rating)}`,
                 children: t('library.card_rating', { value: game.rating }),
@@ -44,21 +53,21 @@ export function GameCard({ game, meta, onOpen, priority = false, t }) {
             : null,
         ],
       }),
-      jsx('span', { className: 'hg-card__title', children: game.title }),
-      jsxs('span', {
-        className: 'hg-card__badges',
-        children: [
-          statusLabel(game, t)
-            ? jsx(Badge, { variant: 'secondary', children: statusLabel(game, t) })
-            : null,
-          community
-            ? jsx(Badge, {
-                variant: 'outline',
-                children: t('library.community', { value: community }),
-              })
-            : null,
-        ],
-      }),
+      show.title ? jsx('span', { className: 'hg-card__title', children: game.title }) : null,
+      status || showCommunity
+        ? jsxs('span', {
+            className: 'hg-card__badges',
+            children: [
+              status ? jsx(Badge, { variant: 'secondary', children: status }) : null,
+              showCommunity
+                ? jsx(Badge, {
+                    variant: 'outline',
+                    children: t('library.community', { value: community }),
+                  })
+                : null,
+            ],
+          })
+        : null,
     ],
   })
 }

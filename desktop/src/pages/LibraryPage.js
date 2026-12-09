@@ -10,6 +10,8 @@ import { GameRow } from '../components/GameRow.js'
 import { Pagination } from '../components/Pagination.js'
 import { Toolbar } from '../components/Toolbar.js'
 import { ID } from '../const.js'
+import { cardFlags } from '../lib/cards.js'
+import { orderedSections } from '../lib/filters.js'
 import { defaultFilters, loadPrefs, savePrefs } from '../lib/prefs.js'
 import { makeT } from '../lib/ui.js'
 
@@ -54,6 +56,17 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     staleTime: 30_000,
   })
 
+  // A section hidden by config — or emptied by `hideEmptySections` — must not
+  // leave the library stranded on an invisible filter once counts arrive.
+  useEffect(() => {
+    const sections = overview.data?.sections
+    if (!sections) return
+    const counts = new Map(sections.map((item) => [item.id, item.count]))
+    if (!orderedSections(config, counts).includes(filters.section)) {
+      update({ section: 'all' })
+    }
+  }, [config, filters.section, overview.data, update])
+
   const games = useQuery({
     queryKey: [ID, 'games', filters],
     queryFn: () =>
@@ -79,10 +92,11 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     if (node) node.scrollTop = scrollMemory
   }, [items.length])
   const slugs = useMemo(() => items.map((game) => game.slug), [items])
+  const flags = cardFlags(config)
   const meta = useQuery({
     queryKey: [ID, 'meta', slugs.join(',')],
     queryFn: () => api.meta(slugs),
-    enabled: slugs.length > 0,
+    enabled: flags.community && slugs.length > 0,
     staleTime: 10 * 60_000,
   })
 
@@ -98,9 +112,21 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const total = games.data?.total ?? 0
   const libraryTotal = overview.data?.total ?? 0
   const loading = games.isPending
-  const cardWidth = Number(config?.appearance?.cardWidth ?? 150)
+  const appearance = config?.appearance ?? {}
+  const cardWidth = Number(appearance.cardWidth ?? 160)
+  const gap = Number(appearance.gap ?? 12)
+  const cardRadius = Number(appearance.cardRadius ?? 8)
+  const coverRadius = Number(appearance.coverRadius ?? 4)
+  const coverRatio = appearance.coverRatio ?? 'poster'
+  const gridStyle = {
+    '--hg-card-width': `${cardWidth}px`,
+    '--hg-gap': `${gap}px`,
+    '--hg-card-radius': `${cardRadius}px`,
+    '--hg-cover-radius': `${coverRadius}px`,
+  }
 
   const sidebar = jsx(FilterSidebar, {
+    config,
     filters,
     onChange: update,
     sections: overview.data?.sections,
@@ -148,7 +174,7 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   })
 
   function body() {
-    if (loading) return skeletons(cardWidth)
+    if (loading) return skeletons()
     if (!items.length) {
       return jsx(EmptyLibrary, {
         variant: libraryTotal > 0 || filters.q ? 'no-match' : 'empty',
@@ -160,24 +186,28 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       return jsx('div', {
         className: 'hg-list',
         children: items.map((game) =>
-          jsx(GameRow, { game, meta: meta.data, onOpen, t }, game.slug),
+          jsx(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug),
         ),
       })
     }
     return jsx('div', {
       className: 'hg-grid',
-      style: { '--hg-card-width': `${cardWidth}px` },
+      style: gridStyle,
       children: items.map((game, index) =>
-        jsx(GameCard, { game, meta: meta.data, onOpen, priority: index < 8, t }, game.slug),
+        jsx(
+          GameCard,
+          { flags, game, meta: meta.data, onOpen, priority: index < 8, ratio: coverRatio, t },
+          game.slug,
+        ),
       ),
     })
   }
 
-  function skeletons(width) {
+  function skeletons() {
     return jsx('div', {
       'aria-label': t('a11y.loading'),
       className: 'hg-grid',
-      style: { '--hg-card-width': `${width}px` },
+      style: gridStyle,
       children: Array.from({ length: 12 }, (_, index) => jsx(GameCardSkeleton, {}, index)),
     })
   }

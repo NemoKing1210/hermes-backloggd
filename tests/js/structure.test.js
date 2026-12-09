@@ -93,3 +93,21 @@ test('slash is wired to the search field input', () => {
   assert.match(source, /inputRef: searchRef/)
   assert.match(source, /shouldFocusSearch/)
 })
+
+test('library cards read their visibility flags', () => {
+  assert.match(read('components/GameCard.js'), /cardFlags|flags/)
+  assert.match(read('components/GameRow.js'), /cardFlags|flags/)
+  assert.match(read('components/GameRow.js'), /aria-label/)
+})
+
+test('the grid applies the configured cover shape but list rows do not', () => {
+  assert.match(read('pages/LibraryPage.js'), /coverRatio/)
+  assert.match(read('components/GameCard.js'), /hg-card__poster--/)
+  assert.doesNotMatch(read('components/GameRow.js'), /coverRatio/)
+})
+
+test('the sidebar orders and filters sections from config', () => {
+  assert.match(read('components/FilterSidebar.js'), /orderedSections/)
+  assert.match(read('components/FilterSidebar.js'), /showSectionCounts/)
+  assert.match(read('pages/LibraryPage.js'), /orderedSections/)
+})

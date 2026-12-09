@@ -53,7 +53,7 @@ export function Pagination({ limit, offset, onChange, t, total }) {
         ? jsx(Button, {
             variant: 'ghost',
             size: 'xs',
-            onClick: () => onChange({ limit: limit + PAGE_SIZES[0], offset: 0 }),
+            onClick: () => onChange({ limit: limit + PAGE_SIZES[1], offset: 0 }),
             children: t('library.load_more'),
           })
         : null,

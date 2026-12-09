@@ -1,16 +1,17 @@
 import { Codicon } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
-import { NO_RATING, SECTIONS } from '../lib/filters.js'
+import { NO_RATING, orderedSections } from '../lib/filters.js'
 
-export function FilterSidebar({ filters, onChange, sections, t }) {
+export function FilterSidebar({ config, filters, onChange, sections, t }) {
   const counts = new Map((sections ?? []).map((item) => [item.id, item.count]))
+  const showCounts = config?.appearance?.showSectionCounts !== false
 
   return jsxs('div', {
     className: 'hg-sidebar',
     children: [
       jsx('div', {
         className: 'hg-rail__group',
-        children: SECTIONS.map((id) => {
+        children: orderedSections(config, counts).map((id) => {
           const active = filters.section === id
           const count = counts.get(id) ?? 0
           return jsxs(
@@ -22,7 +23,9 @@ export function FilterSidebar({ filters, onChange, sections, t }) {
               onClick: () => onChange({ section: id }),
               children: [
                 jsx('span', { children: t(`sections.${id}`) }),
-                jsx('span', { className: 'hg-rail-row__count', children: count }),
+                showCounts
+                  ? jsx('span', { className: 'hg-rail-row__count', children: count })
+                  : null,
               ],
             },
             id,
