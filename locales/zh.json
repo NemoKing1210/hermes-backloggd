@@ -263,7 +263,7 @@
     "show_counts": "在区块旁显示数量",
     "hide_empty": "隐藏没有游戏的区块",
     "sections_title": "区块",
-    "sections_hint": "显示或隐藏区块并调整其顺序。“全部游戏”始终排在第一位。",
+    "sections_hint": "显示或隐藏区块并调整其顺序。“所有游戏”始终排在第一位。",
     "default_section": "打开游戏库时显示的区块",
     "defaults_hint": "下次打开游戏库时应用。工具栏在此设备上保留自己的选择。",
     "move_up": "上移",
