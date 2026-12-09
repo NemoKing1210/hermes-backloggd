@@ -3949,12 +3949,12 @@ var ru_default = {
     meta_genres: "\u0416\u0430\u043D\u0440\u044B",
     meta_distribution: "\u0420\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u043E\u0446\u0435\u043D\u043E\u043A",
     similar_played: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0438\u0433\u0440\u044B, \u0432 \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0432\u044B \u0443\u0436\u0435 \u0438\u0433\u0440\u0430\u043B\u0438",
-    series_limit: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0441\u0435\u0440\u0438\u0438 (0 = \u0432\u0441\u0435)",
+    series_limit: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u0438 \u0441\u0435\u0440\u0438\u0438 (0 = \u0432\u0441\u0435)",
     stats_tiles: "\u0421\u0432\u043E\u0434\u043D\u044B\u0435 \u043F\u043B\u0438\u0442\u043A\u0438",
-    stats_top_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0438\u0433\u0440 \u0441 \u043B\u0443\u0447\u0448\u0435\u0439 \u043E\u0446\u0435\u043D\u043A\u043E\u0439",
-    stats_genre_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0436\u0430\u043D\u0440\u043E\u0432",
-    stats_year_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0433\u043E\u0434\u043E\u0432 \u0432\u044B\u0445\u043E\u0434\u0430",
-    stats_series_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0441\u0442\u0440\u043E\u043A \u0441\u0435\u0440\u0438\u0439",
+    stats_top_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0438\u0433\u0440\u044B \u0441 \u043B\u0443\u0447\u0448\u0435\u0439 \u043E\u0446\u0435\u043D\u043A\u043E\u0439",
+    stats_genre_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0436\u0430\u043D\u0440\u044B",
+    stats_year_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0433\u043E\u0434\u044B \u0432\u044B\u0445\u043E\u0434\u0430",
+    stats_series_count: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0441\u0442\u0440\u043E\u043A\u0438 \u0441\u0435\u0440\u0438\u0439",
     request_delay: "\u0417\u0430\u0434\u0435\u0440\u0436\u043A\u0430 \u043C\u0435\u0436\u0434\u0443 \u0437\u0430\u043F\u0440\u043E\u0441\u0430\u043C\u0438 (\u043C\u0441)",
     max_pages: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0441\u0442\u0440\u0430\u043D\u0438\u0446 \u0441\u043F\u0438\u0441\u043A\u0430 \u0437\u0430 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044E"
   },
@@ -4747,12 +4747,12 @@ var uk_default = {
     meta_genres: "\u0416\u0430\u043D\u0440\u0438",
     meta_distribution: "\u0420\u043E\u0437\u043F\u043E\u0434\u0456\u043B \u043E\u0446\u0456\u043D\u043E\u043A",
     similar_played: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0456\u0433\u0440\u0438, \u0443 \u044F\u043A\u0456 \u0432\u0438 \u0432\u0436\u0435 \u0433\u0440\u0430\u043B\u0438",
-    series_limit: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0437\u0430\u043F\u0438\u0441\u0456\u0432 \u0441\u0435\u0440\u0456\u0457 (0 = \u0443\u0441\u0456)",
+    series_limit: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0437\u0430\u043F\u0438\u0441\u0438 \u0441\u0435\u0440\u0456\u0457 (0 = \u0443\u0441\u0456)",
     stats_tiles: "\u0417\u0432\u0435\u0434\u0435\u043D\u0456 \u043F\u043B\u0438\u0442\u043A\u0438",
-    stats_top_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0456\u0433\u043E\u0440 \u0437 \u043D\u0430\u0439\u0432\u0438\u0449\u043E\u044E \u043E\u0446\u0456\u043D\u043A\u043E\u044E",
-    stats_genre_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0436\u0430\u043D\u0440\u0456\u0432",
-    stats_year_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0440\u043E\u043A\u0456\u0432 \u0432\u0438\u043F\u0443\u0441\u043A\u0443",
-    stats_series_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0440\u044F\u0434\u043A\u0456\u0432 \u0441\u0435\u0440\u0456\u0439",
+    stats_top_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0456\u0433\u0440\u0438 \u0437 \u043D\u0430\u0439\u0432\u0438\u0449\u043E\u044E \u043E\u0446\u0456\u043D\u043A\u043E\u044E",
+    stats_genre_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0436\u0430\u043D\u0440\u0438",
+    stats_year_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0440\u043E\u043A\u0438 \u0432\u0438\u043F\u0443\u0441\u043A\u0443",
+    stats_series_count: "\u041F\u043E\u043A\u0430\u0437\u0443\u0432\u0430\u0442\u0438 \u0440\u044F\u0434\u043A\u0438 \u0441\u0435\u0440\u0456\u0439",
     request_delay: "\u0417\u0430\u0442\u0440\u0438\u043C\u043A\u0430 \u043C\u0456\u0436 \u0437\u0430\u043F\u0438\u0442\u0430\u043C\u0438 (\u043C\u0441)",
     max_pages: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0441\u0442\u043E\u0440\u0456\u043D\u043E\u043A \u0441\u043F\u0438\u0441\u043A\u0443 \u0437\u0430 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0456\u0437\u0430\u0446\u0456\u044E"
   },
@@ -5133,7 +5133,7 @@ var zh_default = {
     show_counts: "\u5728\u533A\u5757\u65C1\u663E\u793A\u6570\u91CF",
     hide_empty: "\u9690\u85CF\u6CA1\u6709\u6E38\u620F\u7684\u533A\u5757",
     sections_title: "\u533A\u5757",
-    sections_hint: "\u663E\u793A\u6216\u9690\u85CF\u533A\u5757\u5E76\u8C03\u6574\u5176\u987A\u5E8F\u3002\u201C\u5168\u90E8\u6E38\u620F\u201D\u59CB\u7EC8\u6392\u5728\u7B2C\u4E00\u4F4D\u3002",
+    sections_hint: "\u663E\u793A\u6216\u9690\u85CF\u533A\u5757\u5E76\u8C03\u6574\u5176\u987A\u5E8F\u3002\u201C\u6240\u6709\u6E38\u620F\u201D\u59CB\u7EC8\u6392\u5728\u7B2C\u4E00\u4F4D\u3002",
     default_section: "\u6253\u5F00\u6E38\u620F\u5E93\u65F6\u663E\u793A\u7684\u533A\u5757",
     defaults_hint: "\u4E0B\u6B21\u6253\u5F00\u6E38\u620F\u5E93\u65F6\u5E94\u7528\u3002\u5DE5\u5177\u680F\u5728\u6B64\u8BBE\u5907\u4E0A\u4FDD\u7559\u81EA\u5DF1\u7684\u9009\u62E9\u3002",
     move_up: "\u4E0A\u79FB",
@@ -6105,13 +6105,14 @@ function loadPrefs(storage) {
 }
 function clearPrefs(storage, keys = []) {
   const current = loadPrefs(storage);
-  for (const key of keys) delete current[key];
+  const next = { ...current };
   try {
-    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(current));
-    else if (typeof storage?.set === "function") storage.set(KEY, current);
+    for (const key of keys) delete next[key];
+    if (typeof storage?.setItem === "function") storage.setItem(KEY, JSON.stringify(next));
+    else if (typeof storage?.set === "function") storage.set(KEY, next);
   } catch {
   }
-  return current;
+  return next;
 }
 function savePrefs(storage, prefs) {
   const payload = { view: prefs.view, limit: prefs.limit, sort: prefs.sort };
@@ -9337,7 +9338,9 @@ function numberInput({ value, min, max, onChange }) {
     value,
     className: "hg-input--num",
     onChange: (event) => {
-      const next = Number(event.target.value);
+      const raw = event.target.value;
+      if (raw.trim() === "") return;
+      const next = Number(raw);
       if (!Number.isFinite(next)) return;
       onChange(Math.max(min, Math.min(max, Math.round(next))));
     }
@@ -9691,7 +9694,7 @@ function LibrarySection({ config, save, t, ctx }) {
   const choosePreset = (preset) => {
     const values = presetValues(preset);
     layout(values ? { preset, ...values } : { preset });
-    clearPrefs(ctx?.storage, ["limit"]);
+    if (values) clearPrefs(ctx?.storage, ["limit"]);
   };
   const order = sectionOrder(config);
   const orderItems = [
@@ -9991,7 +9994,9 @@ function SettingsPage({ section = "account", ctx }) {
     if (!Object.keys(patch).length) return;
     try {
       const updated = await api.saveConfig(patch);
-      queryClient2.setQueryData?.([ID, "config"], updated);
+      if (!Object.keys(pending.current).length) {
+        queryClient2.setQueryData?.([ID, "config"], updated);
+      }
       setStatus("saved");
     } catch {
       queryClient2.invalidateQueries?.({ queryKey: [ID, "config"] });

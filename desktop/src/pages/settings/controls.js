@@ -29,7 +29,9 @@ export function numberInput({ value, min, max, onChange }) {
     value,
     className: 'hg-input--num',
     onChange: (event) => {
-      const next = Number(event.target.value)
+      const raw = event.target.value
+      if (raw.trim() === '') return
+      const next = Number(raw)
       if (!Number.isFinite(next)) return
       onChange(Math.max(min, Math.min(max, Math.round(next))))
     },

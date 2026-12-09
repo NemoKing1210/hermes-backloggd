@@ -43,14 +43,15 @@ export function loadPrefs(storage) {
 
 export function clearPrefs(storage, keys = []) {
   const current = loadPrefs(storage)
-  for (const key of keys) delete current[key]
+  const next = { ...current }
   try {
-    if (typeof storage?.setItem === 'function') storage.setItem(KEY, JSON.stringify(current))
-    else if (typeof storage?.set === 'function') storage.set(KEY, current)
+    for (const key of keys) delete next[key]
+    if (typeof storage?.setItem === 'function') storage.setItem(KEY, JSON.stringify(next))
+    else if (typeof storage?.set === 'function') storage.set(KEY, next)
   } catch {
     // preferences are a convenience; a failing store must not break the page
   }
-  return current
+  return next
 }
 
 export function savePrefs(storage, prefs) {

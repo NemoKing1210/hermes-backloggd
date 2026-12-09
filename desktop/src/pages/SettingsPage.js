@@ -39,7 +39,9 @@ export function SettingsPage({ section = 'account', ctx }) {
     if (!Object.keys(patch).length) return
     try {
       const updated = await api.saveConfig(patch)
-      queryClient.setQueryData?.([ID, 'config'], updated)
+      if (!Object.keys(pending.current).length) {
+        queryClient.setQueryData?.([ID, 'config'], updated)
+      }
       setStatus('saved')
     } catch {
       queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
