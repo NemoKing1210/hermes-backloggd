@@ -164,7 +164,14 @@ test('the statistics settings section covers every card and limit', () => {
   const section = read('pages/settings/StatsSection.js')
   assert.match(section, /STATS_CARD_IDS/)
   assert.match(section, /settings\.stats_tiles/)
-  assert.match(section, /stats_top_count/)
+  for (const key of [
+    'stats_top_count',
+    'stats_genre_count',
+    'stats_year_count',
+    'stats_series_count',
+  ]) {
+    assert.ok(section.includes(key), `StatsSection must render ${key}`)
+  }
   assert.match(read('pages/SettingsPage.js'), /StatsSection/)
 })
 

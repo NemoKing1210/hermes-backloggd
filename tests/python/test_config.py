@@ -30,6 +30,13 @@ def test_defaults_are_complete():
     }
     assert c["similar"] == {"limit": 8, "minScore": 10}
     assert c["suggest"] == {"source": "both", "limit": 5}
+    assert c["prices"] == {
+        "showNative": True,
+        "storeRegion": "auto",
+        "storeLanguage": "auto",
+        "convert": False,
+        "currency": "USD",
+    }
     assert c["data"]["maxPages"] == 20
     assert c["blocks"]["chatButton"] is True
 
@@ -173,3 +180,40 @@ def test_presets():
         "pageSize": 72,
     }
     assert config.preset_values("custom") is None
+
+
+def test_v1_config_migrates_and_keeps_its_values(tmp_path):
+    p = tmp_path / "config.json"
+    p.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "account": {"username": "someone", "display_name": "Someone"},
+                "appearance": {"preset": "compact", "pageSize": 24, "defaultSort": "title"},
+                "blocks": {
+                    "backloggd": True,
+                    "hltb": False,
+                    "steam": True,
+                    "screenshots": True,
+                    "metacritic": True,
+                    "similar": True,
+                    "series": True,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    c = config.load_config(p)
+    assert c["version"] == 2
+    # v1 values survive the migration.
+    assert c["account"]["username"] == "someone"
+    assert c["account"]["display_name"] == "Someone"
+    assert c["appearance"]["preset"] == "compact"
+    assert c["appearance"]["pageSize"] == 24
+    assert c["appearance"]["defaultSort"] == "title"
+    assert c["blocks"]["hltb"] is False
+    assert c["blocks"]["chatButton"] is True  # a new block defaults on.
+    # Groups added after v1 appear with their defaults.
+    assert c["cards"] == config.DEFAULT_CONFIG["cards"]
+    assert c["series"] == config.DEFAULT_CONFIG["series"]
+    assert c["stats"] == config.DEFAULT_CONFIG["stats"]
