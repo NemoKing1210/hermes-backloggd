@@ -104,7 +104,7 @@ and `state.json` there are safe to hand-edit while debugging — they are normal
 ## Debugging
 
 - **`/games status`** in chat reports sync state and the configured account.
-- **`GET /diagnostics`** (or **Settings → Data → Diagnostics**) lists versions, paths, cache sizes and
+- **`GET /diagnostics`** (or **Settings → About → Diagnostics**) lists versions, paths, cache sizes and
   whether the old `backloggd-games` plugin is still installed.
 - **Structured errors** carry a code; find it in `locales/en.json` under `errors.` to see the intended
   copy, then look for where the code is raised in `dashboard/backloggd_games/`.
