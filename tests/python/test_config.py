@@ -5,20 +5,94 @@ from backloggd_games import config
 
 def test_defaults_are_complete():
     c = config.normalize_config({})
-    assert c["version"] == 1
+    assert c["version"] == 2
     assert c["account"]["username"] == ""
     assert c["appearance"]["pageSize"] == 48
+    assert c["appearance"]["coverRatio"] == "poster"
+    assert c["appearance"]["defaultSection"] == "all"
+    assert c["appearance"]["showSectionCounts"] is True
+    assert c["appearance"]["hideEmptySections"] is False
+    assert c["cards"] == {
+        "title": True,
+        "rating": True,
+        "favorite": True,
+        "status": True,
+        "community": True,
+    }
+    assert c["blocks"]["details"] == {key: True for key in config.BLOCK_DETAIL_KEYS}
+    assert c["series"] == {"limit": 0}
+    assert c["stats"] == {
+        "hidden": [],
+        "topCount": 6,
+        "genreCount": 12,
+        "yearCount": 12,
+        "seriesCount": 12,
+    }
     assert c["similar"] == {"limit": 8, "minScore": 10}
     assert c["suggest"] == {"source": "both", "limit": 5}
-    assert c["prices"] == {
-        "showNative": True,
-        "storeRegion": "auto",
-        "storeLanguage": "auto",
-        "convert": False,
-        "currency": "USD",
-    }
     assert c["data"]["maxPages"] == 20
     assert c["blocks"]["chatButton"] is True
+
+
+def test_page_size_accepts_new_sizes_and_rejects_others():
+    assert config.normalize_config({"appearance": {"pageSize": 12}})["appearance"]["pageSize"] == 12
+    assert config.normalize_config({"appearance": {"pageSize": 120}})["appearance"]["pageSize"] == 120
+    assert config.normalize_config({"appearance": {"pageSize": 7}})["appearance"]["pageSize"] == 48
+
+
+def test_cover_ratio_and_default_section_fall_back():
+    c = config.normalize_config(
+        {"appearance": {"coverRatio": "panorama", "defaultSection": "nope"}}
+    )
+    assert c["appearance"]["coverRatio"] == "poster"
+    assert c["appearance"]["defaultSection"] == "all"
+
+
+def test_default_section_cannot_open_hidden():
+    c = config.normalize_config(
+        {"appearance": {"defaultSection": "playing", "sections": {"hidden": ["playing"]}}}
+    )
+    assert c["appearance"]["defaultSection"] == "all"
+
+
+def test_card_flags_default_on_and_ignore_non_bools():
+    c = config.normalize_config({"cards": {"title": False, "rating": "no"}})
+    assert c["cards"]["title"] is False
+    assert c["cards"]["rating"] is True
+
+
+def test_stats_hidden_filters_and_counts_clamp():
+    c = config.normalize_config(
+        {
+            "stats": {
+                "hidden": ["top", "nope", "top"],
+                "topCount": 99,
+                "genreCount": 0,
+                "yearCount": 99,
+                "seriesCount": -4,
+            }
+        }
+    )
+    assert c["stats"]["hidden"] == ["top"]
+    assert c["stats"]["topCount"] == 10
+    assert c["stats"]["genreCount"] == 1
+    assert c["stats"]["yearCount"] == 24
+    assert c["stats"]["seriesCount"] == 1
+
+
+def test_series_limit_clamps():
+    assert config.normalize_config({"series": {"limit": -5}})["series"]["limit"] == 0
+    assert config.normalize_config({"series": {"limit": 99}})["series"]["limit"] == 50
+
+
+def test_block_details_partial_patch_keeps_siblings(tmp_path):
+    p = tmp_path / "config.json"
+    config.save_config({"blocks": {"details": {"steamTags": False}}}, p)
+    config.save_config({"blocks": {"details": {"metaGenres": False}}}, p)
+    details = config.load_config(p)["blocks"]["details"]
+    assert details["steamTags"] is False
+    assert details["metaGenres"] is False
+    assert details["steamReviews"] is True
 
 
 def test_unknown_keys_are_dropped_and_missing_ones_filled():

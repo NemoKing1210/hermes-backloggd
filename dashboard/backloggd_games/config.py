@@ -9,14 +9,37 @@ from . import paths
 from .constants import SECTION_IDS, SORT_MODES
 from .storage import JsonStore, write_json_atomic
 
-CONFIG_VERSION = 1
+CONFIG_VERSION = 2
 
 PRESETS = ("default", "compact", "large", "quiet", "custom")
 VIEWS = ("grid", "list")
 AUTO_SYNC = ("off", "6h", "daily", "weekly")
 SUGGEST_SOURCES = ("backlog", "wishlist", "both")
-PAGE_SIZES = (24, 36, 48, 72, 96)
+PAGE_SIZES = (12, 24, 36, 48, 72, 96, 120)
+COVER_RATIOS = ("poster", "square", "wide")
 BLOCK_KEYS = ("backloggd", "hltb", "steam", "screenshots", "metacritic", "similar", "series", "chatButton")
+CARD_KEYS = ("title", "rating", "favorite", "status", "community")
+BLOCK_DETAIL_KEYS = (
+    "steamReviews",
+    "steamTags",
+    "steamDescription",
+    "metaGenres",
+    "metaDistribution",
+    "similarPlayed",
+)
+STATS_CARD_IDS = (
+    "tiles",
+    "partition",
+    "bands",
+    "histogram",
+    "genres",
+    "lengths",
+    "years",
+    "series",
+    "top",
+    "recent",
+    "dropped",
+)
 
 DEFAULT_CONFIG: dict = {
     "version": CONFIG_VERSION,
@@ -35,7 +58,18 @@ DEFAULT_CONFIG: dict = {
         "pageSize": 48,
         "defaultSort": "played",
         "defaultView": "grid",
+        "coverRatio": "poster",
+        "defaultSection": "all",
+        "showSectionCounts": True,
+        "hideEmptySections": False,
         "sections": {"hidden": [], "order": []},
+    },
+    "cards": {
+        "title": True,
+        "rating": True,
+        "favorite": True,
+        "status": True,
+        "community": True,
     },
     "blocks": {
         "backloggd": True,
@@ -46,6 +80,22 @@ DEFAULT_CONFIG: dict = {
         "similar": True,
         "series": True,
         "chatButton": True,
+        "details": {
+            "steamReviews": True,
+            "steamTags": True,
+            "steamDescription": True,
+            "metaGenres": True,
+            "metaDistribution": True,
+            "similarPlayed": True,
+        },
+    },
+    "series": {"limit": 0},
+    "stats": {
+        "hidden": [],
+        "topCount": 6,
+        "genreCount": 12,
+        "yearCount": 12,
+        "seriesCount": 12,
     },
     "similar": {"limit": 8, "minScore": 10},
     "suggest": {"source": "both", "limit": 5},
@@ -132,6 +182,10 @@ def _appearance(raw) -> dict:
     base = DEFAULT_CONFIG["appearance"]
     sections = _dict(raw.get("sections"))
     page_size = raw.get("pageSize")
+    hidden = _id_list(sections.get("hidden"), SECTION_IDS)
+    default_section = _enum(raw.get("defaultSection"), SECTION_IDS, base["defaultSection"])
+    if default_section in hidden:
+        default_section = "all"
     return {
         "preset": _enum(raw.get("preset"), PRESETS, base["preset"]),
         "cardWidth": _int(raw.get("cardWidth"), base["cardWidth"], 120, 240),
@@ -141,16 +195,46 @@ def _appearance(raw) -> dict:
         "pageSize": page_size if page_size in PAGE_SIZES else base["pageSize"],
         "defaultSort": _enum(raw.get("defaultSort"), SORT_MODES, base["defaultSort"]),
         "defaultView": _enum(raw.get("defaultView"), VIEWS, base["defaultView"]),
-        "sections": {
-            "hidden": _id_list(sections.get("hidden"), SECTION_IDS),
-            "order": _id_list(sections.get("order"), SECTION_IDS),
-        },
+        "coverRatio": _enum(raw.get("coverRatio"), COVER_RATIOS, base["coverRatio"]),
+        "defaultSection": default_section,
+        "showSectionCounts": _bool(raw.get("showSectionCounts"), base["showSectionCounts"]),
+        "hideEmptySections": _bool(raw.get("hideEmptySections"), base["hideEmptySections"]),
+        "sections": {"hidden": hidden, "order": _id_list(sections.get("order"), SECTION_IDS)},
     }
+
+
+def _cards(raw) -> dict:
+    raw = _dict(raw)
+    return {key: _bool(raw.get(key), DEFAULT_CONFIG["cards"][key]) for key in CARD_KEYS}
 
 
 def _blocks(raw) -> dict:
     raw = _dict(raw)
-    return {key: _bool(raw.get(key), DEFAULT_CONFIG["blocks"][key]) for key in BLOCK_KEYS}
+    details = _dict(raw.get("details"))
+    result = {key: _bool(raw.get(key), DEFAULT_CONFIG["blocks"][key]) for key in BLOCK_KEYS}
+    result["details"] = {
+        key: _bool(details.get(key), DEFAULT_CONFIG["blocks"]["details"][key])
+        for key in BLOCK_DETAIL_KEYS
+    }
+    return result
+
+
+def _series(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["series"]
+    return {"limit": _int(raw.get("limit"), base["limit"], 0, 50)}
+
+
+def _stats(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["stats"]
+    return {
+        "hidden": _id_list(raw.get("hidden"), STATS_CARD_IDS),
+        "topCount": _int(raw.get("topCount"), base["topCount"], 1, 10),
+        "genreCount": _int(raw.get("genreCount"), base["genreCount"], 1, 24),
+        "yearCount": _int(raw.get("yearCount"), base["yearCount"], 1, 24),
+        "seriesCount": _int(raw.get("seriesCount"), base["seriesCount"], 1, 24),
+    }
 
 
 def _similar(raw) -> dict:
@@ -202,9 +286,12 @@ def normalize_config(raw) -> dict:
         "version": CONFIG_VERSION,
         "account": _account(raw.get("account")),
         "appearance": _appearance(raw.get("appearance")),
+        "cards": _cards(raw.get("cards")),
         "blocks": _blocks(raw.get("blocks")),
+        "series": _series(raw.get("series")),
         "similar": _similar(raw.get("similar")),
         "suggest": _suggest(raw.get("suggest")),
+        "stats": _stats(raw.get("stats")),
         "prices": _prices(raw.get("prices")),
         "data": _data(raw.get("data")),
     }
