@@ -92,8 +92,8 @@ Your profile must be **public**. Private profiles cannot be read and are reporte
 | **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, composer button; details inside the blocks, similar-games and series limits, and what to play |
 | **Statistics** | Which statistics cards appear, and the size limits for the top, genre, year and series lists |
 | **Prices** | Show native store price, store region, store language, currency conversion and target currency |
-| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, clear caches, export library (JSON/CSV), diagnostics |
-| **About** | Version, license, links, outbound hosts |
+| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, clear caches, export library (JSON/CSV) |
+| **About** | Version, license, repository link, data path, diagnostics |
 
 The library defaults apply the next time the library opens; the toolbar keeps a per-device
 view, sort and page-size choice. All settings are stored as versioned JSON in the plugin's data
