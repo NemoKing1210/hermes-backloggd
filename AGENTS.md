@@ -98,7 +98,7 @@ desktop/plugin.js                committed bundle — do not edit by hand
 locales/*.json                   fourteen catalogs
 tests/python/  tests/js/         test suites
 scripts/                         build.mjs, i18n-check.mjs, lib/
-docs/                            architecture, API, scraping, i18n, ADRs
+docs/                            architecture, API, scraping, i18n
 ```
 
 ## Definition of done

@@ -134,5 +134,3 @@ utility classes are not a safe surface; the reliable one is the app's CSS variab
   prevents drift.
 - **No network at import.** Enabling the plugin performs no request until the user acts.
 - **Structured errors.** Translation happens only in the UI, where the locale lives.
-
-See [docs/adr/](adr/) for the decisions and the alternatives that were rejected.
