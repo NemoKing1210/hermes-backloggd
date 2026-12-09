@@ -9409,6 +9409,24 @@ function DataSection({ api, config, save, t }) {
           className: "hg-input--num"
         })
       }),
+      jsx31(ListRow3, {
+        title: t("settings.request_delay"),
+        action: numberInput({
+          value: data.requestDelayMs ?? 500,
+          min: 0,
+          max: 5e3,
+          onChange: (value) => patch({ requestDelayMs: value })
+        })
+      }),
+      jsx31(ListRow3, {
+        title: t("settings.max_pages"),
+        action: numberInput({
+          value: data.maxPages ?? 20,
+          min: 1,
+          max: 100,
+          onChange: (value) => patch({ maxPages: value })
+        })
+      }),
       jsxs28(ListRow3, {
         title: t("settings.cache"),
         action: jsxs28("div", {
@@ -9481,69 +9499,120 @@ var BLOCK_LABELS = {
   series: "blocks.series",
   chatButton: "settings.chat_button"
 };
+var DETAIL_LABELS = {
+  steamReviews: "settings.steam_reviews",
+  steamTags: "settings.steam_tags",
+  steamDescription: "settings.steam_description",
+  metaGenres: "settings.meta_genres",
+  metaDistribution: "settings.meta_distribution",
+  similarPlayed: "settings.similar_played"
+};
 function GamePageSection({ config, save, t }) {
   const blocks = config?.blocks ?? {};
+  const details = blocks.details ?? {};
   const similar = config?.similar ?? {};
+  const series = config?.series ?? { limit: 0 };
   const suggest = config?.suggest ?? {};
   const setBlock = (key, checked) => save({ blocks: { ...blocks, [key]: checked } });
+  const setDetail = (key, checked) => save({ blocks: { ...blocks, details: { ...details, [key]: checked } } });
   const setSimilar = (key, value) => save({
     similar: { ...similar, [key]: Math.max(1, Math.min(key === "limit" ? 24 : 100, value)) }
   });
+  const setSeriesLimit = (limit) => save({ series: { ...series, limit } });
   const setSuggest = (values) => save({ suggest: { ...suggest, ...values } });
   return jsxs29("div", {
     className: "hg-settings-section",
     children: [
-      ...BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
-        (key) => jsx32(
-          ToggleRow,
-          {
-            label: t(BLOCK_LABELS[key]),
-            checked: blocks[key] !== false,
-            onChange: (checked) => setBlock(key, checked)
-          },
-          key
-        )
-      ),
-      jsx32(ListRow4, {
-        title: t("settings.similar_limit"),
-        action: jsx32(Input5, {
-          type: "number",
-          min: 1,
-          max: 24,
-          value: similar.limit ?? 8,
-          onChange: (event) => setSimilar("limit", Number(event.target.value)),
-          className: "hg-input--num"
-        })
-      }),
-      jsx32(ListRow4, {
-        title: t("settings.similar_min"),
-        action: jsx32(Input5, {
-          type: "number",
-          min: 1,
-          max: 100,
-          value: similar.minScore ?? 10,
-          onChange: (event) => setSimilar("minScore", Number(event.target.value)),
-          className: "hg-input--num"
-        })
-      }),
-      jsx32(ListRow4, {
-        title: t("settings.suggest_source"),
-        action: select(
-          suggest.source ?? "both",
-          SUGGEST_SOURCES.map((id) => [id, t(`settings.source_${id}`)]),
-          (value) => setSuggest({ source: value })
+      jsxs29(Group, {
+        title: t("settings.blocks"),
+        children: BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
+          (key) => jsx32(
+            ToggleRow,
+            {
+              label: t(BLOCK_LABELS[key]),
+              checked: blocks[key] !== false,
+              onChange: (checked) => setBlock(key, checked)
+            },
+            key
+          )
         )
       }),
-      jsx32(ListRow4, {
-        title: t("settings.suggest_limit"),
-        action: jsx32(Input5, {
-          type: "number",
-          min: 1,
-          max: 10,
-          value: suggest.limit ?? 5,
-          onChange: (event) => setSuggest({ limit: Number(event.target.value) }),
-          className: "hg-input--num"
+      jsxs29(Group, {
+        title: t("settings.group_block_details"),
+        children: BLOCK_DETAIL_KEYS.map(
+          (key) => jsx32(
+            ToggleRow,
+            {
+              label: t(DETAIL_LABELS[key]),
+              checked: details[key] !== false,
+              onChange: (checked) => setDetail(key, checked)
+            },
+            key
+          )
+        )
+      }),
+      jsxs29(Group, {
+        title: t("blocks.similar"),
+        children: [
+          jsx32(ListRow4, {
+            title: t("settings.similar_limit"),
+            action: jsx32(Input5, {
+              type: "number",
+              min: 1,
+              max: 24,
+              value: similar.limit ?? 8,
+              onChange: (event) => setSimilar("limit", Number(event.target.value)),
+              className: "hg-input--num"
+            })
+          }),
+          jsx32(ListRow4, {
+            title: t("settings.similar_min"),
+            action: jsx32(Input5, {
+              type: "number",
+              min: 1,
+              max: 100,
+              value: similar.minScore ?? 10,
+              onChange: (event) => setSimilar("minScore", Number(event.target.value)),
+              className: "hg-input--num"
+            })
+          })
+        ]
+      }),
+      jsxs29(Group, {
+        title: t("blocks.series"),
+        children: jsx32(ListRow4, {
+          title: t("settings.series_limit"),
+          action: numberInput({
+            value: series.limit ?? 0,
+            min: 0,
+            max: 50,
+            onChange: setSeriesLimit
+          })
         })
+      }),
+      jsxs29(Group, {
+        title: t("app.what_to_play"),
+        children: [
+          jsx32(ListRow4, {
+            title: t("settings.suggest_source"),
+            action: select(
+              suggest.source ?? "both",
+              SUGGEST_SOURCES.map((id) => [id, t(`settings.source_${id}`)]),
+              (value) => setSuggest({ source: value })
+            )
+          }),
+          jsx32(ListRow4, {
+            title: t("settings.suggest_limit"),
+            action: jsx32(Input5, {
+              type: "number",
+              min: 1,
+              max: 10,
+              value: suggest.limit ?? 5,
+              onChange: (event) => setSuggest({ limit: Number(event.target.value) }),
+              className: "hg-input--num"
+            })
+          })
+        ]
       })
     ]
   });

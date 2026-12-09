@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ID } from '../../const.js'
 import { AUTO_SYNC } from '../../lib/settings.js'
-import { select } from './controls.js'
+import { numberInput, select } from './controls.js'
 
 const CACHE_KINDS = [
   ['library', 'settings.clear_library'],
@@ -62,6 +62,24 @@ export function DataSection({ api, config, save, t }) {
           value: data.metaBatch ?? 24,
           onChange: number('metaBatch', 1, 48),
           className: 'hg-input--num',
+        }),
+      }),
+      jsx(ListRow, {
+        title: t('settings.request_delay'),
+        action: numberInput({
+          value: data.requestDelayMs ?? 500,
+          min: 0,
+          max: 5000,
+          onChange: (value) => patch({ requestDelayMs: value }),
+        }),
+      }),
+      jsx(ListRow, {
+        title: t('settings.max_pages'),
+        action: numberInput({
+          value: data.maxPages ?? 20,
+          min: 1,
+          max: 100,
+          onChange: (value) => patch({ maxPages: value }),
         }),
       }),
       jsxs(ListRow, {

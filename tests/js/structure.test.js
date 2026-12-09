@@ -199,3 +199,22 @@ test('a settings save updates the config cache optimistically', () => {
   const save = page.slice(start, end > start ? end : undefined)
   assert.match(save, /queryClient\.setQueryData\?\.\(\[ID, 'config'\]/)
 })
+
+test('the game settings expose the block details and series limit', () => {
+  const section = read('pages/settings/GamePageSection.js')
+  for (const token of [
+    'BLOCK_DETAIL_KEYS',
+    'settings.group_block_details',
+    'settings.steam_reviews',
+    'settings.meta_distribution',
+    'settings.series_limit',
+  ]) {
+    assert.ok(section.includes(token), `GamePageSection must include ${token}`)
+  }
+})
+
+test('the data settings expose the request delay and page cap', () => {
+  const section = read('pages/settings/DataSection.js')
+  assert.match(section, /settings\.request_delay/)
+  assert.match(section, /settings\.max_pages/)
+})
