@@ -159,3 +159,26 @@ test('statistics cards come from the config', () => {
   assert.match(page, /config/)
   assert.match(read('pages/App.js'), /StatsPage,\s*\{\s*config:/)
 })
+
+test('the settings page wires the library section and passes ctx', () => {
+  const page = read('pages/SettingsPage.js')
+  assert.match(page, /LibrarySection/)
+  assert.match(page, /ctx/)
+  assert.doesNotMatch(page, /AppearanceSection/)
+})
+
+test('the order control is accessible', () => {
+  const order = read('pages/settings/OrderList.js')
+  assert.match(order, /aria-label/)
+  assert.match(order, /settings\.move_up/)
+  assert.match(order, /settings\.move_down/)
+})
+
+test('library defaults reset the matching local override', () => {
+  assert.match(read('pages/settings/LibrarySection.js'), /clearPrefs/)
+})
+
+test('the composer button toggle moves with the game blocks', () => {
+  assert.match(read('pages/settings/GamePageSection.js'), /chat_button/)
+  assert.doesNotMatch(read('pages/settings/LibrarySection.js'), /chat_button/)
+})

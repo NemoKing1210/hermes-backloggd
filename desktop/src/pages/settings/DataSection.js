@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ID } from '../../const.js'
 import { AUTO_SYNC } from '../../lib/settings.js'
-import { select } from './AppearanceSection.js'
+import { select } from './controls.js'
 
 const CACHE_KINDS = [
   ['library', 'settings.clear_library'],

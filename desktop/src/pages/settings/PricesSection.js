@@ -1,7 +1,7 @@
 import { ListRow, ToggleRow } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { CURRENCIES, STORE_REGIONS } from '../../lib/settings.js'
-import { select } from './AppearanceSection.js'
+import { select } from './controls.js'
 
 const LANGUAGES = ['en', 'ru', 'es', 'pt', 'de', 'fr', 'it', 'uk', 'tr', 'zh', 'ja', 'ko', 'ar']
 

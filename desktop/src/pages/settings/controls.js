@@ -1,0 +1,47 @@
+import {
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@hermes/plugin-sdk'
+import { jsx, jsxs } from 'react/jsx-runtime'
+
+export function select(value, options, onChange) {
+  return jsxs(Select, {
+    value,
+    onValueChange: onChange,
+    children: [
+      jsx(SelectTrigger, { className: 'hg-select-trigger', children: jsx(SelectValue, {}) }),
+      jsx(SelectContent, {
+        children: options.map(([id, label]) => jsx(SelectItem, { value: id, children: label }, id)),
+      }),
+    ],
+  })
+}
+
+export function numberInput({ value, min, max, onChange }) {
+  return jsx(Input, {
+    type: 'number',
+    min,
+    max,
+    value,
+    className: 'hg-input--num',
+    onChange: (event) => {
+      const next = Number(event.target.value)
+      if (!Number.isFinite(next)) return
+      onChange(Math.max(min, Math.min(max, Math.round(next))))
+    },
+  })
+}
+
+export function Group({ title, children }) {
+  return jsxs('section', {
+    className: 'hg-settings-group',
+    children: [
+      jsx('h3', { className: 'hg-label hg-settings-group__title', children: title }),
+      jsx('div', { className: 'hg-settings-section', children }),
+    ],
+  })
+}

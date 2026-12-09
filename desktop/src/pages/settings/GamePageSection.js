@@ -1,7 +1,7 @@
 import { Input, ListRow, ToggleRow } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { BLOCK_KEYS, SUGGEST_SOURCES } from '../../lib/settings.js'
-import { select } from './AppearanceSection.js'
+import { select } from './controls.js'
 
 const BLOCK_LABELS = {
   backloggd: 'blocks.backloggd',
@@ -11,6 +11,7 @@ const BLOCK_LABELS = {
   metacritic: 'blocks.metacritic',
   similar: 'blocks.similar',
   series: 'blocks.series',
+  chatButton: 'settings.chat_button',
 }
 
 export function GamePageSection({ config, save, t }) {

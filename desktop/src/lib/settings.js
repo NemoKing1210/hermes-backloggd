@@ -35,5 +35,3 @@ export function presetValues(preset) {
   const values = PRESETS[preset]
   return values ? { ...values } : null
 }
-
-export const SECTION_IDS = ['account', 'appearance', 'game', 'prices', 'data', 'about']

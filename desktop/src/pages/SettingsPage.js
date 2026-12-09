@@ -5,17 +5,17 @@ import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
 import { makeT } from '../lib/ui.js'
-import { SECTION_IDS } from '../lib/settings.js'
+import { SETTINGS_SECTIONS } from '../lib/options.js'
 import { AccountSection } from './settings/AccountSection.js'
-import { AppearanceSection } from './settings/AppearanceSection.js'
 import { AboutSection } from './settings/AboutSection.js'
 import { DataSection } from './settings/DataSection.js'
 import { GamePageSection } from './settings/GamePageSection.js'
+import { LibrarySection } from './settings/LibrarySection.js'
 import { PricesSection } from './settings/PricesSection.js'
 
 const TITLES = {
   account: 'settings.account',
-  appearance: 'settings.appearance',
+  library: 'settings.library',
   game: 'settings.game',
   prices: 'settings.prices',
   data: 'settings.data',
@@ -34,7 +34,7 @@ function mergeDeep(base, patch) {
   return result
 }
 
-export function SettingsPage({ section = 'account' }) {
+export function SettingsPage({ section = 'account', ctx }) {
   const t = makeT(usePluginI18n(ID))
   const api = getApi()
   const config = useQuery({ queryKey: [ID, 'config'], queryFn: () => api.config() })
@@ -100,8 +100,8 @@ export function SettingsPage({ section = 'account' }) {
     if (config.isPending) {
       return jsx('p', { className: 'hg-note', children: t('app.loading') })
     }
-    const shared = { api, config: config.data, save, t }
-    if (section === 'appearance') return jsx(AppearanceSection, shared)
+    const shared = { api, config: config.data, save, t, ctx }
+    if (section === 'library') return jsx(LibrarySection, shared)
     if (section === 'game') return jsx(GamePageSection, shared)
     if (section === 'prices') return jsx(PricesSection, shared)
     if (section === 'data') return jsx(DataSection, shared)
@@ -117,11 +117,11 @@ export function settingsPage(ctx, pick) {
     title: pick('settings.title', 'Backloggd'),
     icon: 'game',
     order: 41,
-    render: () => jsx(SettingsPage, { section: 'account' }),
-    children: SECTION_IDS.map((id) => ({
+    render: () => jsx(SettingsPage, { section: 'account', ctx }),
+    children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx(SettingsPage, { section: id }),
+      render: () => jsx(SettingsPage, { section: id, ctx }),
     })),
   }
 }

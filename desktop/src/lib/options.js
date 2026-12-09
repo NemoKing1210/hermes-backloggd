@@ -24,6 +24,7 @@ export const SECTIONS = [
   'played_only',
   'favorites',
 ]
+export const SETTINGS_SECTIONS = ['account', 'library', 'game', 'prices', 'data', 'about']
 export const BLOCK_KEYS = [
   'backloggd',
   'hltb',

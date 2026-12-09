@@ -1388,6 +1388,17 @@
   gap: 2px;
 }
 
+.hg-settings-group {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.hg-settings-group__title {
+  margin: 0;
+  padding: 2px 0;
+}
+
 .hg-input--num {
   width: 90px;
 }
