@@ -253,6 +253,6 @@ test('favorite badge is a larger shadowed star with no disc', () => {
   const rule = css.match(/\.hg-card__fav\s*\{[^}]*\}/)?.[0] ?? ''
   assert.doesNotMatch(rule, /background:/)
   assert.doesNotMatch(rule, /border:/)
-  assert.match(rule, /filter:\s*drop-shadow\(/)
+  assert.match(rule, /filter:\s*drop-shadow\([\s\S]*light-dark\(/)
   assert.match(css, /\.hg-card__fav\s+\.codicon\s*\{[^}]*font-size:\s*20px/)
 })

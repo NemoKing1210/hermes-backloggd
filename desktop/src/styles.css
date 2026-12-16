@@ -478,7 +478,13 @@
   width: 28px;
   height: 28px;
   color: var(--ui-yellow);
-  filter: drop-shadow(0 1px 2px var(--ui-base));
+  filter: drop-shadow(
+    0 1px 2px
+      light-dark(
+        color-mix(in srgb, var(--ui-base) 85%, transparent),
+        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)
+      )
+  );
 }
 
 .hg-card__fav .codicon {
