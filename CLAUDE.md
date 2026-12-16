@@ -22,6 +22,8 @@ npm run build                # rebuild desktop/plugin.js
 npm run build:check          # fail if the bundle is stale
 npm run lint                 # eslint
 npm run i18n:check           # locale parity
+npm run preview              # browser preview sandbox
+npm run preview:build        # static preview for GitHub Pages
 ```
 
 The full gate is `just ci`, or all of the above on Windows. A change is not done until it is green.

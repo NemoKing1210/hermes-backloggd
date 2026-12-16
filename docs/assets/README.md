@@ -1,5 +1,8 @@
 # Assets
 
+`plugin-icon.png` is the preview sandbox icon (toolbar and browser tab, configured in
+`preview/config.json`).
+
 Screenshots referenced by the READMEs are captured here:
 
 - `library.png` — the library grid with a few sections visible

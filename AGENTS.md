@@ -48,6 +48,7 @@ just test         # pytest + node --test
 just lint         # ruff check + eslint
 just fmt          # ruff format + prettier
 just i18n         # locale parity
+just preview      # browser preview sandbox (http://127.0.0.1:4173)
 just ci           # everything CI runs
 ```
 
@@ -97,6 +98,7 @@ desktop/src/                     UI sources (bundled)
   index.js  api.js  state.js  i18n.js
   pages/  components/  blocks/  charts/  lib/
 desktop/plugin.js                committed bundle — do not edit by hand
+preview/                         browser preview sandbox (shell, mock SDK, api.py, static-api.js)
 locales/*.json                   fourteen catalogs
 tests/python/  tests/js/         test suites
 scripts/                         build.mjs, i18n-check.mjs, lib/

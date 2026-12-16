@@ -48,9 +48,7 @@ def test_page_size_accepts_new_sizes_and_rejects_others():
 
 
 def test_cover_ratio_and_default_section_fall_back():
-    c = config.normalize_config(
-        {"appearance": {"coverRatio": "panorama", "defaultSection": "nope"}}
-    )
+    c = config.normalize_config({"appearance": {"coverRatio": "panorama", "defaultSection": "nope"}})
     assert c["appearance"]["coverRatio"] == "poster"
     assert c["appearance"]["defaultSection"] == "all"
 

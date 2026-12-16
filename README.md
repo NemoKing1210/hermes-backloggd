@@ -144,11 +144,16 @@ just test        # pytest + node --test
 just lint        # ruff + eslint
 just fmt         # ruff format + prettier
 just i18n        # locale key parity check
+just preview     # browser preview sandbox (live-reloading, demo data)
 just ci          # everything CI runs
 ```
 
 `desktop/plugin.js` is a committed artifact. Change `desktop/src/`, run `just build`, and commit
 both; CI fails if the bundle is stale.
+
+For UI work without Hermes, `npm run preview` serves the real desktop page and backend against demo
+scenarios at `http://127.0.0.1:4173`; `npm run preview:build` emits a static playground used by the
+GitHub Pages workflow. See [preview/README.md](preview/README.md).
 
 Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the full workflow,
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the halves fit together, and

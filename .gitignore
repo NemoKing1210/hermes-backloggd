@@ -41,3 +41,7 @@ coverage/
 
 # Superpowers executor workspace (plan ledgers, briefs, reviews)
 .superpowers/
+
+# Browser preview sandbox
+preview/.build/
+.preview-data/

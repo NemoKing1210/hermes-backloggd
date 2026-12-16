@@ -9,6 +9,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A browser preview sandbox (`npm run preview`, `just preview`) with a Storybook-style shell, real
+  desktop UI and backend, shared demo scenarios (demo, bare, stale, empty), resizable viewport,
+  themes, all 14 locales and keyboard shortcuts, plus a static build for GitHub Pages.
 - A grouped, seven-section settings page: library layout and card contents, sidebar section
   visibility and order, per-block details on the game page, statistics card visibility and list
   limits, and the previously hidden request delay and page cap.

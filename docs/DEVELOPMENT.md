@@ -32,6 +32,8 @@ import the router; the runtime itself is standard library only).
 | `just lint` | `ruff check .` + `eslint` |
 | `just fmt` | `ruff format .` + `prettier --write` |
 | `just i18n` | `npm run i18n:check` |
+| `just preview` | `npm run preview` — browser preview sandbox |
+| `npm run preview:build` | static preview for GitHub Pages in `dist/preview/` |
 | `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
 
 Without `just`, run the underlying commands: `python -m pytest -q`, `npm test`, `npm run build`,
@@ -78,6 +80,26 @@ node --test tests/js/filters.test.js
 
 Node's built-in runner, no framework. Tests cover pure helpers (`lib/`), the locale parity contract,
 and the shape of the built bundle (id, imports, registration).
+
+### Browser preview sandbox
+
+For quick UI and behaviour checks without Hermes:
+
+```bash
+npm run preview        # http://127.0.0.1:4173, live-reloads on desktop/src edits
+npm run preview:open   # same, opening the default browser
+```
+
+The sandbox bundles the real desktop page and settings with a mock `@hermes/plugin-sdk`
+(`preview/sdk.js`), runs the real stdlib Python backend over a small local API (`preview/api.py`)
+against git-ignored `.preview-data/`, and seeds the real metadata, HLTB and Steam caches from
+`preview/scenarios.json`. Its Storybook-style shell has an Explorer sidebar (views, settings
+sections, scenarios), a canvas toolbar with width and zoom controls, a Controls panel (width/height
+presets, numeric and slider sizing, draggable resize edges, background patterns, frame, theme,
+locale, scenario), focus mode and keyboard shortcuts. `Reset scenario data` restores the selected
+scenario. `npm run preview:build` produces a static build in `dist/preview/` (using the
+browser-side `preview/static-api.js` backend) that `.github/workflows/pages.yml` deploys to GitHub
+Pages on pushes to `main`. See [preview/README.md](../preview/README.md) for details.
 
 ### Manual checks in the desktop
 

@@ -3,7 +3,7 @@ import js from '@eslint/js'
 export default [
   js.configs.recommended,
   {
-    files: ['desktop/src/**/*.js', 'scripts/**/*.mjs', 'tests/js/**/*.js'],
+    files: ['desktop/src/**/*.js', 'preview/*.js', 'preview/lib/**/*.js', 'scripts/**/*.mjs', 'tests/js/**/*.js'],
     languageOptions: {
       ecmaVersion: 2025,
       sourceType: 'module',
@@ -11,7 +11,10 @@ export default [
         console: 'readonly',
         fetch: 'readonly',
         document: 'readonly',
+        localStorage: 'readonly',
+        navigator: 'readonly',
         window: 'readonly',
+        globalThis: 'readonly',
         process: 'readonly',
         Buffer: 'readonly',
         URL: 'readonly',

@@ -144,11 +144,16 @@ just test        # pytest + node --test
 just lint        # ruff + eslint
 just fmt         # ruff format + prettier
 just i18n        # проверка совпадения ключей локалей
+just preview     # браузерная песочница превью (живая перезагрузка, тестовые данные)
 just ci          # всё, что запускает CI
 ```
 
 `desktop/plugin.js` — коммитируемый артефакт. Меняйте `desktop/src/`, запускайте `just build` и
 коммитьте оба; CI падает, если бандл устарел.
+
+Для работы над интерфейсом без Hermes `npm run preview` отдаёт настоящую страницу и бэкенд на
+демо-сценариях по адресу `http://127.0.0.1:4173`; `npm run preview:build` собирает статическую
+площадку для workflow GitHub Pages. Подробности — в [preview/README.md](preview/README.md).
 
 Полный процесс — в [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), устройство половин — в
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), HTTP-интерфейс — в [docs/API.md](docs/API.md).

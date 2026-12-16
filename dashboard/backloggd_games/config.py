@@ -213,8 +213,7 @@ def _blocks(raw) -> dict:
     details = _dict(raw.get("details"))
     result = {key: _bool(raw.get(key), DEFAULT_CONFIG["blocks"][key]) for key in BLOCK_KEYS}
     result["details"] = {
-        key: _bool(details.get(key), DEFAULT_CONFIG["blocks"]["details"][key])
-        for key in BLOCK_DETAIL_KEYS
+        key: _bool(details.get(key), DEFAULT_CONFIG["blocks"]["details"][key]) for key in BLOCK_DETAIL_KEYS
     }
     return result
 
