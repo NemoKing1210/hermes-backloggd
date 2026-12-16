@@ -47,3 +47,24 @@ test('the hero summary reads only enabled queries', () => {
   assert.match(page, /hasScreenshots/)
   assert.match(page, /const sections = gameSections\(/)
 })
+
+test('the game layout uses the full pane width', () => {
+  const css = read('styles.css')
+  const gameRule = css.match(/\.hg-game\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.doesNotMatch(gameRule, /max-width/)
+  assert.match(css, /\.hg-game-page\s*\{[^}]*container-type: inline-size/)
+  assert.match(css, /\.hg-bento\s*\{[^}]*grid-auto-flow: dense/)
+  assert.match(css, /\.hg-bento\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\)/)
+  assert.match(css, /@container \(min-width: 560px\)\s*\{[^}]*\.hg-bento/s)
+  assert.match(css, /@container \(min-width: 900px\)\s*\{[^}]*\.hg-bento/s)
+  assert.match(css, /\.hg-section--wide\s*\{[^}]*grid-column: span/)
+})
+
+test('the hero shrinks and wraps in a narrow pane', () => {
+  const css = read('styles.css')
+  assert.match(css, /\.hg-hero\s*\{[^}]*grid-template-columns: auto minmax\(0, 1fr\)/)
+  assert.match(css, /\.hg-hero\s*\{[^}]*color-mix\(/)
+  assert.match(css, /\.hg-hero__cover\s*\{[^}]*clamp\(/)
+  assert.match(css, /\.hg-hero__title\s*\{[^}]*overflow-wrap: anywhere/)
+  assert.match(css, /\.hg-hero__facts\s*\{[^}]*flex-wrap: wrap/)
+})
