@@ -239,3 +239,11 @@ test('the data settings expose the request delay and page cap', () => {
   assert.match(section, /settings\.request_delay/)
   assert.match(section, /settings\.max_pages/)
 })
+
+test('rating pill sits on an opaque surface for contrast', () => {
+  const css = read('styles.css')
+  const rule = css.match(/\.hg-card__rating\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.match(rule, /background:\s*var\(--ui-bg-elevated\)/)
+  assert.match(rule, /border:\s*1px solid var\(--ui-stroke-secondary\)/)
+  assert.doesNotMatch(rule, /color-mix/)
+})
