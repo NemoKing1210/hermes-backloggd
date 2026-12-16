@@ -248,10 +248,11 @@ test('rating pill sits on an opaque surface for contrast', () => {
   assert.doesNotMatch(rule, /color-mix/)
 })
 
-test('favorite badge sits on an opaque surface for contrast', () => {
+test('favorite badge is a larger shadowed star with no disc', () => {
   const css = read('styles.css')
   const rule = css.match(/\.hg-card__fav\s*\{[^}]*\}/)?.[0] ?? ''
-  assert.match(rule, /background:\s*var\(--ui-bg-elevated\)/)
-  assert.match(rule, /border:\s*1px solid var\(--ui-stroke-secondary\)/)
-  assert.doesNotMatch(rule, /color-mix/)
+  assert.doesNotMatch(rule, /background:/)
+  assert.doesNotMatch(rule, /border:/)
+  assert.match(rule, /filter:\s*drop-shadow\(/)
+  assert.match(css, /\.hg-card__fav\s+\.codicon\s*\{[^}]*font-size:\s*20px/)
 })

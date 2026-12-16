@@ -471,17 +471,18 @@
 
 .hg-card__fav {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 4px;
+  right: 4px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  border: 1px solid var(--ui-stroke-secondary);
-  border-radius: 50%;
-  background: var(--ui-bg-elevated);
-  box-shadow: var(--shadow-xs);
+  width: 28px;
+  height: 28px;
   color: var(--ui-yellow);
+  filter: drop-shadow(0 1px 2px var(--ui-base));
+}
+
+.hg-card__fav .codicon {
+  font-size: 20px;
 }
 
 .hg-card__rating {
