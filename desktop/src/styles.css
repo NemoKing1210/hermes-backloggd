@@ -772,13 +772,16 @@
   gap: 16px;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-flow: dense;
-  align-items: start;
 }
 
 .hg-section--wide,
 .hg-section--narrow {
   grid-column: span 1;
   min-width: 0;
+}
+
+.hg-bento .hg-section {
+  grid-template-rows: auto 1fr;
 }
 
 .hg-bar {

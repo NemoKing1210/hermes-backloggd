@@ -122,3 +122,10 @@ test('the screenshots grid uses the wider tracks', () => {
   const shots = css.match(/\.hg-shots\s*\{[^}]*\}/)?.[0] ?? ''
   assert.match(shots, /minmax\(180px, 1fr\)/)
 })
+
+test('bento panels stretch to fill their row height', () => {
+  const css = read('styles.css')
+  const bento = css.match(/\.hg-bento\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.doesNotMatch(bento, /align-items:\s*start/)
+  assert.match(css, /\.hg-bento\s+\.hg-section\s*\{[^}]*grid-template-rows:\s*auto\s+1fr/)
+})
