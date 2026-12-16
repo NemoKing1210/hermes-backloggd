@@ -1006,45 +1006,70 @@
 
 .hg-similar__grid {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.hg-similar__group {
+  gap: 6px;
+}
+
+.hg-similar__group .hg-label {
+  padding-inline: 2px;
 }
 
 .hg-similar__card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid var(--ui-stroke-secondary);
   border-radius: var(--radius-md);
-  background: transparent;
+  background: var(--ui-bg-secondary);
   color: var(--ui-text-primary);
   font: inherit;
   text-align: left;
   cursor: pointer;
   transition:
     border-color 0.12s,
-    background-color 0.12s;
+    background-color 0.12s,
+    box-shadow 0.12s,
+    transform 0.12s;
 }
 
 .hg-similar__card:hover {
   border-color: var(--ui-stroke-tertiary);
-  background: var(--ui-row-hover-background);
+  background: var(--ui-bg-elevated);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .hg-similar__card:focus-visible {
-  outline: 1px solid var(--ui-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 1px;
 }
 
+.hg-similar__card .hg-choice__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
 .hg-similar__cover {
-  width: 44px;
-  height: 59px;
-  border-radius: 3px;
+  width: 56px;
+  height: 75px;
+  border: 1px solid var(--ui-stroke-secondary);
+  border-radius: var(--radius-sm);
   background: var(--ui-bg-tertiary);
   object-fit: cover;
+}
+
+.hg-similar__score {
+  align-self: start;
+  font-variant-numeric: tabular-nums;
 }
 
 .hg-series-row {

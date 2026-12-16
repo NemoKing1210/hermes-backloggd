@@ -21,7 +21,7 @@ export function SimilarBlock({ error, items, loading, onOpen, showPlayed = true,
   function group(label, list) {
     if (!list.length) return null
     return jsxs('div', {
-      className: 'hg-stack hg-stack--xs',
+      className: 'hg-stack hg-stack--xs hg-similar__group',
       children: [
         jsx('div', { className: 'hg-label', children: label }),
         jsx('div', {
@@ -51,9 +51,12 @@ export function SimilarBlock({ error, items, loading, onOpen, showPlayed = true,
                       }),
                     ],
                   }),
-                  jsx(Badge, {
-                    variant: 'secondary',
-                    children: t('similar.score', { score: item.score }),
+                  jsx('span', {
+                    className: 'hg-similar__score',
+                    children: jsx(Badge, {
+                      variant: 'secondary',
+                      children: t('similar.score', { score: item.score }),
+                    }),
                   }),
                 ],
               },

@@ -129,3 +129,15 @@ test('bento panels stretch to fill their row height', () => {
   assert.doesNotMatch(bento, /align-items:\s*start/)
   assert.match(css, /\.hg-bento\s+\.hg-section\s*\{[^}]*grid-template-rows:\s*auto\s+1fr/)
 })
+
+test('similar cards read as elevated options with a larger cover', () => {
+  const css = read('styles.css')
+  const card = css.match(/\.hg-similar__card\s*\{[^}]*\}/)?.[0] ?? ''
+  const hover = css.match(/\.hg-similar__card:hover\s*\{[^}]*\}/)?.[0] ?? ''
+  const cover = css.match(/\.hg-similar__cover\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.match(card, /background:\s*var\(--ui-bg-secondary\)/)
+  assert.match(hover, /box-shadow:\s*var\(--shadow-sm\)/)
+  assert.match(cover, /width:\s*56px/)
+  assert.match(cover, /height:\s*75px/)
+  assert.match(read('components/blocks/SimilarBlock.js'), /hg-similar__score/)
+})
