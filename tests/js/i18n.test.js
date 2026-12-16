@@ -37,3 +37,13 @@ test('tp selects the nested variant and formats params', () => {
   const t = (key) => ({ 'chat.games_count.few': '{count} игры' })[key] ?? key
   assert.equal(tp(t, 'chat.games_count', 'ru', 3, { count: 3 }), '3 игры')
 })
+
+test('isRtlLocale detects Arabic and ignores other locales', async () => {
+  const { isRtlLocale } = await import('../../desktop/src/i18n.js')
+  assert.equal(isRtlLocale('ar'), true)
+  assert.equal(isRtlLocale('ar-SA'), true)
+  assert.equal(isRtlLocale('en'), false)
+  assert.equal(isRtlLocale('ru'), false)
+  assert.equal(isRtlLocale('zh-hant'), false)
+  assert.equal(isRtlLocale(null), false)
+})

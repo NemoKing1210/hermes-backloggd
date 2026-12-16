@@ -65,3 +65,25 @@ def test_age_seconds(tmp_path):
     assert s.age_seconds() is None
     s.write({})
     assert s.age_seconds() is not None
+
+
+def test_quarantine_rotates_older_copies_and_keeps_three(tmp_path):
+    p = tmp_path / "f.json"
+    s = JsonStore(p)
+    for value in ("one", "two", "three", "four"):
+        p.write_text(value, encoding="utf-8")
+        s.quarantine()
+
+    target = tmp_path / "f.json.corrupt"
+    assert target.read_text(encoding="utf-8") == "four"
+    assert (tmp_path / "f.json.corrupt.1").read_text(encoding="utf-8") == "three"
+    assert (tmp_path / "f.json.corrupt.2").read_text(encoding="utf-8") == "two"
+    assert not (tmp_path / "f.json.corrupt.3").exists()
+
+
+def test_quarantine_missing_file_does_not_touch_existing_copies(tmp_path):
+    p = tmp_path / "g.json"
+    (tmp_path / "g.json.corrupt").write_text("keep", encoding="utf-8")
+    s = JsonStore(p)
+    s.quarantine()
+    assert (tmp_path / "g.json.corrupt").read_text(encoding="utf-8") == "keep"

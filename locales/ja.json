@@ -24,7 +24,10 @@
     "game_not_found": "そのゲームはライブラリにありません。",
     "bad_request": "リクエストが無効です。",
     "response_too_large": "レスポンスが大きすぎます。",
-    "unknown": "問題が発生しました。"
+    "unknown": "問題が発生しました。",
+    "validation_error": "「{field}」フィールドを確認してください。",
+    "game_ambiguous": "「{query}」に複数のゲームが一致しました: {names}。より具体的なタイトルか slug を指定してください。",
+    "storage_error": "プラグインデータを読み書きできませんでした。ディスク容量、権限、データフォルダーを確認してください。"
   },
   "status": {
     "completed": "完了",
@@ -83,7 +86,8 @@
       "few": "{count} 本のゲーム",
       "many": "{count} 本のゲーム",
       "other": "{count} 本のゲーム"
-    }
+    },
+    "help": "/games — ライブラリの概要\n/games help — このヘルプ\n/games status — 同期状態とアカウント\n/games setup <user> — プロフィールを接続して同期\n/games sync — 同期を開始\n/games lang <code> — チャットの返信言語\n/games top [N] — 評価の高いゲーム\n/games suggest [N] — 次に遊ぶもの\n/games playing|backlog|wishlist|completed|dropped — セクションを一覧表示\n/games <テキスト> — ライブラリを検索"
   },
   "onboarding": {
     "title": "Backloggd プロフィールを連携",

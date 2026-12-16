@@ -26,10 +26,19 @@ DETAILS: dict[str, str] = {
     "fx_unavailable": "Currency rates are unavailable",
     "meta_unavailable": "Backloggd metadata is unavailable",
     "game_not_found": "Game not found in the library",
+    "game_ambiguous": "Several games match the query",
+    "validation_error": "Invalid value",
+    "storage_error": "Storage access failed",
     "bad_request": "Invalid request",
     "response_too_large": "Response is too large",
     "unknown": "Unknown error",
 }
+
+
+def short_reason(exc: Exception, limit: int = 200) -> str:
+    """A bounded, readable OS/exception reason for structured error params."""
+    text = f"{type(exc).__name__}: {exc}".strip()
+    return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
 class PluginError(Exception):

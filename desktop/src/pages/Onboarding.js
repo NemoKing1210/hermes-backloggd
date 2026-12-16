@@ -5,7 +5,7 @@ import { format } from '../i18n.js'
 import { getApi } from '../api.js'
 import { errorText, validateAccountInput } from '../lib/onboarding.js'
 
-export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
+export function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   const api = getApi()
   const [step, setStep] = useState(initialStep ?? 'connect')
   const [value, setValue] = useState('')
@@ -80,6 +80,7 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
     const total = profile?.counts?.total
     return jsx('div', {
       className: 'hg-onboard',
+      dir,
       children: jsxs('div', {
         className: 'hg-onboard__card',
         children: [
@@ -165,6 +166,7 @@ export function Onboarding({ ctx, onDone, step: initialStep, t, username }) {
 
   return jsx('div', {
     className: 'hg-onboard',
+    dir,
     children: jsxs('div', {
       className: 'hg-onboard__card',
       children: [

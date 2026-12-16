@@ -11,10 +11,13 @@ build-check:
     npm run build:check
 
 test-py:
-    python -m pytest -q
+    python -m pytest -q --cov=backloggd_games --cov-report=term-missing --cov-fail-under=80
 
 test-js:
     npm test
+
+test-js-coverage:
+    npm run test:coverage
 
 test: test-py test-js
 
@@ -35,4 +38,4 @@ preview:
 preview-build:
     npm run preview:build
 
-ci: build-check preview-build lint i18n test
+ci: build-check preview-build lint i18n test test-js-coverage

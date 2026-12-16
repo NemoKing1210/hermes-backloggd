@@ -6,6 +6,7 @@ superpowers/
 docs/adr/
 
 # Python
+.coverage
 __pycache__/
 *.py[cod]
 .pytest_cache/

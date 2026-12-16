@@ -11,8 +11,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import ClassVar
 
+from . import actions, i18n, paths
 from . import config as config_module
-from . import i18n, paths
 from .constants import SECTION_IDS
 from .enrich.hltb import HltbEnricher
 from .enrich.meta import MetaEnricher
@@ -527,12 +527,10 @@ class Service:
     # -- chat ---------------------------------------------------------------
 
     def chat_reply(self, raw_args: str, locale: str = "en") -> str:
-        state = self.state_store.read({})
-        state = state if isinstance(state, dict) else {}
-        active = i18n.resolve(state.get("chat_locale") or state.get("client_locale") or locale)
+        active = actions.active_locale(self, locale)
         args = (raw_args or "").strip()
         words = args.split()
-        command = words[0].lower() if words else ""
+        command = actions.resolve_chat_command(words[0]) if words else ""
         try:
             return self._chat(command, words, args, active)
         except PluginError as exc:
@@ -541,17 +539,18 @@ class Service:
     def _chat(self, command: str, words: list[str], args: str, locale: str) -> str:
         if not args:
             return self._chat_summary(locale)
+        if command == "help":
+            return i18n.translate("chat.help", locale)
         if command == "status":
             return self._chat_status(locale)
         if command == "setup":
             value = " ".join(words[1:]).strip()
             if not value:
                 return i18n.translate("errors.invalid_username", locale, value=value)
-            info = self.set_account(value)
-            self.start_sync()
+            info = actions.setup_account(self, value)
             return i18n.translate("chat.setup_started", locale, username=info.get("username") or value)
         if command == "sync":
-            self.start_sync()
+            actions.start_sync(self)
             return i18n.translate("chat.sync_started", locale)
         if command == "lang":
             return self._chat_lang(words[1] if len(words) > 1 else "", locale)
@@ -605,33 +604,24 @@ class Service:
         return "\n".join(lines)
 
     def _chat_lang(self, code: str, locale: str) -> str:
-        candidate = (code or "").strip().lower().replace("_", "-")
-        base = candidate.split("-", 1)[0]
-        known = candidate in i18n.SUPPORTED_LOCALES or base in i18n.SUPPORTED_LOCALES
-        if not known:
+        resolved = actions.resolve_language(code)
+        if resolved is None:
             return i18n.translate("chat.lang_unsupported", locale, locale=code or "—")
-        resolved = i18n.resolve(candidate)
-        state = self.state_store.read({})
-        state = state if isinstance(state, dict) else {}
-        state["chat_locale"] = resolved
-        self.state_store.write(state)
+        actions.set_language(self, resolved)
         return i18n.translate("chat.lang_set", resolved, locale=resolved)
 
     def _chat_top(self, command: str, words: list[str], locale: str) -> str:
         limit = 5
         if len(words) > 1 and words[1].isdigit():
             limit = max(1, min(15, int(words[1])))
-        library = self._require_chat_library(locale)
+        self._require_chat_library(locale)
         if command == "suggest":
             header = i18n.translate("chat.suggest_header", locale)
-            lines = [f"• {item['game'].title}" for item in build_suggestions(library, limit=limit)]
+            items = actions.suggest(self, source="both", limit=limit)["items"]
+            lines = [f"• {item['title']}" for item in items]
         else:
             header = i18n.translate("chat.top_header", locale)
-            rated = sorted(
-                (game for game in library.games.values() if game.rating is not None),
-                key=lambda game: (-game.rating, game.title.lower()),
-            )[:limit]
-            lines = [f"• {game.title} — {game.rating}/10" for game in rated]
+            lines = [f"• {row['title']} — {row['rating']}/10" for row in actions.top(self, limit)]
         if not lines:
             return f"{header}\n{i18n.translate('chat.empty', locale)}"
         return "\n".join([header, *lines])

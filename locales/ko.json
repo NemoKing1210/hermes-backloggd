@@ -24,7 +24,10 @@
     "game_not_found": "해당 게임이 라이브러리에 없습니다.",
     "bad_request": "요청이 올바르지 않습니다.",
     "response_too_large": "응답이 너무 큽니다.",
-    "unknown": "문제가 발생했습니다."
+    "unknown": "문제가 발생했습니다.",
+    "validation_error": "{field} 필드를 확인하세요.",
+    "game_ambiguous": "“{query}”와 일치하는 게임이 여러 개 있습니다: {names}. 더 구체적인 제목이나 slug를 입력하세요.",
+    "storage_error": "플러그인 데이터를 읽거나 쓸 수 없습니다. 디스크 공간, 권한 및 데이터 폴더를 확인하세요."
   },
   "status": {
     "completed": "완료",
@@ -83,7 +86,8 @@
       "few": "게임 {count}개",
       "many": "게임 {count}개",
       "other": "게임 {count}개"
-    }
+    },
+    "help": "/games — 라이브러리 요약\n/games help — 이 도움말\n/games status — 동기화 상태 및 계정\n/games setup <user> — 프로필 연결 및 동기화\n/games sync — 동기화 시작\n/games lang <code> — 채팅 응답 언어\n/games top [N] — 평점이 높은 게임\n/games suggest [N] — 다음에 할 게임\n/games playing|backlog|wishlist|completed|dropped — 섹션 목록\n/games <텍스트> — 라이브러리 검색"
   },
   "onboarding": {
     "title": "Backloggd 프로필 연결",

@@ -10,6 +10,7 @@ from pathlib import Path
 
 _LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
+MAX_QUARANTINE_COPIES = 3
 
 
 def _lock_for(path: Path) -> threading.Lock:
@@ -62,12 +63,30 @@ class JsonStore:
             return default
 
     def quarantine(self) -> None:
-        """Move an unusable document aside so a fresh one can be written."""
+        """Move an unusable document aside so a fresh one can be written.
+
+        The newest copy stays at ``*.corrupt``; older copies rotate through
+        ``*.corrupt.1`` … ``*.corrupt.{MAX_QUARANTINE_COPIES - 1}`` so repeated
+        failures never overwrite the evidence of the first one.
+        """
         target = self.path.with_name(self.path.name + ".corrupt")
-        try:
-            os.replace(self.path, target)
-        except FileNotFoundError:
+        if not self.path.exists():
             return
+        try:
+            for index in range(MAX_QUARANTINE_COPIES - 1, 0, -1):
+                source = target.with_name(f"{target.name}.{index}")
+                if not source.exists():
+                    continue
+                if index + 1 >= MAX_QUARANTINE_COPIES:
+                    source.unlink()
+                else:
+                    os.replace(source, target.with_name(f"{target.name}.{index + 1}"))
+            if target.exists():
+                if MAX_QUARANTINE_COPIES > 1:
+                    os.replace(target, target.with_name(f"{target.name}.1"))
+                else:
+                    target.unlink()
+            os.replace(self.path, target)
         except OSError as exc:
             self.last_error = f"{type(exc).__name__}: {exc}"
             return

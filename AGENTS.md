@@ -92,7 +92,7 @@ dashboard/plugin_api.py          FastAPI router (plugin-relative paths)
 dashboard/backloggd_games/       stdlib backend package
   config.py  storage.py  paths.py
   scraper.py  anubis.py  library.py  sync.py
-  stats.py  suggest.py  similar.py  migrate.py
+  stats.py  suggest.py  similar.py  actions.py  agent_tools.py  migrate.py
   enrich/    steam.py  hltb.py  meta.py
 desktop/src/                     UI sources (bundled)
   index.js  api.js  state.js  i18n.js

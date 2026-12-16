@@ -24,7 +24,10 @@
     "game_not_found": "该游戏不在游戏库中。",
     "bad_request": "请求无效。",
     "response_too_large": "响应内容过大。",
-    "unknown": "出错了。"
+    "unknown": "出错了。",
+    "validation_error": "请检查“{field}”字段。",
+    "game_ambiguous": "有多个游戏与“{query}”匹配：{names}。请提供更具体的标题或 slug。",
+    "storage_error": "无法读取或写入插件数据。请检查磁盘空间、权限和数据文件夹。"
   },
   "status": {
     "completed": "已完成",
@@ -83,7 +86,8 @@
       "few": "{count} 款游戏",
       "many": "{count} 款游戏",
       "other": "{count} 款游戏"
-    }
+    },
+    "help": "/games — 库概览\n/games help — 显示此帮助\n/games status — 同步状态和账号\n/games setup <user> — 连接档案并同步\n/games sync — 开始同步\n/games lang <code> — 设置聊天语言\n/games top [N] — 评分最高的游戏\n/games suggest [N] — 接下来玩什么\n/games playing|backlog|wishlist|completed|dropped — 列出分区\n/games <文本> — 搜索你的库"
   },
   "onboarding": {
     "title": "连接你的 Backloggd 个人资料",

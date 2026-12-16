@@ -1,9 +1,10 @@
-import { usePluginI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
+import { usePluginI18n, useI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
+import { isRtlLocale } from '../i18n.js'
 import { mergeDeep } from '../lib/settings.js'
 import { makeT } from '../lib/ui.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
@@ -27,6 +28,7 @@ const TITLES = {
 
 export function SettingsPage({ section = 'account', ctx }) {
   const t = makeT(usePluginI18n(ID))
+  const { locale } = useI18n()
   const api = getApi()
   const config = useQuery({ queryKey: [ID, 'config'], queryFn: () => api.config() })
   const pending = useRef({})
@@ -73,6 +75,7 @@ export function SettingsPage({ section = 'account', ctx }) {
 
   return jsxs('div', {
     className: 'hg-settings',
+    dir: isRtlLocale(locale) ? 'rtl' : 'ltr',
     children: [
       status !== 'idle'
         ? jsx('div', {

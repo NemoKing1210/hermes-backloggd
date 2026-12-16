@@ -24,7 +24,10 @@
     "game_not_found": "هذه اللعبة ليست في المكتبة.",
     "bad_request": "الطلب غير صالح.",
     "response_too_large": "الاستجابة كبيرة جدًا.",
-    "unknown": "حدث خطأ ما."
+    "unknown": "حدث خطأ ما.",
+    "validation_error": "تحقّق من الحقل «{field}».",
+    "game_ambiguous": "عدة ألعاب تطابق «{query}»: {names}. حدّد عنوانًا أو slug أكثر تحديدًا.",
+    "storage_error": "تعذّرت قراءة بيانات الإضافة أو كتابتها. تحقّق من مساحة القرص والأذونات ومجلد البيانات."
   },
   "status": {
     "completed": "مكتملة",
@@ -83,7 +86,8 @@
       "few": "{count} لعبة",
       "many": "{count} لعبة",
       "other": "{count} لعبة"
-    }
+    },
+    "help": "/games — ملخص المكتبة\n/games help — هذه المساعدة\n/games status — حالة المزامنة والحساب\n/games setup <user> — ربط الملف الشخصي والمزامنة\n/games sync — بدء المزامنة\n/games lang <code> — لغة ردود المحادثة\n/games top [N] — الألعاب الأعلى تقييمًا\n/games suggest [N] — ماذا تلعب بعد ذلك\n/games playing|backlog|wishlist|completed|dropped — عرض قسم\n/games <نص> — البحث في مكتبتك"
   },
   "onboarding": {
     "title": "اربط ملفك الشخصي على Backloggd",

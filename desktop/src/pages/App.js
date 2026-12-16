@@ -26,6 +26,7 @@ import { PageHeader } from '../components/PageHeader.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
+import { isRtlLocale } from '../i18n.js'
 import { focusId, restoreFocus } from '../lib/focus.js'
 import { nextOnboardingStep } from '../lib/onboarding.js'
 import { loadTab, saveTab } from '../lib/prefs.js'
@@ -45,6 +46,7 @@ const TABS = [
 export function App({ ctx }) {
   const t = makeT(usePluginI18n(ID))
   const { locale } = useI18n()
+  const dir = isRtlLocale(locale) ? 'rtl' : 'ltr'
   const api = getApi()
 
   const [tab, setTab] = useState(() => loadTab(ctx?.storage))
@@ -147,6 +149,7 @@ export function App({ ctx }) {
   if (health.isPending || config.isPending) {
     return jsx('div', {
       className: 'hg-page',
+      dir,
       children: jsxs('div', {
         className: 'hg-scroll hg-content hg-stack',
         children: [
@@ -161,6 +164,7 @@ export function App({ ctx }) {
   if (health.error || config.error) {
     return jsx('div', {
       className: 'hg-page',
+      dir,
       children: jsx('div', {
         className: 'hg-scroll hg-content',
         children: jsx(ErrorState, {
@@ -178,6 +182,7 @@ export function App({ ctx }) {
   if (forceConnect || step !== 'ready') {
     return jsx(Onboarding, {
       ctx,
+      dir,
       t,
       step: step === 'ready' ? 'connect' : step,
       username: config.data?.account?.username,
@@ -202,6 +207,7 @@ export function App({ ctx }) {
 
   return jsxs('div', {
     className: 'hg-page',
+    dir,
     children: [
       openGame ? null : pageHeader(),
       jsx(SyncBanner, {

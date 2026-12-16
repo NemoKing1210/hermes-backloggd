@@ -26,8 +26,9 @@ import the router; the runtime itself is standard library only).
 | `just setup` | `pip install -e ".[dev]"` + `npm ci` |
 | `just build` | esbuild `desktop/src/index.js` → `desktop/plugin.js` |
 | `just build-check` | fails if the committed bundle differs from a fresh build |
-| `just test-py` | `python -m pytest -q` |
+| `just test-py` | `python -m pytest -q --cov=backloggd_games --cov-fail-under=80` |
 | `just test-js` | `node --test "tests/js/**/*.test.js"` |
+| `just test-js-coverage` | `npm run test:coverage` — c8 coverage gate (85% lines/statements) |
 | `just test` | both suites |
 | `just lint` | `ruff check .` + `eslint` |
 | `just fmt` | `ruff format .` + `prettier --write` |
@@ -36,8 +37,9 @@ import the router; the runtime itself is standard library only).
 | `just preview-build` | `npm run preview:build` — static preview in `dist/preview/` (part of CI) |
 | `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
 
-Without `just`, run the underlying commands: `python -m pytest -q`, `npm test`, `npm run build`,
-`npm run lint`, `npm run format:check`, `npm run i18n:check`.
+Without `just`, run the underlying commands: `python -m pytest -q --cov=backloggd_games
+--cov-fail-under=80`, `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`,
+`npm run format:check`, `npm run i18n:check`.
 
 ## The desktop bundle
 

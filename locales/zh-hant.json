@@ -24,7 +24,10 @@
     "game_not_found": "該遊戲不在遊戲庫中。",
     "bad_request": "請求無效。",
     "response_too_large": "回應內容過大。",
-    "unknown": "發生錯誤。"
+    "unknown": "發生錯誤。",
+    "validation_error": "請檢查「{field}」欄位。",
+    "game_ambiguous": "有多個遊戲符合「{query}」：{names}。請提供更具體的標題或 slug。",
+    "storage_error": "無法讀取或寫入外掛資料。請檢查磁碟空間、權限和資料資料夾。"
   },
   "status": {
     "completed": "已完成",
@@ -83,7 +86,8 @@
       "few": "{count} 款遊戲",
       "many": "{count} 款遊戲",
       "other": "{count} 款遊戲"
-    }
+    },
+    "help": "/games — 媒體庫摘要\n/games help — 顯示此說明\n/games status — 同步狀態與帳號\n/games setup <user> — 連結個人檔案並同步\n/games sync — 開始同步\n/games lang <code> — 設定聊天語言\n/games top [N] — 評分最高的遊戲\n/games suggest [N] — 下一款玩什麼\n/games playing|backlog|wishlist|completed|dropped — 列出分類\n/games <文字> — 搜尋你的媒體庫"
   },
   "onboarding": {
     "title": "連結你的 Backloggd 個人檔案",

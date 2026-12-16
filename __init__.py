@@ -30,5 +30,8 @@ def register(ctx) -> None:
         "games",
         handler=handle_games,
         description="Backloggd library: sections, search, top rated, what to play",
-        args_hint="[status|setup <user>|sync|lang <code>|top [N]|suggest [N]|<search>]",
+        args_hint="[help|status|setup <user>|sync|lang <code>|top [N]|suggest [N]|<search>]",
     )
+    from backloggd_games.agent_tools import register_tools
+
+    register_tools(ctx)

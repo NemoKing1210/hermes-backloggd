@@ -17,6 +17,17 @@ def test_plugin_manifest_fields():
     assert m["license"] == "MIT"
     assert m["homepage"] == "https://github.com/NemoKing1210/hermes-backloggd"
     assert "games" in m["provides_commands"]
+    assert m["provides_tools"] == [
+        "backloggd_status",
+        "backloggd_list",
+        "backloggd_game",
+        "backloggd_stats",
+        "backloggd_suggest",
+        "backloggd_top",
+        "backloggd_sync",
+        "backloggd_setup",
+        "backloggd_lang",
+    ]
 
 
 def test_dashboard_manifest_matches_id():

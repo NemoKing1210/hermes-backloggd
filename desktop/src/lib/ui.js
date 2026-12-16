@@ -286,6 +286,13 @@ export const FALLBACK = {
   'settings.stats_series_count': 'Series rows shown',
   'settings.request_delay': 'Delay between requests (ms)',
   'settings.max_pages': 'Maximum list pages per sync',
+  'errors.validation_error': 'Check the “{field}” field.',
+  'errors.game_ambiguous':
+    'Several games match “{query}”: {names}. Use a more specific title or slug.',
+  'errors.storage_error':
+    'Could not read or write plugin data. Check disk space, permissions and the data folder.',
+  'chat.help':
+    '/games — library summary\n/games help — this help\n/games status — sync state and account\n/games setup <user> — connect a profile and sync\n/games sync — start a sync\n/games lang <code> — set the chat language\n/games top [N] — highest-rated games\n/games suggest [N] — what to play next\n/games playing|backlog|wishlist|completed|dropped — list a section\n/games <text> — search your library',
 }
 
 /** Wrap a plugin translator with the English fallback and `{param}` formatting. */

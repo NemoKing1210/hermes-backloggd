@@ -24,7 +24,10 @@
     "game_not_found": "Этой игры нет в библиотеке.",
     "bad_request": "Некорректный запрос.",
     "response_too_large": "Ответ слишком большой.",
-    "unknown": "Что-то пошло не так."
+    "unknown": "Что-то пошло не так.",
+    "validation_error": "Проверьте поле «{field}».",
+    "game_ambiguous": "По запросу «{query}» найдено несколько игр: {names}. Уточните название или slug.",
+    "storage_error": "Не удалось прочитать или записать данные плагина. Проверьте свободное место, права доступа и папку данных."
   },
   "status": {
     "completed": "Пройдено",
@@ -83,7 +86,8 @@
       "few": "{count} игры",
       "many": "{count} игр",
       "other": "{count} игры"
-    }
+    },
+    "help": "/games — сводка по библиотеке\n/games help — эта справка\n/games status — состояние синхронизации и аккаунт\n/games setup <user> — подключить профиль и запустить синхронизацию\n/games sync — запустить синхронизацию\n/games lang <code> — язык ответов в чате\n/games top [N] — игры с наивысшей оценкой\n/games suggest [N] — во что поиграть дальше\n/games playing|backlog|wishlist|completed|dropped — список раздела\n/games <текст> — поиск по библиотеке"
   },
   "onboarding": {
     "title": "Подключите профиль Backloggd",

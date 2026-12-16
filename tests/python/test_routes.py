@@ -82,3 +82,34 @@ def test_bad_body_is_400(monkeypatch):
     c = client(monkeypatch, S())
     r = c.put("/api/plugins/hermes-backloggd/config", json={"patch": "nope"})
     assert r.status_code == 400 and r.json()["code"] == "bad_request"
+
+
+def test_unexpected_errors_log_a_traceback(monkeypatch, caplog):
+    import logging
+
+    class S:
+        def health(self):
+            raise RuntimeError("boom")
+
+    c = client(monkeypatch, S())
+    with caplog.at_level(logging.ERROR):
+        r = c.get("/api/plugins/hermes-backloggd/health")
+    assert r.status_code == 500
+    assert any(record.exc_info and "boom" in str(record.exc_info[1]) for record in caplog.records)
+
+
+def test_storage_errors_become_structured_with_reason(monkeypatch, caplog):
+    import logging
+
+    class S:
+        def health(self):
+            raise OSError("disk full")
+
+    c = client(monkeypatch, S())
+    with caplog.at_level(logging.ERROR):
+        r = c.get("/api/plugins/hermes-backloggd/health")
+    assert r.status_code == 500
+    body = r.json()
+    assert body["code"] == "storage_error"
+    assert "disk full" in body["params"]["reason"]
+    assert any(record.exc_info for record in caplog.records)

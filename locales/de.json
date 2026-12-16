@@ -24,7 +24,10 @@
     "game_not_found": "Dieses Spiel ist nicht in der Bibliothek.",
     "bad_request": "Die Anfrage war ungültig.",
     "response_too_large": "Die Antwort war zu groß.",
-    "unknown": "Etwas ist schiefgelaufen."
+    "unknown": "Etwas ist schiefgelaufen.",
+    "validation_error": "Prüfe das Feld „{field}“.",
+    "game_ambiguous": "Mehrere Spiele passen zu „{query}“: {names}. Gib einen genaueren Titel oder Slug an.",
+    "storage_error": "Plugin-Daten konnten nicht gelesen oder geschrieben werden. Prüfe Speicherplatz, Berechtigungen und den Datenordner."
   },
   "status": {
     "completed": "Abgeschlossen",
@@ -83,7 +86,8 @@
       "few": "{count} Spiele",
       "many": "{count} Spiele",
       "other": "{count} Spiele"
-    }
+    },
+    "help": "/games — Bibliotheksübersicht\n/games help — diese Hilfe\n/games status — Sync-Status und Konto\n/games setup <user> — Profil verbinden und synchronisieren\n/games sync — Synchronisierung starten\n/games lang <code> — Sprache der Chat-Antworten\n/games top [N] — bestbewertete Spiele\n/games suggest [N] — was als Nächstes spielen\n/games playing|backlog|wishlist|completed|dropped — Abschnitt auflisten\n/games <text> — Bibliothek durchsuchen"
   },
   "onboarding": {
     "title": "Verbinde dein Backloggd-Profil",

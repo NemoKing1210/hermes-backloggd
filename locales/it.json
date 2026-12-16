@@ -24,7 +24,10 @@
     "game_not_found": "Quel gioco non è nella libreria.",
     "bad_request": "La richiesta non era valida.",
     "response_too_large": "La risposta era troppo grande.",
-    "unknown": "Qualcosa è andato storto."
+    "unknown": "Qualcosa è andato storto.",
+    "validation_error": "Controlla il campo «{field}».",
+    "game_ambiguous": "Più giochi corrispondono a «{query}»: {names}. Indica un titolo o uno slug più specifico.",
+    "storage_error": "Impossibile leggere o scrivere i dati del plugin. Controlla spazio su disco, autorizzazioni e cartella dati."
   },
   "status": {
     "completed": "Completato",
@@ -83,7 +86,8 @@
       "few": "{count} giochi",
       "many": "{count} giochi",
       "other": "{count} giochi"
-    }
+    },
+    "help": "/games — riepilogo della libreria\n/games help — questo aiuto\n/games status — stato della sincronizzazione e account\n/games setup <user> — collega un profilo e sincronizza\n/games sync — avvia una sincronizzazione\n/games lang <code> — lingua delle risposte in chat\n/games top [N] — giochi con il voto più alto\n/games suggest [N] — a cosa giocare dopo\n/games playing|backlog|wishlist|completed|dropped — elenca una sezione\n/games <testo> — cerca nella libreria"
   },
   "onboarding": {
     "title": "Collega il tuo profilo Backloggd",

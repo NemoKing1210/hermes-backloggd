@@ -24,7 +24,10 @@
     "game_not_found": "Цієї гри немає в бібліотеці.",
     "bad_request": "Некоректний запит.",
     "response_too_large": "Відповідь завелика.",
-    "unknown": "Щось пішло не так."
+    "unknown": "Щось пішло не так.",
+    "validation_error": "Перевірте поле «{field}».",
+    "game_ambiguous": "За запитом «{query}» знайдено кілька ігор: {names}. Уточніть назву або slug.",
+    "storage_error": "Не вдалося прочитати або записати дані плагіна. Перевірте вільне місце, права доступу та папку даних."
   },
   "status": {
     "completed": "Пройдено",
@@ -83,7 +86,8 @@
       "few": "{count} гри",
       "many": "{count} ігор",
       "other": "{count} гри"
-    }
+    },
+    "help": "/games — підсумок бібліотеки\n/games help — ця довідка\n/games status — стан синхронізації та акаунт\n/games setup <user> — підключити профіль і запустити синхронізацію\n/games sync — запустити синхронізацію\n/games lang <code> — мова відповідей у чаті\n/games top [N] — ігри з найвищою оцінкою\n/games suggest [N] — у що пограти далі\n/games playing|backlog|wishlist|completed|dropped — список розділу\n/games <текст> — пошук у бібліотеці"
   },
   "onboarding": {
     "title": "Під'єднайте свій профіль Backloggd",

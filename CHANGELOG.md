@@ -7,6 +7,34 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Hermes agent tools in the `backloggd` toolset (`backloggd_status`, `backloggd_list`,
+  `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`, `backloggd_sync`,
+  `backloggd_setup`, `backloggd_lang`) so natural-language requests work in Hermes chats,
+  including the Telegram gateway bot. Handlers always return structured JSON and declare schemas
+  in `plugin.yaml`.
+- Shared `actions.py` layer for locale resolution, filter validation, game lookup, suggestions,
+  language switching and sync start, used by both `/games` chat replies and agent tools.
+- `/games help` and Russian aliases for common chat subcommands (`статус`, `помощь`, `справка`,
+  `синхронизация`, `язык`, `топ`, `посоветуй`, section names and `аккаунт`).
+- New localized errors `validation_error`, `game_ambiguous` and `storage_error`, plus `chat.help`
+  in all 14 catalogs and the English fallback map.
+- RTL direction for Arabic on the page, onboarding and settings roots, with logical CSS
+  properties for offsets and alignment.
+- An accessibility source test suite (`tests/js/a11y.test.js`) and an RTL test suite
+  (`tests/js/rtl.test.js`), plus a Python coverage gate (80%) and a JavaScript coverage gate
+  (85% lines/statements via c8) in CI.
+
+### Fixed
+
+- Unexpected API exceptions are logged with tracebacks and `OSError` returns a structured
+  `storage_error` with a bounded reason.
+- Hermes hot plugin updates drop stale `backloggd_games` modules in `plugin_api.py`, so new
+  routes do not call the previous release until a restart.
+- Quarantined corrupt JSON keeps up to three copies (`.corrupt`, `.corrupt.1`, `.corrupt.2`)
+  instead of overwriting the first one.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added

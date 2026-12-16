@@ -24,7 +24,10 @@
     "game_not_found": "Bu oyun kitaplıkta değil.",
     "bad_request": "İstek geçersizdi.",
     "response_too_large": "Yanıt çok büyüktü.",
-    "unknown": "Bir şeyler ters gitti."
+    "unknown": "Bir şeyler ters gitti.",
+    "validation_error": "{field} alanını kontrol edin.",
+    "game_ambiguous": "“{query}” ile birden fazla oyun eşleşiyor: {names}. Daha belirgin bir başlık veya slug belirtin.",
+    "storage_error": "Eklenti verileri okunamadı veya yazılamadı. Disk alanını, izinleri ve veri klasörünü kontrol edin."
   },
   "status": {
     "completed": "Tamamlandı",
@@ -83,7 +86,8 @@
       "few": "{count} oyun",
       "many": "{count} oyun",
       "other": "{count} oyun"
-    }
+    },
+    "help": "/games — kütüphane özeti\n/games help — bu yardım\n/games status — senkron durumu ve hesap\n/games setup <user> — profil bağla ve senkronize et\n/games sync — senkronizasyonu başlat\n/games lang <code> — sohbet yanıt dili\n/games top [N] — en yüksek puanlı oyunlar\n/games suggest [N] — sırada ne oynanmalı\n/games playing|backlog|wishlist|completed|dropped — bir bölümü listele\n/games <metin> — kütüphanede ara"
   },
   "onboarding": {
     "title": "Backloggd profilinizi bağlayın",

@@ -32,8 +32,12 @@ Backloggd directly, and all state lives on your machine.
   pick.
 - **Sync you control.** Manual sync, optional auto-sync every 6 hours, daily or weekly, progress
   reporting, cancel, and a cache that survives a failed or cancelled run.
-- **Chat.** `/games` (plus `status`, `setup <user>`, `sync`, `lang <code>`, `top [N]`,
-  `suggest [N]`, search) works in the Hermes chat without opening the page.
+- **Chat and agent tools.** `/games` (plus `help`, `status`, `setup <user>`, `sync`, `lang <code>`,
+  `top [N]`, `suggest [N]`, sections, search, and Russian aliases) works in the Hermes chat without
+  opening the page. Nine Hermes agent tools (`backloggd_status`, `backloggd_list`,
+  `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`, `backloggd_sync`,
+  `backloggd_setup`, `backloggd_lang`) let natural-language requests work in any Hermes chat,
+  including the Telegram gateway bot.
 - **14 languages.** English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
   Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic. The UI
   follows the app language; sync runs regardless.
@@ -103,14 +107,29 @@ directory and normalized on load, so hand edits and older versions never break t
 
 ```
 /games                 what is in your library
+/games help            list the available subcommands
 /games status          sync state, account, last sync
 /games setup <user>    connect a different profile
 /games sync            start a sync
 /games lang ru         set the language used for chat replies
 /games top 10          your ten highest-rated games
 /games suggest 5       what to play next
+/games backlog         list a section (playing, backlog, wishlist, completed, dropped)
 /games hades           search your library
 ```
+
+Russian aliases work for common subcommands (`статус`, `помощь`, `синхронизация`, `язык`, `топ`,
+`посоветуй`, `бэклог`, `пройдено`, …).
+
+### Natural language with Hermes agent tools
+
+The plugin registers nine Hermes tools in the `backloggd` toolset (`backloggd_status`,
+`backloggd_list`, `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`,
+`backloggd_sync`, `backloggd_setup`, `backloggd_lang`), declared under `provides_tools` in
+`plugin.yaml`. The Hermes agent — including the Telegram gateway bot — can answer questions such as
+“What should I play next?” or “Do I own Hollow Knight?” and call `backloggd_setup` or
+`backloggd_sync` when the library needs connecting or refreshing. Tool handlers always return
+structured JSON and never raise.
 
 Errors come back as structured codes translated by the client, never as raw tracebacks.
 

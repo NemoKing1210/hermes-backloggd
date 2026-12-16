@@ -66,5 +66,49 @@ def test_register_adds_games_command():
     module.register(Ctx())
 
     assert set(registered) == {"games"}
-    assert registered["games"]["args_hint"].startswith("[status|setup")
+    assert registered["games"]["args_hint"].startswith("[help|status|setup")
     assert callable(registered["games"]["handler"])
+
+
+def test_help_and_russian_aliases(s):
+    english = s.chat_reply("help", "en")
+    assert "/games status" in english and "/games suggest" in english
+    assert s.chat_reply("помощь", "en") == english
+    assert s.chat_reply("справка", "en") == english
+    assert s.chat_reply("?", "en") == english
+
+    assert s.chat_reply("статус", "ru") == i18n.translate("chat.not_configured", "ru")
+    s.chat_reply("язык de", "en")
+    assert s.state_store.read({})["chat_locale"] == "de"
+
+
+def test_section_and_sync_aliases_work_with_a_library(s, monkeypatch):
+    from backloggd_games.library import build_library
+    from backloggd_games.scraper import Profile, RawCard
+
+    lib = build_library(
+        Profile("u", "U", None, {}, []),
+        {
+            "completed": [RawCard("1", "hades", "Hades", 10, None)],
+            "played": [RawCard("1", "hades", "Hades", 10, None)],
+            "backlog": [RawCard("2", "celeste", "Celeste", None, None)],
+        },
+        [],
+        "t",
+    )
+    s.library_store.write(lib.to_dict())
+    s.update_config({"account": {"username": "u"}})
+
+    assert "Celeste" in s.chat_reply("бэклог", "ru")
+    assert "Hades" in s.chat_reply("топ 1", "ru")
+    assert "Hades" in s.chat_reply("пройдено", "ru")
+    suggestions = s.chat_reply("посоветуй 1", "ru")
+    assert "Celeste" in suggestions
+
+    started = []
+    monkeypatch.setattr(s, "start_sync", lambda: started.append(True) or {"running": True})
+    assert s.chat_reply("синхронизация", "ru")
+    assert started == [True]
+
+    monkeypatch.setattr(s, "set_account", lambda value: {"username": value})
+    assert "someone" in s.chat_reply("аккаунт someone", "ru")

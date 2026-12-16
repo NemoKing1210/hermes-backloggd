@@ -19,6 +19,8 @@ Hermes process
 │           ├── stats.py       aggregates for the statistics page
 │           ├── similar.py     similarity scoring
 │           ├── suggest.py     what-to-play picks
+│           ├── actions.py     shared chat/agent-tool operations
+│           ├── agent_tools.py Hermes agent tools, schemas and handlers
 │           ├── migrate.py     one-shot import of the old cache
 │           └── enrich/        steam.py, hltb.py, meta.py
 └── Desktop renderer
@@ -52,7 +54,11 @@ network.
 4. The service reads from the on-disk library and caches. It never scrapes on a page read; scraping
    happens only during sync or an explicit enrichment request.
 5. Errors come back as `{"code", "params", "detail"}` with a matching HTTP status; the UI maps the
-   code to `errors.<code>` in the active catalog.
+   code to `errors.<code>` in the active catalog. Unexpected exceptions are logged with tracebacks;
+   `OSError` becomes `storage_error` with a bounded reason.
+6. `plugin_api.py` hashes the `backloggd_games` sources at import and drops stale modules when
+   Hermes remounts the plugin after an update, so new routes never call the previous release's
+   classes until a restart.
 
 ## Sync
 
@@ -81,7 +87,20 @@ Everything lives in `plugin_data_dir("hermes-backloggd")`:
 | `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
 
 Writes go through `write_json_atomic` (temporary file + `os.replace`). Reads tolerate missing,
-truncated or older-schema files by returning an empty store and recording a diagnostic.
+truncated or older-schema files by returning an empty store and recording a diagnostic. A corrupt
+document is quarantined as `*.corrupt`; older copies rotate through `*.corrupt.1` and
+`*.corrupt.2`, so repeated failures never overwrite the first piece of evidence.
+
+## Chat and agent tools
+
+`service.chat_reply` renders the localized `/games` command: summary, `help`, `status`, `setup`,
+`sync`, `lang`, `top`, `suggest`, section lists (including `dropped`) and search, with Russian
+aliases for common subcommands. `agent_tools.py` registers nine tools in the `backloggd` toolset
+through `ctx.register_tool()` (declared in `plugin.yaml` as `provides_tools`): status, list, game,
+stats, suggest, top, sync, setup and lang. Handlers return JSON strings, never raise, and carry a
+structured `code`, `params` and localized `message` on failure. Both surfaces call `actions.py` for
+locale resolution, filter validation, game resolution (slug/id/exact title/unique substring),
+suggestions, language switching and sync start.
 
 ## Desktop registration
 
@@ -122,10 +141,14 @@ utility classes are not a safe surface; the reliable one is the app's CSS variab
 - **Continuity.** Filters, view and sort persist through `lib/prefs.js`; so does the active tab.
   The library restores its scroll position, focus returns to the card that opened a game
   (`lib/focus.js`), and `/` focuses search (`lib/keys.js`).
+- **Direction.** Arabic switches the page, onboarding and settings roots to `dir="rtl"`
+  (`isRtlLocale` in `i18n.js`); stylesheet offsets use logical properties (`inset-inline-*`,
+  `margin-inline-*`, `text-align: start`).
 - **Tests.** `react` and `react-dom` are devDependencies only for `react-dom/server` renders of
   SDK-free components (`tests/js/cover.test.js`). A handful of targeted source scans in
-  `tests/js/structure.test.js` guard SDK-coupled components and the stylesheet rules that cannot
-  be rendered; the bundle still treats React as external.
+  `tests/js/structure.test.js`, `tests/js/a11y.test.js` and `tests/js/rtl.test.js` guard
+  SDK-coupled components and the stylesheet rules that cannot be rendered; the bundle still treats
+  React as external.
 - **Preview.** `preview/` runs on the shared
   [`@nemoking/hermes-plugin-preview`](https://github.com/NemoKing1210/hermes-plugin-preview)
   framework: `preview/preview.js` wires the real `desktop/src/` into the framework shell and mock

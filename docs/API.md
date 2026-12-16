@@ -19,8 +19,10 @@ A failure returns an HTTP status and a structured body:
 
 The UI renders `errors.<code>` from the active locale catalog and interpolates `params`. Codes in use
 include `bad_request`, `invalid_username`, `not_configured`, `cache_missing`, `game_not_found`,
-`profile_not_found`, `profile_private`, `network_error`, `response_too_large`, `anubis_failed`,
-`sync_in_progress` and `sync_cancelled`.
+`game_ambiguous`, `validation_error`, `storage_error`, `profile_not_found`, `profile_private`,
+`network_error`, `response_too_large`, `anubis_failed`, `sync_in_progress` and `sync_cancelled`.
+Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_error` with a bounded
+`reason` param.
 
 ## Status and configuration
 
