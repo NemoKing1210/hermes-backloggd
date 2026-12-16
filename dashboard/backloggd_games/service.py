@@ -29,7 +29,7 @@ from .storage import JsonStore
 from .suggest import suggest as build_suggestions
 from .sync import SyncEngine
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 IDLE_SYNC = {
     "running": False,
     "phase": "idle",

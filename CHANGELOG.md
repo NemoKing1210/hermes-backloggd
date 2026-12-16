@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
+### Changed
+
+- Updated browser preview to `@nemoking/hermes-plugin-preview` 0.2.0.
+
 ## [1.1.1] - 2026-12-16
 
 ### Added
@@ -101,7 +107,8 @@ languages, with no hardcoded account, paths or currency.
 - Hardcoded account, display name and profile URL; absolute Windows paths; Russian-only copy;
   RUB-only currency; the unrelated `latex` and `markdown` conversion commands.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-backloggd/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-backloggd/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.1.2
 [1.1.1]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.1.1
 [1.1.0]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.1.0
 [1.0.0]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.0.0
