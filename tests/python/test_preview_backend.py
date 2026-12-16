@@ -1,0 +1,178 @@
+import importlib.util
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import pytest
+
+from backloggd_games.errors import PluginError
+
+ROOT = Path(__file__).resolve().parents[2]
+FRAMEWORK_PY = ROOT / "node_modules" / "@nemoking" / "hermes-plugin-preview" / "src" / "python"
+if str(FRAMEWORK_PY) not in sys.path:
+    sys.path.insert(0, str(FRAMEWORK_PY))
+
+from hermes_preview.adapter import BackendContext
+from hermes_preview.responses import FileResponse
+
+
+@pytest.fixture(autouse=True)
+def _restore_hermes_home(monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", os.environ.get("HERMES_HOME", ""))
+
+
+def load_adapter():
+    path = ROOT / "preview" / "backend.py"
+    spec = importlib.util.spec_from_file_location("preview_backend_adapter", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def make_backend(tmp_path, dataset=None):
+    dataset = dataset or json.loads((ROOT / "preview" / "scenarios.json").read_text(encoding="utf-8"))
+    context = BackendContext(
+        plugin_root=ROOT,
+        preview_dir=ROOT / "preview",
+        data_dir=tmp_path / "data",
+        prefix="/api/plugins/hermes-backloggd",
+        dataset=dataset,
+    )
+    backend = load_adapter().create_backend(context)
+    backend.sync_delay = 0.001
+    return backend
+
+
+def test_demo_route_surface_matches_the_static_backend(tmp_path):
+    backend = make_backend(tmp_path)
+    assert backend.reset("demo") == "demo"
+
+    health = backend.handle("GET", "/health", {}, None)
+    assert health["configured"] is True
+    assert health["has_library"] is True
+    assert health["games"] >= 25
+
+    overview = backend.handle("GET", "/overview", {}, None)
+    assert overview["total"] == health["games"]
+    assert overview["stale"] is False
+
+    page = backend.handle(
+        "GET",
+        "/games",
+        {"section": ["backlog"], "sort": ["title"], "limit": ["2"]},
+        None,
+    )
+    assert len(page["items"]) == 2
+    assert page["total"] == 5
+
+    stats = backend.handle("GET", "/stats", {}, None)
+    assert stats["totals"]["total"] == health["games"]
+    assert stats["rating_histogram"]
+
+    meta = backend.handle("GET", "/meta", {"slugs": ["hades,celeste"]}, None)
+    assert meta["hades"]["community_rating"]
+    assert meta["celeste"]["genres"]
+
+    hltb = backend.handle("GET", "/hltb", {"titles": ["Hades|Celeste"]}, None)
+    assert hltb["Hades"]["main"] > 0
+
+    steam = backend.handle("GET", "/steam/game", {"title": ["Hades"]}, None)
+    assert steam["available"] is True
+    assert steam["screenshots"]
+
+    detail = backend.handle("GET", "/games/hades", {}, None)
+    assert detail["game"]["title"] == "Hades"
+    assert any(item["slug"] == "hades-ii" for item in detail["series"])
+
+    assert backend.handle("GET", "/similar/hades", {}, None)["items"]
+    assert backend.handle("GET", "/suggest", {}, None)["items"]
+
+
+def test_export_returns_file_response_and_errors_are_structured(tmp_path):
+    backend = make_backend(tmp_path)
+    backend.reset("demo")
+
+    exported = backend.handle("GET", "/export", {"format": ["json"]}, None)
+    assert isinstance(exported, FileResponse)
+    assert exported.content_type == "application/json"
+    assert exported.filename == "backloggd-library.json"
+    payload = json.loads(exported.content)
+    assert payload["games"]["hades"]
+
+    csv_export = backend.handle("GET", "/export", {"format": ["csv"]}, None)
+    assert isinstance(csv_export, FileResponse)
+    assert csv_export.content_type == "text/csv"
+    assert csv_export.filename == "backloggd-library.csv"
+    assert b"Hades" in csv_export.content
+
+    with pytest.raises(PluginError) as missing:
+        backend.handle("GET", "/does-not-exist", {}, None)
+    assert missing.value.code == "not_found"
+    assert missing.value.status == 404
+
+    with pytest.raises(PluginError) as bad_format:
+        backend.handle("GET", "/export", {"format": ["pdf"]}, None)
+    assert bad_format.value.code == "bad_request"
+    assert bad_format.value.status == 400
+
+
+def test_bare_stale_and_empty_scenarios(tmp_path):
+    backend = make_backend(tmp_path)
+
+    assert backend.reset("does-not-exist") == "demo"
+
+    assert backend.reset("bare") == "bare"
+    assert backend.handle("GET", "/health", {}, None)["games"] == 5
+    assert backend.handle("GET", "/meta", {"slugs": ["hades"]}, None)["hades"] is None
+    assert backend.handle("GET", "/steam/game", {"title": ["Hades"]}, None) is None
+
+    assert backend.reset("stale") == "stale"
+    assert backend.handle("GET", "/overview", {}, None)["stale"] is True
+
+    assert backend.reset("empty") == "empty"
+    assert backend.handle("GET", "/health", {}, None)["configured"] is False
+    with pytest.raises(PluginError) as missing:
+        backend.handle("GET", "/overview", {}, None)
+    assert missing.value.code == "cache_missing"
+
+    profile = backend.handle("POST", "/account/preview", {}, {"value": "new_player"})
+    assert profile["username"] == "new_player"
+    backend.handle("POST", "/account", {}, {"value": "@new_player"})
+    assert backend.handle("GET", "/health", {}, None)["configured"] is True
+
+    backend.handle("POST", "/sync", {}, {})
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        status = backend.handle("GET", "/sync/status", {}, None)
+        if not status["running"]:
+            break
+        time.sleep(0.01)
+    status = backend.handle("GET", "/sync/status", {}, None)
+    assert status["running"] is False and status["phase"] == "done"
+    assert backend.handle("GET", "/health", {}, None)["has_library"] is True
+
+
+def test_config_caches_and_diagnostics(tmp_path):
+    backend = make_backend(tmp_path)
+    backend.reset("demo")
+
+    saved = backend.handle(
+        "PUT",
+        "/config",
+        {},
+        {"patch": {"appearance": {"pageSize": 12}, "data": {"autoSync": "off"}}},
+    )
+    assert saved["appearance"]["pageSize"] == 12
+    assert saved["data"]["autoSync"] == "off"
+
+    cleared = backend.handle("POST", "/cache/clear", {}, {"kind": "meta"})
+    assert cleared["cleared"] == ["meta"]
+    assert backend.handle("GET", "/meta", {"slugs": ["hades"]}, None)["hades"] is None
+
+    diagnostics = backend.handle("GET", "/diagnostics", {}, None)
+    assert diagnostics["caches"]["meta"] is False
+    assert diagnostics["caches"]["library"] is True
+    assert diagnostics["hermes_home"].endswith("hermes-home")
