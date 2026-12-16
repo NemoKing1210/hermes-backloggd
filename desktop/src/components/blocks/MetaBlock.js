@@ -8,25 +8,37 @@ export function MetaBlock({ error, loading, meta, showDistribution = true, showG
   if (!meta) return jsx(Note, { text: t('game.no_meta') })
 
   const distribution = distributionBars(meta)
+  const head =
+    meta.community_rating || meta.year || meta.plays
+      ? jsxs('div', {
+          className: 'hg-meta__head',
+          children: [
+            meta.community_rating
+              ? jsx('span', {
+                  className: 'hg-meta__rating',
+                  children: t('game.community', {
+                    value: meta.community_rating,
+                    count: meta.rating_count ?? 0,
+                  }),
+                })
+              : null,
+            meta.year
+              ? jsx('span', { className: 'hg-note', children: t('game.year', { year: meta.year }) })
+              : null,
+            meta.plays
+              ? jsx('span', {
+                  className: 'hg-note',
+                  children: t('game.plays', { count: meta.plays }),
+                })
+              : null,
+          ],
+        })
+      : null
 
   return jsxs('div', {
     className: 'hg-stack hg-stack--sm',
     children: [
-      meta.community_rating
-        ? jsx('div', {
-            className: 'hg-hero__line',
-            children: t('game.community', {
-              value: meta.community_rating,
-              count: meta.rating_count ?? 0,
-            }),
-          })
-        : null,
-      meta.year
-        ? jsx('div', { className: 'hg-note', children: t('game.year', { year: meta.year }) })
-        : null,
-      meta.plays
-        ? jsx('div', { className: 'hg-note', children: t('game.plays', { count: meta.plays }) })
-        : null,
+      head,
       showGenres && meta.genres?.length
         ? jsx('div', {
             className: 'hg-chips',
@@ -37,7 +49,7 @@ export function MetaBlock({ error, loading, meta, showDistribution = true, showG
         : null,
       showDistribution && distribution.length
         ? jsx('div', {
-            className: 'hg-stack hg-stack--xs',
+            className: 'hg-meta__distribution',
             children: distribution.map(bar),
           })
         : null,

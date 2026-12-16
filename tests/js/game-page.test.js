@@ -68,3 +68,40 @@ test('the hero shrinks and wraps in a narrow pane', () => {
   assert.match(css, /\.hg-hero__title\s*\{[^}]*overflow-wrap: anywhere/)
   assert.match(css, /\.hg-hero__facts\s*\{[^}]*flex-wrap: wrap/)
 })
+
+test('similar games render as a card grid with covers', () => {
+  const source = read('components/blocks/SimilarBlock.js')
+  assert.match(source, /hg-similar__grid/)
+  assert.match(source, /hg-similar__card/)
+  assert.match(source, /Cover/)
+  assert.match(source, /type: 'button'/)
+  assert.match(source, /showPlayed/)
+})
+
+test('series rows show covers and keep the configured limit', () => {
+  const source = read('components/blocks/SeriesBlock.js')
+  assert.match(source, /Cover/)
+  assert.match(source, /limit/)
+  assert.match(source, /hg-series-row__cover/)
+})
+
+test('steam lays price and reviews side by side and facts in a grid', () => {
+  const source = read('components/blocks/SteamBlock.js')
+  assert.match(source, /hg-steam__top/)
+  assert.match(source, /hg-steam__price/)
+  assert.match(source, /hg-steam__reviews/)
+  assert.match(source, /hg-steam__facts/)
+  assert.match(source, /showReviews/)
+  assert.match(source, /showPrice/)
+})
+
+test('hltb metrics sit in tiles', () => {
+  assert.match(read('components/blocks/HltbBlock.js'), /hg-hltb__grid/)
+})
+
+test('backloggd stats use a headline row and a distribution stack', () => {
+  const source = read('components/blocks/MetaBlock.js')
+  assert.match(source, /hg-meta__head/)
+  assert.match(source, /hg-meta__rating/)
+  assert.match(source, /hg-meta__distribution/)
+})

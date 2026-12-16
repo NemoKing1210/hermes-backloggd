@@ -24,40 +24,43 @@ export function SimilarBlock({ error, items, loading, onOpen, showPlayed = true,
       className: 'hg-stack hg-stack--xs',
       children: [
         jsx('div', { className: 'hg-label', children: label }),
-        ...list.map((item) =>
-          jsxs(
-            'button',
-            {
-              type: 'button',
-              className: 'hg-choice',
-              onClick: () => onOpen?.(item),
-              children: [
-                jsx(Cover, {
-                  className: 'hg-choice__cover',
-                  fallbackClassName: 'hg-choice__cover',
-                  src: item.cover,
-                }),
-                jsxs('span', {
-                  className: 'hg-grow',
-                  children: [
-                    jsx('span', { className: 'hg-choice__title', children: item.title }),
-                    jsxs('span', {
-                      className: 'hg-chips',
-                      children: signalChips(item.signals, t).map((chip) =>
-                        jsx(Badge, { variant: 'outline', children: chip }, chip),
-                      ),
-                    }),
-                  ],
-                }),
-                jsx(Badge, {
-                  variant: 'secondary',
-                  children: t('similar.score', { score: item.score }),
-                }),
-              ],
-            },
-            item.slug,
+        jsx('div', {
+          className: 'hg-similar__grid',
+          children: list.map((item) =>
+            jsxs(
+              'button',
+              {
+                type: 'button',
+                className: 'hg-similar__card',
+                onClick: () => onOpen?.(item),
+                children: [
+                  jsx(Cover, {
+                    className: 'hg-similar__cover',
+                    fallbackClassName: 'hg-similar__cover',
+                    src: item.cover,
+                  }),
+                  jsxs('span', {
+                    className: 'hg-grow hg-stack hg-stack--xs',
+                    children: [
+                      jsx('span', { className: 'hg-choice__title', children: item.title }),
+                      jsxs('span', {
+                        className: 'hg-chips',
+                        children: signalChips(item.signals, t).map((chip) =>
+                          jsx(Badge, { variant: 'outline', children: chip }, chip),
+                        ),
+                      }),
+                    ],
+                  }),
+                  jsx(Badge, {
+                    variant: 'secondary',
+                    children: t('similar.score', { score: item.score }),
+                  }),
+                ],
+              },
+              item.slug,
+            ),
           ),
-        ),
+        }),
       ],
     })
   }

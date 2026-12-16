@@ -72,34 +72,44 @@ export function SteamBlock({
           }),
         ],
       }),
-      priceContent.length
+      priceContent.length || (showReviews && total)
         ? jsxs('div', {
-            className: 'hg-price',
-            children: priceContent,
-          })
-        : null,
-      showReviews && total
-        ? jsxs('div', {
-            className: 'hg-meter',
+            className: 'hg-steam__top',
             children: [
-              jsx('span', {
-                className: 'hg-note',
-                children: t('steam.reviews', { percent: positiveShare, total }),
-              }),
-              jsx('div', {
-                className: 'hg-meter__track',
-                role: 'img',
-                'aria-label': t('steam.reviews', { percent: positiveShare, total }),
-                children: jsx('div', {
-                  className: 'hg-meter__fill',
-                  style: { width: `${positiveShare}%` },
-                }),
-              }),
+              priceContent.length
+                ? jsx('div', {
+                    className: 'hg-steam__price',
+                    children: jsx('div', { className: 'hg-price', children: priceContent }),
+                  })
+                : null,
+              showReviews && total
+                ? jsx('div', {
+                    className: 'hg-steam__reviews',
+                    children: jsxs('div', {
+                      className: 'hg-meter',
+                      children: [
+                        jsx('span', {
+                          className: 'hg-note',
+                          children: t('steam.reviews', { percent: positiveShare, total }),
+                        }),
+                        jsx('div', {
+                          className: 'hg-meter__track',
+                          role: 'img',
+                          'aria-label': t('steam.reviews', { percent: positiveShare, total }),
+                          children: jsx('div', {
+                            className: 'hg-meter__fill',
+                            style: { width: `${positiveShare}%` },
+                          }),
+                        }),
+                      ],
+                    }),
+                  })
+                : null,
             ],
           })
         : null,
       jsx('div', {
-        className: 'hg-row hg-row--wrap hg-note',
+        className: 'hg-steam__facts',
         children: [
           showMetacritic && data.metacritic
             ? jsx('span', { children: t('steam.metacritic', { score: data.metacritic }) })

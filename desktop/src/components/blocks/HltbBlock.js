@@ -14,7 +14,7 @@ export function HltbBlock({ data, error, loading, t }) {
     className: 'hg-stack hg-stack--sm',
     children: [
       jsx('div', {
-        className: 'hg-stats',
+        className: 'hg-hltb__grid',
         children: cells.map((cell) =>
           jsxs(
             'div',
