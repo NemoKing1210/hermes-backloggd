@@ -22,6 +22,7 @@ REQUIRED_DOCS = (
     "docs/DEVELOPMENT.md",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml",
+    ".github/workflows/pages.yml",
 )
 
 

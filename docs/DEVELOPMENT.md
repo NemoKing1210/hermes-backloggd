@@ -33,7 +33,7 @@ import the router; the runtime itself is standard library only).
 | `just fmt` | `ruff format .` + `prettier --write` |
 | `just i18n` | `npm run i18n:check` |
 | `just preview` | `npm run preview` — browser preview sandbox |
-| `npm run preview:build` | static preview for GitHub Pages in `dist/preview/` |
+| `just preview-build` | `npm run preview:build` — static preview in `dist/preview/` (part of CI) |
 | `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
 
 Without `just`, run the underlying commands: `python -m pytest -q`, `npm test`, `npm run build`,

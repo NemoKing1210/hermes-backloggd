@@ -32,4 +32,7 @@ i18n:
 preview:
     npm run preview
 
-ci: build-check lint i18n test
+preview-build:
+    npm run preview:build
+
+ci: build-check preview-build lint i18n test
