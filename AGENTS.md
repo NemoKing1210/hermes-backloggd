@@ -98,7 +98,7 @@ desktop/src/                     UI sources (bundled)
   index.js  api.js  state.js  i18n.js
   pages/  components/  blocks/  charts/  lib/
 desktop/plugin.js                committed bundle — do not edit by hand
-preview/                         browser preview sandbox (shell, mock SDK, api.py, static-api.js)
+preview/                         preview adapters for @nemoking/hermes-plugin-preview (preview.js, backend.py, static-backend.js)
 locales/*.json                   fourteen catalogs
 tests/python/  tests/js/         test suites
 scripts/                         build.mjs, i18n-check.mjs, lib/

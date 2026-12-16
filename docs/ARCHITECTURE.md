@@ -126,10 +126,12 @@ utility classes are not a safe surface; the reliable one is the app's CSS variab
   SDK-free components (`tests/js/cover.test.js`). A handful of targeted source scans in
   `tests/js/structure.test.js` guard SDK-coupled components and the stylesheet rules that cannot
   be rendered; the bundle still treats React as external.
-- **Preview.** `preview/` is a local Storybook-style sandbox that bundles the real `desktop/src/`
-  against a mock SDK (`preview/sdk.js`), with a stdlib HTTP backend (`preview/api.py`) over the
-  real `backloggd_games` service and seeded caches from `preview/scenarios.json`. A browser-side
-  `preview/static-api.js` mirrors the same surface for the GitHub Pages build.
+- **Preview.** `preview/` runs on the shared
+  [`@nemoking/hermes-plugin-preview`](https://github.com/NemoKing1210/hermes-plugin-preview)
+  framework: `preview/preview.js` wires the real `desktop/src/` into the framework shell and mock
+  SDK, `preview/backend.py` serves the plugin routes over a stdlib HTTP API backed by the real
+  `backloggd_games` service with seeded data from `preview/scenarios.json`, and
+  `preview/static-backend.js` mirrors the same routes in the browser for the GitHub Pages build.
 
 ## Deliberate constraints
 

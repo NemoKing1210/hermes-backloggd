@@ -45,3 +45,34 @@ def test_readme_has_install_and_language_links():
     assert "README.ru.md" in text
     assert "MIT" in text
     assert "SECURITY.md" in text
+
+
+def test_preview_uses_the_framework_without_copied_files():
+    import json
+
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    assert package["scripts"]["preview"] == "hermes-preview dev"
+    assert package["scripts"]["preview:open"] == "hermes-preview dev --open"
+    assert package["scripts"]["preview:build"] == "hermes-preview build"
+    assert "@nemoking/hermes-plugin-preview" in package["devDependencies"]
+    assert "@vscode/codicons" not in package["devDependencies"]
+    preview = (ROOT / "preview/preview.js").read_text(encoding="utf-8")
+    assert "definePreview" in preview
+    static_backend = (ROOT / "preview/static-backend.js").read_text(encoding="utf-8")
+    assert "defineStaticBackend" in static_backend
+    assert (ROOT / "preview/backend.py").is_file()
+    for copied in (
+        "preview/sdk.js",
+        "preview/shell.js",
+        "preview/shell.css",
+        "preview/styles.css",
+        "preview/state.js",
+        "preview/lib/preferences.js",
+        "preview/main.js",
+        "preview/api.py",
+        "preview/static-api.js",
+        "preview/index.html",
+        "scripts/preview.mjs",
+        "scripts/build-preview.mjs",
+    ):
+        assert not (ROOT / copied).exists(), f"{copied} should be provided by the preview framework"

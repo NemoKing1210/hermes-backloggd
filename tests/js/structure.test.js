@@ -1,8 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
+
+test('preview config declares the plugin identity and icon', () => {
+  const config = JSON.parse(
+    readFileSync(new URL('../../preview/config.json', import.meta.url), 'utf8'),
+  )
+
+  assert.equal(config.title, 'Hermes Backloggd')
+  assert.equal(config.subtitle, 'Preview sandbox')
+  assert.equal(config.apiBase, '/api/plugins/hermes-backloggd')
+  assert.equal(config.storageKey, 'hermes-backloggd-preview')
+  assert.equal(config.icon, './plugin-icon.png')
+  assert.equal(config.iconFile, 'docs/assets/plugin-icon.png')
+  assert.ok(statSync(new URL('../../docs/assets/plugin-icon.png', import.meta.url)).size > 0)
+})
 
 test('the series table labels its numeric columns', () => {
   const source = read('pages/StatsPage.js')

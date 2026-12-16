@@ -40,7 +40,7 @@ async function waitForSync(engine, clock) {
 test('static preview seeds the demo scenario and serves every read route', async () => {
   const { engine } = makeBackend()
   const health = await engine.request('/health')
-  assert.equal(health.version, '1.1.0')
+  assert.equal(health.version, '1.1.1')
   assert.equal(health.has_library, true)
   assert.ok(health.games >= 25)
 

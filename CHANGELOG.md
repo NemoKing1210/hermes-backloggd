@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
 ### Added
 
 - A browser preview sandbox (`npm run preview`, `just preview`) with a Storybook-style shell, real
@@ -18,6 +20,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Library defaults now apply the next time the library opens; saving one clears the matching
   local override.
 - The store-price switch on the Prices page now controls the native Steam price.
+
+### Fixed
+
+- Browser preview now runs on the shared `@nemoking/hermes-plugin-preview` framework: the plugin
+  keeps only its preview wiring and backend adapters (`preview/preview.js`,
+  `preview/static-backend.js`, `preview/backend.py`, `preview/scenarios.json`) instead of copied
+  shell, theme, SDK, server and build files, and the preview scripts delegate to `hermes-preview`.
 
 ## [1.1.0] - 2026-12-09
 
@@ -91,3 +100,8 @@ languages, with no hardcoded account, paths or currency.
 
 - Hardcoded account, display name and profile URL; absolute Windows paths; Russian-only copy;
   RUB-only currency; the unrelated `latex` and `markdown` conversion commands.
+
+[Unreleased]: https://github.com/NemoKing1210/hermes-backloggd/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.1.1
+[1.1.0]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.1.0
+[1.0.0]: https://github.com/NemoKing1210/hermes-backloggd/releases/tag/v1.0.0
