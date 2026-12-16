@@ -7,6 +7,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
+### Added
+
+- Rebuilt the game page as a full-width bento layout with container-query breakpoints (1, 2 and 3
+  columns). A personal hero shows the cover, title, statuses, own rating, favorite, franchise and
+  summary facts (community rating, release year, main-story length).
+- Screenshots moved into their own wide panel; similar games render as a card grid with larger
+  covers, signal chips and match badges; series rows show covers.
+
+### Changed
+
+- Steam block now pairs price and reviews side by side and lays its facts out in a grid; Backloggd
+  statistics gained a headline row, and HLTB metrics sit in tiles.
+- Bento panels stretch to fill their row height, section labels sit tight above their panels, and
+  the screenshots grid uses wider tracks.
+
+### Fixed
+
+- Card rating pills and favorite stars stay readable over posters, and the favorite star is now a
+  larger shadowed icon with a dark drop shadow instead of a translucent disc.
+- Missing or failed covers in the similar and series blocks keep their sized placeholder box.
+
 ## [1.1.2] - 2026-12-16
 
 ### Changed
