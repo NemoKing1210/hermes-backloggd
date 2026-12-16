@@ -132,65 +132,12 @@ export const icons = Object.fromEntries(
   Object.keys(ICON_PATHS).map((name) => [name, makeIcon(name)]),
 )
 
-const CODEPATHS = {
-  calendar: [
-    'M8 2v4',
-    'M16 2v4',
-    'M3 10h18',
-    'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
-  ],
-  game: [
-    'M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4Z',
-    'M7 11v2',
-    'M6 12h2',
-    'M15 12h.01',
-    'M17 12h.01',
-  ],
-  play: ['m6 4 14 8-14 8Z'],
-  ellipsis: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
-  hMore: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
-  arrowLeft: ['M19 12H5', 'm12 19-7-7 7-7'],
-  arrowRight: ['M5 12h14', 'm12 5 7 7-7 7'],
-  arrowUp: ['M12 19V5', 'm5 12 7-7 7 7'],
-  arrowDown: ['M12 5v14', 'm19 12-7 7-7-7'],
-  chevronLeft: ['m15 18-6-6 6-6'],
-  chevronRight: ['m9 18 6-6-6-6'],
-  close: ['M18 6 6 18', 'm6 6 12 12'],
-  copy: ['M9 9h11v11H9z', 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'],
-  filter: ['M22 3H2l8 9.46V19l4 2v-8.54Z'],
-  linkExternal: [
-    'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
-    'M15 3h6v6',
-    'M10 14 21 3',
-  ],
-  starFull: [
-    'm12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z',
-  ],
-  sortPrecedence: ['M4 6h10', 'M4 12h7', 'M4 18h4', 'm17 14 3 3 3-3', 'M20 17V4'],
-  screenNormal: ['M4 8V4h4', 'M16 4h4v4', 'M20 16v4h-4', 'M8 20H4v-4'],
-  settings: [
-    'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
-    'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z',
-  ],
-}
-
-export function Codicon({ name, size = 14, className, style, ...rest }) {
-  const paths = CODEPATHS[name] || CODEPATHS.circle || ICON_PATHS.CircleIcon
-  return jsx('svg', {
+export function Codicon({ name, size, spinning = false, className, style, ...rest }) {
+  return jsx('i', {
     'aria-hidden': 'true',
-    className: cx('pv-codicon', className),
-    fill: 'none',
-    height: size,
-    stroke: 'currentColor',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    strokeWidth: 1.8,
-    style,
-    viewBox: '0 0 24 24',
-    width: size,
-    xmlns: 'http://www.w3.org/2000/svg',
+    className: cx('codicon', `codicon-${name}`, spinning && 'codicon-modifier-spin', className),
+    style: { ...(size != null && size !== '' ? { fontSize: size } : {}), ...style },
     ...rest,
-    children: paths.map((d) => jsx('path', { d }, d)),
   })
 }
 
@@ -486,7 +433,7 @@ export function SearchField({
   return jsxs('div', {
     className: cx('pv-search', containerClassName),
     children: [
-      jsx(icons.Search, { size: 14, className: 'pv-search__icon' }),
+      jsx(Codicon, { name: 'search', size: 14, className: 'pv-search__icon' }),
       jsx('input', {
         ...rest,
         'aria-label': rest['aria-label'] || placeholder,

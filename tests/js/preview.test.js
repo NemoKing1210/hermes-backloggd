@@ -170,6 +170,21 @@ test('preview themes replicate Hermes nous light and dark tokens', () => {
   assert.match(dark, /--dt-destructive:\s*#f85149/)
 })
 
+test('preview serves the Hermes codicon font for SDK icons', () => {
+  const html = readFileSync(new URL('../../preview/index.html', import.meta.url), 'utf8')
+  const sdk = readFileSync(new URL('../../preview/sdk.js', import.meta.url), 'utf8')
+  const server = readFileSync(new URL('../../scripts/preview.mjs', import.meta.url), 'utf8')
+  const builder = readFileSync(new URL('../../scripts/build-preview.mjs', import.meta.url), 'utf8')
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
+
+  assert.match(html, /<link rel="stylesheet" href="\.\/codicon\.css"/)
+  assert.match(sdk, /className: cx\('codicon', `codicon-\$\{name\}`/)
+  assert.ok(pkg.devDependencies['@vscode/codicons'], 'codicons must be a devDependency')
+  assert.match(server, /pathname === '\/codicon\.css'/)
+  assert.match(server, /pathname === '\/codicon\.ttf'/)
+  assert.match(builder, /codicon\.ttf/)
+})
+
 test('viewport size presets animate width and height without lag during drag', () => {
   const css = readFileSync(new URL('../../preview/shell.css', import.meta.url), 'utf8')
   const slotRule = css.match(/\.pv-window-slot\s*\{[^}]*\}/)?.[0] || ''
