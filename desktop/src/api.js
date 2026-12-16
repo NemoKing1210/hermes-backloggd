@@ -63,6 +63,21 @@ export function createApi(rest) {
     cancelSync: () => post('/sync/cancel'),
     clearCache: (kind) => post('/cache/clear', { kind }),
     exportUrl: (format = 'json') => `${BASE}/export?format=${encodeURIComponent(format)}`,
+    wishlistIcsUrl: () => `${BASE}/wishlist.ics`,
     diagnostics: () => get('/diagnostics'),
+    history: () => get('/history'),
+    saveOverlay: (slug, body) =>
+      call(`/overlay/${encodeURIComponent(slug)}`, { method: 'PUT', body }),
+    deleteOverlay: (slug) => call(`/overlay/${encodeURIComponent(slug)}`, { method: 'DELETE' }),
+    trash: () => get('/trash'),
+    restoreTrash: (id) => post('/trash/restore', { id }),
+    deleteTrash: (id) => post('/trash/delete', { id }),
+    importLibrary: (body) => post('/import', body),
+    backups: () => get('/backups'),
+    restoreBackup: (name) => post('/backups/restore', { name }),
+    deleteBackup: (name) => post('/backups/delete', { name }),
+    notificationsStatus: () => get('/notifications/status'),
+    saveNotifications: (settings) => call('/notifications', { method: 'PUT', body: settings }),
+    testNotifications: (target) => post('/notifications/test', target ? { target } : {}),
   }
 }

@@ -8,6 +8,7 @@ import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
 import { HltbBlock } from '../components/blocks/HltbBlock.js'
+import { PersonalBlock } from '../components/blocks/PersonalBlock.js'
 import { MetaBlock } from '../components/blocks/MetaBlock.js'
 import { ScreenshotsBlock } from '../components/blocks/ScreenshotsBlock.js'
 import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
@@ -274,6 +275,9 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         showGenres: details.metaGenres,
         t,
       })
+    }
+    if (id === 'personal') {
+      return jsx(PersonalBlock, { game: row, t })
     }
     if (id === 'hltb') {
       return jsx(HltbBlock, {

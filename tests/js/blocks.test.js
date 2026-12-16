@@ -25,7 +25,7 @@ test('blocks respect config toggles', () => {
       series: true,
     },
   }
-  assert.equal(visibleBlocks(on).length, 7)
+  assert.equal(visibleBlocks(on).length, 8)
   const off = { blocks: { ...on.blocks, steam: false, hltb: false } }
   assert.deepEqual(visibleBlocks(off), [
     'backloggd',
@@ -33,6 +33,7 @@ test('blocks respect config toggles', () => {
     'metacritic',
     'similar',
     'series',
+    'personal',
   ])
 })
 

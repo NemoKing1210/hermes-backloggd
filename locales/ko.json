@@ -27,7 +27,14 @@
     "unknown": "문제가 발생했습니다.",
     "validation_error": "{field} 필드를 확인하세요.",
     "game_ambiguous": "“{query}”와 일치하는 게임이 여러 개 있습니다: {names}. 더 구체적인 제목이나 slug를 입력하세요.",
-    "storage_error": "플러그인 데이터를 읽거나 쓸 수 없습니다. 디스크 공간, 권한 및 데이터 폴더를 확인하세요."
+    "storage_error": "플러그인 데이터를 읽거나 쓸 수 없습니다. 디스크 공간, 권한 및 데이터 폴더를 확인하세요.",
+    "import_invalid": "가져오기 파일이 올바른 JSON 또는 CSV가 아닙니다.",
+    "import_too_large": "가져오기 파일이 너무 큽니다.",
+    "import_too_many": "가져오기 항목이 너무 많습니다.",
+    "backup_not_found": "해당 백업을 찾을 수 없습니다.",
+    "trash_not_found": "해당 삭제된 항목을 찾을 수 없습니다.",
+    "notifications_unavailable": "이 Hermes 설치에서는 알림을 사용할 수 없습니다.",
+    "notifications_failed": "알림을 보내거나 예약할 수 없습니다."
   },
   "status": {
     "completed": "완료",
@@ -176,7 +183,26 @@
     "empty_body": "라이브러리를 동기화하여 수치를 확인하세요.",
     "error_title": "통계를 불러올 수 없습니다",
     "avg_rating": "{value}/10",
-    "all_hidden": "모든 통계 카드가 숨겨져 있습니다. 설정 → 통계에서 일부를 다시 켜세요."
+    "all_hidden": "모든 통계 카드가 숨겨져 있습니다. 설정 → 통계에서 일부를 다시 켜세요.",
+    "history": "기록",
+    "budget": "시간 예산",
+    "budget_backlog": "백로그",
+    "budget_wishlist": "위시리스트",
+    "budget_completed": "완료",
+    "budget_hours": "{hours}시간",
+    "budget_games": "{count}개 게임",
+    "budget_coverage": "{total}개 중 {covered}개 게임의 How Long To Beat 데이터",
+    "history_empty": "몇 번 동기화하면 기록이 표시됩니다.",
+    "history_added": "추가됨",
+    "history_completed": "완료됨",
+    "history_dropped": "중단됨",
+    "history_rating": "평점 변경",
+    "history_snapshots": "동기화",
+    "insight_backlog_grew": "백로그 {count}개 증가",
+    "insight_backlog_shrank": "백로그 {count}개 감소",
+    "insight_completed_more": "{count}개 더 완료",
+    "insight_rating_up": "평균 평점 {value} 상승",
+    "insight_rating_down": "평균 평점 {value} 하락"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "표시할 출시 연도 수",
     "stats_series_count": "표시할 시리즈 행 수",
     "request_delay": "요청 간 지연(ms)",
-    "max_pages": "동기화당 최대 목록 페이지 수"
+    "max_pages": "동기화당 최대 목록 페이지 수",
+    "notifications": "알림",
+    "notify_enabled": "Hermes를 통해 요약 전송",
+    "notify_time": "전송 시간",
+    "notify_schedule": "일정",
+    "notify_daily": "매일",
+    "notify_weekly": "매주",
+    "notify_weekday": "요일",
+    "notify_target": "전송 대상",
+    "notify_home": "설정된 홈 채널",
+    "notify_suggestions": "다음 게임 추천 포함",
+    "notify_stale": "라이브러리가 오래되면 경고",
+    "notify_preview": "오늘의 요약 미리보기",
+    "notify_preview_empty": "오늘 보낼 내용이 없습니다.",
+    "notify_test": "테스트 메시지 보내기",
+    "notify_test_sent": "테스트 메시지를 보냈습니다.",
+    "notify_active": "활성",
+    "notify_off": "꺼짐",
+    "export_ics": "위시리스트 .ics",
+    "import_title": "라이브러리 가져오기",
+    "import_hint": "내보낸 JSON 또는 CSV를 붙여넣고 미리 본 뒤 적용하세요.",
+    "import_placeholder": "라이브러리 JSON 또는 CSV 붙여넣기…",
+    "import_merge": "병합",
+    "import_replace": "교체",
+    "import_preview": "미리보기",
+    "import_apply": "가져오기 적용",
+    "import_cancel": "취소",
+    "import_done": "가져오기를 적용했습니다.",
+    "import_summary": "생성 {created}, 업데이트 {updated}, 건너뜀 {skipped}",
+    "import_errors": "문제가 있는 항목",
+    "backups": "백업",
+    "backups_empty": "아직 백업이 없습니다.",
+    "backup_restore": "복원",
+    "backup_delete": "삭제",
+    "trash": "최근 삭제된 개인 데이터",
+    "trash_empty": "아직 삭제된 항목이 없습니다.",
+    "trash_restore": "복원",
+    "trash_delete": "영구 삭제",
+    "corrupt_files": "격리된 파일"
   },
   "a11y": {
     "loading": "게임 불러오는 중",
@@ -337,7 +401,8 @@
     "hltb": "How Long To Beat",
     "steam": "Steam",
     "similar": "유사 게임",
-    "series": "시리즈"
+    "series": "시리즈",
+    "personal": "개인"
   },
   "hltb": {
     "main": "메인 스토리",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "{title} 중단함",
     "reason_wishlist": "위시리스트에 있음",
     "reason_new_series": "새로운 게임"
+  },
+  "notify": {
+    "test": "Backloggd의 테스트 메시지입니다. 요약은 예약된 시간에 도착합니다.",
+    "stale": "라이브러리가 {when}에 마지막으로 동기화되었습니다. 최신 추천을 받으려면 /games sync를 실행하세요."
+  },
+  "personal": {
+    "note": "비공개 메모",
+    "note_placeholder": "이 게임에 대한 메모…",
+    "tags": "태그",
+    "tags_placeholder": "아늑함, 로그라이크, 재도전",
+    "queue": "플레이 대기열에 추가",
+    "completed": "완료일",
+    "save": "저장",
+    "delete": "지우기"
   }
 }

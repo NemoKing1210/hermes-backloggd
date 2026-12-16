@@ -27,7 +27,14 @@
     "unknown": "Что-то пошло не так.",
     "validation_error": "Проверьте поле «{field}».",
     "game_ambiguous": "По запросу «{query}» найдено несколько игр: {names}. Уточните название или slug.",
-    "storage_error": "Не удалось прочитать или записать данные плагина. Проверьте свободное место, права доступа и папку данных."
+    "storage_error": "Не удалось прочитать или записать данные плагина. Проверьте свободное место, права доступа и папку данных.",
+    "import_invalid": "Файл импорта не является корректным JSON или CSV.",
+    "import_too_large": "Файл импорта слишком большой.",
+    "import_too_many": "В импорте слишком много записей.",
+    "backup_not_found": "Такой резервной копии нет.",
+    "trash_not_found": "Такого удалённого элемента нет.",
+    "notifications_unavailable": "Уведомления недоступны в этой установке Hermes.",
+    "notifications_failed": "Не удалось отправить или запланировать уведомления."
   },
   "status": {
     "completed": "Пройдено",
@@ -176,7 +183,26 @@
     "empty_body": "Синхронизируйте библиотеку, чтобы увидеть цифры.",
     "error_title": "Не удалось загрузить статистику",
     "avg_rating": "{value} из 10",
-    "all_hidden": "Все карточки статистики скрыты. Включите некоторые в «Настройки → Статистика»."
+    "all_hidden": "Все карточки статистики скрыты. Включите некоторые в «Настройки → Статистика».",
+    "history": "История",
+    "budget": "Бюджет времени",
+    "budget_backlog": "Бэклог",
+    "budget_wishlist": "Вишлист",
+    "budget_completed": "Пройдено",
+    "budget_hours": "{hours} ч",
+    "budget_games": "{count} игр",
+    "budget_coverage": "Данные How Long To Beat для {covered} из {total} игр",
+    "history_empty": "История появится после нескольких синхронизаций.",
+    "history_added": "Добавлено",
+    "history_completed": "Пройдено",
+    "history_dropped": "Брошено",
+    "history_rating": "Оценка изменилась",
+    "history_snapshots": "Синхронизации",
+    "insight_backlog_grew": "Бэклог вырос на {count}",
+    "insight_backlog_shrank": "Бэклог уменьшился на {count}",
+    "insight_completed_more": "Пройдено ещё {count}",
+    "insight_rating_up": "Средняя оценка выросла на {value}",
+    "insight_rating_down": "Средняя оценка упала на {value}"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "Показывать годы выхода",
     "stats_series_count": "Показывать строки серий",
     "request_delay": "Задержка между запросами (мс)",
-    "max_pages": "Максимум страниц списка за синхронизацию"
+    "max_pages": "Максимум страниц списка за синхронизацию",
+    "notifications": "Уведомления",
+    "notify_enabled": "Отправлять дайджест через Hermes",
+    "notify_time": "Время отправки",
+    "notify_schedule": "Расписание",
+    "notify_daily": "Ежедневно",
+    "notify_weekly": "Еженедельно",
+    "notify_weekday": "День недели",
+    "notify_target": "Куда доставлять",
+    "notify_home": "Настроенный домашний канал",
+    "notify_suggestions": "Добавлять подборку «во что поиграть»",
+    "notify_stale": "Предупреждать об устаревшей библиотеке",
+    "notify_preview": "Предпросмотр дайджеста на сегодня",
+    "notify_preview_empty": "Сегодня отправлять нечего.",
+    "notify_test": "Отправить тестовое сообщение",
+    "notify_test_sent": "Тестовое сообщение отправлено.",
+    "notify_active": "Активно",
+    "notify_off": "Выкл.",
+    "export_ics": "Вишлист .ics",
+    "import_title": "Импорт библиотеки",
+    "import_hint": "Вставьте экспортированный JSON или CSV. Сначала предпросмотр, затем применение.",
+    "import_placeholder": "Вставьте JSON или CSV библиотеки…",
+    "import_merge": "Объединить",
+    "import_replace": "Заменить",
+    "import_preview": "Предпросмотр",
+    "import_apply": "Применить импорт",
+    "import_cancel": "Отмена",
+    "import_done": "Импорт применён.",
+    "import_summary": "Создано {created}, обновлено {updated}, пропущено {skipped}",
+    "import_errors": "Записи с ошибками",
+    "backups": "Резервные копии",
+    "backups_empty": "Резервных копий пока нет.",
+    "backup_restore": "Восстановить",
+    "backup_delete": "Удалить",
+    "trash": "Недавно удалённые личные данные",
+    "trash_empty": "Пока ничего не удалено.",
+    "trash_restore": "Восстановить",
+    "trash_delete": "Удалить навсегда",
+    "corrupt_files": "Карантинные файлы"
   },
   "a11y": {
     "loading": "Загрузка игр",
@@ -337,7 +401,8 @@
     "hltb": "How Long To Beat",
     "steam": "Steam",
     "similar": "Похожие игры",
-    "series": "Серия"
+    "series": "Серия",
+    "personal": "Личное"
   },
   "hltb": {
     "main": "Основной сюжет",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "Вы забросили {title}",
     "reason_wishlist": "В списке желаемого",
     "reason_new_series": "Что-то новое"
+  },
+  "notify": {
+    "test": "Тестовое сообщение от Backloggd. Дайджест будет приходить по расписанию.",
+    "stale": "Библиотека синхронизировалась {when}. Запустите /games sync для свежих рекомендаций."
+  },
+  "personal": {
+    "note": "Личная заметка",
+    "note_placeholder": "Заметки об этой игре…",
+    "tags": "Теги",
+    "tags_placeholder": "уютная, рогалик, перепройти",
+    "queue": "В очереди на игру",
+    "completed": "Пройдено",
+    "save": "Сохранить",
+    "delete": "Очистить"
   }
 }

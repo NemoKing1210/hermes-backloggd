@@ -25,6 +25,25 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - An accessibility source test suite (`tests/js/a11y.test.js`) and an RTL test suite
   (`tests/js/rtl.test.js`), plus a Python coverage gate (80%) and a JavaScript coverage gate
   (85% lines/statements via c8) in CI.
+- Background auto-sync worker honouring `data.autoSync` even when the desktop page is closed; it
+  stops cleanly when Hermes switches profiles.
+- Library history snapshots with added/completed/dropped/rating diffs, insights and a statistics
+  history card, plus a How Long To Beat time-budget card.
+- Local personal overlay per game (notes, tags, play queue, completion date) that survives syncs,
+  exports with the library and supports a restoreable trash.
+- JSON/CSV library import with preview, merge/replace modes, automatic rotating backups, backup
+  restore/delete, CSV formula protection and a wishlist release `.ics`.
+- Optional gateway notifications through Hermes cron with daily/weekly schedule, target, live
+  preview and test message.
+- Cross-process file locks and unique temporary files for JSON writes; diagnostics list
+  quarantined files, backups and config/overlay/history errors.
+- Preview adapters, settings sections, all 14 locales and SSR render tests for the new features.
+
+### Changed
+
+- Updated browser preview to `@nemoking/hermes-plugin-preview` 0.3.0.
+- Config schema version 3 adds `notifications`, the `personal` game block and the `history`/`budget`
+  statistics cards; older configs migrate on read.
 
 ### Fixed
 

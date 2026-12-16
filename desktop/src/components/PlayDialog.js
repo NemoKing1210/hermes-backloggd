@@ -11,6 +11,7 @@ import {
 } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from './Cover.js'
+import { errorText } from '../lib/onboarding.js'
 import { reasonLabel } from '../lib/suggest.js'
 
 /** A dismissible panel that suggests what to play from the backlog and wishlist. */
@@ -53,7 +54,7 @@ export function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, 
 
   function body() {
     if (loading) return jsx(Skeleton, { style: { height: '180px' } })
-    if (error) return jsx('p', { className: 'hg-note', children: t('errors.unknown') })
+    if (error) return jsx('p', { className: 'hg-note', children: errorText(t, error) })
     if (!items?.length) return jsx('p', { className: 'hg-note', children: t('play.empty') })
     return jsx('div', {
       className: 'hg-dialog__list',

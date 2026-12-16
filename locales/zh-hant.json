@@ -27,7 +27,14 @@
     "unknown": "發生錯誤。",
     "validation_error": "請檢查「{field}」欄位。",
     "game_ambiguous": "有多個遊戲符合「{query}」：{names}。請提供更具體的標題或 slug。",
-    "storage_error": "無法讀取或寫入外掛資料。請檢查磁碟空間、權限和資料資料夾。"
+    "storage_error": "無法讀取或寫入外掛資料。請檢查磁碟空間、權限和資料資料夾。",
+    "import_invalid": "匯入檔案不是有效的 JSON 或 CSV。",
+    "import_too_large": "匯入檔案過大。",
+    "import_too_many": "匯入的項目過多。",
+    "backup_not_found": "找不到該備份。",
+    "trash_not_found": "找不到該已刪除項目。",
+    "notifications_unavailable": "此 Hermes 安裝不支援通知。",
+    "notifications_failed": "無法傳送或排定通知。"
   },
   "status": {
     "completed": "已完成",
@@ -176,7 +183,26 @@
     "empty_body": "同步遊戲庫以查看資料。",
     "error_title": "無法載入統計資料",
     "avg_rating": "{value}/10",
-    "all_hidden": "所有統計卡片都已隱藏。請在「設定 → 統計資料」中重新開啟一些。"
+    "all_hidden": "所有統計卡片都已隱藏。請在「設定 → 統計資料」中重新開啟一些。",
+    "history": "歷史",
+    "budget": "時間預算",
+    "budget_backlog": "待玩",
+    "budget_wishlist": "願望清單",
+    "budget_completed": "已完成",
+    "budget_hours": "{hours} 小時",
+    "budget_games": "{count} 款遊戲",
+    "budget_coverage": "How Long To Beat 資料涵蓋 {total} 款遊戲中的 {covered} 款",
+    "history_empty": "多次同步後會顯示歷史紀錄。",
+    "history_added": "新增",
+    "history_completed": "已完成",
+    "history_dropped": "已放棄",
+    "history_rating": "評分變化",
+    "history_snapshots": "同步紀錄",
+    "insight_backlog_grew": "待玩增加 {count}",
+    "insight_backlog_shrank": "待玩減少 {count}",
+    "insight_completed_more": "多完成 {count} 款",
+    "insight_rating_up": "平均評分上升 {value}",
+    "insight_rating_down": "平均評分下降 {value}"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "顯示的發行年份數量",
     "stats_series_count": "顯示的系列列數",
     "request_delay": "請求之間的延遲（毫秒）",
-    "max_pages": "每次同步的列表頁數上限"
+    "max_pages": "每次同步的列表頁數上限",
+    "notifications": "通知",
+    "notify_enabled": "透過 Hermes 傳送摘要",
+    "notify_time": "傳送時間",
+    "notify_schedule": "頻率",
+    "notify_daily": "每天",
+    "notify_weekly": "每週",
+    "notify_weekday": "星期",
+    "notify_target": "投遞目標",
+    "notify_home": "已設定的預設頻道",
+    "notify_suggestions": "包含「接下來玩什麼」推薦",
+    "notify_stale": "媒體庫過期時提醒",
+    "notify_preview": "今日摘要預覽",
+    "notify_preview_empty": "今天沒有要傳送的內容。",
+    "notify_test": "傳送測試訊息",
+    "notify_test_sent": "測試訊息已傳送。",
+    "notify_active": "已啟用",
+    "notify_off": "關閉",
+    "export_ics": "願望清單 .ics",
+    "import_title": "匯入媒體庫",
+    "import_hint": "貼上匯出的 JSON 或 CSV。先預覽，再套用。",
+    "import_placeholder": "貼上媒體庫 JSON 或 CSV…",
+    "import_merge": "合併",
+    "import_replace": "取代",
+    "import_preview": "預覽",
+    "import_apply": "套用匯入",
+    "import_cancel": "取消",
+    "import_done": "匯入已套用。",
+    "import_summary": "建立 {created}，更新 {updated}，略過 {skipped}",
+    "import_errors": "有問題的項目",
+    "backups": "備份",
+    "backups_empty": "尚無備份。",
+    "backup_restore": "還原",
+    "backup_delete": "刪除",
+    "trash": "最近刪除的個人資料",
+    "trash_empty": "尚未刪除任何內容。",
+    "trash_restore": "還原",
+    "trash_delete": "永久刪除",
+    "corrupt_files": "隔離檔案"
   },
   "a11y": {
     "loading": "正在載入遊戲",
@@ -337,7 +401,8 @@
     "hltb": "How Long To Beat",
     "steam": "Steam",
     "similar": "相似遊戲",
-    "series": "系列"
+    "series": "系列",
+    "personal": "個人"
   },
   "hltb": {
     "main": "主線故事",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "你放棄了 {title}",
     "reason_wishlist": "在你的願望清單中",
     "reason_new_series": "全新體驗"
+  },
+  "notify": {
+    "test": "來自 Backloggd 的測試訊息。摘要將按排定時間送達。",
+    "stale": "媒體庫上次同步於 {when}。執行 /games sync 取得最新推薦。"
+  },
+  "personal": {
+    "note": "私人備註",
+    "note_placeholder": "關於這款遊戲的備註…",
+    "tags": "標籤",
+    "tags_placeholder": "溫馨, roguelike, 重玩",
+    "queue": "在我的遊玩佇列中",
+    "completed": "完成日期",
+    "save": "儲存",
+    "delete": "清除"
   }
 }

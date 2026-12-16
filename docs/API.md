@@ -19,8 +19,10 @@ A failure returns an HTTP status and a structured body:
 
 The UI renders `errors.<code>` from the active locale catalog and interpolates `params`. Codes in use
 include `bad_request`, `invalid_username`, `not_configured`, `cache_missing`, `game_not_found`,
-`game_ambiguous`, `validation_error`, `storage_error`, `profile_not_found`, `profile_private`,
-`network_error`, `response_too_large`, `anubis_failed`, `sync_in_progress` and `sync_cancelled`.
+`game_ambiguous`, `validation_error`, `storage_error`, `import_invalid`, `import_too_large`,
+`import_too_many`, `backup_not_found`, `trash_not_found`, `notifications_unavailable`,
+`notifications_failed`, `profile_not_found`, `profile_private`, `network_error`,
+`response_too_large`, `anubis_failed`, `sync_in_progress` and `sync_cancelled`.
 Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_error` with a bounded
 `reason` param.
 
@@ -94,7 +96,21 @@ library in place.
 | --- | --- | --- | --- |
 | `POST` | `/cache/clear` | `{ "kind": "library"\|"meta"\|"steam"\|"hltb"\|"all" }` | `{ cleared: [...] }` |
 | `GET` | `/export` | `format=json\|csv` | a file download with `Content-Disposition` |
-| `GET` | `/diagnostics` | — | versions, paths, cache sizes, legacy-plugin presence, last errors |
+| `GET` | `/diagnostics` | — | versions, paths, cache sizes, legacy-plugin presence, last errors, quarantined files and backups |
+| `GET` | `/history` | — | snapshots, latest diff and insights |
+| `GET` | `/trash` | — | deleted personal overlay entries |
+| `POST` | `/trash/restore` | `{ "id": "..." }` | restored entry |
+| `POST` | `/trash/delete` | `{ "id": "..." }` | `{ "deleted": id }` |
+| `PUT` | `/overlay/{slug}` | personal fields | `{ "personal": ... }` |
+| `DELETE` | `/overlay/{slug}` | — | moves personal data to trash |
+| `POST` | `/import` | `{ "data", "format", "mode", "preview" }` | plan counts/changes/errors and whether applied |
+| `GET` | `/backups` | — | library backup list |
+| `POST` | `/backups/restore` | `{ "name": "..." }` | restored backup name |
+| `POST` | `/backups/delete` | `{ "name": "..." }` | deleted backup name |
+| `GET` | `/notifications/status` | — | gateway status, job, targets, current settings and digest preview |
+| `PUT` | `/notifications` | settings fields | updated notification settings and status |
+| `POST` | `/notifications/test` | `{ "target": "..." }` (optional) | `{ "ok": true }` |
+| `GET` | `/wishlist.ics` | — | a `text/calendar` download of wishlist release dates |
 
 Diagnostics contains no secrets: the paths are the user's own local paths, returned so that a bug
 report can be filled in without guessing.

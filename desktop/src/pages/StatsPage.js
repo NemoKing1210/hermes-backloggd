@@ -9,6 +9,7 @@ import { Histogram } from '../components/charts/Histogram.js'
 import { StatTile } from '../components/charts/StatTile.js'
 import { ID } from '../const.js'
 import { donutSegments } from '../lib/charts.js'
+import { errorText } from '../lib/onboarding.js'
 import { statLimits, visibleStatCards } from '../lib/stats.js'
 import { makeT } from '../lib/ui.js'
 
@@ -24,6 +25,11 @@ export function StatsPage({ config, onOpenGame }) {
   const stats = useQuery({
     queryKey: [ID, 'stats'],
     queryFn: () => api.stats(),
+    staleTime: 30_000,
+  })
+  const historyQuery = useQuery({
+    queryKey: [ID, 'history'],
+    queryFn: () => api.history(),
     staleTime: 30_000,
   })
   const visible = new Set(visibleStatCards(config))
@@ -197,6 +203,10 @@ export function StatsPage({ config, onOpenGame }) {
             })
           : null,
         charts.length ? jsx('div', { className: 'hg-charts', children: charts }) : null,
+        visible.has('budget') && data.budget
+          ? section('stats.budget', budgetView(data.budget))
+          : null,
+        visible.has('history') ? section('stats.history', historyView()) : null,
         visible.has('series')
           ? section('stats.series', seriesTable(data.series ?? [], limits.series))
           : null,
@@ -248,6 +258,131 @@ export function StatsPage({ config, onOpenGame }) {
       ],
     }),
   })
+
+  function budgetView(budget) {
+    const rows = [
+      ['backlog', 'stats.budget_backlog'],
+      ['wishlist', 'stats.budget_wishlist'],
+      ['completed', 'stats.budget_completed'],
+    ]
+    return jsxs('div', {
+      className: 'hg-stack hg-stack--sm',
+      children: [
+        jsx('div', {
+          className: 'hg-tiles',
+          children: rows.map(([key, labelKey]) => {
+            const bucket = budget?.[key] ?? {}
+            return jsx(
+              StatTile,
+              {
+                label: t(labelKey),
+                value: t('stats.budget_hours', { hours: bucket.hours ?? 0 }),
+                hint: t('stats.budget_games', { count: bucket.games ?? 0 }),
+              },
+              key,
+            )
+          }),
+        }),
+        jsx('p', {
+          className: 'hg-note',
+          children: t('stats.budget_coverage', {
+            covered: budget?.coverage?.with_hltb ?? 0,
+            total: budget?.coverage?.total ?? 0,
+          }),
+        }),
+      ],
+    })
+  }
+
+  function historyView() {
+    if (historyQuery.error) {
+      return jsx('p', {
+        role: 'alert',
+        className: 'hg-error',
+        children: errorText(t, historyQuery.error),
+      })
+    }
+    if (historyQuery.isPending) return jsx(Skeleton, { style: { height: '80px' } })
+    const history = historyQuery.data ?? {}
+    const snapshots = history.snapshots ?? []
+    if (!snapshots.length) {
+      return jsx('p', { className: 'hg-note', children: t('stats.history_empty') })
+    }
+    const diff = history.latest_diff
+    const insights = history.insights ?? []
+    return jsxs('div', {
+      className: 'hg-stack hg-stack--sm',
+      children: [
+        insights.length
+          ? jsx('div', {
+              className: 'hg-chips',
+              children: insights.map((item, index) =>
+                jsx(
+                  'span',
+                  { className: 'hg-note', children: t(`stats.insight_${item.code}`, item.params) },
+                  `${item.code}-${index}`,
+                ),
+              ),
+            })
+          : null,
+        diff
+          ? jsxs('div', {
+              className: 'hg-stack hg-stack--xs',
+              children: [
+                diffRow('stats.history_added', diff.added),
+                diffRow('stats.history_completed', diff.completed),
+                diffRow('stats.history_dropped', diff.dropped),
+                ratingRow(diff.rating_changed),
+              ].filter(Boolean),
+            })
+          : null,
+        jsxs('div', {
+          className: 'hg-stack hg-stack--xs',
+          children: [
+            jsx('span', { className: 'hg-label', children: t('stats.history_snapshots') }),
+            ...snapshots
+              .slice(-5)
+              .reverse()
+              .map((item) =>
+                jsx(
+                  'p',
+                  {
+                    className: 'hg-note',
+                    children: `${String(item.synced_at || '').slice(0, 10)} · ${item.total ?? 0}`,
+                  },
+                  item.synced_at,
+                ),
+              ),
+          ],
+        }),
+      ],
+    })
+  }
+
+  function diffRow(labelKey, items) {
+    if (!items?.length) return null
+    const names = items
+      .slice(0, 6)
+      .map((item) => item.title)
+      .join(', ')
+    const more = items.length > 6 ? ` +${items.length - 6}` : ''
+    return jsxs('p', {
+      className: 'hg-note',
+      children: [jsx('strong', { children: `${t(labelKey)}: ` }), `${names}${more}`],
+    })
+  }
+
+  function ratingRow(items) {
+    if (!items?.length) return null
+    const text = items
+      .slice(0, 6)
+      .map((item) => `${item.title} ${item.from ?? '—'} → ${item.to ?? '—'}`)
+      .join(', ')
+    return jsxs('p', {
+      className: 'hg-note',
+      children: [jsx('strong', { children: `${t('stats.history_rating')}: ` }), text],
+    })
+  }
 
   function tile(labelKey, value, hint) {
     return jsx(StatTile, { label: t(labelKey), value, hint }, labelKey)

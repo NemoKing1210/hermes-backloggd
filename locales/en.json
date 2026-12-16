@@ -27,7 +27,14 @@
     "unknown": "Something went wrong.",
     "validation_error": "Check the “{field}” field.",
     "game_ambiguous": "Several games match “{query}”: {names}. Use a more specific title or slug.",
-    "storage_error": "Could not read or write plugin data. Check disk space, permissions and the data folder."
+    "storage_error": "Could not read or write plugin data. Check disk space, permissions and the data folder.",
+    "import_invalid": "The import file is not valid JSON or CSV.",
+    "import_too_large": "The import file is too large.",
+    "import_too_many": "The import has too many entries.",
+    "backup_not_found": "That backup was not found.",
+    "trash_not_found": "That deleted item was not found.",
+    "notifications_unavailable": "Notifications are unavailable in this Hermes install.",
+    "notifications_failed": "Could not send or schedule notifications."
   },
   "status": {
     "completed": "Completed",
@@ -176,7 +183,26 @@
     "empty_body": "Sync your library to see the numbers.",
     "error_title": "Could not load statistics",
     "avg_rating": "{value}/10",
-    "all_hidden": "Every statistics card is hidden. Turn some back on in Settings → Statistics."
+    "all_hidden": "Every statistics card is hidden. Turn some back on in Settings → Statistics.",
+    "history": "History",
+    "budget": "Time budget",
+    "budget_backlog": "Backlog",
+    "budget_wishlist": "Wishlist",
+    "budget_completed": "Completed",
+    "budget_hours": "{hours} h",
+    "budget_games": "{count} games",
+    "budget_coverage": "How Long To Beat data for {covered} of {total} games",
+    "history_empty": "History appears after a couple of syncs.",
+    "history_added": "Added",
+    "history_completed": "Completed",
+    "history_dropped": "Dropped",
+    "history_rating": "Rating changed",
+    "history_snapshots": "Syncs",
+    "insight_backlog_grew": "Backlog grew by {count}",
+    "insight_backlog_shrank": "Backlog shrank by {count}",
+    "insight_completed_more": "{count} more completed",
+    "insight_rating_up": "Average rating up by {value}",
+    "insight_rating_down": "Average rating down by {value}"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "Release years shown",
     "stats_series_count": "Series rows shown",
     "request_delay": "Delay between requests (ms)",
-    "max_pages": "Maximum list pages per sync"
+    "max_pages": "Maximum list pages per sync",
+    "notifications": "Notifications",
+    "notify_enabled": "Send a digest via Hermes",
+    "notify_time": "Send time",
+    "notify_schedule": "Schedule",
+    "notify_daily": "Daily",
+    "notify_weekly": "Weekly",
+    "notify_weekday": "Weekday",
+    "notify_target": "Delivery target",
+    "notify_home": "Configured home channel",
+    "notify_suggestions": "Include what-to-play picks",
+    "notify_stale": "Warn when the library is stale",
+    "notify_preview": "Today's digest preview",
+    "notify_preview_empty": "Nothing to send today.",
+    "notify_test": "Send test message",
+    "notify_test_sent": "Test message sent.",
+    "notify_active": "Active",
+    "notify_off": "Off",
+    "export_ics": "Wishlist .ics",
+    "import_title": "Import library",
+    "import_hint": "Paste exported JSON or CSV. Preview first, then apply.",
+    "import_placeholder": "Paste library JSON or CSV…",
+    "import_merge": "Merge",
+    "import_replace": "Replace",
+    "import_preview": "Preview",
+    "import_apply": "Apply import",
+    "import_cancel": "Cancel",
+    "import_done": "Import applied.",
+    "import_summary": "Create {created}, update {updated}, skipped {skipped}",
+    "import_errors": "Entries with problems",
+    "backups": "Backups",
+    "backups_empty": "No backups yet.",
+    "backup_restore": "Restore",
+    "backup_delete": "Delete",
+    "trash": "Recently deleted personal data",
+    "trash_empty": "Nothing deleted yet.",
+    "trash_restore": "Restore",
+    "trash_delete": "Delete forever",
+    "corrupt_files": "Quarantined files"
   },
   "a11y": {
     "loading": "Loading games",
@@ -337,7 +401,8 @@
     "hltb": "How long to beat",
     "steam": "Steam",
     "similar": "Similar games",
-    "series": "Series"
+    "series": "Series",
+    "personal": "Personal"
   },
   "hltb": {
     "main": "Main story",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "You dropped {title}",
     "reason_wishlist": "On your wishlist",
     "reason_new_series": "Something new"
+  },
+  "notify": {
+    "test": "Test message from Backloggd. Your digest will arrive at the scheduled time.",
+    "stale": "Library last synced {when}. Run /games sync for fresh recommendations."
+  },
+  "personal": {
+    "note": "Private note",
+    "note_placeholder": "Notes about this game…",
+    "tags": "Tags",
+    "tags_placeholder": "cozy, roguelike, replay",
+    "queue": "In my play queue",
+    "completed": "Completed on",
+    "save": "Save",
+    "delete": "Clear"
   }
 }

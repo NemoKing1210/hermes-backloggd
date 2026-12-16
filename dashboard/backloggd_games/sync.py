@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import threading
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,6 +21,7 @@ from .scraper import (
 )
 
 EXTRA_LISTS = tuple(name for name in LISTS if name not in STATUS_LISTS)
+logger = logging.getLogger(__name__)
 
 
 def _now_iso() -> str:
@@ -51,6 +53,8 @@ class SyncEngine:
         username_getter=None,
         max_pages: int = 20,
         delay_ms: int = 500,
+        backup_fn=None,
+        on_saved=None,
     ):
         self.data_dir = Path(data_dir)
         self._client_factory = client_factory
@@ -60,6 +64,8 @@ class SyncEngine:
         self._username_getter = username_getter
         self.max_pages = max_pages
         self.delay_ms = delay_ms
+        self._backup_fn = backup_fn
+        self._on_saved = on_saved
         self._lock = threading.Lock()
         self._running = False
         self._cancel = False
@@ -216,7 +222,17 @@ class SyncEngine:
 
             self._set(phase="save")
             library = build_library(profile, lists, order, _now_iso())
+            if self._backup_fn is not None:
+                try:
+                    self._backup_fn()
+                except Exception:  # a backup must not block a sync
+                    logger.exception("library backup before sync failed")
             self.library_store.write(library.to_dict())
+            if self._on_saved is not None:
+                try:
+                    self._on_saved(library)
+                except Exception:  # history must not block a sync
+                    logger.exception("post-sync snapshot failed")
             state = self.state_store.read({})
             state = state if isinstance(state, dict) else {}
             state["last_sync"] = {

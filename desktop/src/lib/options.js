@@ -24,7 +24,16 @@ export const SECTIONS = [
   'played_only',
   'favorites',
 ]
-export const SETTINGS_SECTIONS = ['account', 'library', 'game', 'stats', 'prices', 'data', 'about']
+export const SETTINGS_SECTIONS = [
+  'account',
+  'library',
+  'game',
+  'stats',
+  'prices',
+  'notifications',
+  'data',
+  'about',
+]
 export const BLOCK_KEYS = [
   'backloggd',
   'hltb',
@@ -33,6 +42,7 @@ export const BLOCK_KEYS = [
   'metacritic',
   'similar',
   'series',
+  'personal',
   'chatButton',
 ]
 export const CARD_KEYS = ['title', 'rating', 'favorite', 'status', 'community']
@@ -56,6 +66,8 @@ export const STATS_CARD_IDS = [
   'top',
   'recent',
   'dropped',
+  'history',
+  'budget',
 ]
 export const COVER_RATIOS = ['poster', 'square', 'wide']
 export const PRESET_IDS = ['default', 'compact', 'large', 'quiet', 'custom']

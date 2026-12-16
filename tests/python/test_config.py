@@ -5,7 +5,7 @@ from backloggd_games import config
 
 def test_defaults_are_complete():
     c = config.normalize_config({})
-    assert c["version"] == 2
+    assert c["version"] == 3
     assert c["account"]["username"] == ""
     assert c["appearance"]["pageSize"] == 48
     assert c["appearance"]["coverRatio"] == "poster"
@@ -39,6 +39,11 @@ def test_defaults_are_complete():
     }
     assert c["data"]["maxPages"] == 20
     assert c["blocks"]["chatButton"] is True
+    assert c["blocks"]["personal"] is True
+    assert c["notifications"]["enabled"] is False
+    assert c["notifications"]["time"] == "09:00"
+    assert c["notifications"]["schedule"] == "weekly"
+    assert c["notifications"]["target"] == "telegram"
 
 
 def test_page_size_accepts_new_sizes_and_rejects_others():
@@ -202,7 +207,7 @@ def test_v1_config_migrates_and_keeps_its_values(tmp_path):
         encoding="utf-8",
     )
     c = config.load_config(p)
-    assert c["version"] == 2
+    assert c["version"] == 3
     # v1 values survive the migration.
     assert c["account"]["username"] == "someone"
     assert c["account"]["display_name"] == "Someone"

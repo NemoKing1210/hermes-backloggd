@@ -5,31 +5,41 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
+import re
 import threading
+import uuid
 from dataclasses import asdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import ClassVar
 
-from . import actions, i18n, paths
+from . import actions, budget, history, i18n, ical, importer, notifications, paths
 from . import config as config_module
+from . import overlay as overlay_module
+from .auto_sync import auto_sync_due
 from .constants import SECTION_IDS
 from .enrich.hltb import HltbEnricher
 from .enrich.meta import MetaEnricher
 from .enrich.steam import SteamEnricher, resolve_store_region
 from .errors import PluginError, error
+from .gateway import HermesGatewayBridge
 from .http import HttpClient
-from .library import LibraryIndex
+from .library import LibraryIndex, search_key
 from .migrate import migrate_legacy
 from .models import Library
 from .scraper import fetch_profile, parse_profile_input, profile_url
 from .similar import similar_games
 from .stats import compute_stats
-from .storage import JsonStore
+from .storage import JsonStore, read_json, write_json_atomic
 from .suggest import suggest as build_suggestions
 from .sync import SyncEngine
 
 VERSION = "1.2.0"
+logger = logging.getLogger(__name__)
+MAX_BACKUP_COPIES = 5
+_BACKUP_RE = re.compile(r"^library\.backup-(\d{8}-\d{6})(?:-(\d+))?\.json$")
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 IDLE_SYNC = {
     "running": False,
     "phase": "idle",
@@ -62,6 +72,12 @@ def _row(game) -> dict:
     }
 
 
+def _csv_cell(value):
+    if isinstance(value, str) and value.startswith(_FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
+
 def _csv_bytes(library: Library) -> bytes:
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer)
@@ -69,12 +85,12 @@ def _csv_bytes(library: Library) -> bytes:
     for game in library.games.values():
         writer.writerow(
             [
-                game.title,
+                _csv_cell(game.title),
                 "" if game.rating is None else game.rating,
-                ";".join(game.statuses),
-                ";".join(game.lists),
+                _csv_cell(";".join(game.statuses)),
+                _csv_cell(";".join(game.lists)),
                 "true" if game.favorite else "false",
-                game.url,
+                _csv_cell(game.url),
             ]
         )
     return buffer.getvalue().encode("utf-8")
@@ -83,7 +99,15 @@ def _csv_bytes(library: Library) -> bytes:
 class Service:
     """One instance per data directory; holds stores, caches and the sync engine."""
 
-    def __init__(self, data_dir: Path | None = None, *, client_factory=None):
+    def __init__(
+        self,
+        data_dir: Path | None = None,
+        *,
+        client_factory=None,
+        gateway_bridge=None,
+        auto_sync_worker: bool = False,
+        auto_sync_interval: float = 60.0,
+    ):
         self.data_dir = Path(data_dir) if data_dir is not None else paths.data_dir()
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.config_path = self.data_dir / "config.json"
@@ -92,9 +116,13 @@ class Service:
         self.meta_store = JsonStore(self.data_dir / "meta_cache.json")
         self.steam_store = JsonStore(self.data_dir / "steam_cache.json")
         self.hltb_store = JsonStore(self.data_dir / "hltb_cache.json")
+        self.overlay_store = JsonStore(self.data_dir / "overlay.json")
+        self.trash_store = JsonStore(self.data_dir / "trash.json")
+        self.history_store = JsonStore(self.data_dir / "history.json")
         self.cookie_path = self.data_dir / "cookies.txt"
         self._client_factory = client_factory
         self._client = None
+        self._gateway_bridge = gateway_bridge
         self._meta: MetaEnricher | None = None
         self._steam: SteamEnricher | None = None
         self._hltb: HltbEnricher | None = None
@@ -102,6 +130,11 @@ class Service:
         self._sync: SyncEngine | None = None
         self._index_cache: tuple[float, LibraryIndex] | None = None
         self._lock = threading.Lock()
+        self._auto_stop = threading.Event()
+        self._auto_thread: threading.Thread | None = None
+        self._auto_sync_interval = max(0.01, float(auto_sync_interval))
+        if auto_sync_worker:
+            self.start_auto_sync_worker()
 
     # -- clients and stores -------------------------------------------------
 
@@ -255,6 +288,11 @@ class Service:
             },
         }
 
+    def _overlay_games(self) -> dict:
+        raw = self.overlay_store.read({})
+        games = raw.get("games") if isinstance(raw, dict) else None
+        return dict(games) if isinstance(games, dict) else {}
+
     def games(self, params: dict) -> dict:
         params = params or {}
         index = self._index()
@@ -276,8 +314,9 @@ class Service:
             limit=limit,
             seed=int(params.get("seed") or 0),
         )
+        personal = self._overlay_games()
         return {
-            "items": [_row(game) for game in items],
+            "items": [{**_row(game), "personal": personal.get(game.slug)} for game in items],
             "total": total,
             "offset": max(0, offset),
             "limit": limit,
@@ -301,13 +340,17 @@ class Service:
             for other in library.games.values()
             if other.franchise and other.franchise == game.franchise and other.id != game.id
         ]
-        return {"game": _row(game), "series": family}
+        return {
+            "game": {**_row(game), "personal": self._overlay_games().get(game.slug)},
+            "series": family,
+        }
 
     def stats(self) -> dict:
         library = self._require_library()
         result = compute_stats(library, self._cache_data(self.meta_store), self._cache_data(self.hltb_store))
         result["synced_at"] = library.synced_at
         result["account"] = asdict(library.account)
+        result["budget"] = budget.compute_budget(library, self._cache_data(self.hltb_store))
         return result
 
     def _similar_enrichments(self, library: Library) -> dict[str, dict]:
@@ -452,6 +495,8 @@ class Service:
                 username_getter=lambda: self.get_config()["account"]["username"],
                 max_pages=int(config["data"]["maxPages"]),
                 delay_ms=int(config["data"]["requestDelayMs"]),
+                backup_fn=self._backup_before_sync,
+                on_saved=self._after_sync_saved,
             )
         return self._sync
 
@@ -469,6 +514,365 @@ class Service:
         if self._sync is not None:
             self._sync.request_cancel()
         return self.sync_status()
+
+    def _backup_before_sync(self) -> None:
+        try:
+            self.create_backup()
+        except Exception:  # noqa: BLE001 - a backup failure must not abort a sync
+            return
+
+    def _after_sync_saved(self, library) -> None:
+        try:
+            self.record_snapshot(library)
+        except Exception:  # noqa: BLE001 - history must not abort a sync
+            return
+
+    def maybe_run_scheduled_sync(self, now: datetime | None = None) -> bool:
+        config = self.get_config()
+        if not config["account"]["username"]:
+            return False
+        if self.sync_status().get("running"):
+            return False
+        library = self._library()
+        last = library.synced_at if library else None
+        current = now or datetime.now(UTC)
+        if not auto_sync_due(config["data"]["autoSync"], last, current):
+            return False
+        try:
+            self.start_sync()
+        except Exception:  # noqa: BLE001 - the worker tick must stay alive
+            return False
+        return True
+
+    def _auto_loop(self) -> None:
+        while not self._auto_stop.wait(self._auto_sync_interval):
+            try:
+                self.maybe_run_scheduled_sync()
+            except Exception:  # keep the scheduler alive
+                logger.exception("auto-sync tick failed")
+
+    def start_auto_sync_worker(self) -> None:
+        if self._auto_thread is not None and self._auto_thread.is_alive():
+            return
+        self._auto_stop.clear()
+        self._auto_thread = threading.Thread(
+            target=self._auto_loop,
+            name="hermes-backloggd-auto-sync",
+            daemon=True,
+        )
+        self._auto_thread.start()
+
+    def stop_auto_sync_worker(self) -> None:
+        self._auto_stop.set()
+        thread = self._auto_thread
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=1.0)
+        self._auto_thread = None
+
+    # -- history ------------------------------------------------------------
+
+    def record_snapshot(self, library=None) -> dict | None:
+        lib = library if library is not None else self._library()
+        if lib is None:
+            return None
+        snapshot = history.snapshot_from_library(lib)
+        raw = self.history_store.read({})
+        existing = raw.get("snapshots") if isinstance(raw, dict) else []
+        snapshots = history.add_snapshot(existing if isinstance(existing, list) else [], snapshot)
+        self.history_store.write({"version": 1, "snapshots": snapshots})
+        return snapshot
+
+    def history(self) -> dict:
+        raw = self.history_store.read({})
+        snapshots = raw.get("snapshots") if isinstance(raw, dict) else None
+        if not isinstance(snapshots, list) or not snapshots:
+            lib = self._library()
+            if lib is not None:
+                self.record_snapshot(lib)
+                raw = self.history_store.read({})
+                snapshots = raw.get("snapshots") if isinstance(raw, dict) else []
+        return history.history_view(snapshots if isinstance(snapshots, list) else [])
+
+    # -- local overlay ------------------------------------------------------
+
+    def save_overlay(self, game_id: str, payload: dict) -> dict | None:
+        game = self._find(game_id)
+        normalized = overlay_module.normalize_payload(payload)
+        games = self._overlay_games()
+        if overlay_module.is_empty(normalized):
+            games.pop(game.slug, None)
+            self.overlay_store.write({"version": 1, "games": games})
+            return None
+        entry = {**normalized, "updated_at": _now_iso()}
+        games[game.slug] = entry
+        self.overlay_store.write({"version": 1, "games": games})
+        return dict(entry)
+
+    def _trash_items(self) -> list[dict]:
+        raw = self.trash_store.read({})
+        items = raw.get("items") if isinstance(raw, dict) else None
+        return [item for item in items if isinstance(item, dict)] if isinstance(items, list) else []
+
+    def delete_overlay(self, game_id: str) -> dict:
+        try:
+            game = self._find(game_id)
+            slug, title = game.slug, game.title
+        except PluginError:
+            slug = str(game_id)
+            title = slug
+        games = self._overlay_games()
+        personal = games.pop(slug, None)
+        self.overlay_store.write({"version": 1, "games": games})
+        if personal:
+            items = self._trash_items()
+            items.insert(
+                0,
+                {
+                    "id": uuid.uuid4().hex,
+                    "slug": slug,
+                    "title": title,
+                    "personal": personal,
+                    "deleted_at": _now_iso(),
+                },
+            )
+            self.trash_store.write({"version": 1, "items": items[: overlay_module.MAX_TRASH]})
+        return {"deleted": slug, "moved_to_trash": bool(personal)}
+
+    def trash(self) -> dict:
+        return {"items": self._trash_items()}
+
+    def restore_trash(self, trash_id: str) -> dict:
+        items = self._trash_items()
+        match = next((item for item in items if item.get("id") == trash_id), None)
+        if match is None:
+            raise error("trash_not_found", status=404)
+        remaining = [item for item in items if item.get("id") != trash_id]
+        self.trash_store.write({"version": 1, "items": remaining})
+        slug = str(match.get("slug") or "")
+        personal = match.get("personal") if isinstance(match.get("personal"), dict) else {}
+        if slug and personal:
+            games = self._overlay_games()
+            games[slug] = personal
+            self.overlay_store.write({"version": 1, "games": games})
+        return {"slug": slug, "personal": personal}
+
+    def delete_trash(self, trash_id: str) -> dict:
+        items = self._trash_items()
+        if not any(item.get("id") == trash_id for item in items):
+            raise error("trash_not_found", status=404)
+        remaining = [item for item in items if item.get("id") != trash_id]
+        self.trash_store.write({"version": 1, "items": remaining})
+        return {"deleted": trash_id}
+
+    # -- backups and import -------------------------------------------------
+
+    def _backup_path(self, name: str) -> Path:
+        if not isinstance(name, str) or not _BACKUP_RE.match(name):
+            raise error("backup_not_found", status=404)
+        path = self.data_dir / name
+        if not path.is_file():
+            raise error("backup_not_found", status=404)
+        return path
+
+    def _rotate_backups(self) -> None:
+        backups = [path for path in self.data_dir.iterdir() if path.is_file() and _BACKUP_RE.match(path.name)]
+        backups.sort(key=lambda item: (item.stat().st_mtime, item.name), reverse=True)
+        for old in backups[MAX_BACKUP_COPIES:]:
+            try:
+                old.unlink()
+            except OSError:
+                pass
+
+    def create_backup(self) -> str | None:
+        raw = self.library_store.read(None)
+        if not isinstance(raw, dict):
+            return None
+        stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+        base = f"library.backup-{stamp}"
+        name = f"{base}.json"
+        suffix = 1
+        while (self.data_dir / name).exists():
+            name = f"{base}-{suffix}.json"
+            suffix += 1
+        write_json_atomic(self.data_dir / name, raw)
+        self._rotate_backups()
+        return name
+
+    def list_backups(self) -> dict:
+        items = []
+        for path in self.data_dir.iterdir():
+            if not path.is_file() or not _BACKUP_RE.match(path.name):
+                continue
+            stat = path.stat()
+            items.append(
+                {
+                    "name": path.name,
+                    "size": stat.st_size,
+                    "modified_at": datetime.fromtimestamp(stat.st_mtime, UTC).isoformat(),
+                }
+            )
+        items.sort(key=lambda item: (item["modified_at"], item["name"]), reverse=True)
+        return {"items": items}
+
+    def restore_backup(self, name: str) -> dict:
+        path = self._backup_path(name)
+        raw = read_json(path, None)
+        if not isinstance(raw, dict) or not isinstance(raw.get("games"), dict):
+            raise error("backup_not_found", status=404)
+        self.library_store.write(raw)
+        self._index_cache = None
+        self._after_sync_saved(self._require_library())
+        return {"restored": name}
+
+    def delete_backup(self, name: str) -> dict:
+        path = self._backup_path(name)
+        path.unlink()
+        return {"deleted": name}
+
+    def import_library(
+        self,
+        data,
+        *,
+        format: str = "auto",
+        mode: str = "merge",
+        preview: bool = False,
+    ) -> dict:
+        entries = importer.parse_import_payload(data, format=format)
+        existing = self.library_store.read(None)
+        existing = existing if isinstance(existing, dict) else {}
+        plan = importer.plan_import(existing, entries, mode=mode, now=_now_iso())
+        result = {
+            "applied": False,
+            "mode": mode,
+            **plan["counts"],
+            "changes": plan["changes"],
+            "errors": plan["errors"],
+        }
+        if preview:
+            return result
+        backup = self.create_backup() if isinstance(existing.get("games"), dict) else None
+        self.library_store.write(plan["library"])
+        self._index_cache = None
+        self.record_snapshot()
+        result["applied"] = True
+        result["backup"] = backup
+        return result
+
+    def wishlist_ics(self) -> str:
+        library = self._require_library()
+        raw = self.steam_store.read({})
+        dates: dict[str, object] = {}
+        if isinstance(raw, dict):
+            for key, entry in raw.items():
+                if not isinstance(entry, dict) or entry.get("kind") != "game":
+                    continue
+                data = entry.get("data")
+                if not isinstance(data, dict):
+                    continue
+                day = ical.parse_release_date(data.get("release"))
+                if day is None:
+                    continue
+                suffix = str(key).rsplit(":", 1)[-1]
+                if suffix:
+                    dates[suffix] = day
+        events = []
+        for slug, game in library.games.items():
+            if "wishlist" not in (game.lists or []) or "completed" in (game.statuses or []):
+                continue
+            day = dates.get(search_key(game.title))
+            if day is not None:
+                events.append({"slug": slug, "title": game.title, "date": day, "url": game.url})
+        return ical.generate_ics(events)
+
+    # -- notifications ------------------------------------------------------
+
+    def _gateway(self):
+        if self._gateway_bridge is None:
+            self._gateway_bridge = HermesGatewayBridge()
+        return self._gateway_bridge
+
+    def notifications_status(self) -> dict:
+        cfg = self.get_config()["notifications"]
+        status = dict(self._gateway().status())
+        state = self.state_store.read({})
+        locale = i18n.resolve(
+            (state.get("chat_locale") or state.get("client_locale") or "en")
+            if isinstance(state, dict)
+            else "en"
+        )
+        status.update(
+            {
+                "enabled": cfg["enabled"],
+                "time": cfg["time"],
+                "schedule": cfg["schedule"],
+                "weekday": cfg["weekday"],
+                "target": cfg["target"],
+                "includeSuggestions": cfg["includeSuggestions"],
+                "includeStale": cfg["includeStale"],
+                "preview": notifications.build_digest(self, locale=locale),
+            }
+        )
+        return status
+
+    def save_notifications(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        cfg = self.get_config()["notifications"]
+        enabled = payload.get("enabled", cfg["enabled"])
+        if not isinstance(enabled, bool):
+            raise error("validation_error", field="enabled")
+        time_value = payload.get("time", cfg["time"])
+        if not config_module.is_valid_time(time_value):
+            raise error("validation_error", field="time")
+        time_value = time_value.strip()
+        target = payload.get("target", cfg["target"])
+        if not config_module.is_valid_target(target):
+            raise error("validation_error", field="target")
+        target = target.strip()
+        schedule = payload.get("schedule", cfg["schedule"])
+        if not isinstance(schedule, str) or schedule.strip().lower() not in config_module.NOTIFY_SCHEDULES:
+            raise error("validation_error", field="schedule")
+        schedule = schedule.strip().lower()
+        weekday = payload.get("weekday", cfg["weekday"])
+        if isinstance(weekday, bool) or not isinstance(weekday, int) or not 0 <= weekday <= 6:
+            raise error("validation_error", field="weekday")
+        include_suggestions = payload.get("includeSuggestions", cfg["includeSuggestions"])
+        if not isinstance(include_suggestions, bool):
+            raise error("validation_error", field="includeSuggestions")
+        include_stale = payload.get("includeStale", cfg["includeStale"])
+        if not isinstance(include_stale, bool):
+            raise error("validation_error", field="includeStale")
+        bridge = self._gateway()
+        if enabled:
+            bridge.sync_job(time_value, target, schedule=schedule, weekday=weekday)
+        else:
+            try:
+                bridge.remove_job()
+            except PluginError as exc:
+                if exc.code != "notifications_unavailable":
+                    raise
+        self.update_config(
+            {
+                "notifications": {
+                    "enabled": enabled,
+                    "time": time_value,
+                    "schedule": schedule,
+                    "weekday": weekday,
+                    "target": target,
+                    "includeSuggestions": include_suggestions,
+                    "includeStale": include_stale,
+                }
+            }
+        )
+        return self.notifications_status()
+
+    def notifications_test(self, target: str | None = None) -> dict:
+        cfg = self.get_config()["notifications"]
+        selected = target if target not in (None, "") else cfg["target"]
+        if not config_module.is_valid_target(selected):
+            raise error("validation_error", field="target")
+        self._gateway().send(selected.strip(), notifications.test_message(actions.active_locale(self)))
+        return {"ok": True}
 
     # -- maintenance --------------------------------------------------------
 
@@ -494,7 +898,9 @@ class Service:
         if fmt == "csv":
             return _csv_bytes(library), "text/csv", "backloggd-library.csv"
         if fmt == "json":
-            body = json.dumps(library.to_dict(), ensure_ascii=False, indent=2)
+            payload = library.to_dict()
+            payload["personal"] = self._overlay_games()
+            body = json.dumps(payload, ensure_ascii=False, indent=2)
             return body.encode("utf-8"), "application/json", "backloggd-library.json"
         raise error("bad_request", status=400)
 
@@ -503,6 +909,9 @@ class Service:
         state = state if isinstance(state, dict) else {}
         legacy = paths.hermes_home() / "plugins" / "backloggd-games"
         library = self._library()
+        _config, config_error = config_module.load_config_result(self.config_path)
+        corrupt_files = sorted(path.name for path in self.data_dir.glob("*.corrupt*") if path.is_file())
+        backups = self.list_backups()["items"]
         return {
             "version": VERSION,
             "data_dir": str(self.data_dir),
@@ -519,7 +928,12 @@ class Service:
             "last_errors": {
                 "library": self.library_store.last_error,
                 "sync": state.get("last_sync_error"),
+                "config": config_error,
+                "overlay": self.overlay_store.last_error,
+                "history": self.history_store.last_error,
             },
+            "corrupt_files": corrupt_files,
+            "backups": {"count": len(backups), "items": backups},
             "last_sync": state.get("last_sync"),
             "legacy_plugin": {"present": legacy.is_dir(), "path": str(legacy)},
         }
@@ -669,7 +1083,9 @@ def get_service() -> Service:
     target = paths.data_dir()
     with _SERVICE_LOCK:
         if _SERVICE is None or _SERVICE.data_dir != target:
-            _SERVICE = Service(data_dir=target)
+            if _SERVICE is not None:
+                _SERVICE.stop_auto_sync_worker()
+            _SERVICE = Service(data_dir=target, auto_sync_worker=True)
         return _SERVICE
 
 

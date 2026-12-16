@@ -58,3 +58,10 @@ test('heroSummary lists only facts that exist', () => {
   assert.deepEqual(heroSummary({ meta: undefined, hltb: undefined, t }), [])
   assert.deepEqual(heroSummary({ meta: { rating_count: 5 }, hltb: { main: 0 }, t }), [])
 })
+
+test('personal overlay panel sits between backloggd and similar', () => {
+  assert.deepEqual(
+    gameSections(['personal', 'backloggd', 'similar']).map((item) => item.id),
+    ['backloggd', 'personal', 'similar'],
+  )
+})

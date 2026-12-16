@@ -9,7 +9,7 @@ from . import paths
 from .constants import SECTION_IDS, SORT_MODES
 from .storage import JsonStore, write_json_atomic
 
-CONFIG_VERSION = 2
+CONFIG_VERSION = 3
 
 PRESETS = ("default", "compact", "large", "quiet", "custom")
 VIEWS = ("grid", "list")
@@ -17,7 +17,17 @@ AUTO_SYNC = ("off", "6h", "daily", "weekly")
 SUGGEST_SOURCES = ("backlog", "wishlist", "both")
 PAGE_SIZES = (12, 24, 36, 48, 72, 96, 120)
 COVER_RATIOS = ("poster", "square", "wide")
-BLOCK_KEYS = ("backloggd", "hltb", "steam", "screenshots", "metacritic", "similar", "series", "chatButton")
+BLOCK_KEYS = (
+    "backloggd",
+    "hltb",
+    "steam",
+    "screenshots",
+    "metacritic",
+    "similar",
+    "series",
+    "personal",
+    "chatButton",
+)
 CARD_KEYS = ("title", "rating", "favorite", "status", "community")
 BLOCK_DETAIL_KEYS = (
     "steamReviews",
@@ -39,6 +49,8 @@ STATS_CARD_IDS = (
     "top",
     "recent",
     "dropped",
+    "history",
+    "budget",
 )
 
 DEFAULT_CONFIG: dict = {
@@ -79,6 +91,7 @@ DEFAULT_CONFIG: dict = {
         "metacritic": True,
         "similar": True,
         "series": True,
+        "personal": True,
         "chatButton": True,
         "details": {
             "steamReviews": True,
@@ -113,7 +126,37 @@ DEFAULT_CONFIG: dict = {
         "requestDelayMs": 500,
         "maxPages": 20,
     },
+    "notifications": {
+        "enabled": False,
+        "time": "09:00",
+        "schedule": "weekly",
+        "weekday": 0,
+        "target": "telegram",
+        "includeSuggestions": True,
+        "includeStale": True,
+    },
 }
+
+TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+TARGET_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+NOTIFY_SCHEDULES = ("daily", "weekly")
+DEFAULT_NOTIFY_TARGET = "telegram"
+
+
+def is_valid_time(value) -> bool:
+    return isinstance(value, str) and bool(TIME_RE.match(value.strip()))
+
+
+def is_valid_target(value) -> bool:
+    return isinstance(value, str) and bool(TARGET_RE.match(value.strip()))
+
+
+def normalize_notify_time(value) -> str:
+    return value.strip() if is_valid_time(value) else DEFAULT_CONFIG["notifications"]["time"]
+
+
+def normalize_target(value) -> str:
+    return value.strip() if is_valid_target(value) else DEFAULT_NOTIFY_TARGET
 
 
 def _dict(value) -> dict:
@@ -266,6 +309,23 @@ def _prices(raw) -> dict:
     }
 
 
+def _notifications(raw) -> dict:
+    raw = _dict(raw)
+    base = DEFAULT_CONFIG["notifications"]
+    schedule = raw.get("schedule")
+    return {
+        "enabled": _bool(raw.get("enabled"), base["enabled"]),
+        "time": normalize_notify_time(raw.get("time")),
+        "schedule": schedule.strip().lower()
+        if isinstance(schedule, str) and schedule.strip().lower() in NOTIFY_SCHEDULES
+        else base["schedule"],
+        "weekday": _int(raw.get("weekday"), base["weekday"], 0, 6),
+        "target": normalize_target(raw.get("target")),
+        "includeSuggestions": _bool(raw.get("includeSuggestions"), base["includeSuggestions"]),
+        "includeStale": _bool(raw.get("includeStale"), base["includeStale"]),
+    }
+
+
 def _data(raw) -> dict:
     raw = _dict(raw)
     base = DEFAULT_CONFIG["data"]
@@ -293,6 +353,7 @@ def normalize_config(raw) -> dict:
         "stats": _stats(raw.get("stats")),
         "prices": _prices(raw.get("prices")),
         "data": _data(raw.get("data")),
+        "notifications": _notifications(raw.get("notifications")),
     }
 
 
@@ -309,10 +370,17 @@ def _merge_known(current, patch):
     return result
 
 
-def load_config(path=None) -> dict:
+def load_config_result(path=None) -> tuple[dict, str | None]:
     store = JsonStore(path or paths.config_path())
     raw = store.read(None)
-    return normalize_config(raw if isinstance(raw, dict) else {})
+    error = store.last_error
+    if raw is not None and not isinstance(raw, dict):
+        error = "Config root is not an object"
+    return normalize_config(raw if isinstance(raw, dict) else {}), error
+
+
+def load_config(path=None) -> dict:
+    return load_config_result(path)[0]
 
 
 def save_config(patch: dict, path=None) -> dict:

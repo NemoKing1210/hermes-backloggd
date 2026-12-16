@@ -139,3 +139,62 @@ test('static preview persists config, clears caches and exports the library', as
   assert.equal(diagnostics.caches.meta, false)
   assert.equal(diagnostics.caches.library, true)
 })
+
+test('static preview serves history, overlay, notifications, budget, import and ics', async () => {
+  const { engine, downloads } = makeBackend()
+  const history = await engine.request('/history')
+  assert.ok(history.snapshots.length)
+
+  const stats = await engine.request('/stats')
+  assert.ok(stats.budget)
+  assert.equal(typeof stats.budget.coverage.total, 'number')
+
+  const saved = await engine.request('/overlay/hades', {
+    method: 'PUT',
+    body: { note: 'preview note', tags: ['cozy'], queue: true, completed_at: '2026-12-01' },
+  })
+  assert.equal(saved.personal.note, 'preview note')
+  const detail = await engine.request('/games/hades')
+  assert.equal(detail.game.personal.note, 'preview note')
+
+  await engine.request('/overlay/hades', { method: 'DELETE' })
+  const trash = await engine.request('/trash')
+  assert.equal(trash.items.length, 1)
+  await engine.request('/trash/restore', { method: 'POST', body: { id: trash.items[0].id } })
+  assert.equal((await engine.request('/games/hades')).game.personal.note, 'preview note')
+
+  const status = await engine.request('/notifications/status')
+  assert.equal(status.available, true)
+  assert.ok('preview' in status)
+  const updated = await engine.request('/notifications', {
+    method: 'PUT',
+    body: { enabled: true, time: '08:15', target: 'telegram:1', schedule: 'daily' },
+  })
+  assert.equal(updated.enabled, true)
+  assert.equal(updated.time, '08:15')
+  assert.deepEqual(await engine.request('/notifications/test', { method: 'POST', body: {} }), {
+    ok: true,
+  })
+
+  const payload = JSON.stringify({ games: { hades: { title: 'Hades', rating: 5 } } })
+  const preview = await engine.request('/import', {
+    method: 'POST',
+    body: { data: payload, mode: 'merge', preview: true },
+  })
+  assert.equal(preview.applied, false)
+  assert.equal(preview.updated, 1)
+  const applied = await engine.request('/import', {
+    method: 'POST',
+    body: { data: payload, mode: 'merge', preview: false },
+  })
+  assert.equal(applied.applied, true)
+  assert.ok(applied.backup)
+  assert.ok((await engine.request('/backups')).items.length)
+  assert.equal((await engine.request('/games/hades')).game.rating, 5)
+
+  const ics = await engine.request('/wishlist.ics')
+  assert.equal(ics, null)
+  const download = downloads.at(-1)
+  assert.equal(download.filename, 'backloggd-wishlist.ics')
+  assert.match(download.contentType, /^text\/calendar/)
+})

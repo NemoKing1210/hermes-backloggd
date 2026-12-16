@@ -27,7 +27,14 @@
     "unknown": "Bir şeyler ters gitti.",
     "validation_error": "{field} alanını kontrol edin.",
     "game_ambiguous": "“{query}” ile birden fazla oyun eşleşiyor: {names}. Daha belirgin bir başlık veya slug belirtin.",
-    "storage_error": "Eklenti verileri okunamadı veya yazılamadı. Disk alanını, izinleri ve veri klasörünü kontrol edin."
+    "storage_error": "Eklenti verileri okunamadı veya yazılamadı. Disk alanını, izinleri ve veri klasörünü kontrol edin.",
+    "import_invalid": "İçe aktarma dosyası geçerli bir JSON veya CSV değil.",
+    "import_too_large": "İçe aktarma dosyası çok büyük.",
+    "import_too_many": "İçe aktarmada çok fazla kayıt var.",
+    "backup_not_found": "Bu yedek bulunamadı.",
+    "trash_not_found": "Bu silinmiş öğe bulunamadı.",
+    "notifications_unavailable": "Bildirimler bu Hermes kurulumunda kullanılamıyor.",
+    "notifications_failed": "Bildirimler gönderilemedi veya planlanamadı."
   },
   "status": {
     "completed": "Tamamlandı",
@@ -176,7 +183,26 @@
     "empty_body": "Sayıları görmek için kitaplığınızı senkronize edin.",
     "error_title": "İstatistikler yüklenemedi",
     "avg_rating": "{value}/10",
-    "all_hidden": "Tüm istatistik kartları gizli. Bazılarını Ayarlar → İstatistikler bölümünden yeniden açın."
+    "all_hidden": "Tüm istatistik kartları gizli. Bazılarını Ayarlar → İstatistikler bölümünden yeniden açın.",
+    "history": "Geçmiş",
+    "budget": "Zaman bütçesi",
+    "budget_backlog": "Biriktirilenler",
+    "budget_wishlist": "İstek listesi",
+    "budget_completed": "Tamamlananlar",
+    "budget_hours": "{hours} sa",
+    "budget_games": "{count} oyun",
+    "budget_coverage": "How Long To Beat verileri: {total} oyundan {covered} tanesi",
+    "history_empty": "Geçmiş birkaç senkrondan sonra görünür.",
+    "history_added": "Eklenenler",
+    "history_completed": "Tamamlananlar",
+    "history_dropped": "Bırakılanlar",
+    "history_rating": "Puan değişti",
+    "history_snapshots": "Senkronlar",
+    "insight_backlog_grew": "Biriktirilenler {count} arttı",
+    "insight_backlog_shrank": "Biriktirilenler {count} azaldı",
+    "insight_completed_more": "{count} tane daha tamamlandı",
+    "insight_rating_up": "Ortalama puan {value} arttı",
+    "insight_rating_down": "Ortalama puan {value} düştü"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "Gösterilen çıkış yılları",
     "stats_series_count": "Gösterilen seri satırları",
     "request_delay": "İstekler arasındaki gecikme (ms)",
-    "max_pages": "Senkronizasyon başına en fazla liste sayfası"
+    "max_pages": "Senkronizasyon başına en fazla liste sayfası",
+    "notifications": "Bildirimler",
+    "notify_enabled": "Hermes üzerinden özet gönder",
+    "notify_time": "Gönderim saati",
+    "notify_schedule": "Zamanlama",
+    "notify_daily": "Günlük",
+    "notify_weekly": "Haftalık",
+    "notify_weekday": "Haftanın günü",
+    "notify_target": "Teslim hedefi",
+    "notify_home": "Yapılandırılmış ana kanal",
+    "notify_suggestions": "Ne oynanmalı önerilerini ekle",
+    "notify_stale": "Kütüphane eskiyse uyar",
+    "notify_preview": "Bugünün özeti önizlemesi",
+    "notify_preview_empty": "Bugün gönderilecek bir şey yok.",
+    "notify_test": "Test mesajı gönder",
+    "notify_test_sent": "Test mesajı gönderildi.",
+    "notify_active": "Etkin",
+    "notify_off": "Kapalı",
+    "export_ics": "İstek listesi .ics",
+    "import_title": "Kütüphaneyi içe aktar",
+    "import_hint": "Dışa aktarılan JSON veya CSV’yi yapıştırın. Önce önizleyin, sonra uygulayın.",
+    "import_placeholder": "Kütüphane JSON veya CSV’sini yapıştırın…",
+    "import_merge": "Birleştir",
+    "import_replace": "Değiştir",
+    "import_preview": "Önizle",
+    "import_apply": "İçe aktarmayı uygula",
+    "import_cancel": "İptal",
+    "import_done": "İçe aktarma uygulandı.",
+    "import_summary": "Oluştur {created}, güncelle {updated}, atlanan {skipped}",
+    "import_errors": "Sorunlu kayıtlar",
+    "backups": "Yedekler",
+    "backups_empty": "Henüz yedek yok.",
+    "backup_restore": "Geri yükle",
+    "backup_delete": "Sil",
+    "trash": "Yakın zamanda silinen kişisel veriler",
+    "trash_empty": "Henüz silinen bir şey yok.",
+    "trash_restore": "Geri yükle",
+    "trash_delete": "Kalıcı olarak sil",
+    "corrupt_files": "Karantinaya alınan dosyalar"
   },
   "a11y": {
     "loading": "Oyunlar yükleniyor",
@@ -337,7 +401,8 @@
     "hltb": "How long to beat",
     "steam": "Steam",
     "similar": "Benzer oyunlar",
-    "series": "Seri"
+    "series": "Seri",
+    "personal": "Kişisel"
   },
   "hltb": {
     "main": "Ana hikâye",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "{title} oyununu bıraktınız",
     "reason_wishlist": "İstek listenizde",
     "reason_new_series": "Yeni bir şey"
+  },
+  "notify": {
+    "test": "Backloggd’den test mesajı. Özetiniz planlanan saatte gelecek.",
+    "stale": "Kütüphane en son {when} tarihinde eşitlendi. Güncel öneriler için /games sync çalıştırın."
+  },
+  "personal": {
+    "note": "Özel not",
+    "note_placeholder": "Bu oyun hakkında notlar…",
+    "tags": "Etiketler",
+    "tags_placeholder": "huzurlu, roguelike, tekrar",
+    "queue": "Oyun sıramda",
+    "completed": "Tamamlanma tarihi",
+    "save": "Kaydet",
+    "delete": "Temizle"
   }
 }

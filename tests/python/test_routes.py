@@ -113,3 +113,104 @@ def test_storage_errors_become_structured_with_reason(monkeypatch, caplog):
     assert body["code"] == "storage_error"
     assert "disk full" in body["params"]["reason"]
     assert any(record.exc_info for record in caplog.records)
+
+
+def test_history_overlay_trash_and_import_routes(monkeypatch):
+    seen = {}
+
+    class S:
+        def history(self):
+            return {"snapshots": [], "latest_diff": None, "insights": []}
+
+        def save_overlay(self, slug, payload):
+            seen["overlay"] = (slug, payload)
+            return {"note": payload.get("note")}
+
+        def delete_overlay(self, slug):
+            seen["delete_overlay"] = slug
+            return {"deleted": slug}
+
+        def trash(self):
+            return {"items": []}
+
+        def restore_trash(self, trash_id):
+            return {"slug": trash_id}
+
+        def delete_trash(self, trash_id):
+            return {"deleted": trash_id}
+
+        def import_library(self, data, *, format="auto", mode="merge", preview=False):
+            seen["import"] = (data, format, mode, preview)
+            return {"applied": not preview, "created": 1, "updated": 0, "skipped": 0}
+
+    c = client(monkeypatch, S())
+    assert c.get("/api/plugins/hermes-backloggd/history").json()["insights"] == []
+    r = c.put("/api/plugins/hermes-backloggd/overlay/hades", json={"note": "hi"})
+    assert r.status_code == 200 and r.json()["personal"]["note"] == "hi"
+    assert seen["overlay"] == ("hades", {"note": "hi"})
+    r = c.delete("/api/plugins/hermes-backloggd/overlay/hades")
+    assert r.json() == {"deleted": "hades"}
+    assert seen["delete_overlay"] == "hades"
+    assert c.get("/api/plugins/hermes-backloggd/trash").json() == {"items": []}
+    assert c.post("/api/plugins/hermes-backloggd/trash/restore", json={"id": "t1"}).json() == {"slug": "t1"}
+    assert c.post("/api/plugins/hermes-backloggd/trash/delete", json={"id": "t1"}).json() == {"deleted": "t1"}
+    r = c.post(
+        "/api/plugins/hermes-backloggd/import",
+        json={"data": "{}", "format": "json", "mode": "replace", "preview": True},
+    )
+    assert r.json()["applied"] is False
+    assert seen["import"] == ("{}", "json", "replace", True)
+
+
+def test_backups_notifications_and_ics_routes(monkeypatch):
+    seen = {}
+
+    class S:
+        def create_backup(self):
+            return "library.backup-20261217-120000.json"
+
+        def list_backups(self):
+            return {"items": [{"name": "a.json"}]}
+
+        def restore_backup(self, name):
+            seen["restore"] = name
+            return {"restored": name}
+
+        def delete_backup(self, name):
+            return {"deleted": name}
+
+        def notifications_status(self):
+            return {"available": True, "enabled": False, "preview": "hi"}
+
+        def save_notifications(self, payload):
+            seen["save"] = payload
+            return {"available": True, "enabled": payload.get("enabled", False)}
+
+        def notifications_test(self, target=None):
+            seen["test"] = target
+            return {"ok": True}
+
+        def wishlist_ics(self):
+            return "BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n"
+
+    c = client(monkeypatch, S())
+    assert c.get("/api/plugins/hermes-backloggd/backups").json()["items"][0]["name"] == "a.json"
+    assert c.post("/api/plugins/hermes-backloggd/backups/restore", json={"name": "a.json"}).json() == {
+        "restored": "a.json"
+    }
+    assert c.post("/api/plugins/hermes-backloggd/backups/delete", json={"name": "a.json"}).json() == {
+        "deleted": "a.json"
+    }
+    assert c.get("/api/plugins/hermes-backloggd/notifications/status").json()["preview"] == "hi"
+    r = c.put("/api/plugins/hermes-backloggd/notifications", json={"enabled": True, "time": "08:00"})
+    assert r.json()["enabled"] is True
+    assert seen["save"] == {"enabled": True, "time": "08:00"}
+    assert c.post(
+        "/api/plugins/hermes-backloggd/notifications/test", json={"target": "telegram:1"}
+    ).json() == {"ok": True}
+    assert seen["test"] == "telegram:1"
+    r = c.get("/api/plugins/hermes-backloggd/wishlist.ics")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/calendar")
+    assert "backloggd-wishlist.ics" in r.headers["content-disposition"]
+    assert "VCALENDAR" in r.text

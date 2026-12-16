@@ -113,6 +113,7 @@ const BLOCK_KEYS = [
   'metacritic',
   'similar',
   'series',
+  'personal',
   'chatButton',
 ]
 const CARD_KEYS = ['title', 'rating', 'favorite', 'status', 'community']
@@ -136,12 +137,17 @@ const STATS_CARD_IDS = [
   'top',
   'recent',
   'dropped',
+  'history',
+  'budget',
 ]
+const NOTIFY_SCHEDULES = ['daily', 'weekly']
+const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+const TARGET_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/
 const MAX_NAME_LEN = 64
 const USERNAME_RE = /^[A-Za-z0-9_-]{1,64}$/
 
 const DEFAULT_CONFIG = {
-  version: 2,
+  version: 3,
   account: { username: '', display_name: '', avatar: '', profile_url: '' },
   appearance: {
     preset: 'default',
@@ -180,6 +186,15 @@ const DEFAULT_CONFIG = {
     metaBatch: 24,
     requestDelayMs: 500,
     maxPages: 20,
+  },
+  notifications: {
+    enabled: false,
+    time: '09:00',
+    schedule: 'weekly',
+    weekday: 0,
+    target: 'telegram',
+    includeSuggestions: true,
+    includeStale: true,
   },
 }
 
@@ -230,6 +245,14 @@ function currencyIn(value, fallback = 'USD') {
   return /^[A-Z]{3}$/.test(candidate) ? candidate : fallback
 }
 
+function notifyTimeIn(value, fallback = '09:00') {
+  return typeof value === 'string' && TIME_RE.test(value.trim()) ? value.trim() : fallback
+}
+
+function notifyTargetIn(value, fallback = 'telegram') {
+  return typeof value === 'string' && TARGET_RE.test(value.trim()) ? value.trim() : fallback
+}
+
 function idListIn(value, allowed) {
   if (!Array.isArray(value)) return []
   const seen = []
@@ -252,6 +275,7 @@ function normalizeConfig(raw) {
   const suggest = asDict(source.suggest)
   const prices = asDict(source.prices)
   const data = asDict(source.data)
+  const notifications = asDict(source.notifications)
   const sections = asDict(appearance.sections)
   const base = DEFAULT_CONFIG.appearance
   const pageSize = PAGE_SIZES.includes(appearance.pageSize) ? appearance.pageSize : base.pageSize
@@ -259,7 +283,7 @@ function normalizeConfig(raw) {
   let defaultSection = enumIn(appearance.defaultSection, SECTION_IDS, base.defaultSection)
   if (hidden.includes(defaultSection)) defaultSection = 'all'
   return {
-    version: 2,
+    version: 3,
     account: {
       username: textIn(account.username, ''),
       display_name: textIn(account.display_name, ''),
@@ -324,6 +348,15 @@ function normalizeConfig(raw) {
       metaBatch: intIn(data.metaBatch, 24, 1, 48),
       requestDelayMs: intIn(data.requestDelayMs, 500, 0, 5000),
       maxPages: intIn(data.maxPages, 20, 1, 100),
+    },
+    notifications: {
+      enabled: boolIn(notifications.enabled, false),
+      time: notifyTimeIn(notifications.time, '09:00'),
+      schedule: enumIn(notifications.schedule, NOTIFY_SCHEDULES, 'weekly'),
+      weekday: intIn(notifications.weekday, 0, 0, 6),
+      target: notifyTargetIn(notifications.target, 'telegram'),
+      includeSuggestions: boolIn(notifications.includeSuggestions, true),
+      includeStale: boolIn(notifications.includeStale, true),
     },
   }
 }
@@ -1312,10 +1345,16 @@ function makeFreshState(dataset, name, ctx) {
   const staleMs = spec.staleDays ? -spec.staleDays * 86_400_000 : 0
   const slugs = spec.games === 'all' ? 'all' : [...(spec.games || [])]
   const nowMs = ctx.helpers.now().getTime()
+  const library = active ? buildLibrary(games, account, isoNow(nowMs, staleMs)) : null
   return {
     config,
     state: { client_locale: 'en', chat_locale: 'en' },
-    library: active ? buildLibrary(games, account, isoNow(nowMs, staleMs)) : null,
+    library,
+    overlay: {},
+    trash: [],
+    backups: [],
+    history: library ? [snapshotFromLibrary(library, nowMs)] : [],
+    notificationJob: null,
     caches: {
       library: active,
       meta: active && Boolean(spec.enrichment),
@@ -1384,7 +1423,10 @@ function games(state, params = {}) {
     sort: params.sort || state.config.appearance.defaultSort,
   })
   return {
-    items: query.items.map(row),
+    items: query.items.map((item) => ({
+      ...row(item),
+      personal: (state.overlay && state.overlay[item.slug]) || null,
+    })),
     total: query.total,
     offset: query.offset,
     limit: query.limit,
@@ -1398,7 +1440,7 @@ function game(state, gameId) {
   const target = gamesList.find((item) => item.slug === wanted || item.id === wanted)
   if (!target) throw apiError('game_not_found', 404)
   return {
-    game: row(target),
+    game: { ...row(target), personal: (state.overlay && state.overlay[target.slug]) || null },
     series: gamesList
       .filter(
         (other) =>
@@ -1414,6 +1456,7 @@ function stats(dataset, state) {
     ...computeStats(dataset, state, library),
     synced_at: library.synced_at,
     account: { ...library.account },
+    budget: computeBudget(dataset, state, library),
   }
 }
 
@@ -1507,7 +1550,9 @@ function diagnostics(state) {
       steam: Boolean(state.caches.steam),
       hltb: Boolean(state.caches.hltb),
     },
-    last_errors: { library: null, sync: state.state.last_sync_error || null },
+    last_errors: { library: null, sync: state.state.last_sync_error || null, config: null },
+    corrupt_files: [],
+    backups: { count: (state.backups || []).length, items: listBackups(state).items },
     last_sync: state.state.last_sync || null,
     legacy_plugin: { present: false, path: 'preview://legacy' },
   }
@@ -1537,7 +1582,7 @@ function exportData(state, format = 'json') {
   }
   if (format === 'json') {
     return {
-      body: JSON.stringify(library, null, 2),
+      body: JSON.stringify({ ...library, personal: state.overlay || {} }, null, 2),
       mediaType: 'application/json',
       filename: 'backloggd-library.json',
     }
@@ -1561,6 +1606,8 @@ function finalizeSync(dataset, state, ctx, nowMs) {
   }
   const library = buildLibrary(gamesList, profile, isoNow(nowMs))
   state.library = library
+  if (!Array.isArray(state.history)) state.history = []
+  state.history.push(snapshotFromLibrary(library, nowMs))
   state.datasetSlugs = spec.games === 'all' ? 'all' : [...(spec.games || [])]
   state.enrichment = Boolean(spec.enrichment)
   state.caches = {
@@ -1661,6 +1708,400 @@ function setAccount(dataset, state, value, nowMs) {
     account_changed_at: isoNow(nowMs),
   }
   return info
+}
+
+function computeBudget(dataset, state, library) {
+  const games = libraryGames(library)
+  const hltb = hltbMap(dataset, state)
+  const categories = {}
+  for (const name of ['backlog', 'wishlist', 'playing', 'completed']) {
+    categories[name] = { games: 0, covered: 0, hours: 0 }
+  }
+  const buckets = {
+    short: { id: 'short', games: 0, hours: 0 },
+    medium: { id: 'medium', games: 0, hours: 0 },
+    long: { id: 'long', games: 0, hours: 0 },
+  }
+  let withHltb = 0
+  for (const game of games) {
+    const key = normalizeTitleKey(game.title)
+    const entry = hltb[key]
+    let hours = entry && typeof entry.main === 'number' && entry.main > 0 ? entry.main : null
+    if (hours !== null) {
+      withHltb += 1
+      const bucket = hours < 10 ? 'short' : hours <= 20 ? 'medium' : 'long'
+      buckets[bucket].games += 1
+      buckets[bucket].hours += hours
+    }
+    const statuses = new Set(game.statuses || [])
+    let category = null
+    if (statuses.has('completed')) category = 'completed'
+    else if (statuses.has('playing')) category = 'playing'
+    else if (game.statuses.some((status) => DROPPED_STATUSES.includes(status))) category = null
+    else if (game.lists.includes('played') && !game.statuses.length) category = null
+    else if (game.lists.includes('backlog')) category = 'backlog'
+    else if (game.lists.includes('wishlist')) category = 'wishlist'
+    if (category) {
+      categories[category].games += 1
+      if (hours !== null) {
+        categories[category].covered += 1
+        categories[category].hours += hours
+      }
+    }
+  }
+  for (const payload of Object.values(categories))
+    payload.hours = Math.round(payload.hours * 10) / 10
+  return {
+    ...categories,
+    coverage: { with_hltb: withHltb, total: games.length },
+    buckets: Object.values(buckets).map((item) => ({
+      ...item,
+      hours: Math.round(item.hours * 10) / 10,
+    })),
+  }
+}
+
+function snapshotFromLibrary(library, nowMs = Date.now()) {
+  const games = {}
+  for (const game of libraryGames(library)) {
+    games[game.slug] = {
+      title: game.title,
+      rating: game.rating ?? null,
+      favorite: game.favorite === true,
+      statuses: [...(game.statuses || [])],
+      lists: [...(game.lists || [])],
+    }
+  }
+  const values = Object.values(games)
+  const rated = values.filter((game) => typeof game.rating === 'number')
+  const totals = {
+    total: values.length,
+    rated: rated.length,
+    unrated: values.length - rated.length,
+    average_rating: rated.length
+      ? Math.round((rated.reduce((sum, game) => sum + game.rating, 0) / rated.length) * 10) / 10
+      : 0,
+    favorites: values.filter((game) => game.favorite).length,
+    completed: values.filter((game) => game.statuses.includes('completed')).length,
+    playing: values.filter((game) => game.statuses.includes('playing')).length,
+    dropped: values.filter((game) =>
+      game.statuses.some((status) => DROPPED_STATUSES.includes(status)),
+    ).length,
+    backlog: values.filter((game) => game.lists.includes('backlog')).length,
+    wishlist: values.filter((game) => game.lists.includes('wishlist')).length,
+  }
+  return {
+    synced_at: library.synced_at || isoNow(nowMs),
+    captured_at: isoNow(nowMs),
+    total: totals.total,
+    totals,
+    games,
+  }
+}
+
+function historyView(state) {
+  const snapshots = Array.isArray(state.history) ? state.history : []
+  const publicList = snapshots.map((item) => ({
+    synced_at: item.synced_at,
+    captured_at: item.captured_at,
+    total: item.total,
+    totals: item.totals,
+  }))
+  return {
+    snapshots: publicList,
+    summary: publicList.at(-1) || null,
+    latest_diff: null,
+    insights: [],
+  }
+}
+
+function normalizePersonal(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body))
+    throw apiError('validation_error', 400, { field: 'personal' })
+  const note = body.note === undefined || body.note === null ? '' : body.note
+  if (typeof note !== 'string' || note.trim().length > 2000)
+    throw apiError('validation_error', 400, { field: 'note' })
+  const rawTags = body.tags === undefined || body.tags === null ? [] : body.tags
+  if (!Array.isArray(rawTags)) throw apiError('validation_error', 400, { field: 'tags' })
+  const tags = []
+  const seen = new Set()
+  for (const item of rawTags) {
+    if (typeof item !== 'string') throw apiError('validation_error', 400, { field: 'tags' })
+    const cleaned = item.trim()
+    if (!cleaned) continue
+    if (cleaned.length > 32) throw apiError('validation_error', 400, { field: 'tags' })
+    const folded = cleaned.toLowerCase()
+    if (seen.has(folded)) continue
+    seen.add(folded)
+    tags.push(cleaned)
+    if (tags.length > 10) throw apiError('validation_error', 400, { field: 'tags' })
+  }
+  if (body.queue !== undefined && typeof body.queue !== 'boolean')
+    throw apiError('validation_error', 400, { field: 'queue' })
+  let completed_at = null
+  if (body.completed_at !== undefined && body.completed_at !== null && body.completed_at !== '') {
+    if (typeof body.completed_at !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(body.completed_at))
+      throw apiError('validation_error', 400, { field: 'completed_at' })
+    completed_at = body.completed_at.slice(0, 10)
+  }
+  return { note: note.trim(), tags, queue: body.queue === true, completed_at }
+}
+
+function personalEmpty(entry) {
+  return !entry.note && !entry.tags.length && !entry.queue && !entry.completed_at
+}
+
+function findLibraryGame(state, gameId) {
+  const library = requireLibrary(state)
+  const wanted = decodeURIComponent(String(gameId))
+  const gamesList = libraryGames(library)
+  const target = gamesList.find((item) => item.slug === wanted || item.id === wanted)
+  if (!target) throw apiError('game_not_found', 404)
+  return target
+}
+
+function saveOverlay(state, gameId, body) {
+  const game = findLibraryGame(state, gameId)
+  const normalized = normalizePersonal(body)
+  if (!state.overlay) state.overlay = {}
+  if (personalEmpty(normalized)) {
+    delete state.overlay[game.slug]
+    return { personal: null }
+  }
+  const entry = { ...normalized, updated_at: isoNow(Date.now()) }
+  state.overlay[game.slug] = entry
+  return { personal: { ...entry } }
+}
+
+function deleteOverlay(state, gameId) {
+  const wanted = decodeURIComponent(String(gameId))
+  let slug = wanted
+  let title = wanted
+  try {
+    const game = findLibraryGame(state, gameId)
+    slug = game.slug
+    title = game.title
+  } catch {
+    // allow deleting an overlay for a game that has left the library
+  }
+  if (!state.overlay) state.overlay = {}
+  const personal = state.overlay[slug]
+  delete state.overlay[slug]
+  if (personal) {
+    if (!Array.isArray(state.trash)) state.trash = []
+    state.trash.unshift({
+      id: `trash-${Date.now()}-${state.trash.length}`,
+      slug,
+      title,
+      personal,
+      deleted_at: isoNow(Date.now()),
+    })
+    state.trash = state.trash.slice(0, 50)
+  }
+  return { deleted: slug, moved_to_trash: Boolean(personal) }
+}
+
+function listBackups(state) {
+  return {
+    items: (state.backups || []).map(({ name, size, modified_at }) => ({
+      name,
+      size,
+      modified_at,
+    })),
+  }
+}
+
+function createBackup(state, nowMs) {
+  if (!state.library) return null
+  if (!Array.isArray(state.backups)) state.backups = []
+  const name = `library.backup-${isoNow(nowMs).replace(/\D/g, '').slice(0, 15)}.json`
+  const body = JSON.stringify(state.library)
+  state.backups.unshift({
+    name,
+    size: body.length,
+    modified_at: isoNow(nowMs),
+    library: clone(state.library),
+  })
+  state.backups = state.backups.slice(0, 5)
+  return name
+}
+
+function importLibrary(state, body, nowMs) {
+  if (!body || typeof body !== 'object') throw apiError('bad_request')
+  const preview = body.preview === true
+  const mode = body.mode || 'merge'
+  if (!['merge', 'replace'].includes(mode))
+    throw apiError('validation_error', 400, { field: 'mode' })
+  let raw = body.data
+  if (typeof raw === 'string') {
+    try {
+      raw = JSON.parse(raw)
+    } catch {
+      throw apiError('import_invalid')
+    }
+  }
+  let items
+  if (
+    raw &&
+    typeof raw === 'object' &&
+    !Array.isArray(raw) &&
+    raw.games &&
+    typeof raw.games === 'object'
+  ) {
+    items = Object.entries(raw.games).map(([slug, item]) => ({
+      ...(item && typeof item === 'object' ? item : {}),
+      slug,
+    }))
+  } else if (Array.isArray(raw)) {
+    items = raw
+  } else {
+    throw apiError('import_invalid')
+  }
+  const existing = state.library || {
+    version: 1,
+    account: {},
+    games: {},
+    favorites: [],
+    counts: {},
+    synced_at: '',
+  }
+  const games = mode === 'merge' ? clone(existing.games || {}) : {}
+  const changes = []
+  const errors = []
+  let created = 0
+  let updated = 0
+  items.forEach((item, index) => {
+    const title = item && typeof item.title === 'string' ? item.title.trim() : ''
+    if (!title) {
+      errors.push({ index, title: '', code: 'validation_error', params: { field: 'title' } })
+      return
+    }
+    const slug =
+      String(item.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/^-|-$/g, '') ||
+      'game'
+    const target =
+      mode === 'merge'
+        ? games[slug]
+          ? slug
+          : Object.keys(games).find(
+              (key) => String(games[key].title || '').toLowerCase() === title.toLowerCase(),
+            )
+        : null
+    if (target) {
+      const entry = games[target]
+      entry.title = title
+      if ('rating' in item) entry.rating = item.rating
+      if ('favorite' in item) entry.favorite = item.favorite === true
+      if ('statuses' in item) entry.statuses = Array.isArray(item.statuses) ? item.statuses : []
+      if ('lists' in item) entry.lists = Array.isArray(item.lists) ? item.lists : []
+      updated += 1
+      changes.push({ index, action: 'update', slug: target, title })
+    } else {
+      if (mode === 'replace' && games[slug]) {
+        errors.push({ index, title, code: 'validation_error', params: { field: 'slug' } })
+        return
+      }
+      games[slug] = {
+        id: String(item.id || slug),
+        title,
+        url: item.url || `https://backloggd.com/games/${slug}/`,
+        cover: item.cover || null,
+        rating: item.rating ?? null,
+        favorite: item.favorite === true,
+        statuses: Array.isArray(item.statuses) ? item.statuses : [],
+        lists: Array.isArray(item.lists) ? item.lists : [],
+        played_rank: item.played_rank ?? null,
+        tokens: tokens(title),
+        franchise: franchiseOf(tokens(title)),
+        hay: searchKey(title),
+      }
+      created += 1
+      changes.push({ index, action: 'create', slug, title })
+    }
+  })
+  const result = { applied: false, mode, created, updated, skipped: errors.length, changes, errors }
+  if (preview) return result
+  const backup = createBackup(state, nowMs)
+  const allGames = Object.values(games)
+  state.library = {
+    version: existing.version || 1,
+    account: clone(existing.account || {}),
+    games,
+    favorites: Object.entries(games)
+      .filter(([, game]) => game.favorite === true)
+      .map(([slug]) => slug),
+    counts: countsFor(allGames, [...new Set(allGames.flatMap((game) => game.lists || []))]),
+    synced_at: existing.synced_at || isoNow(nowMs),
+  }
+  if (!Array.isArray(state.history)) state.history = []
+  state.history.push(snapshotFromLibrary(state.library, nowMs))
+  result.applied = true
+  result.backup = backup
+  return result
+}
+
+function notificationsStatus(state, nowMs) {
+  const cfg = state.config.notifications
+  const library = state.library
+  const lines = []
+  if (library && cfg.includeStale) {
+    const hours = Math.max(1, Number(state.config.data.staleAfterHours) || 168)
+    if (isStale(nowMs, library.synced_at, hours))
+      lines.push(`Library last synced ${String(library.synced_at || '').slice(0, 10)}.`)
+  }
+  if (library && cfg.includeSuggestions) {
+    const picks = suggestGames(library, state.config.suggest.source, 3).items || []
+    if (picks.length) {
+      lines.push('What to play')
+      for (const item of picks) lines.push(`• ${item.title}`)
+    }
+  }
+  return {
+    provider: 'gateway',
+    available: true,
+    error: null,
+    job: state.notificationJob || null,
+    targets: [{ id: 'telegram:preview', name: 'Preview chat', platform: 'telegram' }],
+    gateway: { running: true, connected: true, state: 'connected' },
+    enabled: cfg.enabled,
+    time: cfg.time,
+    schedule: cfg.schedule,
+    weekday: cfg.weekday,
+    target: cfg.target,
+    includeSuggestions: cfg.includeSuggestions,
+    includeStale: cfg.includeStale,
+    preview: lines.join('\n'),
+  }
+}
+
+function wishlistIcs(dataset, state) {
+  const library = requireLibrary(state)
+  const source = datasetBySlug(dataset, state)
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//hermes-backloggd//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Backloggd wishlist',
+  ]
+  for (const game of libraryGames(library)) {
+    if (!game.lists.includes('wishlist') || game.statuses.includes('completed')) continue
+    const release = source[game.slug]?.release
+    if (!release) continue
+    const parsed = new Date(release)
+    if (Number.isNaN(parsed.getTime())) continue
+    const day = parsed.toISOString().slice(0, 10).replace(/-/g, '')
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${game.slug}@hermes-backloggd`,
+      `DTSTART;VALUE=DATE:${day}`,
+      `SUMMARY:${game.title}`,
+      'END:VEVENT',
+    )
+  }
+  lines.push('END:VCALENDAR')
+  return lines.join('\r\n') + '\r\n'
 }
 
 function handleRequest(ctx) {
@@ -1765,6 +2206,90 @@ function handleRequest(ctx) {
     return clearCache(state, body.kind)
   }
   if (method === 'GET' && path === '/diagnostics') return diagnostics(state)
+  if (method === 'GET' && path === '/history') return historyView(state)
+  match = path.match(/^\/overlay\/(.+)$/)
+  if (method === 'PUT' && match) return saveOverlay(state, decodeURIComponent(match[1]), body)
+  if (method === 'DELETE' && match) return deleteOverlay(state, decodeURIComponent(match[1]))
+  if (method === 'GET' && path === '/trash') return { items: clone(state.trash || []) }
+  if (method === 'POST' && path === '/trash/restore') {
+    if (typeof body?.id !== 'string') throw apiError('bad_request')
+    const item = (state.trash || []).find((entry) => entry.id === body.id)
+    if (!item) throw apiError('trash_not_found', 404)
+    state.trash = (state.trash || []).filter((entry) => entry.id !== body.id)
+    if (!state.overlay) state.overlay = {}
+    if (item.personal) state.overlay[item.slug] = item.personal
+    return { slug: item.slug, personal: clone(item.personal) }
+  }
+  if (method === 'POST' && path === '/trash/delete') {
+    if (typeof body?.id !== 'string') throw apiError('bad_request')
+    if (!(state.trash || []).some((entry) => entry.id === body.id))
+      throw apiError('trash_not_found', 404)
+    state.trash = (state.trash || []).filter((entry) => entry.id !== body.id)
+    return { deleted: body.id }
+  }
+  if (method === 'POST' && path === '/import') return importLibrary(state, body, nowMs)
+  if (method === 'GET' && path === '/backups') return listBackups(state)
+  if (method === 'POST' && path === '/backups/restore') {
+    if (typeof body?.name !== 'string') throw apiError('bad_request')
+    const item = (state.backups || []).find((entry) => entry.name === body.name)
+    if (!item) throw apiError('backup_not_found', 404)
+    state.library = clone(item.library)
+    state.caches.library = true
+    return { restored: body.name }
+  }
+  if (method === 'POST' && path === '/backups/delete') {
+    if (typeof body?.name !== 'string') throw apiError('bad_request')
+    if (!(state.backups || []).some((entry) => entry.name === body.name))
+      throw apiError('backup_not_found', 404)
+    state.backups = state.backups.filter((entry) => entry.name !== body.name)
+    return { deleted: body.name }
+  }
+  if (method === 'GET' && path === '/notifications/status') return notificationsStatus(state, nowMs)
+  if (method === 'PUT' && path === '/notifications') {
+    if (!body || typeof body !== 'object') throw apiError('bad_request')
+    const current = state.config.notifications
+    const next = {
+      enabled: body.enabled ?? current.enabled,
+      time: body.time ?? current.time,
+      schedule: body.schedule ?? current.schedule,
+      weekday: body.weekday ?? current.weekday,
+      target: body.target ?? current.target,
+      includeSuggestions: body.includeSuggestions ?? current.includeSuggestions,
+      includeStale: body.includeStale ?? current.includeStale,
+    }
+    if (typeof next.enabled !== 'boolean')
+      throw apiError('validation_error', 400, { field: 'enabled' })
+    if (typeof next.time !== 'string' || !TIME_RE.test(next.time.trim()))
+      throw apiError('validation_error', 400, { field: 'time' })
+    if (typeof next.target !== 'string' || !TARGET_RE.test(next.target.trim()))
+      throw apiError('validation_error', 400, { field: 'target' })
+    if (!NOTIFY_SCHEDULES.includes(next.schedule))
+      throw apiError('validation_error', 400, { field: 'schedule' })
+    if (!Number.isInteger(next.weekday) || next.weekday < 0 || next.weekday > 6)
+      throw apiError('validation_error', 400, { field: 'weekday' })
+    state.config = normalizeConfig({ ...state.config, notifications: next })
+    state.notificationJob = state.config.notifications.enabled
+      ? {
+          name: 'hermes-backloggd-notifications',
+          enabled: true,
+          deliver: state.config.notifications.target,
+          schedule: `${state.config.notifications.time} * * *`,
+        }
+      : null
+    return notificationsStatus(state, nowMs)
+  }
+  if (method === 'POST' && path === '/notifications/test') {
+    if (body?.target !== undefined && typeof body.target !== 'string') throw apiError('bad_request')
+    return { ok: true }
+  }
+  if (method === 'GET' && path === '/wishlist.ics') {
+    return reply.download(
+      'backloggd-wishlist.ics',
+      'text/calendar; charset=utf-8',
+      wishlistIcs(dataset, state),
+    )
+  }
+
   if (method === 'GET' && path === '/export') {
     const exported = exportData(state, query.get('format') || 'json')
     return reply.download(exported.filename, exported.mediaType, exported.body)

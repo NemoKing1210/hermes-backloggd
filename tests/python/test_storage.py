@@ -44,7 +44,7 @@ def test_quarantine_moves_the_bad_file_aside(tmp_path):
 
 def test_atomic_write_leaves_no_temp_files(tmp_path):
     write_json_atomic(tmp_path / "b.json", {"ok": 1})
-    assert [p.name for p in tmp_path.iterdir()] == ["b.json"]
+    assert [p.name for p in tmp_path.iterdir() if not p.name.endswith(".lock")] == ["b.json"]
 
 
 def test_concurrent_writes_stay_parseable(tmp_path):

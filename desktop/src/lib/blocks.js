@@ -8,6 +8,7 @@ export const BLOCKS = [
   'steam',
   'similar',
   'series',
+  'personal',
 ]
 
 export function visibleBlocks(config) {

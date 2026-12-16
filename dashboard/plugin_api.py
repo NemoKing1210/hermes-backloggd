@@ -248,3 +248,129 @@ async def export(format: str = "json"):
 @router.get("/diagnostics")
 async def diagnostics():
     return await _run(lambda: get_service().diagnostics())
+
+
+@router.get("/history")
+async def history():
+    return await _run(lambda: get_service().history())
+
+
+@router.put("/overlay/{game_id}")
+async def save_overlay(game_id: str, body: dict = Body(default_factory=dict)):
+    def run():
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        return {"personal": get_service().save_overlay(game_id, body)}
+
+    return await _run(run)
+
+
+@router.delete("/overlay/{game_id}")
+async def delete_overlay(game_id: str):
+    return await _run(lambda: get_service().delete_overlay(game_id))
+
+
+@router.get("/trash")
+async def trash():
+    return await _run(lambda: get_service().trash())
+
+
+@router.post("/trash/restore")
+async def restore_trash(body: dict = Body(default_factory=dict)):
+    def run():
+        trash_id = body.get("id") if isinstance(body, dict) else None
+        if not isinstance(trash_id, str):
+            raise error("bad_request", status=400)
+        return get_service().restore_trash(trash_id)
+
+    return await _run(run)
+
+
+@router.post("/trash/delete")
+async def delete_trash(body: dict = Body(default_factory=dict)):
+    def run():
+        trash_id = body.get("id") if isinstance(body, dict) else None
+        if not isinstance(trash_id, str):
+            raise error("bad_request", status=400)
+        return get_service().delete_trash(trash_id)
+
+    return await _run(run)
+
+
+@router.post("/import")
+async def import_library(body: dict = Body(default_factory=dict)):
+    def run():
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        preview = body.get("preview", False)
+        if not isinstance(preview, bool):
+            raise error("bad_request", status=400)
+        return get_service().import_library(
+            body.get("data"),
+            format=body.get("format", "auto"),
+            mode=body.get("mode", "merge"),
+            preview=preview,
+        )
+
+    return await _run(run)
+
+
+@router.get("/backups")
+async def list_backups():
+    return await _run(lambda: get_service().list_backups())
+
+
+@router.post("/backups/restore")
+async def restore_backup(body: dict = Body(default_factory=dict)):
+    def run():
+        name = body.get("name") if isinstance(body, dict) else None
+        if not isinstance(name, str):
+            raise error("bad_request", status=400)
+        return get_service().restore_backup(name)
+
+    return await _run(run)
+
+
+@router.post("/backups/delete")
+async def delete_backup(body: dict = Body(default_factory=dict)):
+    def run():
+        name = body.get("name") if isinstance(body, dict) else None
+        if not isinstance(name, str):
+            raise error("bad_request", status=400)
+        return get_service().delete_backup(name)
+
+    return await _run(run)
+
+
+@router.get("/notifications/status")
+async def notifications_status():
+    return await _run(lambda: get_service().notifications_status())
+
+
+@router.put("/notifications")
+async def save_notifications(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().save_notifications(body))
+
+
+@router.post("/notifications/test")
+async def notifications_test(body: dict = Body(default_factory=dict)):
+    def run():
+        target = body.get("target") if isinstance(body, dict) else None
+        if target is not None and not isinstance(target, str):
+            raise error("bad_request", status=400)
+        return get_service().notifications_test(target)
+
+    return await _run(run)
+
+
+@router.get("/wishlist.ics")
+async def wishlist_ics():
+    def run():
+        text = get_service().wishlist_ics()
+        return Response(
+            content=text,
+            media_type="text/calendar; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="backloggd-wishlist.ics"'},
+        )
+
+    return await _run(run)

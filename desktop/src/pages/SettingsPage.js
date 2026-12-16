@@ -13,6 +13,7 @@ import { AboutSection } from './settings/AboutSection.js'
 import { DataSection } from './settings/DataSection.js'
 import { GamePageSection } from './settings/GamePageSection.js'
 import { LibrarySection } from './settings/LibrarySection.js'
+import { NotificationsSection } from './settings/NotificationsSection.js'
 import { PricesSection } from './settings/PricesSection.js'
 import { StatsSection } from './settings/StatsSection.js'
 
@@ -22,6 +23,7 @@ const TITLES = {
   game: 'settings.game',
   stats: 'settings.stats',
   prices: 'settings.prices',
+  notifications: 'settings.notifications',
   data: 'settings.data',
   about: 'settings.about',
 }
@@ -103,6 +105,7 @@ export function SettingsPage({ section = 'account', ctx }) {
     if (section === 'game') return jsx(GamePageSection, shared)
     if (section === 'stats') return jsx(StatsSection, shared)
     if (section === 'prices') return jsx(PricesSection, shared)
+    if (section === 'notifications') return jsx(NotificationsSection, shared)
     if (section === 'data') return jsx(DataSection, shared)
     if (section === 'about') return jsx(AboutSection, { api, t })
     return jsx(AccountSection, shared)

@@ -46,6 +46,7 @@ test('settings sections follow the grouped layout', () => {
     'game',
     'stats',
     'prices',
+    'notifications',
     'data',
     'about',
   ])

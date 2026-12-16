@@ -27,7 +27,14 @@
     "unknown": "問題が発生しました。",
     "validation_error": "「{field}」フィールドを確認してください。",
     "game_ambiguous": "「{query}」に複数のゲームが一致しました: {names}。より具体的なタイトルか slug を指定してください。",
-    "storage_error": "プラグインデータを読み書きできませんでした。ディスク容量、権限、データフォルダーを確認してください。"
+    "storage_error": "プラグインデータを読み書きできませんでした。ディスク容量、権限、データフォルダーを確認してください。",
+    "import_invalid": "インポートファイルは有効な JSON または CSV ではありません。",
+    "import_too_large": "インポートファイルが大きすぎます。",
+    "import_too_many": "インポートの項目が多すぎます。",
+    "backup_not_found": "そのバックアップは見つかりませんでした。",
+    "trash_not_found": "その削除済みアイテムは見つかりませんでした。",
+    "notifications_unavailable": "この Hermes インストールでは通知を利用できません。",
+    "notifications_failed": "通知を送信またはスケジュールできませんでした。"
   },
   "status": {
     "completed": "完了",
@@ -176,7 +183,26 @@
     "empty_body": "ライブラリを同期して数値を確認しましょう。",
     "error_title": "統計を読み込めませんでした",
     "avg_rating": "{value}/10",
-    "all_hidden": "すべての統計カードが非表示です。「設定 → 統計」でいくつかをオンに戻してください。"
+    "all_hidden": "すべての統計カードが非表示です。「設定 → 統計」でいくつかをオンに戻してください。",
+    "history": "履歴",
+    "budget": "プレイ時間の見積もり",
+    "budget_backlog": "バックログ",
+    "budget_wishlist": "ウィッシュリスト",
+    "budget_completed": "クリア済み",
+    "budget_hours": "{hours} 時間",
+    "budget_games": "{count} 本",
+    "budget_coverage": "{total} 本中 {covered} 本分の How Long To Beat データ",
+    "history_empty": "数回の同期後に履歴が表示されます。",
+    "history_added": "追加",
+    "history_completed": "クリア",
+    "history_dropped": "中断",
+    "history_rating": "評価の変化",
+    "history_snapshots": "同期履歴",
+    "insight_backlog_grew": "バックログが {count} 増加",
+    "insight_backlog_shrank": "バックログが {count} 減少",
+    "insight_completed_more": "{count} 本クリア増",
+    "insight_rating_up": "平均評価が {value} 上昇",
+    "insight_rating_down": "平均評価が {value} 低下"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "表示する発売年数",
     "stats_series_count": "表示するシリーズ行数",
     "request_delay": "リクエスト間の遅延（ミリ秒）",
-    "max_pages": "同期あたりの最大リストページ数"
+    "max_pages": "同期あたりの最大リストページ数",
+    "notifications": "通知",
+    "notify_enabled": "Hermes 経由でダイジェストを送信",
+    "notify_time": "送信時刻",
+    "notify_schedule": "スケジュール",
+    "notify_daily": "毎日",
+    "notify_weekly": "毎週",
+    "notify_weekday": "曜日",
+    "notify_target": "送信先",
+    "notify_home": "設定済みのホームチャンネル",
+    "notify_suggestions": "おすすめのゲームを含める",
+    "notify_stale": "ライブラリが古いときに警告",
+    "notify_preview": "今日のダイジェストのプレビュー",
+    "notify_preview_empty": "今日送るものはありません。",
+    "notify_test": "テストメッセージを送信",
+    "notify_test_sent": "テストメッセージを送信しました。",
+    "notify_active": "有効",
+    "notify_off": "オフ",
+    "export_ics": "ウィッシュリスト .ics",
+    "import_title": "ライブラリをインポート",
+    "import_hint": "エクスポートした JSON または CSV を貼り付け、プレビューしてから適用します。",
+    "import_placeholder": "ライブラリの JSON または CSV を貼り付け…",
+    "import_merge": "マージ",
+    "import_replace": "置き換え",
+    "import_preview": "プレビュー",
+    "import_apply": "インポートを適用",
+    "import_cancel": "キャンセル",
+    "import_done": "インポートを適用しました。",
+    "import_summary": "作成 {created}、更新 {updated}、スキップ {skipped}",
+    "import_errors": "問題のある項目",
+    "backups": "バックアップ",
+    "backups_empty": "バックアップはまだありません。",
+    "backup_restore": "復元",
+    "backup_delete": "削除",
+    "trash": "最近削除した個人データ",
+    "trash_empty": "まだ何も削除されていません。",
+    "trash_restore": "復元",
+    "trash_delete": "完全に削除",
+    "corrupt_files": "隔離されたファイル"
   },
   "a11y": {
     "loading": "ゲームを読み込み中",
@@ -337,7 +401,8 @@
     "hltb": "How Long To Beat",
     "steam": "Steam",
     "similar": "類似ゲーム",
-    "series": "シリーズ"
+    "series": "シリーズ",
+    "personal": "個人"
   },
   "hltb": {
     "main": "メインストーリー",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "{title} を中断しました",
     "reason_wishlist": "ウィッシュリストにあります",
     "reason_new_series": "新しい体験"
+  },
+  "notify": {
+    "test": "Backloggd からのテストメッセージです。ダイジェストは予定時刻に届きます。",
+    "stale": "ライブラリの最終同期は {when} です。最新の提案を得るには /games sync を実行してください。"
+  },
+  "personal": {
+    "note": "プライベートメモ",
+    "note_placeholder": "このゲームについてのメモ…",
+    "tags": "タグ",
+    "tags_placeholder": "穏やか, ローグライク, 再プレイ",
+    "queue": "プレイ待ちリストに入れる",
+    "completed": "クリア日",
+    "save": "保存",
+    "delete": "消去"
   }
 }

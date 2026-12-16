@@ -21,6 +21,13 @@ Hermes process
 │           ├── suggest.py     what-to-play picks
 │           ├── actions.py     shared chat/agent-tool operations
 │           ├── agent_tools.py Hermes agent tools, schemas and handlers
+│           ├── auto_sync.py   background sync cadence
+│           ├── history.py     snapshots, diffs and insights
+│           ├── budget.py      HLTB time budget
+│           ├── overlay.py     local personal data validation
+│           ├── importer.py    JSON/CSV import planning
+│           ├── ical.py        wishlist release .ics
+│           ├── notifications.py / notifications_cli.py / gateway.py
 │           ├── migrate.py     one-shot import of the old cache
 │           └── enrich/        steam.py, hltb.py, meta.py
 └── Desktop renderer
@@ -85,11 +92,31 @@ Everything lives in `plugin_data_dir("hermes-backloggd")`:
 | `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
 | `state.json` | sync status, chat locale, migration flags |
 | `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
+| `overlay.json`, `trash.json` | local personal notes/tags/queue/dates and deleted entries |
+| `history.json` | compact library snapshots for diffs and insights |
+| `library.backup-*.json` | rotating pre-sync/pre-import backups (five kept) |
+| `*.corrupt*` | quarantined unreadable documents (three rotating copies) |
 
 Writes go through `write_json_atomic` (temporary file + `os.replace`). Reads tolerate missing,
 truncated or older-schema files by returning an empty store and recording a diagnostic. A corrupt
 document is quarantined as `*.corrupt`; older copies rotate through `*.corrupt.1` and
 `*.corrupt.2`, so repeated failures never overwrite the first piece of evidence.
+
+## Auto-sync, history, overlay and import
+
+`Service` owns a daemon worker that ticks `maybe_run_scheduled_sync()` and starts a sync when
+`data.autoSync` says the last library timestamp is due; `get_service()` stops the previous worker
+before creating one for another data directory. Each successful sync calls `record_snapshot()`,
+which stores a compact per-game snapshot in `history.json` (24 kept) and powers diffs, insights and
+the statistics history card. `budget.py` aggregates cached HLTB main-story hours by status bucket.
+
+Personal data lives in `overlay.json`, keyed by game slug, with notes, tags, a queue flag and a
+completion date. Deleting overlay data moves it to `trash.json` (50 kept) for restore or permanent
+delete. `importer.py` parses library JSON/CSV exports and plans merge/replace imports with
+per-entry validation errors; `Service.import_library()` creates a backup first, writes atomically
+and records a snapshot. `ical.py` turns cached Steam release dates for wishlist games into an `.ics`
+calendar. `notifications.py` builds a localized digest from suggestions and staleness;
+`gateway.py` adapts Hermes cron/gateway without storing bot tokens.
 
 ## Chat and agent tools
 

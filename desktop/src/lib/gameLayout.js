@@ -3,6 +3,7 @@ const SECTION_LAYOUT = [
   ['hltb', 'narrow'],
   ['steam', 'wide'],
   ['backloggd', 'narrow'],
+  ['personal', 'wide'],
   ['similar', 'wide'],
   ['series', 'narrow'],
 ]

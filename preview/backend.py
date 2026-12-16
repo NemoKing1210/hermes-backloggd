@@ -317,11 +317,52 @@ class OfflineHttp:
         return None
 
 
+class PreviewGateway:
+    """In-memory gateway bridge so notification settings work offline."""
+
+    def __init__(self) -> None:
+        self.job = None
+        self.sent: list[tuple[str, str]] = []
+
+    def status(self) -> dict:
+        return {
+            "available": True,
+            "error": None,
+            "job": dict(self.job) if self.job else None,
+            "targets": [
+                {"id": "telegram:preview", "name": "Preview chat", "type": "dm", "platform": "telegram"}
+            ],
+            "gateway": {"running": True, "connected": True, "state": "connected"},
+            "script": "hermes-backloggd-reminders.py",
+        }
+
+    def sync_job(self, time_value: str, target: str, schedule: str = "weekly", weekday: int = 0) -> dict:
+        self.job = {
+            "name": "hermes-backloggd-notifications",
+            "enabled": True,
+            "schedule": f"{int(time_value.split(':')[1])} {int(time_value.split(':')[0])} * * *",
+            "deliver": target,
+        }
+        return dict(self.job)
+
+    def remove_job(self) -> bool:
+        self.job = None
+        return True
+
+    def send(self, target: str, message: str) -> dict:
+        self.sent.append((target, message))
+        return {"ok": True}
+
+
 class PreviewService(Service):
     """Real Service with offline clients, fast enrichers and fake account calls."""
 
     def __init__(self, data_dir: Path, dataset: dict) -> None:
-        super().__init__(data_dir, client_factory=lambda: OfflineHttp())
+        super().__init__(
+            data_dir,
+            client_factory=lambda: OfflineHttp(),
+            gateway_bridge=PreviewGateway(),
+        )
         self.dataset = dataset if isinstance(dataset, dict) else {}
         self._preview_games: dict[str, dict] = {}
         self._preview_enrichment = False
@@ -529,6 +570,8 @@ class PreviewBackend(BasePreviewBackend):
                     self._seed_caches(games)
             self.service = PreviewService(self.data_dir, self.dataset)
             self.service.set_preview_dataset(games, bool(spec.get("enrichment")))
+            if spec.get("games"):
+                self.service.record_snapshot()
         return self.scenario
 
     # -- sync simulation ----------------------------------------------------
@@ -613,7 +656,9 @@ class PreviewBackend(BasePreviewBackend):
                 }
                 service.set_preview_dataset(games, bool(spec.get("enrichment")))
                 library = build_seed_library(games, profile_account, _now_iso())
+                service._backup_before_sync()
                 service.library_store.write(library.to_dict())
+                service._after_sync_saved(library)
                 service._index_cache = None
                 if spec.get("enrichment"):
                     self._seed_caches(games)
@@ -779,6 +824,68 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         fmt = _qget(query, "format", "json")
         body_bytes, media, name = service.export(fmt)
         return FileResponse(content=body_bytes, content_type=media, filename=name)
+    if method == "GET" and path == "/history":
+        return service.history()
+    if method == "PUT" and path.startswith("/overlay/"):
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        slug = unquote(path[len("/overlay/") :])
+        return {"personal": service.save_overlay(slug, body)}
+    if method == "DELETE" and path.startswith("/overlay/"):
+        return service.delete_overlay(unquote(path[len("/overlay/") :]))
+    if method == "GET" and path == "/trash":
+        return service.trash()
+    if method == "POST" and path == "/trash/restore":
+        trash_id = body.get("id") if isinstance(body, dict) else None
+        if not isinstance(trash_id, str):
+            raise error("bad_request", status=400)
+        return service.restore_trash(trash_id)
+    if method == "POST" and path == "/trash/delete":
+        trash_id = body.get("id") if isinstance(body, dict) else None
+        if not isinstance(trash_id, str):
+            raise error("bad_request", status=400)
+        return service.delete_trash(trash_id)
+    if method == "POST" and path == "/import":
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        preview = body.get("preview", False)
+        if not isinstance(preview, bool):
+            raise error("bad_request", status=400)
+        return service.import_library(
+            body.get("data"),
+            format=body.get("format", "auto"),
+            mode=body.get("mode", "merge"),
+            preview=preview,
+        )
+    if method == "GET" and path == "/backups":
+        return service.list_backups()
+    if method == "POST" and path == "/backups/restore":
+        name = body.get("name") if isinstance(body, dict) else None
+        if not isinstance(name, str):
+            raise error("bad_request", status=400)
+        return service.restore_backup(name)
+    if method == "POST" and path == "/backups/delete":
+        name = body.get("name") if isinstance(body, dict) else None
+        if not isinstance(name, str):
+            raise error("bad_request", status=400)
+        return service.delete_backup(name)
+    if method == "GET" and path == "/notifications/status":
+        return service.notifications_status()
+    if method == "PUT" and path == "/notifications":
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        return service.save_notifications(body)
+    if method == "POST" and path == "/notifications/test":
+        target = body.get("target") if isinstance(body, dict) else None
+        if target is not None and not isinstance(target, str):
+            raise error("bad_request", status=400)
+        return service.notifications_test(target)
+    if method == "GET" and path == "/wishlist.ics":
+        return FileResponse(
+            content=service.wishlist_ics().encode("utf-8"),
+            content_type="text/calendar; charset=utf-8",
+            filename="backloggd-wishlist.ics",
+        )
     del data
     raise error("not_found", status=404)
 

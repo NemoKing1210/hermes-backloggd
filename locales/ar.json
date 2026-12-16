@@ -27,7 +27,14 @@
     "unknown": "حدث خطأ ما.",
     "validation_error": "تحقّق من الحقل «{field}».",
     "game_ambiguous": "عدة ألعاب تطابق «{query}»: {names}. حدّد عنوانًا أو slug أكثر تحديدًا.",
-    "storage_error": "تعذّرت قراءة بيانات الإضافة أو كتابتها. تحقّق من مساحة القرص والأذونات ومجلد البيانات."
+    "storage_error": "تعذّرت قراءة بيانات الإضافة أو كتابتها. تحقّق من مساحة القرص والأذونات ومجلد البيانات.",
+    "import_invalid": "ملف الاستيراد ليس JSON أو CSV صالحًا.",
+    "import_too_large": "ملف الاستيراد كبير جدًا.",
+    "import_too_many": "يحتوي الاستيراد على عدد كبير جدًا من العناصر.",
+    "backup_not_found": "لم يتم العثور على هذه النسخة الاحتياطية.",
+    "trash_not_found": "لم يتم العثور على هذا العنصر المحذوف.",
+    "notifications_unavailable": "الإشعارات غير متاحة في تثبيت Hermes هذا.",
+    "notifications_failed": "تعذّر إرسال الإشعارات أو جدولتها."
   },
   "status": {
     "completed": "مكتملة",
@@ -176,7 +183,26 @@
     "empty_body": "زامن مكتبتك لرؤية الأرقام.",
     "error_title": "تعذّر تحميل الإحصاءات",
     "avg_rating": "{value}/10",
-    "all_hidden": "كل بطاقات الإحصاءات مخفية. أعد تشغيل بعضها من الإعدادات ← الإحصاءات."
+    "all_hidden": "كل بطاقات الإحصاءات مخفية. أعد تشغيل بعضها من الإعدادات ← الإحصاءات.",
+    "history": "السجل",
+    "budget": "ميزانية الوقت",
+    "budget_backlog": "قائمة الانتظار",
+    "budget_wishlist": "قائمة الرغبات",
+    "budget_completed": "مكتملة",
+    "budget_hours": "{hours} س",
+    "budget_games": "{count} لعبة",
+    "budget_coverage": "بيانات How Long To Beat لـ {covered} من {total} لعبة",
+    "history_empty": "يظهر السجل بعد عدة مزامنات.",
+    "history_added": "أُضيفت",
+    "history_completed": "مكتملة",
+    "history_dropped": "متروكة",
+    "history_rating": "تغيّر التقييم",
+    "history_snapshots": "المزامنات",
+    "insight_backlog_grew": "زادت قائمة الانتظار بمقدار {count}",
+    "insight_backlog_shrank": "انخفضت قائمة الانتظار بمقدار {count}",
+    "insight_completed_more": "أُكملت {count} إضافية",
+    "insight_rating_up": "ارتفع متوسط التقييم بمقدار {value}",
+    "insight_rating_down": "انخفض متوسط التقييم بمقدار {value}"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "سنوات الإصدار المعروضة",
     "stats_series_count": "صفوف السلاسل المعروضة",
     "request_delay": "التأخير بين الطلبات (مللي ثانية)",
-    "max_pages": "الحد الأقصى لصفحات القائمة لكل مزامنة"
+    "max_pages": "الحد الأقصى لصفحات القائمة لكل مزامنة",
+    "notifications": "الإشعارات",
+    "notify_enabled": "إرسال ملخص عبر Hermes",
+    "notify_time": "وقت الإرسال",
+    "notify_schedule": "الجدول",
+    "notify_daily": "يوميًا",
+    "notify_weekly": "أسبوعيًا",
+    "notify_weekday": "يوم الأسبوع",
+    "notify_target": "وجهة التسليم",
+    "notify_home": "القناة الرئيسية المهيأة",
+    "notify_suggestions": "تضمين اقتراحات ماذا تلعب",
+    "notify_stale": "التنبيه عند قدم المكتبة",
+    "notify_preview": "معاينة ملخص اليوم",
+    "notify_preview_empty": "لا يوجد ما يُرسل اليوم.",
+    "notify_test": "إرسال رسالة اختبار",
+    "notify_test_sent": "تم إرسال رسالة الاختبار.",
+    "notify_active": "نشط",
+    "notify_off": "متوقف",
+    "export_ics": "قائمة الرغبات .ics",
+    "import_title": "استيراد المكتبة",
+    "import_hint": "الصق JSON أو CSV المُصدَّر. عاين أولًا ثم طبّق.",
+    "import_placeholder": "الصق JSON أو CSV المكتبة…",
+    "import_merge": "دمج",
+    "import_replace": "استبدال",
+    "import_preview": "معاينة",
+    "import_apply": "تطبيق الاستيراد",
+    "import_cancel": "إلغاء",
+    "import_done": "تم تطبيق الاستيراد.",
+    "import_summary": "إنشاء {created}، تحديث {updated}، تخطي {skipped}",
+    "import_errors": "عناصر بها مشاكل",
+    "backups": "النسخ الاحتياطية",
+    "backups_empty": "لا توجد نسخ احتياطية بعد.",
+    "backup_restore": "استعادة",
+    "backup_delete": "حذف",
+    "trash": "البيانات الشخصية المحذوفة مؤخرًا",
+    "trash_empty": "لم يُحذف شيء بعد.",
+    "trash_restore": "استعادة",
+    "trash_delete": "حذف نهائي",
+    "corrupt_files": "الملفات المعزولة"
   },
   "a11y": {
     "loading": "جارٍ تحميل الألعاب",
@@ -337,7 +401,8 @@
     "hltb": "How Long To Beat",
     "steam": "Steam",
     "similar": "ألعاب مشابهة",
-    "series": "السلسلة"
+    "series": "السلسلة",
+    "personal": "شخصي"
   },
   "hltb": {
     "main": "القصة الرئيسية",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "تخلّيت عن {title}",
     "reason_wishlist": "في قائمة رغباتك",
     "reason_new_series": "شيء جديد"
+  },
+  "notify": {
+    "test": "رسالة اختبار من Backloggd. سيصل الملخص في الوقت المجدول.",
+    "stale": "تمت مزامنة المكتبة آخر مرة في {when}. شغّل /games sync للحصول على توصيات حديثة."
+  },
+  "personal": {
+    "note": "ملاحظة خاصة",
+    "note_placeholder": "ملاحظات حول هذه اللعبة…",
+    "tags": "الوسوم",
+    "tags_placeholder": "هادئ، روغلايك، إعادة",
+    "queue": "في قائمة الانتظار للعب",
+    "completed": "تاريخ الإنهاء",
+    "save": "حفظ",
+    "delete": "مسح"
   }
 }

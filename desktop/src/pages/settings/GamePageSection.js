@@ -12,6 +12,7 @@ const BLOCK_LABELS = {
   metacritic: 'blocks.metacritic',
   similar: 'blocks.similar',
   series: 'blocks.series',
+  personal: 'blocks.personal',
   chatButton: 'settings.chat_button',
 }
 

@@ -176,3 +176,75 @@ def test_config_caches_and_diagnostics(tmp_path):
     assert diagnostics["caches"]["meta"] is False
     assert diagnostics["caches"]["library"] is True
     assert diagnostics["hermes_home"].endswith("hermes-home")
+
+
+def test_preview_extended_routes(tmp_path):
+    backend = make_backend(tmp_path)
+    backend.reset("demo")
+
+    history = backend.handle("GET", "/history", {}, None)
+    assert history["snapshots"]
+
+    stats = backend.handle("GET", "/stats", {}, None)
+    assert "budget" in stats and "coverage" in stats["budget"]
+
+    saved = backend.handle(
+        "PUT",
+        "/overlay/hades",
+        {},
+        {"note": "preview note", "tags": ["cozy"], "queue": True, "completed_at": "2026-12-01"},
+    )
+    assert saved["personal"]["note"] == "preview note"
+    detail = backend.handle("GET", "/games/hades", {}, None)
+    assert detail["game"]["personal"]["note"] == "preview note"
+
+    removed = backend.handle("DELETE", "/overlay/hades", {}, None)
+    assert removed["deleted"] == "hades"
+    items = backend.handle("GET", "/trash", {}, None)["items"]
+    assert items
+    backend.handle("POST", "/trash/restore", {}, {"id": items[0]["id"]})
+    assert backend.handle("GET", "/games/hades", {}, None)["game"]["personal"]["note"] == "preview note"
+
+    status = backend.handle("GET", "/notifications/status", {}, None)
+    assert status["available"] is True
+    assert "preview" in status
+    updated = backend.handle(
+        "PUT",
+        "/notifications",
+        {},
+        {"enabled": True, "time": "08:15", "target": "telegram:1", "schedule": "daily"},
+    )
+    assert updated["enabled"] is True and updated["time"] == "08:15"
+    assert backend.handle("POST", "/notifications/test", {}, {}) == {"ok": True}
+
+    preview = backend.handle(
+        "POST",
+        "/import",
+        {},
+        {
+            "data": '{"games": {"hades": {"title": "Hades", "rating": 5}}}',
+            "mode": "merge",
+            "preview": True,
+        },
+    )
+    assert preview["applied"] is False
+    assert preview["updated"] == 1
+    applied = backend.handle(
+        "POST",
+        "/import",
+        {},
+        {
+            "data": '{"games": {"hades": {"title": "Hades", "rating": 5}}}',
+            "mode": "merge",
+            "preview": False,
+        },
+    )
+    assert applied["applied"] is True
+    assert applied["backup"]
+    assert backend.handle("GET", "/backups", {}, None)["items"]
+    assert backend.handle("GET", "/games/hades", {}, None)["game"]["rating"] == 5
+
+    ics = backend.handle("GET", "/wishlist.ics", {}, None)
+    assert isinstance(ics, FileResponse)
+    assert ics.content_type.startswith("text/calendar")
+    assert ics.filename == "backloggd-wishlist.ics"

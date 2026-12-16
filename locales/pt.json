@@ -27,7 +27,14 @@
     "unknown": "Algo deu errado.",
     "validation_error": "Verifique o campo “{field}”.",
     "game_ambiguous": "Vários jogos correspondem a “{query}”: {names}. Informe um título ou slug mais específico.",
-    "storage_error": "Não foi possível ler ou gravar os dados do plugin. Verifique o espaço em disco, as permissões e a pasta de dados."
+    "storage_error": "Não foi possível ler ou gravar os dados do plugin. Verifique o espaço em disco, as permissões e a pasta de dados.",
+    "import_invalid": "O arquivo de importação não é um JSON ou CSV válido.",
+    "import_too_large": "O arquivo de importação é muito grande.",
+    "import_too_many": "A importação tem entradas demais.",
+    "backup_not_found": "Esse backup não foi encontrado.",
+    "trash_not_found": "Esse item excluído não foi encontrado.",
+    "notifications_unavailable": "As notificações não estão disponíveis nesta instalação do Hermes.",
+    "notifications_failed": "Não foi possível enviar ou agendar as notificações."
   },
   "status": {
     "completed": "Concluído",
@@ -176,7 +183,26 @@
     "empty_body": "Sincronize sua biblioteca para ver os números.",
     "error_title": "Não foi possível carregar as estatísticas",
     "avg_rating": "{value}/10",
-    "all_hidden": "Todos os cartões de estatísticas estão ocultos. Reative alguns em Configurações → Estatísticas."
+    "all_hidden": "Todos os cartões de estatísticas estão ocultos. Reative alguns em Configurações → Estatísticas.",
+    "history": "Histórico",
+    "budget": "Orçamento de tempo",
+    "budget_backlog": "Backlog",
+    "budget_wishlist": "Lista de desejos",
+    "budget_completed": "Concluídos",
+    "budget_hours": "{hours} h",
+    "budget_games": "{count} jogos",
+    "budget_coverage": "Dados do How Long To Beat para {covered} de {total} jogos",
+    "history_empty": "O histórico aparece após algumas sincronizações.",
+    "history_added": "Adicionados",
+    "history_completed": "Concluídos",
+    "history_dropped": "Abandonados",
+    "history_rating": "Nota alterada",
+    "history_snapshots": "Sincronizações",
+    "insight_backlog_grew": "Backlog cresceu {count}",
+    "insight_backlog_shrank": "Backlog diminuiu {count}",
+    "insight_completed_more": "{count} a mais concluídos",
+    "insight_rating_up": "Nota média subiu {value}",
+    "insight_rating_down": "Nota média caiu {value}"
   },
   "settings": {
     "title": "Backloggd",
@@ -287,7 +313,45 @@
     "stats_year_count": "Anos de lançamento exibidos",
     "stats_series_count": "Linhas de séries exibidas",
     "request_delay": "Atraso entre solicitações (ms)",
-    "max_pages": "Máximo de páginas de lista por sincronização"
+    "max_pages": "Máximo de páginas de lista por sincronização",
+    "notifications": "Notificações",
+    "notify_enabled": "Enviar um resumo pelo Hermes",
+    "notify_time": "Horário de envio",
+    "notify_schedule": "Frequência",
+    "notify_daily": "Diário",
+    "notify_weekly": "Semanal",
+    "notify_weekday": "Dia da semana",
+    "notify_target": "Destino de entrega",
+    "notify_home": "Canal principal configurado",
+    "notify_suggestions": "Incluir sugestões do que jogar",
+    "notify_stale": "Avisar se a biblioteca estiver desatualizada",
+    "notify_preview": "Prévia do resumo de hoje",
+    "notify_preview_empty": "Nada para enviar hoje.",
+    "notify_test": "Enviar mensagem de teste",
+    "notify_test_sent": "Mensagem de teste enviada.",
+    "notify_active": "Ativo",
+    "notify_off": "Desligado",
+    "export_ics": "Lista .ics",
+    "import_title": "Importar biblioteca",
+    "import_hint": "Cole o JSON ou CSV exportado. Visualize primeiro e depois aplique.",
+    "import_placeholder": "Cole o JSON ou CSV da biblioteca…",
+    "import_merge": "Mesclar",
+    "import_replace": "Substituir",
+    "import_preview": "Pré-visualizar",
+    "import_apply": "Aplicar importação",
+    "import_cancel": "Cancelar",
+    "import_done": "Importação aplicada.",
+    "import_summary": "Criar {created}, atualizar {updated}, ignorados {skipped}",
+    "import_errors": "Entradas com problemas",
+    "backups": "Backups",
+    "backups_empty": "Nenhum backup ainda.",
+    "backup_restore": "Restaurar",
+    "backup_delete": "Excluir",
+    "trash": "Dados pessoais excluídos recentemente",
+    "trash_empty": "Nada excluído ainda.",
+    "trash_restore": "Restaurar",
+    "trash_delete": "Excluir para sempre",
+    "corrupt_files": "Arquivos em quarentena"
   },
   "a11y": {
     "loading": "Carregando jogos",
@@ -337,7 +401,8 @@
     "hltb": "Tempo de jogo",
     "steam": "Steam",
     "similar": "Jogos similares",
-    "series": "Série"
+    "series": "Série",
+    "personal": "Pessoal"
   },
   "hltb": {
     "main": "História principal",
@@ -397,5 +462,19 @@
     "reason_series_dropped": "Você abandonou {title}",
     "reason_wishlist": "Na sua lista de desejos",
     "reason_new_series": "Algo novo"
+  },
+  "notify": {
+    "test": "Mensagem de teste do Backloggd. O resumo chegará no horário agendado.",
+    "stale": "Biblioteca sincronizada pela última vez em {when}. Execute /games sync para recomendações atualizadas."
+  },
+  "personal": {
+    "note": "Nota privada",
+    "note_placeholder": "Notas sobre este jogo…",
+    "tags": "Tags",
+    "tags_placeholder": "aconchegante, roguelike, rejogar",
+    "queue": "Na minha fila de jogos",
+    "completed": "Concluído em",
+    "save": "Salvar",
+    "delete": "Limpar"
   }
 }

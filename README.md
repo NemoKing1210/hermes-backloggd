@@ -30,6 +30,15 @@ Backloggd directly, and all state lives on your machine.
   rating histogram, top genres, series completion and top-rated/recent lists.
 - **What to play.** Suggestions drawn from your backlog, wishlist or both, with a reason for each
   pick.
+- **History and time budget.** Every sync records a compact snapshot; the statistics page shows the
+  latest changes (added, completed, dropped, rating changes), insights and a How Long To Beat time
+  budget for backlog, wishlist and completed games.
+- **Personal overlay.** Private notes, tags, a play-queue flag and a completion date live in their
+  own store, survive syncs, export with the library and support a restoreable trash.
+- **Backups and import.** JSON/CSV import with preview and merge/replace modes, automatic library
+  backups before syncs and imports, backup restore/delete, and a wishlist release `.ics`.
+- **Notifications.** Optional daily or weekly digest delivered through the Hermes gateway cron
+  (what-to-play picks and stale-library warnings), with a live preview and test message.
 - **Sync you control.** Manual sync, optional auto-sync every 6 hours, daily or weekly, progress
   reporting, cancel, and a cache that survives a failed or cancelled run.
 - **Chat and agent tools.** `/games` (plus `help`, `status`, `setup <user>`, `sync`, `lang <code>`,
@@ -93,10 +102,11 @@ Your profile must be **public**. Private profiles cannot be read and are reporte
 | --- | --- |
 | **Account** | Nickname or profile link, preview, change account, re-sync, sign out of the local library |
 | **Library** | Preset and layout (card width, gap, card and cover corners, cover shape), what each card shows, sidebar section visibility and order, and the default section, sort, view and page size |
-| **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, composer button; details inside the blocks, similar-games and series limits, and what to play |
+| **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, personal, composer button; details inside the blocks, similar-games and series limits, and what to play |
 | **Statistics** | Which statistics cards appear, and the size limits for the top, genre, year and series lists |
 | **Prices** | Show native store price, store region, store language, currency conversion and target currency |
-| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, clear caches, export library (JSON/CSV) |
+| **Notifications** | Gateway digest toggle, send time, daily/weekly schedule and weekday, delivery target, what-to-play and stale-library toggles, preview and test message |
+| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, caches, library export (JSON/CSV) and wishlist `.ics`, JSON/CSV import with preview, backups, trash and quarantined files |
 | **About** | Version, license, repository link, data path, diagnostics |
 
 The library defaults apply the next time the library opens; the toolbar keeps a per-device
