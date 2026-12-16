@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Preview backend adapter for the Backloggd plugin.
 
 Implements the ``create_backend(context)`` contract of
