@@ -1,4 +1,4 @@
-import { Badge, Button, Skeleton, host } from '@hermes/plugin-sdk'
+import { Badge, Button, Skeleton } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { confidenceLabel, priceParts } from '../../lib/blocks.js'
 import { Note } from './MetaBlock.js'
@@ -8,13 +8,11 @@ export function SteamBlock({
   error,
   loading,
   locale,
-  onOpenShot,
   onRefine,
   showDescription = true,
   showMetacritic = true,
   showPrice = true,
   showReviews = true,
-  showScreenshots = true,
   showTags = true,
   t,
 }) {
@@ -137,29 +135,6 @@ export function SteamBlock({
                 .slice(0, 12)
                 .map((item) => jsx(Badge, { variant: 'outline', children: item }, `t:${item}`)),
             ],
-          })
-        : null,
-      showScreenshots && data.screenshots?.length
-        ? jsx('div', {
-            className: 'hg-shots',
-            children: data.screenshots.slice(0, 6).map((shot, index) =>
-              jsx(
-                'button',
-                {
-                  type: 'button',
-                  className: 'hg-shot-button',
-                  'aria-label': `${t('blocks.screenshots')} ${index + 1}`,
-                  onClick: () => (onOpenShot ? onOpenShot(index) : host.openExternal(shot.full)),
-                  children: jsx('img', {
-                    src: shot.thumbnail,
-                    alt: '',
-                    loading: 'lazy',
-                    className: 'hg-shot',
-                  }),
-                },
-                index,
-              ),
-            ),
           })
         : null,
       onRefine

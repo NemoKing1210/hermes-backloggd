@@ -32,7 +32,7 @@ test('the series table labels its numeric columns', () => {
 })
 
 test('steam screenshots are keyboard reachable', () => {
-  const source = read('components/blocks/SteamBlock.js')
+  const source = read('components/blocks/ScreenshotsBlock.js')
   assert.match(source, /className: 'hg-shot-button'/)
   assert.match(source, /type: 'button'/)
   assert.match(source, /aria-label/)

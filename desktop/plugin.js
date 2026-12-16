@@ -6,7 +6,7 @@ import {
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
-  host as host8,
+  host as host7,
   useValue
 } from "@hermes/plugin-sdk";
 import { jsx as jsx38 } from "react/jsx-runtime";
@@ -5709,7 +5709,7 @@ import {
   SegmentedControl as SegmentedControl2,
   Skeleton as Skeleton8,
   Tip as Tip2,
-  host as host5,
+  host as host4,
   pluginSettingsHref,
   queryClient,
   useI18n,
@@ -6047,8 +6047,8 @@ function validateAccountInput(value) {
     } catch {
       return false;
     }
-    const host9 = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host9 !== "backloggd.com") return false;
+    const host8 = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (host8 !== "backloggd.com") return false;
     const parts = url.pathname.split("/").filter(Boolean);
     return parts.length === 2 && parts[0].toLowerCase() === "u" && NAME.test(parts[1]);
   }
@@ -6448,7 +6448,7 @@ var $selectedGame = atom(null);
 var $filters = atom(null);
 
 // desktop/src/pages/GamePage.js
-import { Badge as Badge6, Button as Button7, Codicon as Codicon2, Tip, host as host2, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
+import { Badge as Badge6, Button as Button7, Codicon as Codicon2, Tip, host, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useState as useState3 } from "react";
 import { jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
 
@@ -7066,20 +7066,18 @@ function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
 }
 
 // desktop/src/components/blocks/SteamBlock.js
-import { Badge as Badge5, Button as Button6, Skeleton as Skeleton5, host } from "@hermes/plugin-sdk";
+import { Badge as Badge5, Button as Button6, Skeleton as Skeleton5 } from "@hermes/plugin-sdk";
 import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 function SteamBlock({
   data,
   error,
   loading,
   locale,
-  onOpenShot,
   onRefine,
   showDescription = true,
   showMetacritic = true,
   showPrice = true,
   showReviews = true,
-  showScreenshots = true,
   showTags = true,
   t
 }) {
@@ -7174,27 +7172,6 @@ function SteamBlock({
           ...(data.tags ?? []).slice(0, 12).map((item) => jsx12(Badge5, { variant: "outline", children: item }, `t:${item}`))
         ]
       }) : null,
-      showScreenshots && data.screenshots?.length ? jsx12("div", {
-        className: "hg-shots",
-        children: data.screenshots.slice(0, 6).map(
-          (shot, index) => jsx12(
-            "button",
-            {
-              type: "button",
-              className: "hg-shot-button",
-              "aria-label": `${t("blocks.screenshots")} ${index + 1}`,
-              onClick: () => onOpenShot ? onOpenShot(index) : host.openExternal(shot.full),
-              children: jsx12("img", {
-                src: shot.thumbnail,
-                alt: "",
-                loading: "lazy",
-                className: "hg-shot"
-              })
-            },
-            index
-          )
-        )
-      }) : null,
       onRefine ? jsx12(Button6, {
         variant: "ghost",
         size: "xs",
@@ -7256,7 +7233,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   }, [api, similar]);
   const copyTitle = async () => {
     const ok = await ctx?.os?.writeClipboard?.(row.title);
-    host2.notify({ kind: ok ? "info" : "error", message: ok ? t("game.copied") : row.title });
+    host.notify({ kind: ok ? "info" : "error", message: ok ? t("game.copied") : row.title });
   };
   return jsxs10("div", {
     className: "hg-game-page",
@@ -7300,7 +7277,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
             variant: "ghost",
             size: "icon-xs",
             "aria-label": t("game.open"),
-            onClick: () => host2.openExternal(row.url),
+            onClick: () => host.openExternal(row.url),
             children: jsx13(Codicon2, { name: "link-external" })
           })
         }) : null,
@@ -7600,7 +7577,7 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
 }
 
 // desktop/src/components/GameCard.js
-import { Badge as Badge7, Codicon as Codicon4, Skeleton as Skeleton6, host as host3 } from "@hermes/plugin-sdk";
+import { Badge as Badge7, Codicon as Codicon4, Skeleton as Skeleton6, host as host2 } from "@hermes/plugin-sdk";
 import { jsx as jsx16, jsxs as jsxs13 } from "react/jsx-runtime";
 
 // desktop/src/lib/rating.js
@@ -7620,7 +7597,7 @@ function statusLabel(game, t) {
 }
 function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster", t }) {
   const community = meta?.[game.slug]?.community_rating;
-  const open = () => onOpen ? onOpen(game) : host3.openExternal(game.url);
+  const open = () => onOpen ? onOpen(game) : host2.openExternal(game.url);
   const show = {
     title: flags?.title !== false,
     rating: flags?.rating !== false,
@@ -7683,11 +7660,11 @@ function GameCardSkeleton() {
 }
 
 // desktop/src/components/GameRow.js
-import { Badge as Badge8, Codicon as Codicon5, host as host4 } from "@hermes/plugin-sdk";
+import { Badge as Badge8, Codicon as Codicon5, host as host3 } from "@hermes/plugin-sdk";
 import { jsx as jsx17, jsxs as jsxs14 } from "react/jsx-runtime";
 function GameRow({ flags, game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
-  const open = () => onOpen ? onOpen(game) : host4.openExternal(game.url);
+  const open = () => onOpen ? onOpen(game) : host3.openExternal(game.url);
   const status = game.statuses?.[0];
   const show = {
     title: flags?.title !== false,
@@ -9118,7 +9095,7 @@ function App({ ctx }) {
                 jsx27(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
                 jsx27(DropdownMenuSeparator, {}),
                 jsx27(DropdownMenuItem2, {
-                  onSelect: () => host5.navigate(pluginSettingsHref(ID)),
+                  onSelect: () => host4.navigate(pluginSettingsHref(ID)),
                   children: t("app.menu_settings")
                 }),
                 jsx27(DropdownMenuItem2, {
@@ -9183,7 +9160,7 @@ function mergeDeep(base, patch) {
 }
 
 // desktop/src/pages/settings/AccountSection.js
-import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host6 } from "@hermes/plugin-sdk";
+import { Button as Button13, ConfirmDialog, Input as Input2, ListRow, host as host5 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
 import { jsx as jsx28, jsxs as jsxs25 } from "react/jsx-runtime";
 function AccountSection({ api, config, t }) {
@@ -9217,7 +9194,7 @@ function AccountSection({ api, config, t }) {
             account.profile_url ? jsx28(Button13, {
               variant: "secondary",
               size: "xs",
-              onClick: () => host6.openExternal(account.profile_url),
+              onClick: () => host5.openExternal(account.profile_url),
               children: t("settings.open_profile")
             }) : null,
             jsx28(Button13, {
@@ -9266,7 +9243,7 @@ function AccountSection({ api, config, t }) {
 }
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button14, ListRow as ListRow2, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { Button as Button14, ListRow as ListRow2, host as host6, useQuery as useQuery5 } from "@hermes/plugin-sdk";
 import { jsx as jsx29, jsxs as jsxs26 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
@@ -9285,7 +9262,7 @@ function AboutSection({ api, t }) {
         action: jsx29(Button14, {
           variant: "secondary",
           size: "xs",
-          onClick: () => host7.openExternal(REPO),
+          onClick: () => host6.openExternal(REPO),
           children: t("settings.repo")
         })
       }),
@@ -10072,7 +10049,7 @@ function ComposerButton({ label }) {
     size: "icon-sm",
     "aria-label": label,
     title: label,
-    onClick: () => host8.navigate(PAGE_PATH),
+    onClick: () => host7.navigate(PAGE_PATH),
     children: jsx38(Codicon10, { name: "game" })
   });
 }
@@ -10104,7 +10081,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.open",
         label: pick("palette.open", "Games: open library"),
         keywords: ["games", "backloggd"],
-        run: () => host8.navigate(PAGE_PATH)
+        run: () => host7.navigate(PAGE_PATH)
       }
     },
     {
@@ -10114,7 +10091,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.suggest",
         label: pick("palette.suggest", "Games: what to play"),
         keywords: ["suggest", "play"],
-        run: () => host8.navigate(PAGE_PATH)
+        run: () => host7.navigate(PAGE_PATH)
       }
     },
     {
@@ -10134,7 +10111,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.settings",
         label: pick("palette.settings", "Games: settings"),
         keywords: ["settings"],
-        run: () => host8.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
+        run: () => host7.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
       }
     },
     {
