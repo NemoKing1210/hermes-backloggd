@@ -110,3 +110,15 @@ test('section labels sit tight above their panels', () => {
   const css = read('styles.css')
   assert.match(css, /\.hg-label\s*\{[^}]*margin:\s*0/)
 })
+
+test('new cover classes keep a visible fallback box', () => {
+  const css = read('styles.css')
+  assert.match(css, /\.hg-similar__cover\.hg-cover-fallback/)
+  assert.match(css, /\.hg-series-row__cover\.hg-cover-fallback/)
+})
+
+test('the screenshots grid uses the wider tracks', () => {
+  const css = read('styles.css')
+  const shots = css.match(/\.hg-shots\s*\{[^}]*\}/)?.[0] ?? ''
+  assert.match(shots, /minmax\(180px, 1fr\)/)
+})

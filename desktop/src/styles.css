@@ -463,6 +463,8 @@
 .hg-list-row__cover.hg-cover-fallback,
 .hg-hero__cover.hg-cover-fallback,
 .hg-choice__cover.hg-cover-fallback,
+.hg-similar__cover.hg-cover-fallback,
+.hg-series-row__cover.hg-cover-fallback,
 .hg-top__cover.hg-cover-fallback {
   display: block;
 }
@@ -919,7 +921,7 @@
 .hg-shots {
   display: grid;
   gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
 }
 
 .hg-shot {
