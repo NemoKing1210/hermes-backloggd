@@ -105,3 +105,8 @@ test('backloggd stats use a headline row and a distribution stack', () => {
   assert.match(source, /hg-meta__rating/)
   assert.match(source, /hg-meta__distribution/)
 })
+
+test('section labels sit tight above their panels', () => {
+  const css = read('styles.css')
+  assert.match(css, /\.hg-label\s*\{[^}]*margin:\s*0/)
+})
