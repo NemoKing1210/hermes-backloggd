@@ -9,11 +9,13 @@ import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
 import { HltbBlock } from '../components/blocks/HltbBlock.js'
 import { MetaBlock } from '../components/blocks/MetaBlock.js'
+import { ScreenshotsBlock } from '../components/blocks/ScreenshotsBlock.js'
 import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
 import { SimilarBlock } from '../components/blocks/SimilarBlock.js'
 import { SteamBlock } from '../components/blocks/SteamBlock.js'
 import { ID } from '../const.js'
 import { blockDetails, queryBlocks, visibleBlocks } from '../lib/blocks.js'
+import { gameSections, heroSummary } from '../lib/gameLayout.js'
 import { makeT } from '../lib/ui.js'
 
 export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
@@ -57,6 +59,9 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     enabled: queries.similar,
     staleTime: 60_000,
   })
+
+  const hasScreenshots = steam.isPending ? true : Boolean(steam.data?.screenshots?.length)
+  const sections = gameSections(blocks, { hasScreenshots })
 
   const refine = useCallback(async () => {
     const titles = (similar.data?.items ?? []).map((item) => item.title)
@@ -148,105 +153,31 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         children: jsxs('div', {
           className: 'hg-game',
           children: [
-            jsx('section', {
-              className: 'hg-hero',
-              children: [
-                row.cover
-                  ? jsx(Cover, {
-                      className: 'hg-hero__cover',
-                      fallbackClassName: 'hg-hero__cover',
-                      src: row.cover,
-                    })
-                  : jsx('div', { className: 'hg-hero__cover' }),
-                jsx('div', {
-                  className: 'hg-hero__facts',
-                  children: jsxs('div', {
-                    className: 'hg-row hg-row--wrap',
+            hero(),
+            jsx('div', {
+              className: 'hg-bento',
+              children: sections.map((item) =>
+                jsxs(
+                  'section',
+                  {
+                    className: `hg-section hg-section--${item.span}`,
                     children: [
-                      row.rating !== null && row.rating !== undefined
-                        ? jsx(Badge, {
-                            variant: 'secondary',
-                            children: t('library.card_rating', { value: row.rating }),
-                          })
-                        : null,
-                      ...(row.statuses ?? []).map((status) =>
-                        jsx(Badge, { variant: 'outline', children: t(`status.${status}`) }, status),
-                      ),
-                      row.favorite
-                        ? jsx(Badge, { variant: 'secondary', children: t('library.favorite') })
-                        : null,
+                      jsx('div', {
+                        className: 'hg-section__head',
+                        children: jsx('h3', {
+                          className: 'hg-label',
+                          children: t(`blocks.${item.id}`),
+                        }),
+                      }),
+                      jsx('div', {
+                        className: 'hg-panel',
+                        children: jsx(ErrorBoundary, { t, children: blockFor(item.id) }),
+                      }),
                     ],
-                  }),
-                }),
-              ],
-            }),
-            jsxs('div', {
-              className: 'hg-split',
-              children: [
-                jsxs('div', {
-                  className: 'hg-stack',
-                  children: [
-                    section('blocks.backloggd', 'backloggd', () =>
-                      jsx(MetaBlock, {
-                        error: meta.error,
-                        loading: queries.meta && meta.isPending,
-                        meta: meta.data?.[row.slug],
-                        showDistribution: details.metaDistribution,
-                        showGenres: details.metaGenres,
-                        t,
-                      }),
-                    ),
-                    section('blocks.steam', 'steam', () =>
-                      jsx(SteamBlock, {
-                        data: steam.data,
-                        error: steam.error,
-                        loading: queries.steam && steam.isPending,
-                        locale,
-                        onOpenShot: setShotIndex,
-                        onRefine: refine,
-                        showDescription: details.steamDescription,
-                        showMetacritic: blocks.includes('metacritic'),
-                        showPrice: config?.prices?.showNative !== false,
-                        showReviews: details.steamReviews,
-                        showScreenshots: blocks.includes('screenshots'),
-                        showTags: details.steamTags,
-                        t,
-                      }),
-                    ),
-                    section('blocks.similar', 'similar', () =>
-                      jsx(SimilarBlock, {
-                        error: similar.error,
-                        items: similar.data?.items,
-                        loading: queries.similar && similar.isPending,
-                        onOpen: onOpenGame,
-                        showPlayed: details.similarPlayed,
-                        t,
-                      }),
-                    ),
-                  ],
-                }),
-                jsxs('div', {
-                  className: 'hg-stack',
-                  children: [
-                    section('blocks.hltb', 'hltb', () =>
-                      jsx(HltbBlock, {
-                        data: hltb.data?.[row.title],
-                        error: hltb.error,
-                        loading: queries.hltb && hltb.isPending,
-                        t,
-                      }),
-                    ),
-                    section('blocks.series', 'series', () =>
-                      jsx(SeriesBlock, {
-                        items: series,
-                        limit: seriesLimit,
-                        onOpen: onOpenGame,
-                        t,
-                      }),
-                    ),
-                  ],
-                }),
-              ],
+                  },
+                  item.id,
+                ),
+              ),
             }),
           ],
         }),
@@ -254,20 +185,122 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     })
   }
 
-  function section(labelKey, id, render) {
-    if (!blocks.includes(id)) return null
+  function hero() {
+    const summary = heroSummary({
+      meta: meta.data?.[row.slug],
+      hltb: hltb.data?.[row.title],
+      t,
+    })
     return jsxs('section', {
-      className: 'hg-section',
+      className: 'hg-hero',
       children: [
-        jsx('div', {
-          className: 'hg-section__head',
-          children: jsx('h3', { className: 'hg-label', children: t(labelKey) }),
-        }),
-        jsx('div', {
-          className: 'hg-panel',
-          children: jsx(ErrorBoundary, { t, children: render() }),
+        row.cover
+          ? jsx(Cover, {
+              alt: row.title,
+              priority: true,
+              className: 'hg-hero__cover',
+              fallbackClassName: 'hg-hero__cover',
+              src: row.cover,
+            })
+          : jsx('div', { className: 'hg-hero__cover' }),
+        jsxs('div', {
+          className: 'hg-hero__main',
+          children: [
+            jsx('h1', { className: 'hg-hero__title', children: row.title }),
+            jsxs('div', {
+              className: 'hg-hero__facts',
+              children: [
+                ...(row.statuses ?? []).map((status) =>
+                  jsx(Badge, { variant: 'outline', children: t(`status.${status}`) }, status),
+                ),
+                row.rating !== null && row.rating !== undefined
+                  ? jsxs('span', {
+                      className: 'hg-hero__rating',
+                      children: [
+                        jsx(Codicon, { name: 'star-full' }),
+                        t('library.card_rating', { value: row.rating }),
+                      ],
+                    })
+                  : null,
+                row.favorite
+                  ? jsx(Badge, { variant: 'secondary', children: t('library.favorite') })
+                  : null,
+              ],
+            }),
+            row.franchise ? jsx('div', { className: 'hg-note', children: row.franchise }) : null,
+            summary.length
+              ? jsx('div', {
+                  className: 'hg-hero__summary',
+                  children: summary.map((item) => jsx('span', { children: item.text }, item.id)),
+                })
+              : null,
+          ],
         }),
       ],
     })
+  }
+
+  function blockFor(id) {
+    if (id === 'screenshots') {
+      return jsx(ScreenshotsBlock, {
+        error: steam.error,
+        loading: queries.steam && steam.isPending,
+        onOpenShot: setShotIndex,
+        screenshots: steam.data?.screenshots,
+        t,
+      })
+    }
+    if (id === 'steam') {
+      return jsx(SteamBlock, {
+        data: steam.data,
+        error: steam.error,
+        loading: queries.steam && steam.isPending,
+        locale,
+        onRefine: refine,
+        showDescription: details.steamDescription,
+        showMetacritic: blocks.includes('metacritic'),
+        showPrice: config?.prices?.showNative !== false,
+        showReviews: details.steamReviews,
+        showTags: details.steamTags,
+        t,
+      })
+    }
+    if (id === 'backloggd') {
+      return jsx(MetaBlock, {
+        error: meta.error,
+        loading: queries.meta && meta.isPending,
+        meta: meta.data?.[row.slug],
+        showDistribution: details.metaDistribution,
+        showGenres: details.metaGenres,
+        t,
+      })
+    }
+    if (id === 'hltb') {
+      return jsx(HltbBlock, {
+        data: hltb.data?.[row.title],
+        error: hltb.error,
+        loading: queries.hltb && hltb.isPending,
+        t,
+      })
+    }
+    if (id === 'similar') {
+      return jsx(SimilarBlock, {
+        error: similar.error,
+        items: similar.data?.items,
+        loading: queries.similar && similar.isPending,
+        onOpen: onOpenGame,
+        showPlayed: details.similarPlayed,
+        t,
+      })
+    }
+    if (id === 'series') {
+      return jsx(SeriesBlock, {
+        items: series,
+        limit: seriesLimit,
+        onOpen: onOpenGame,
+        t,
+      })
+    }
+    return null
   }
 }
