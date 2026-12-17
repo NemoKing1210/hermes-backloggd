@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "{value}/10 社区评分",
     "favorite": "收藏",
-    "cancel_sync": "取消同步"
+    "cancel_sync": "取消同步",
+    "collection": "收藏",
+    "in_collection": "在收藏中",
+    "sections": "分区",
+    "now_playing": "正在游玩",
+    "open_game": "打开",
+    "favorites_count": "{count} 个收藏",
+    "synced_short": "已同步 {when}"
   },
   "game": {
     "back": "返回游戏库",

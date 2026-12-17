@@ -1,7 +1,8 @@
-import { usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { Button, useI18n, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { Cover } from '../components/Cover.js'
 import { EmptyLibrary } from '../components/EmptyLibrary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { FilterSidebar } from '../components/FilterSidebar.js'
@@ -12,14 +13,16 @@ import { Pagination } from '../components/Pagination.js'
 import { Toolbar } from '../components/Toolbar.js'
 import { ID } from '../const.js'
 import { cardFlags } from '../lib/cards.js'
-import { orderedSections } from '../lib/filters.js'
+import { collectionSummary, orderedSections, spotlightVisible } from '../lib/filters.js'
 import { defaultFilters, loadPrefs, savePrefs } from '../lib/prefs.js'
+import { ageText } from '../lib/time.js'
 import { makeT } from '../lib/ui.js'
 
 let scrollMemory = 0
 
 export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n(ID))
+  const { locale } = useI18n()
   const api = getApi()
   const storage = ctx?.storage
 
@@ -63,6 +66,14 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     queryFn: () => api.overview(),
     staleTime: 30_000,
   })
+  const summary = collectionSummary(overview.data)
+  const playing = useQuery({
+    queryKey: [ID, 'playing'],
+    queryFn: () => api.games({ section: 'playing', sort: 'played', limit: 1 }),
+    enabled: summary.playing > 0,
+    staleTime: 30_000,
+  })
+  const playingGame = playing.data?.items?.[0] ?? null
 
   // A section hidden by config — or emptied by `hideEmptySections` — must not
   // leave the library stranded on an invisible filter once counts arrive.
@@ -106,11 +117,16 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     if (node) node.scrollTop = scrollMemory
   }, [items.length, filters.offset, filters.section, filters.q, filters.sort, filters.limit])
   const slugs = useMemo(() => items.map((game) => game.slug), [items])
+  const metaSlugs = useMemo(() => {
+    const list = [...slugs]
+    if (playingGame?.slug && !list.includes(playingGame.slug)) list.push(playingGame.slug)
+    return list
+  }, [slugs, playingGame?.slug])
   const flags = cardFlags(config)
   const meta = useQuery({
-    queryKey: [ID, 'meta', slugs.join(',')],
-    queryFn: () => api.meta(slugs),
-    enabled: flags.community && slugs.length > 0,
+    queryKey: [ID, 'meta', metaSlugs.join(',')],
+    queryFn: () => api.meta(metaSlugs),
+    enabled: flags.community && metaSlugs.length > 0,
     staleTime: 10 * 60_000,
   })
 
@@ -141,12 +157,22 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     '--hg-card-radius': `${cardRadius}px`,
     '--hg-cover-radius': `${coverRadius}px`,
   }
+  const syncedWhen = ageText(overview.data?.synced_at, Date.now(), locale)
+  const subtitle = [
+    libraryTotal ? t('app.games_total', { count: libraryTotal }) : null,
+    summary.favorites > 0 ? t('library.favorites_count', { count: summary.favorites }) : null,
+    syncedWhen ? t('library.synced_short', { when: syncedWhen }) : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  const favorites = overview.data?.favorites ?? []
 
   const sidebar = jsx(FilterSidebar, {
     config,
     filters,
     onChange: update,
     sections: overview.data?.sections,
+    summary,
     t,
   })
 
@@ -160,12 +186,11 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
           jsx(Toolbar, {
             filters,
             filtersPanel: sidebar,
-            libraryTotal,
             onChange: update,
             onSearch,
             search,
+            subtitle,
             t,
-            total,
             view: filters.view,
           }),
           jsx('div', {
@@ -192,12 +217,15 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
 
   function body() {
     if (loading) {
-      return jsx(LibrarySkeleton, {
-        t,
-        count: 12,
-        view: filters.view,
-        style: gridStyle,
-        ratio: coverRatio,
+      return jsx('div', {
+        className: 'hg-library__body',
+        children: jsx(LibrarySkeleton, {
+          t,
+          count: 12,
+          view: filters.view,
+          style: gridStyle,
+          ratio: coverRatio,
+        }),
       })
     }
     if (!items.length) {
@@ -207,24 +235,147 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
         t,
       })
     }
-    if (filters.view === 'list') {
-      return jsx('div', {
-        className: 'hg-list',
-        children: items.map((game) =>
-          jsx(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug),
-        ),
-      })
-    }
-    return jsx('div', {
-      className: 'hg-grid',
-      style: gridStyle,
-      children: items.map((game, index) =>
-        jsx(
-          GameCard,
-          { flags, game, meta: meta.data, onOpen, priority: index < 8, ratio: coverRatio, t },
-          game.slug,
-        ),
-      ),
+    const content =
+      filters.view === 'list'
+        ? jsx('div', {
+            className: 'hg-list',
+            children: items.map((game) =>
+              jsx(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug),
+            ),
+          })
+        : jsx('div', {
+            className: 'hg-grid',
+            style: gridStyle,
+            children: items.map((game, index) =>
+              jsx(
+                GameCard,
+                { flags, game, meta: meta.data, onOpen, priority: index < 8, ratio: coverRatio, t },
+                game.slug,
+              ),
+            ),
+          })
+    const spot = showSpotlight() ? spotlight() : null
+    return jsxs('div', {
+      className: 'hg-library__body',
+      children: [spot, content],
+    })
+  }
+
+  function showSpotlight() {
+    return spotlightVisible(filters) && Boolean(playingGame || favorites.length)
+  }
+
+  function spotlight() {
+    const showFavorites = favorites.length > 0
+    return jsxs('div', {
+      className: `hg-spotlight${playingGame && showFavorites ? '' : ' hg-spotlight--single'}`,
+      children: [
+        playingGame ? nowCard(playingGame) : null,
+        showFavorites ? favoritesCard(favorites) : null,
+      ],
+    })
+  }
+
+  function nowCard(game) {
+    const community = meta.data?.[game.slug]?.community_rating
+    const statusId = game.statuses?.[0] ?? 'playing'
+    return jsxs('section', {
+      className: 'hg-now',
+      children: [
+        jsx(Cover, {
+          className: 'hg-now__cover',
+          fallback: game.title,
+          fallbackClassName: 'hg-now__cover',
+          alt: game.title,
+          priority: true,
+          src: game.cover,
+        }),
+        jsxs('div', {
+          className: 'hg-now__body',
+          children: [
+            jsx('span', { className: 'hg-now__kicker', children: t('library.now_playing') }),
+            jsx('h2', {
+              className: 'hg-now__title',
+              title: game.title,
+              children: game.title,
+            }),
+            jsxs('div', {
+              className: 'hg-now__meta',
+              children: [
+                jsxs('span', {
+                  className: 'hg-now__status',
+                  children: [
+                    jsx('span', {
+                      className: `hg-status-dot hg-status-dot--${statusId}`,
+                      'aria-hidden': 'true',
+                    }),
+                    t(`status.${statusId}`),
+                  ],
+                }),
+                game.rating !== null && game.rating !== undefined
+                  ? jsx('span', {
+                      className: 'hg-now__rating',
+                      children: t('library.card_rating', { value: game.rating }),
+                    })
+                  : null,
+                community
+                  ? jsx('span', { children: t('library.community', { value: community }) })
+                  : null,
+              ],
+            }),
+            jsx(Button, {
+              size: 'xs',
+              onClick: () => onOpen?.(game),
+              children: t('library.open_game'),
+            }),
+          ],
+        }),
+      ],
+    })
+  }
+
+  function favoritesCard(list) {
+    const shown = list.slice(0, 4)
+    return jsxs('section', {
+      className: 'hg-favs',
+      children: [
+        jsxs('div', {
+          className: 'hg-favs__head',
+          children: [
+            jsx('h2', { className: 'hg-favs__title', children: t('sections.favorites') }),
+            jsx('span', {
+              className: 'hg-favs__count',
+              children: t('library.favorites_count', {
+                count: summary.favorites || list.length,
+              }),
+            }),
+          ],
+        }),
+        jsx('div', {
+          className: 'hg-favs__row',
+          children: shown.map((game, index) =>
+            jsx(
+              'button',
+              {
+                type: 'button',
+                className: 'hg-favs__item',
+                title: game.title,
+                'aria-label': game.title,
+                onClick: () => onOpen?.(game),
+                children: jsx(Cover, {
+                  className: 'hg-favs__cover',
+                  fallback: game.title,
+                  fallbackClassName: 'hg-favs__cover',
+                  alt: game.title,
+                  priority: index < 4,
+                  src: game.cover,
+                }),
+              },
+              game.slug,
+            ),
+          ),
+        }),
+      ],
     })
   }
 }

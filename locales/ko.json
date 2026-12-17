@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "커뮤니티 {value}/10",
     "favorite": "즐겨찾기",
-    "cancel_sync": "동기화 취소"
+    "cancel_sync": "동기화 취소",
+    "collection": "컬렉션",
+    "in_collection": "컬렉션에",
+    "sections": "섹션",
+    "now_playing": "플레이 중",
+    "open_game": "열기",
+    "favorites_count": "즐겨찾기 {count}",
+    "synced_short": "{when} 동기화됨"
   },
   "game": {
     "back": "라이브러리로 돌아가기",

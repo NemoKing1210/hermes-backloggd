@@ -1,6 +1,6 @@
 // desktop/src/index.js
 import {
-  Button as Button23,
+  Button as Button24,
   Codicon as Codicon11,
   COMPOSER_AREAS,
   PALETTE_AREA,
@@ -13,7 +13,7 @@ import {
 import { jsx as jsx46 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-stack--sm {\n  gap: 8px;\n}\n\n.hg-stack--xs {\n  gap: 4px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  margin: 0;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\n   which clips a real header. While a page route shows the band belongs to\n   the page, so let that one slot span it. */\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: block;\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  object-fit: contain;\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-banner__loader {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n\n.hg-banner__dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--ui-yellow);\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    inset-inline-start: -35%;\n  }\n  to {\n    inset-inline-start: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.hg-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.hg-chip:hover {\n  border-color: var(--ui-stroke-tertiary);\n  color: var(--ui-text-primary);\n}\n\n.hg-chip:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-filters-popover {\n  width: min(280px, 80vw);\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-inline-start: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--hg-card-radius, var(--radius-md));\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card__poster--poster {\n  aspect-ratio: 3 / 4;\n}\n\n.hg-card__poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-card__poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: var(--hg-cover-radius, 0);\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n/* Covers fade in once decoded; the fallback keeps the same box. */\n.hg-cover {\n  opacity: 0;\n  transition: opacity 0.18s ease-out;\n}\n\n.hg-cover--loaded {\n  opacity: 1;\n}\n\n.hg-list-row__cover.hg-cover-fallback,\n.hg-hero__cover.hg-cover-fallback,\n.hg-choice__cover.hg-cover-fallback,\n.hg-similar__cover.hg-cover-fallback,\n.hg-series-row__cover.hg-cover-fallback,\n.hg-top__cover.hg-cover-fallback {\n  display: block;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 4px;\n  inset-inline-end: 4px;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  color: var(--ui-yellow);\n  filter: drop-shadow(\n    0 1px 2px\n      light-dark(\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\n      )\n  );\n}\n\n.hg-card__fav .codicon {\n  font-size: 20px;\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  inset-inline-start: 6px;\n  padding: 2px 7px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n/* A dot carries the band; the number keeps full text contrast. */\n.hg-card__rating::before,\n.hg-list-row__rating::before {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  margin-inline-end: 4px;\n  border-radius: 999px;\n  background: var(--ui-text-quaternary);\n  content: '';\n  vertical-align: 1px;\n}\n\n.hg-rating--high::before {\n  background: var(--ui-green);\n}\n\n.hg-rating--mid::before {\n  background: var(--ui-yellow);\n}\n\n.hg-rating--low::before {\n  background: var(--ui-red);\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  width: 100%;\n  min-width: 0;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-game-page .hg-content {\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\n}\n\n.hg-hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: 16px;\n  min-width: 0;\n  padding: 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated)\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-hero__cover {\n  width: clamp(88px, 12cqi, 152px);\n  height: auto;\n  aspect-ratio: 3 / 4;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__main {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n  padding-inline-end: 36px;\n}\n\n.hg-hero__note {\n  position: absolute;\n  top: 12px;\n  inset-inline-end: 12px;\n  z-index: 1;\n}\n\n.hg-hero__note--active {\n  border: 1px solid var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-accent);\n}\n\n.hg-personal-dialog {\n  width: min(560px, 92vw);\n  max-width: 560px;\n}\n\n.hg-personal__form {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-personal__row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n}\n\n.hg-personal__spacer {\n  flex: 1 1 auto;\n}\n\n.hg-hero__title {\n  margin: 0;\n  font-size: clamp(20px, 2.4cqi, 30px);\n  font-weight: 600;\n  line-height: 1.2;\n  overflow-wrap: anywhere;\n}\n\n.hg-hero__facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-hero__rating {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-hero__summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px 12px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-bento {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: minmax(0, 1fr);\n  grid-auto-flow: dense;\n}\n\n.hg-section--wide,\n.hg-section--narrow {\n  grid-column: span 1;\n  min-width: 0;\n}\n\n.hg-bento .hg-section {\n  grid-template-rows: auto 1fr;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid .hg-metric {\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-steam__top {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hg-steam__price {\n  display: grid;\n  gap: 4px;\n  justify-items: start;\n}\n\n.hg-steam__reviews .hg-meter {\n  max-width: none;\n}\n\n.hg-steam__facts {\n  display: grid;\n  gap: 4px 12px;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-meta__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n}\n\n.hg-meta__rating {\n  color: var(--ui-text-primary);\n  font-size: 16px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-meta__distribution {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\n}\n\n.hg-shot {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot-button {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.hg-shot-button:hover .hg-shot,\n.hg-shot-button:focus-visible .hg-shot {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-shot-button:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  display: block;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-similar__grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));\n}\n\n.hg-similar__group {\n  gap: 8px;\n}\n\n.hg-similar__group-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  padding-inline: 2px;\n}\n\n.hg-similar__count {\n  font-size: 11px;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-similar__card {\n  display: grid;\n  grid-template-columns: 76px minmax(0, 1fr);\n  align-items: start;\n  gap: 14px;\n  width: 100%;\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    border-color 0.12s,\n    background-color 0.12s,\n    box-shadow 0.12s,\n    transform 0.12s;\n}\n\n.hg-similar__card:hover {\n  border-color: var(--ui-stroke-tertiary);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-similar__card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-similar__cover {\n  width: 76px;\n  height: 101px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-similar__body {\n  display: grid;\n  align-content: start;\n  gap: 7px;\n  min-width: 0;\n}\n\n.hg-similar__head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-similar__title {\n  min-width: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.hg-similar__score {\n  flex: none;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-similar__meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n}\n\n.hg-similar__genres {\n  overflow: hidden;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-similar__chips {\n  gap: 5px;\n}\n\n@media (max-width: 480px) {\n  .hg-similar__grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-similar__card {\n    grid-template-columns: 64px minmax(0, 1fr);\n    gap: 10px;\n    padding: 10px;\n  }\n\n  .hg-similar__cover {\n    width: 64px;\n    height: 85px;\n  }\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-series-row__cover {\n  width: 28px;\n  height: 37px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-stats-page {\n  display: grid;\n  gap: 14px;\n  max-width: 1240px;\n  margin-inline: auto;\n  --hg-good: oklch(from var(--ui-green) l calc(c * 1.35) h);\n  --hg-warn: var(--ui-yellow);\n  --hg-status-completed: var(--hg-good);\n  --hg-status-playing: var(--ui-accent);\n  --hg-status-dropped: var(--ui-red);\n  --hg-status-played-only: oklch(from var(--ui-purple) l calc(c * 1.5) h);\n  --hg-status-backlog: var(--hg-warn);\n  --hg-status-wishlist: oklch(from var(--ui-cyan) l calc(c * 2.2) h);\n}\n\n.hg-stats__overview {\n  display: grid;\n  gap: 16px;\n  padding: 16px 18px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 9%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated) 58%\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-stats__strip {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n}\n\n.hg-stats__rule {\n  height: 1px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-tile {\n  display: grid;\n  align-content: center;\n  gap: 2px;\n  min-width: 0;\n  padding: 2px 14px;\n  border-inline-start: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hg-tile:first-child {\n  padding-inline-start: 0;\n  border-inline-start: 0;\n}\n\n.hg-tile__label {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile__value {\n  color: var(--ui-text-primary);\n  font-size: 22px;\n  font-weight: 600;\n  line-height: 1.15;\n  letter-spacing: -0.01em;\n  overflow-wrap: anywhere;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile--lead .hg-tile__value {\n  font-size: 40px;\n  line-height: 1;\n  letter-spacing: -0.03em;\n}\n\n.hg-mix {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-mix__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.hg-mix__total {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-mix__bar {\n  display: flex;\n  gap: 2px;\n  height: 8px;\n  min-width: 0;\n}\n\n.hg-mix__seg {\n  min-width: 3px;\n  border-radius: 999px;\n}\n\n.hg-mix__legend {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 7px 18px;\n}\n\n.hg-mix__item {\n  display: grid;\n  grid-template-columns: 8px minmax(0, 1fr) auto 38px;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n}\n\n.hg-mix__item--zero {\n  opacity: 0.5;\n}\n\n.hg-mix__swatch {\n  flex: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hg-mix__name {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-mix__count {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-mix__pct {\n  color: var(--ui-text-quaternary);\n  text-align: end;\n}\n\n.hg-stats__grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stats__split {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stat-card {\n  display: grid;\n  align-content: start;\n  gap: 12px;\n  min-width: 0;\n  padding: 14px 16px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-stat-card--wide {\n  grid-column: 1 / -1;\n}\n\n.hg-stat-card__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-stat-card__title {\n  margin: 0;\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n}\n\n.hg-stat-card__foot {\n  margin: 0;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.4;\n}\n\n.hg-chart {\n  display: grid;\n  gap: 7px;\n  align-content: start;\n  min-width: 0;\n}\n\n.hg-chart__row {\n  display: grid;\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  font-size: 12px;\n}\n\n.hg-chart--share .hg-chart__row {\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto 36px;\n}\n\n.hg-chart--grid {\n  grid-auto-flow: column;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(0, 1fr));\n  grid-template-rows: repeat(var(--hg-rows, 1), auto);\n  column-gap: 24px;\n}\n\n.hg-chart__label {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-chart__track {\n  height: 8px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-chart__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  transition: width 0.2s ease;\n}\n\n.hg-chart__value {\n  min-width: 18px;\n  color: var(--ui-text-primary);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-chart__share {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-columns {\n  margin: 0;\n  min-width: 0;\n}\n\n.hg-columns__plot {\n  display: grid;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(20px, 1fr));\n  align-items: end;\n  gap: 4px;\n  padding-top: 18px;\n  overflow-x: auto;\n  scrollbar-width: thin;\n}\n\n.hg-columns__col {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-columns--values .hg-columns__plot {\n  padding-top: 0;\n}\n\n.hg-columns__value {\n  position: absolute;\n  top: -18px;\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 1;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.12s;\n}\n\n.hg-columns__value--static {\n  position: static;\n  opacity: 1;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-columns__col:hover .hg-columns__value {\n  opacity: 1;\n}\n\n.hg-columns__bar-area {\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  width: 100%;\n  height: 112px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-columns__bar {\n  width: min(24px, 100%);\n  border-radius: 4px 4px 0 0;\n  background: var(--ui-accent);\n  transition: opacity 0.12s;\n}\n\n.hg-columns__col:hover .hg-columns__bar {\n  opacity: 0.82;\n}\n\n.hg-columns__tick {\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table--series .hg-table__row {\n  grid-template-columns: minmax(0, 1.1fr) 44px minmax(84px, 0.9fr) 54px minmax(0, 1.3fr);\n}\n\n.hg-table--series .hg-table__head {\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  border-radius: 0;\n}\n\n.hg-table--series .hg-table__head:hover {\n  background: transparent;\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-table__done {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-meter {\n  flex: 1;\n  height: 5px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  display: block;\n  height: 100%;\n  border-radius: 999px;\n  background: var(--hg-good, var(--ui-green));\n}\n\n.hg-table__best {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-budget {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-budget__cells {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n\n.hg-budget__cell {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-budget__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-budget__value {\n  color: var(--ui-text-primary);\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.2;\n}\n\n.hg-budget__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-history {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-history__insights {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.hg-insight {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 9px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 10%, transparent);\n  color: var(--ui-text-secondary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-insight__icon {\n  display: inline-flex;\n  color: var(--ui-accent);\n  font-size: 12px;\n}\n\n.hg-history__diff {\n  display: grid;\n  gap: 6px;\n}\n\n.hg-diff {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 12px;\n}\n\n.hg-diff__label {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-diff__names {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-diff__count {\n  min-width: 18px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 16px;\n  text-align: center;\n}\n\n.hg-diff--added .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n}\n\n.hg-diff--done .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-good) 16%, transparent);\n}\n\n.hg-diff--dropped .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-red) 14%, transparent);\n}\n\n.hg-diff--rating .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-warn) 16%, transparent);\n}\n\n.hg-history__snaps {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding-top: 10px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-spark {\n  flex: none;\n  width: 108px;\n}\n\n.hg-spark svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.hg-spark__area {\n  fill: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n}\n\n.hg-spark__line {\n  fill: none;\n  stroke: var(--ui-accent);\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-width: 2;\n}\n\n.hg-spark__dot {\n  fill: var(--ui-accent);\n  stroke: var(--ui-bg-elevated);\n  stroke-width: 2;\n}\n\n.hg-history__snap-list {\n  display: grid;\n  flex: 1;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hg-history__snap {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 11px;\n}\n\n.hg-history__snap-date {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-history__snap-total {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-top {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));\n  gap: 12px;\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-md);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-top__item:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-top__cover-wrap {\n  position: relative;\n  display: block;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  box-shadow: var(--shadow-xs);\n  transition:\n    transform 0.14s,\n    box-shadow 0.14s,\n    border-color 0.14s;\n}\n\n.hg-top__item:hover .hg-top__cover-wrap {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-md);\n  transform: translateY(-2px);\n}\n\n.hg-top__cover {\n  display: block;\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 0;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__rank {\n  position: absolute;\n  top: 6px;\n  inset-inline-start: 6px;\n  display: grid;\n  place-items: center;\n  min-width: 20px;\n  height: 20px;\n  padding: 0 5px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  font-weight: 600;\n  line-height: 1;\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-top__item:nth-child(-n + 3) .hg-top__rank {\n  border-color: var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 16%, var(--ui-bg-elevated));\n  color: var(--ui-accent);\n}\n\n.hg-top__body {\n  display: grid;\n  gap: 3px;\n  min-width: 0;\n  padding-inline: 2px;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-top__star {\n  color: var(--ui-yellow);\n  font-size: 11px;\n}\n\n.hg-stats__pills {\n  gap: 6px;\n  padding: 0;\n}\n\n.hg-stats__pills .hg-pill {\n  padding: 4px 10px;\n  border-radius: 999px;\n  font-size: 12px;\n}\n\n@container (max-width: 640px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 14px 0;\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-chart--grid {\n    grid-auto-flow: row;\n    grid-template-columns: minmax(0, 1fr);\n    grid-template-rows: none;\n    row-gap: 7px;\n  }\n}\n\n@container (max-width: 420px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 14px;\n    border-inline-start: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hg-tile:nth-child(2n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-tile--lead .hg-tile__value {\n    font-size: 32px;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-budget__cells {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n\n@container (max-width: 560px) {\n  .hg-table--series .hg-table__row {\n    grid-template-columns: minmax(0, 1.2fr) 40px minmax(76px, 1fr) 48px;\n  }\n\n  .hg-table--series .hg-table__best {\n    display: none;\n  }\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-onboard__spinner {\n  flex: none;\n  width: 24px;\n  height: 24px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n/* ---- screenshot gallery ------------------------------------------------- */\n\n.hg-viewer {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  width: min(94vw, 1680px);\n  max-width: 94vw;\n  height: min(92vh, 980px);\n  padding: 12px;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n\n.hg-visually-hidden {\n  position: absolute;\n  inset-inline-start: -9999px;\n}\n\n.hg-viewer__bar {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 10px;\n  min-height: 32px;\n}\n\n.hg-viewer__meta {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-viewer__counter {\n  flex: none;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-viewer__caption {\n  overflow: hidden;\n  font-size: 13px;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-viewer__tools {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.hg-viewer__zoom {\n  min-width: 40px;\n  font-size: 11px;\n  color: var(--ui-text-tertiary);\n  text-align: center;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  touch-action: none;\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  padding: 8px;\n  box-sizing: border-box;\n}\n\n.hg-viewer__image img {\n  display: block;\n  max-width: 100%;\n  max-height: 100%;\n  border-radius: 2px;\n  object-fit: contain;\n  user-select: none;\n  -webkit-user-drag: none;\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__error {\n  padding: 12px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-viewer__nav {\n  position: absolute;\n  top: 50%;\n  z-index: 2;\n  transform: translateY(-50%);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__nav--prev {\n  inset-inline-start: 10px;\n}\n\n.hg-viewer__nav--next {\n  inset-inline-end: 10px;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  height: 74px;\n  padding: 4px 2px;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: thin;\n}\n\n.hg-viewer__thumbs-track {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 8px;\n  margin-inline: auto;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar {\n  height: 8px;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar-thumb {\n  border-radius: 4px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-viewer__thumb {\n  flex: 0 0 auto;\n  width: 112px;\n  height: 63px;\n  padding: 0;\n  overflow: hidden;\n  border: 2px solid transparent;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  cursor: pointer;\n  opacity: 0.55;\n  box-sizing: border-box;\n  transition:\n    opacity 120ms ease,\n    border-color 120ms ease;\n}\n\n.hg-viewer__thumb:hover {\n  opacity: 0.9;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n.hg-viewer__thumb:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  opacity: 1;\n}\n\n.hg-viewer__thumb-img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n@media (max-width: 720px) {\n  .hg-viewer {\n    width: 100vw;\n    max-width: 100vw;\n    height: 100vh;\n    padding: 8px;\n  }\n\n  .hg-viewer__thumb {\n    width: 88px;\n    height: 50px;\n  }\n\n  .hg-viewer__thumbs {\n    height: 60px;\n  }\n\n  .hg-viewer__caption {\n    display: none;\n  }\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n.hg-settings-section {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-settings-group {\n  display: grid;\n  gap: 2px;\n  margin-top: 12px;\n}\n\n.hg-settings-group__title {\n  margin: 0;\n  padding: 2px 0;\n}\n\n.hg-input--num {\n  width: 90px;\n}\n\n.hg-select-trigger {\n  min-width: 150px;\n}\n\n.hg-pre {\n  max-height: 220px;\n  margin: 0;\n  padding: 8px;\n  overflow: auto;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  font-family: var(--font-mono);\n  font-size: 10px;\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n}\n\n@container (min-width: 560px) {\n  .hg-bento {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-bento {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (max-width: 520px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n\n/* ---- personal overlay, digests and import ------------------------------ */\n\n.hg-field {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 6px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  resize: vertical;\n}\n\n.hg-textarea::placeholder {\n  color: var(--ui-text-quaternary);\n  opacity: 1;\n}\n\n.hg-textarea:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-check-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-digest {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  white-space: pre-line;\n}\n\n/* ---- loading skeletons -------------------------------------------------- */\n\n.hg-skel {\n  flex-shrink: 0;\n}\n\n.hg-skeleton-page {\n  gap: 0;\n}\n\n.hg-skeleton-header {\n  flex: 0 0 auto;\n  height: auto;\n  min-height: 46px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-icon {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n}\n\n.hg-skel-title {\n  width: 132px;\n  height: 15px;\n}\n\n.hg-skel-badge {\n  width: 28px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-tabs {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-tab {\n  width: 58px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.hg-skel-action {\n  width: 76px;\n  height: 26px;\n  border-radius: 7px;\n}\n\n.hg-skel-action--icon {\n  width: 26px;\n}\n\n.hg-skeleton-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-note {\n  height: 9px;\n}\n\n.hg-skeleton-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-skeleton-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-skel-rail-group {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-rail-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: 18px;\n}\n\n.hg-skel-count {\n  width: 22px;\n  height: 10px;\n  border-radius: 4px;\n}\n\n.hg-skel-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-skel-pill {\n  width: 26px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-skeleton-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  height: 28px;\n  border-radius: 6px;\n}\n\n.hg-skel-chip {\n  width: 64px;\n  height: 20px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow: hidden;\n}\n\n.hg-skel-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-skel-poster {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: var(--radius-md);\n}\n\n.hg-skel-poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-skel-poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-skel-line {\n  height: 11px;\n  border-radius: 3px;\n}\n\n.hg-skel-line--title {\n  max-width: 88%;\n}\n\n.hg-skel-line--meta {\n  width: 46px;\n  height: 9px;\n}\n\n.hg-skel-line--value {\n  height: 16px;\n}\n\n.hg-skel-badge-row {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-list-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 10px;\n}\n\n.hg-skel-row-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-list-main {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skeleton-stats-body {\n  gap: 16px;\n}\n\n.hg-skel-tile {\n  display: grid;\n  gap: 6px;\n  align-content: center;\n  min-height: 64px;\n}\n\n.hg-skel-chart-card {\n  display: grid;\n  gap: 12px;\n  align-content: start;\n  min-height: 160px;\n}\n\n.hg-skel-bar {\n  width: 100%;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hg-skel-heading {\n  height: 11px;\n}\n\n.hg-skel-chart {\n  width: 100%;\n  height: 112px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-history {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-history-line {\n  width: 86%;\n  height: 10px;\n  border-radius: 3px;\n}\n\n.hg-skel-history-line--short {\n  width: 54%;\n}\n\n.hg-skeleton-settings {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-section-head {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 0;\n}\n\n.hg-skel-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-setting-text {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-setting-label {\n  height: 11px;\n}\n\n.hg-skel-setting-hint {\n  max-width: 100%;\n  height: 8px;\n}\n\n.hg-skel-setting-control {\n  flex-shrink: 0;\n  width: 128px;\n  height: 28px;\n  border-radius: 7px;\n}\n\n.hg-skel-setting-control--toggle {\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skel-setting-note {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 2px;\n}\n\n.hg-skeleton-play {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px;\n}\n\n.hg-skel-choice-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-choice-body {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice-title {\n  height: 11px;\n}\n\n.hg-skel-choice-meta {\n  height: 8px;\n}\n\n.hg-skeleton-import {\n  padding: 4px 0;\n}\n\n.hg-skel-import-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px 0;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hg-skel-import-check {\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n}\n\n.hg-skel-import-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hg-skel-import-name {\n  height: 11px;\n}\n\n.hg-skel-import-meta {\n  height: 8px;\n}\n\n.hg-skel-import-action {\n  width: 72px;\n  height: 26px;\n  border-radius: 6px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-skel {\n    animation: none;\n  }\n}\n\n/* ---- authenticated writes ---------------------------------------------- */\n\n.hg-connection {\n  padding: 8px 0;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-connection__actions {\n  min-width: 0;\n}\n\n.hg-pending {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-pending--compact {\n  margin: 0 16px 8px;\n}\n\n.hg-pending__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.hg-pending__text {\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-pending__actions {\n  flex-shrink: 0;\n}\n\n.hg-game-actions {\n  margin-bottom: 12px;\n}\n\n.hg-game-actions__row {\n  align-items: flex-end;\n}\n\n.hg-game-actions__form {\n  min-width: 0;\n}\n\n.hg-select {\n  min-width: 140px;\n  padding: 4px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n}\n\n.hg-select:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n";
+var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-stack--sm {\n  gap: 8px;\n}\n\n.hg-stack--xs {\n  gap: 4px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  margin: 0;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\n   which clips a real header. While a page route shows the band belongs to\n   the page, so let that one slot span it. */\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: block;\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  object-fit: contain;\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- library header and banner ----------------------------------------- */\n\n.hg-library-head {\n  display: grid;\n  flex-shrink: 0;\n  gap: 8px;\n  padding: 14px 12px 2px;\n  background: var(--ui-surface-background);\n}\n\n.hg-library-head__row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-end;\n  gap: 8px 10px;\n}\n\n.hg-library-head__titles {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n  padding-bottom: 2px;\n}\n\n.hg-library-head__title {\n  margin: 0;\n  color: var(--ui-text-primary);\n  font-size: 19px;\n  font-weight: 650;\n  line-height: 1.15;\n  letter-spacing: -0.015em;\n}\n\n.hg-library-head__subtitle {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.35;\n}\n\n.hg-library-head__tools {\n  display: flex;\n  flex: 0 0 auto;\n  flex-wrap: nowrap;\n  align-items: center;\n  gap: 6px;\n  margin-inline-start: auto;\n}\n\n.hg-library-head__search {\n  flex: 0 1 190px;\n  min-width: 140px;\n  max-width: 230px;\n}\n\n.hg-viewtoggle {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  height: 28px;\n  padding: 2px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-viewtoggle__btn {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 22px;\n  padding: 0;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ui-text-tertiary);\n  cursor: pointer;\n}\n\n.hg-viewtoggle__btn:hover {\n  color: var(--ui-text-primary);\n}\n\n.hg-viewtoggle__btn.is-active {\n  background: var(--ui-bg-primary);\n  color: var(--ui-text-primary);\n}\n\n.hg-viewtoggle__btn:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library-head__chips {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  padding-bottom: 4px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-banner__loader {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n\n.hg-banner__dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--ui-yellow);\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    inset-inline-start: -35%;\n  }\n  to {\n    inset-inline-start: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 210px minmax(0, 1fr);\n  min-height: 0;\n  --hg-dot-done: oklch(from var(--ui-green) l calc(c * 1.35) h);\n  --hg-dot-playing: var(--ui-accent);\n  --hg-dot-backlog: var(--ui-yellow);\n  --hg-dot-wishlist: oklch(from var(--ui-cyan) l calc(c * 2.2) h);\n  --hg-dot-dropped: var(--ui-red);\n  --hg-dot-none: var(--ui-text-quaternary);\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 12px 8px;\n  overflow-y: auto;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n  scrollbar-width: thin;\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-rail__heading {\n  padding: 0 6px 4px;\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n  line-height: 1.3;\n}\n\n.hg-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.hg-rail-card {\n  display: grid;\n  gap: 7px;\n  padding: 10px 11px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-rail-card__kicker {\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n  line-height: 1.2;\n}\n\n.hg-rail-card__big {\n  color: var(--ui-text-primary);\n  font-size: 26px;\n  font-weight: 650;\n  line-height: 1;\n  letter-spacing: -0.02em;\n}\n\n.hg-rail-card__big small {\n  margin-inline-start: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  font-weight: 400;\n  letter-spacing: 0;\n}\n\n.hg-rail-progress {\n  display: flex;\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-rail-progress__done {\n  height: 100%;\n  background: var(--hg-dot-done);\n}\n\n.hg-rail-progress__playing {\n  height: 100%;\n  background: var(--hg-dot-playing);\n  opacity: 0.8;\n}\n\n.hg-rail-card__stats {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 2px 8px;\n  color: var(--ui-text-tertiary);\n  font-size: 9px;\n  line-height: 1.3;\n}\n\n.hg-rail-card__stats span {\n  display: grid;\n  gap: 1px;\n  min-width: 0;\n}\n\n.hg-rail-card__stats b {\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.hg-chip:hover {\n  border-color: var(--ui-stroke-tertiary);\n  color: var(--ui-text-primary);\n}\n\n.hg-chip:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-filters-popover {\n  width: min(280px, 80vw);\n}\n\n.hg-filters-popover .hg-rail-card {\n  display: none;\n}\n\n.hg-rail-row {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 30px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true']::before {\n  position: absolute;\n  inset-block: 5px;\n  inset-inline-start: 0;\n  width: 2px;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n}\n\n.hg-rail-row[aria-pressed='true'] .hg-rail-row__count {\n  color: var(--ui-accent);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__label {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-rail-row__count {\n  margin-inline-start: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-rail-row__star {\n  flex: none;\n  color: var(--ui-yellow);\n  font-size: 13px;\n}\n\n.hg-rail-dot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--hg-dot-none);\n}\n\n.hg-rail-dot--all {\n  background: conic-gradient(\n    var(--hg-dot-done) 0 33%,\n    var(--hg-dot-playing) 0 66%,\n    var(--hg-dot-backlog) 0\n  );\n}\n\n.hg-rail-dot--playing {\n  background: var(--hg-dot-playing);\n}\n\n.hg-rail-dot--completed {\n  background: var(--hg-dot-done);\n}\n\n.hg-rail-dot--backlog {\n  background: var(--hg-dot-backlog);\n}\n\n.hg-rail-dot--wishlist {\n  background: var(--hg-dot-wishlist);\n}\n\n.hg-rail-dot--retired,\n.hg-rail-dot--shelved,\n.hg-rail-dot--abandoned {\n  background: var(--hg-dot-dropped);\n}\n\n.hg-rail-dot--played_only {\n  background: var(--hg-dot-none);\n}\n\n.hg-rating-grid {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n  gap: 4px;\n  padding: 0 6px;\n}\n\n.hg-rating-grid .hg-pill {\n  display: grid;\n  place-items: center;\n  width: 100%;\n  min-width: 0;\n  height: 26px;\n  padding: 0;\n  border-radius: 6px;\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-rating-grid .hg-pill--wide {\n  grid-column: 1 / -1;\n  font-size: 10px;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 10px 10px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__body {\n  display: grid;\n  gap: 14px;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-spotlight {\n  display: grid;\n  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);\n  align-items: stretch;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-spotlight--single {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.hg-now,\n.hg-favs {\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-now {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: 12px;\n  background:\n    radial-gradient(\n      120% 160% at 0% 0%,\n      color-mix(in srgb, var(--ui-accent) 16%, transparent),\n      transparent 60%\n    ),\n    var(--ui-bg-elevated);\n}\n\n.hg-now__cover {\n  display: block;\n  width: 64px;\n  aspect-ratio: 3 / 4;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-now__cover.hg-cover-fallback,\n.hg-favs__cover.hg-cover-fallback {\n  display: grid;\n  place-items: center;\n  overflow: hidden;\n  padding: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 9px;\n  line-height: 1.2;\n  text-align: center;\n}\n\n.hg-now__body {\n  display: grid;\n  justify-items: start;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hg-now__kicker {\n  color: var(--ui-accent);\n  font-size: 10px;\n  font-weight: 500;\n  line-height: 1.2;\n}\n\n.hg-now__title {\n  max-width: 100%;\n  margin: 0;\n  overflow: hidden;\n  color: var(--ui-text-primary);\n  font-size: 15px;\n  font-weight: 650;\n  line-height: 1.2;\n  letter-spacing: -0.01em;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-now__meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 3px 8px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.35;\n}\n\n.hg-now__status,\n.hg-now__rating {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-favs {\n  display: grid;\n  align-content: start;\n  gap: 10px;\n}\n\n.hg-favs__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.hg-favs__title {\n  margin: 0;\n  color: var(--ui-text-primary);\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n}\n\n.hg-favs__count {\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n}\n\n.hg-favs__row {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 8px;\n}\n\n.hg-favs__item {\n  aspect-ratio: 3 / 4;\n  padding: 0;\n  overflow: hidden;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  cursor: pointer;\n}\n\n.hg-favs__item:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-favs__cover {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n  transition: transform 0.14s ease;\n}\n\n.hg-favs__item:hover .hg-favs__cover {\n  transform: scale(1.03);\n}\n\n.hg-grid {\n  display: grid;\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--hg-card-radius, var(--radius-md));\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card__poster--poster {\n  aspect-ratio: 3 / 4;\n}\n\n.hg-card__poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-card__poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: var(--hg-cover-radius, 0);\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n/* Covers fade in once decoded; the fallback keeps the same box. */\n.hg-cover {\n  opacity: 0;\n  transition: opacity 0.18s ease-out;\n}\n\n.hg-cover--loaded {\n  opacity: 1;\n}\n\n.hg-list-row__cover.hg-cover-fallback,\n.hg-hero__cover.hg-cover-fallback,\n.hg-choice__cover.hg-cover-fallback,\n.hg-similar__cover.hg-cover-fallback,\n.hg-series-row__cover.hg-cover-fallback,\n.hg-top__cover.hg-cover-fallback {\n  display: block;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 4px;\n  inset-inline-end: 4px;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  color: var(--ui-yellow);\n  filter: drop-shadow(\n    0 1px 2px\n      light-dark(\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\n      )\n  );\n}\n\n.hg-card__fav .codicon {\n  font-size: 20px;\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  inset-inline-start: 6px;\n  padding: 2px 7px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  overflow: hidden;\n  color: var(--ui-text-primary);\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-card__badges {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.35;\n}\n\n.hg-card__status {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n}\n\n.hg-card__status-text {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-card__community {\n  margin-inline-start: auto;\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.hg-status-dot {\n  flex: none;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--hg-dot-none, var(--ui-text-quaternary));\n}\n\n.hg-status-dot--playing {\n  background: var(--hg-dot-playing, var(--ui-accent));\n}\n\n.hg-status-dot--completed {\n  background: var(--hg-dot-done, var(--ui-green));\n}\n\n.hg-status-dot--backlog {\n  background: var(--hg-dot-backlog, var(--ui-yellow));\n}\n\n.hg-status-dot--wishlist {\n  background: var(--hg-dot-wishlist, var(--ui-cyan));\n}\n\n.hg-status-dot--retired,\n.hg-status-dot--shelved,\n.hg-status-dot--abandoned {\n  background: var(--hg-dot-dropped, var(--ui-red));\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-list-row .hg-card__community {\n  margin-inline-start: 0;\n}\n\n.hg-list-row .hg-card__badges {\n  gap: 8px;\n}\n\n/* A dot carries the band; the number keeps full text contrast. */\n.hg-card__rating::before,\n.hg-list-row__rating::before {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  margin-inline-end: 4px;\n  border-radius: 999px;\n  background: var(--ui-text-quaternary);\n  content: '';\n  vertical-align: 1px;\n}\n\n.hg-rating--high::before {\n  background: var(--ui-green);\n}\n\n.hg-rating--mid::before {\n  background: var(--ui-yellow);\n}\n\n.hg-rating--low::before {\n  background: var(--ui-red);\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  width: 100%;\n  min-width: 0;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-game-page .hg-content {\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\n}\n\n.hg-hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: 16px;\n  min-width: 0;\n  padding: 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated)\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-hero__cover {\n  width: clamp(88px, 12cqi, 152px);\n  height: auto;\n  aspect-ratio: 3 / 4;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__main {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n  padding-inline-end: 36px;\n}\n\n.hg-hero__note {\n  position: absolute;\n  top: 12px;\n  inset-inline-end: 12px;\n  z-index: 1;\n}\n\n.hg-hero__note--active {\n  border: 1px solid var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-accent);\n}\n\n.hg-personal-dialog {\n  width: min(560px, 92vw);\n  max-width: 560px;\n}\n\n.hg-personal__form {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-personal__row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n}\n\n.hg-personal__spacer {\n  flex: 1 1 auto;\n}\n\n.hg-hero__title {\n  margin: 0;\n  font-size: clamp(20px, 2.4cqi, 30px);\n  font-weight: 600;\n  line-height: 1.2;\n  overflow-wrap: anywhere;\n}\n\n.hg-hero__facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-hero__rating {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-hero__summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px 12px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-bento {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: minmax(0, 1fr);\n  grid-auto-flow: dense;\n}\n\n.hg-section--wide,\n.hg-section--narrow {\n  grid-column: span 1;\n  min-width: 0;\n}\n\n.hg-bento .hg-section {\n  grid-template-rows: auto 1fr;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid .hg-metric {\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-steam__top {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hg-steam__price {\n  display: grid;\n  gap: 4px;\n  justify-items: start;\n}\n\n.hg-steam__reviews .hg-meter {\n  max-width: none;\n}\n\n.hg-steam__facts {\n  display: grid;\n  gap: 4px 12px;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-meta__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n}\n\n.hg-meta__rating {\n  color: var(--ui-text-primary);\n  font-size: 16px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-meta__distribution {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\n}\n\n.hg-shot {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot-button {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.hg-shot-button:hover .hg-shot,\n.hg-shot-button:focus-visible .hg-shot {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-shot-button:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  display: block;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-similar__grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));\n}\n\n.hg-similar__group {\n  gap: 8px;\n}\n\n.hg-similar__group-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  padding-inline: 2px;\n}\n\n.hg-similar__count {\n  font-size: 11px;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-similar__card {\n  display: grid;\n  grid-template-columns: 76px minmax(0, 1fr);\n  align-items: start;\n  gap: 14px;\n  width: 100%;\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    border-color 0.12s,\n    background-color 0.12s,\n    box-shadow 0.12s,\n    transform 0.12s;\n}\n\n.hg-similar__card:hover {\n  border-color: var(--ui-stroke-tertiary);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-similar__card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-similar__cover {\n  width: 76px;\n  height: 101px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-similar__body {\n  display: grid;\n  align-content: start;\n  gap: 7px;\n  min-width: 0;\n}\n\n.hg-similar__head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-similar__title {\n  min-width: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.hg-similar__score {\n  flex: none;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-similar__meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n}\n\n.hg-similar__genres {\n  overflow: hidden;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-similar__chips {\n  gap: 5px;\n}\n\n@media (max-width: 480px) {\n  .hg-similar__grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-similar__card {\n    grid-template-columns: 64px minmax(0, 1fr);\n    gap: 10px;\n    padding: 10px;\n  }\n\n  .hg-similar__cover {\n    width: 64px;\n    height: 85px;\n  }\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-series-row__cover {\n  width: 28px;\n  height: 37px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-stats-page {\n  display: grid;\n  gap: 14px;\n  max-width: 1240px;\n  margin-inline: auto;\n  --hg-good: oklch(from var(--ui-green) l calc(c * 1.35) h);\n  --hg-warn: var(--ui-yellow);\n  --hg-status-completed: var(--hg-good);\n  --hg-status-playing: var(--ui-accent);\n  --hg-status-dropped: var(--ui-red);\n  --hg-status-played-only: oklch(from var(--ui-purple) l calc(c * 1.5) h);\n  --hg-status-backlog: var(--hg-warn);\n  --hg-status-wishlist: oklch(from var(--ui-cyan) l calc(c * 2.2) h);\n}\n\n.hg-stats__overview {\n  display: grid;\n  gap: 16px;\n  padding: 16px 18px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 9%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated) 58%\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-stats__strip {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n}\n\n.hg-stats__rule {\n  height: 1px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-tile {\n  display: grid;\n  align-content: center;\n  gap: 2px;\n  min-width: 0;\n  padding: 2px 14px;\n  border-inline-start: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hg-tile:first-child {\n  padding-inline-start: 0;\n  border-inline-start: 0;\n}\n\n.hg-tile__label {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile__value {\n  color: var(--ui-text-primary);\n  font-size: 22px;\n  font-weight: 600;\n  line-height: 1.15;\n  letter-spacing: -0.01em;\n  overflow-wrap: anywhere;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile--lead .hg-tile__value {\n  font-size: 40px;\n  line-height: 1;\n  letter-spacing: -0.03em;\n}\n\n.hg-mix {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-mix__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.hg-mix__total {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-mix__bar {\n  display: flex;\n  gap: 2px;\n  height: 8px;\n  min-width: 0;\n}\n\n.hg-mix__seg {\n  min-width: 3px;\n  border-radius: 999px;\n}\n\n.hg-mix__legend {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 7px 18px;\n}\n\n.hg-mix__item {\n  display: grid;\n  grid-template-columns: 8px minmax(0, 1fr) auto 38px;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n}\n\n.hg-mix__item--zero {\n  opacity: 0.5;\n}\n\n.hg-mix__swatch {\n  flex: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hg-mix__name {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-mix__count {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-mix__pct {\n  color: var(--ui-text-quaternary);\n  text-align: end;\n}\n\n.hg-stats__grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stats__split {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stat-card {\n  display: grid;\n  align-content: start;\n  gap: 12px;\n  min-width: 0;\n  padding: 14px 16px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-stat-card--wide {\n  grid-column: 1 / -1;\n}\n\n.hg-stat-card__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-stat-card__title {\n  margin: 0;\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n}\n\n.hg-stat-card__foot {\n  margin: 0;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.4;\n}\n\n.hg-chart {\n  display: grid;\n  gap: 7px;\n  align-content: start;\n  min-width: 0;\n}\n\n.hg-chart__row {\n  display: grid;\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  font-size: 12px;\n}\n\n.hg-chart--share .hg-chart__row {\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto 36px;\n}\n\n.hg-chart--grid {\n  grid-auto-flow: column;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(0, 1fr));\n  grid-template-rows: repeat(var(--hg-rows, 1), auto);\n  column-gap: 24px;\n}\n\n.hg-chart__label {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-chart__track {\n  height: 8px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-chart__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  transition: width 0.2s ease;\n}\n\n.hg-chart__value {\n  min-width: 18px;\n  color: var(--ui-text-primary);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-chart__share {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-columns {\n  margin: 0;\n  min-width: 0;\n}\n\n.hg-columns__plot {\n  display: grid;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(20px, 1fr));\n  align-items: end;\n  gap: 4px;\n  padding-top: 18px;\n  overflow-x: auto;\n  scrollbar-width: thin;\n}\n\n.hg-columns__col {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-columns--values .hg-columns__plot {\n  padding-top: 0;\n}\n\n.hg-columns__value {\n  position: absolute;\n  top: -18px;\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 1;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.12s;\n}\n\n.hg-columns__value--static {\n  position: static;\n  opacity: 1;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-columns__col:hover .hg-columns__value {\n  opacity: 1;\n}\n\n.hg-columns__bar-area {\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  width: 100%;\n  height: 112px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-columns__bar {\n  width: min(24px, 100%);\n  border-radius: 4px 4px 0 0;\n  background: var(--ui-accent);\n  transition: opacity 0.12s;\n}\n\n.hg-columns__col:hover .hg-columns__bar {\n  opacity: 0.82;\n}\n\n.hg-columns__tick {\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table--series .hg-table__row {\n  grid-template-columns: minmax(0, 1.1fr) 44px minmax(84px, 0.9fr) 54px minmax(0, 1.3fr);\n}\n\n.hg-table--series .hg-table__head {\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  border-radius: 0;\n}\n\n.hg-table--series .hg-table__head:hover {\n  background: transparent;\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-table__done {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-meter {\n  flex: 1;\n  height: 5px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  display: block;\n  height: 100%;\n  border-radius: 999px;\n  background: var(--hg-good, var(--ui-green));\n}\n\n.hg-table__best {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-budget {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-budget__cells {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n\n.hg-budget__cell {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-budget__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-budget__value {\n  color: var(--ui-text-primary);\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.2;\n}\n\n.hg-budget__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-history {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-history__insights {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.hg-insight {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 9px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 10%, transparent);\n  color: var(--ui-text-secondary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-insight__icon {\n  display: inline-flex;\n  color: var(--ui-accent);\n  font-size: 12px;\n}\n\n.hg-history__diff {\n  display: grid;\n  gap: 6px;\n}\n\n.hg-diff {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 12px;\n}\n\n.hg-diff__label {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-diff__names {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-diff__count {\n  min-width: 18px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 16px;\n  text-align: center;\n}\n\n.hg-diff--added .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n}\n\n.hg-diff--done .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-good) 16%, transparent);\n}\n\n.hg-diff--dropped .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-red) 14%, transparent);\n}\n\n.hg-diff--rating .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-warn) 16%, transparent);\n}\n\n.hg-history__snaps {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding-top: 10px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-spark {\n  flex: none;\n  width: 108px;\n}\n\n.hg-spark svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.hg-spark__area {\n  fill: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n}\n\n.hg-spark__line {\n  fill: none;\n  stroke: var(--ui-accent);\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-width: 2;\n}\n\n.hg-spark__dot {\n  fill: var(--ui-accent);\n  stroke: var(--ui-bg-elevated);\n  stroke-width: 2;\n}\n\n.hg-history__snap-list {\n  display: grid;\n  flex: 1;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hg-history__snap {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 11px;\n}\n\n.hg-history__snap-date {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-history__snap-total {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-top {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));\n  gap: 12px;\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-md);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-top__item:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-top__cover-wrap {\n  position: relative;\n  display: block;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  box-shadow: var(--shadow-xs);\n  transition:\n    transform 0.14s,\n    box-shadow 0.14s,\n    border-color 0.14s;\n}\n\n.hg-top__item:hover .hg-top__cover-wrap {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-md);\n  transform: translateY(-2px);\n}\n\n.hg-top__cover {\n  display: block;\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 0;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__rank {\n  position: absolute;\n  top: 6px;\n  inset-inline-start: 6px;\n  display: grid;\n  place-items: center;\n  min-width: 20px;\n  height: 20px;\n  padding: 0 5px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  font-weight: 600;\n  line-height: 1;\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-top__item:nth-child(-n + 3) .hg-top__rank {\n  border-color: var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 16%, var(--ui-bg-elevated));\n  color: var(--ui-accent);\n}\n\n.hg-top__body {\n  display: grid;\n  gap: 3px;\n  min-width: 0;\n  padding-inline: 2px;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-top__star {\n  color: var(--ui-yellow);\n  font-size: 11px;\n}\n\n.hg-stats__pills {\n  gap: 6px;\n  padding: 0;\n}\n\n.hg-stats__pills .hg-pill {\n  padding: 4px 10px;\n  border-radius: 999px;\n  font-size: 12px;\n}\n\n@container (max-width: 640px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 14px 0;\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-chart--grid {\n    grid-auto-flow: row;\n    grid-template-columns: minmax(0, 1fr);\n    grid-template-rows: none;\n    row-gap: 7px;\n  }\n}\n\n@container (max-width: 420px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 14px;\n    border-inline-start: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hg-tile:nth-child(2n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-tile--lead .hg-tile__value {\n    font-size: 32px;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-budget__cells {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n\n@container (max-width: 560px) {\n  .hg-table--series .hg-table__row {\n    grid-template-columns: minmax(0, 1.2fr) 40px minmax(76px, 1fr) 48px;\n  }\n\n  .hg-table--series .hg-table__best {\n    display: none;\n  }\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-onboard__spinner {\n  flex: none;\n  width: 24px;\n  height: 24px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n/* ---- screenshot gallery ------------------------------------------------- */\n\n.hg-viewer {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  width: min(94vw, 1680px);\n  max-width: 94vw;\n  height: min(92vh, 980px);\n  padding: 12px;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n\n.hg-visually-hidden {\n  position: absolute;\n  inset-inline-start: -9999px;\n}\n\n.hg-viewer__bar {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 10px;\n  min-height: 32px;\n}\n\n.hg-viewer__meta {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-viewer__counter {\n  flex: none;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-viewer__caption {\n  overflow: hidden;\n  font-size: 13px;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-viewer__tools {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.hg-viewer__zoom {\n  min-width: 40px;\n  font-size: 11px;\n  color: var(--ui-text-tertiary);\n  text-align: center;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  touch-action: none;\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  padding: 8px;\n  box-sizing: border-box;\n}\n\n.hg-viewer__image img {\n  display: block;\n  max-width: 100%;\n  max-height: 100%;\n  border-radius: 2px;\n  object-fit: contain;\n  user-select: none;\n  -webkit-user-drag: none;\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__error {\n  padding: 12px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-viewer__nav {\n  position: absolute;\n  top: 50%;\n  z-index: 2;\n  transform: translateY(-50%);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__nav--prev {\n  inset-inline-start: 10px;\n}\n\n.hg-viewer__nav--next {\n  inset-inline-end: 10px;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  height: 74px;\n  padding: 4px 2px;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: thin;\n}\n\n.hg-viewer__thumbs-track {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 8px;\n  margin-inline: auto;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar {\n  height: 8px;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar-thumb {\n  border-radius: 4px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-viewer__thumb {\n  flex: 0 0 auto;\n  width: 112px;\n  height: 63px;\n  padding: 0;\n  overflow: hidden;\n  border: 2px solid transparent;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  cursor: pointer;\n  opacity: 0.55;\n  box-sizing: border-box;\n  transition:\n    opacity 120ms ease,\n    border-color 120ms ease;\n}\n\n.hg-viewer__thumb:hover {\n  opacity: 0.9;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n.hg-viewer__thumb:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  opacity: 1;\n}\n\n.hg-viewer__thumb-img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n@media (max-width: 720px) {\n  .hg-viewer {\n    width: 100vw;\n    max-width: 100vw;\n    height: 100vh;\n    padding: 8px;\n  }\n\n  .hg-viewer__thumb {\n    width: 88px;\n    height: 50px;\n  }\n\n  .hg-viewer__thumbs {\n    height: 60px;\n  }\n\n  .hg-viewer__caption {\n    display: none;\n  }\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n.hg-settings-section {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-settings-group {\n  display: grid;\n  gap: 2px;\n  margin-top: 12px;\n}\n\n.hg-settings-group__title {\n  margin: 0;\n  padding: 2px 0;\n}\n\n.hg-input--num {\n  width: 90px;\n}\n\n.hg-select-trigger {\n  min-width: 150px;\n}\n\n.hg-pre {\n  max-height: 220px;\n  margin: 0;\n  padding: 8px;\n  overflow: auto;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  font-family: var(--font-mono);\n  font-size: 10px;\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n}\n\n@container (max-width: 620px) {\n  .hg-spotlight {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n\n@container (max-width: 420px) {\n  .hg-library-head__tools {\n    flex-wrap: wrap;\n  }\n\n  .hg-library-head__search {\n    flex: 1 1 120px;\n    min-width: 110px;\n  }\n}\n\n@container (min-width: 560px) {\n  .hg-bento {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-bento {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (max-width: 520px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n\n/* ---- personal overlay, digests and import ------------------------------ */\n\n.hg-field {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 6px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  resize: vertical;\n}\n\n.hg-textarea::placeholder {\n  color: var(--ui-text-quaternary);\n  opacity: 1;\n}\n\n.hg-textarea:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-check-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-digest {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  white-space: pre-line;\n}\n\n/* ---- loading skeletons -------------------------------------------------- */\n\n.hg-skel {\n  flex-shrink: 0;\n}\n\n.hg-skeleton-page {\n  gap: 0;\n}\n\n.hg-skeleton-header {\n  flex: 0 0 auto;\n  height: auto;\n  min-height: 46px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-icon {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n}\n\n.hg-skel-title {\n  width: 132px;\n  height: 15px;\n}\n\n.hg-skel-badge {\n  width: 28px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-tabs {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-tab {\n  width: 58px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.hg-skel-action {\n  width: 76px;\n  height: 26px;\n  border-radius: 7px;\n}\n\n.hg-skel-action--icon {\n  width: 26px;\n}\n\n.hg-skeleton-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-note {\n  height: 9px;\n}\n\n.hg-skeleton-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 210px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-skeleton-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 12px 8px;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-skel-rail-group {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-rail-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: 18px;\n}\n\n.hg-skel-count {\n  width: 22px;\n  height: 10px;\n  border-radius: 4px;\n}\n\n.hg-skel-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-skel-pill {\n  width: 26px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-skeleton-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 16px 10px 8px;\n}\n\n.hg-skel-search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  height: 28px;\n  border-radius: 6px;\n}\n\n.hg-skel-chip {\n  width: 64px;\n  height: 20px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 10px 10px 24px;\n  overflow: hidden;\n}\n\n.hg-skel-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-skel-poster {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: var(--radius-md);\n}\n\n.hg-skel-poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-skel-poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-skel-line {\n  height: 11px;\n  border-radius: 3px;\n}\n\n.hg-skel-line--title {\n  max-width: 88%;\n}\n\n.hg-skel-line--meta {\n  width: 46px;\n  height: 9px;\n}\n\n.hg-skel-line--value {\n  height: 16px;\n}\n\n.hg-skel-badge-row {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-list-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 10px;\n}\n\n.hg-skel-row-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-list-main {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skeleton-stats-body {\n  gap: 16px;\n}\n\n.hg-skel-tile {\n  display: grid;\n  gap: 6px;\n  align-content: center;\n  min-height: 64px;\n}\n\n.hg-skel-chart-card {\n  display: grid;\n  gap: 12px;\n  align-content: start;\n  min-height: 160px;\n}\n\n.hg-skel-bar {\n  width: 100%;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hg-skel-heading {\n  height: 11px;\n}\n\n.hg-skel-chart {\n  width: 100%;\n  height: 112px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-history {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-history-line {\n  width: 86%;\n  height: 10px;\n  border-radius: 3px;\n}\n\n.hg-skel-history-line--short {\n  width: 54%;\n}\n\n.hg-skeleton-settings {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-section-head {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 0;\n}\n\n.hg-skel-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-setting-text {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-setting-label {\n  height: 11px;\n}\n\n.hg-skel-setting-hint {\n  max-width: 100%;\n  height: 8px;\n}\n\n.hg-skel-setting-control {\n  flex-shrink: 0;\n  width: 128px;\n  height: 28px;\n  border-radius: 7px;\n}\n\n.hg-skel-setting-control--toggle {\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skel-setting-note {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 2px;\n}\n\n.hg-skeleton-play {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px;\n}\n\n.hg-skel-choice-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-choice-body {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice-title {\n  height: 11px;\n}\n\n.hg-skel-choice-meta {\n  height: 8px;\n}\n\n.hg-skeleton-import {\n  padding: 4px 0;\n}\n\n.hg-skel-import-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px 0;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hg-skel-import-check {\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n}\n\n.hg-skel-import-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hg-skel-import-name {\n  height: 11px;\n}\n\n.hg-skel-import-meta {\n  height: 8px;\n}\n\n.hg-skel-import-action {\n  width: 72px;\n  height: 26px;\n  border-radius: 6px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-skel {\n    animation: none;\n  }\n}\n\n/* ---- authenticated writes ---------------------------------------------- */\n\n.hg-connection {\n  padding: 8px 0;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-connection__actions {\n  min-width: 0;\n}\n\n.hg-pending {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-pending--compact {\n  margin: 0 16px 8px;\n}\n\n.hg-pending__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.hg-pending__text {\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-pending__actions {\n  flex-shrink: 0;\n}\n\n.hg-game-actions {\n  margin-bottom: 12px;\n}\n\n.hg-game-actions__row {\n  align-items: flex-end;\n}\n\n.hg-game-actions__form {\n  min-width: 0;\n}\n\n.hg-select {\n  min-width: 140px;\n  padding: 4px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n}\n\n.hg-select:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -260,7 +260,14 @@ var ar_default = {
     card_rating: "{value}/10",
     community: "{value}/10 \u0645\u0646 \u0627\u0644\u0645\u062C\u062A\u0645\u0639",
     favorite: "\u0645\u0641\u0636\u0644\u0629",
-    cancel_sync: "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629"
+    cancel_sync: "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629",
+    collection: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629",
+    in_collection: "\u0641\u064A \u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0629",
+    sections: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645",
+    now_playing: "\u0623\u0644\u0639\u0628 \u0627\u0644\u0622\u0646",
+    open_game: "\u0641\u062A\u062D",
+    favorites_count: "{count} \u0641\u064A \u0627\u0644\u0645\u0641\u0636\u0644\u0629",
+    synced_short: "\u062A\u0645\u062A \u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 {when}"
   },
   game: {
     back: "\u0627\u0644\u0639\u0648\u062F\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0643\u062A\u0628\u0629",
@@ -860,7 +867,14 @@ var de_default = {
     card_rating: "{value}/10",
     community: "{value}/10 Community",
     favorite: "Favorit",
-    cancel_sync: "Sync abbrechen"
+    cancel_sync: "Sync abbrechen",
+    collection: "Sammlung",
+    in_collection: "in der Sammlung",
+    sections: "Bereiche",
+    now_playing: "Spielt gerade",
+    open_game: "\xD6ffnen",
+    favorites_count: "{count} in Favoriten",
+    synced_short: "synchronisiert {when}"
   },
   game: {
     back: "Zur\xFCck zur Bibliothek",
@@ -1460,7 +1474,14 @@ var en_default = {
     card_rating: "{value}/10",
     community: "{value}/10 community",
     favorite: "Favorite",
-    cancel_sync: "Cancel sync"
+    cancel_sync: "Cancel sync",
+    collection: "Collection",
+    in_collection: "in collection",
+    sections: "Sections",
+    now_playing: "Now playing",
+    open_game: "Open",
+    favorites_count: "{count} favorites",
+    synced_short: "synced {when}"
   },
   game: {
     back: "Back to library",
@@ -2060,7 +2081,14 @@ var es_default = {
     card_rating: "{value}/10",
     community: "{value}/10 de la comunidad",
     favorite: "Favorito",
-    cancel_sync: "Cancelar sincronizaci\xF3n"
+    cancel_sync: "Cancelar sincronizaci\xF3n",
+    collection: "Colecci\xF3n",
+    in_collection: "en la colecci\xF3n",
+    sections: "Secciones",
+    now_playing: "Jugando ahora",
+    open_game: "Abrir",
+    favorites_count: "{count} en favoritos",
+    synced_short: "sincronizado {when}"
   },
   game: {
     back: "Volver a la biblioteca",
@@ -2660,7 +2688,14 @@ var fr_default = {
     card_rating: "{value}/10",
     community: "{value}/10 communaut\xE9",
     favorite: "Favori",
-    cancel_sync: "Annuler la synchronisation"
+    cancel_sync: "Annuler la synchronisation",
+    collection: "Collection",
+    in_collection: "dans la collection",
+    sections: "Sections",
+    now_playing: "En cours",
+    open_game: "Ouvrir",
+    favorites_count: "{count} en favoris",
+    synced_short: "synchronis\xE9 {when}"
   },
   game: {
     back: "Retour \xE0 la biblioth\xE8que",
@@ -3260,7 +3295,14 @@ var it_default = {
     card_rating: "{value}/10",
     community: "{value}/10 dalla community",
     favorite: "Preferito",
-    cancel_sync: "Annulla sincronizzazione"
+    cancel_sync: "Annulla sincronizzazione",
+    collection: "Collezione",
+    in_collection: "nella collezione",
+    sections: "Sezioni",
+    now_playing: "In corso",
+    open_game: "Apri",
+    favorites_count: "{count} nei preferiti",
+    synced_short: "sincronizzato {when}"
   },
   game: {
     back: "Torna alla libreria",
@@ -3860,7 +3902,14 @@ var ja_default = {
     card_rating: "{value}/10",
     community: "\u30B3\u30DF\u30E5\u30CB\u30C6\u30A3 {value}/10",
     favorite: "\u304A\u6C17\u306B\u5165\u308A",
-    cancel_sync: "\u540C\u671F\u3092\u30AD\u30E3\u30F3\u30BB\u30EB"
+    cancel_sync: "\u540C\u671F\u3092\u30AD\u30E3\u30F3\u30BB\u30EB",
+    collection: "\u30B3\u30EC\u30AF\u30B7\u30E7\u30F3",
+    in_collection: "\u30B3\u30EC\u30AF\u30B7\u30E7\u30F3\u5185",
+    sections: "\u30BB\u30AF\u30B7\u30E7\u30F3",
+    now_playing: "\u30D7\u30EC\u30A4\u4E2D",
+    open_game: "\u958B\u304F",
+    favorites_count: "\u304A\u6C17\u306B\u5165\u308A {count}",
+    synced_short: "{when}\u306B\u540C\u671F"
   },
   game: {
     back: "\u30E9\u30A4\u30D6\u30E9\u30EA\u306B\u623B\u308B",
@@ -4460,7 +4509,14 @@ var ko_default = {
     card_rating: "{value}/10",
     community: "\uCEE4\uBBA4\uB2C8\uD2F0 {value}/10",
     favorite: "\uC990\uACA8\uCC3E\uAE30",
-    cancel_sync: "\uB3D9\uAE30\uD654 \uCDE8\uC18C"
+    cancel_sync: "\uB3D9\uAE30\uD654 \uCDE8\uC18C",
+    collection: "\uCEEC\uB809\uC158",
+    in_collection: "\uCEEC\uB809\uC158\uC5D0",
+    sections: "\uC139\uC158",
+    now_playing: "\uD50C\uB808\uC774 \uC911",
+    open_game: "\uC5F4\uAE30",
+    favorites_count: "\uC990\uACA8\uCC3E\uAE30 {count}",
+    synced_short: "{when} \uB3D9\uAE30\uD654\uB428"
   },
   game: {
     back: "\uB77C\uC774\uBE0C\uB7EC\uB9AC\uB85C \uB3CC\uC544\uAC00\uAE30",
@@ -5060,7 +5116,14 @@ var pt_default = {
     card_rating: "{value}/10",
     community: "{value}/10 da comunidade",
     favorite: "Favorito",
-    cancel_sync: "Cancelar sincroniza\xE7\xE3o"
+    cancel_sync: "Cancelar sincroniza\xE7\xE3o",
+    collection: "Cole\xE7\xE3o",
+    in_collection: "na cole\xE7\xE3o",
+    sections: "Se\xE7\xF5es",
+    now_playing: "Jogando agora",
+    open_game: "Abrir",
+    favorites_count: "{count} nos favoritos",
+    synced_short: "sincronizado {when}"
   },
   game: {
     back: "Voltar para a biblioteca",
@@ -5660,7 +5723,14 @@ var ru_default = {
     card_rating: "{value} \u0438\u0437 10",
     community: "{value}/10 \u0432 \u0441\u043E\u043E\u0431\u0449\u0435\u0441\u0442\u0432\u0435",
     favorite: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435",
-    cancel_sync: "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044E"
+    cancel_sync: "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u044E",
+    collection: "\u041A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u044F",
+    in_collection: "\u0432 \u043A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u0438",
+    sections: "\u0420\u0430\u0437\u0434\u0435\u043B\u044B",
+    now_playing: "\u0421\u0435\u0439\u0447\u0430\u0441 \u0438\u0433\u0440\u0430\u044E",
+    open_game: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C",
+    favorites_count: "{count} \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u043C",
+    synced_short: "\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u043D\u043E {when}"
   },
   game: {
     back: "\u041D\u0430\u0437\u0430\u0434 \u0432 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0443",
@@ -6260,7 +6330,14 @@ var tr_default = {
     card_rating: "{value}/10",
     community: "Topluluk {value}/10",
     favorite: "Favori",
-    cancel_sync: "E\u015Fitlemeyi iptal et"
+    cancel_sync: "E\u015Fitlemeyi iptal et",
+    collection: "Koleksiyon",
+    in_collection: "koleksiyonda",
+    sections: "B\xF6l\xFCmler",
+    now_playing: "\u015Eimdi oynuyorum",
+    open_game: "A\xE7",
+    favorites_count: "{count} favori",
+    synced_short: "senkronize edildi {when}"
   },
   game: {
     back: "Kitapl\u0131\u011Fa d\xF6n",
@@ -6860,7 +6937,14 @@ var uk_default = {
     card_rating: "{value} \u0437 10",
     community: "{value}/10 \u0443 \u0441\u043F\u0456\u043B\u044C\u043D\u043E\u0442\u0456",
     favorite: "\u041E\u0431\u0440\u0430\u043D\u0435",
-    cancel_sync: "\u0421\u043A\u0430\u0441\u0443\u0432\u0430\u0442\u0438 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0456\u0437\u0430\u0446\u0456\u044E"
+    cancel_sync: "\u0421\u043A\u0430\u0441\u0443\u0432\u0430\u0442\u0438 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0456\u0437\u0430\u0446\u0456\u044E",
+    collection: "\u041A\u043E\u043B\u0435\u043A\u0446\u0456\u044F",
+    in_collection: "\u0443 \u043A\u043E\u043B\u0435\u043A\u0446\u0456\u0457",
+    sections: "\u0420\u043E\u0437\u0434\u0456\u043B\u0438",
+    now_playing: "\u0417\u0430\u0440\u0430\u0437 \u0433\u0440\u0430\u044E",
+    open_game: "\u0412\u0456\u0434\u043A\u0440\u0438\u0442\u0438",
+    favorites_count: "{count} \u0432 \u043E\u0431\u0440\u0430\u043D\u043E\u043C\u0443",
+    synced_short: "\u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0456\u0437\u043E\u0432\u0430\u043D\u043E {when}"
   },
   game: {
     back: "\u041D\u0430\u0437\u0430\u0434 \u0434\u043E \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0438",
@@ -7460,7 +7544,14 @@ var zh_default = {
     card_rating: "{value}/10",
     community: "{value}/10 \u793E\u533A\u8BC4\u5206",
     favorite: "\u6536\u85CF",
-    cancel_sync: "\u53D6\u6D88\u540C\u6B65"
+    cancel_sync: "\u53D6\u6D88\u540C\u6B65",
+    collection: "\u6536\u85CF",
+    in_collection: "\u5728\u6536\u85CF\u4E2D",
+    sections: "\u5206\u533A",
+    now_playing: "\u6B63\u5728\u6E38\u73A9",
+    open_game: "\u6253\u5F00",
+    favorites_count: "{count} \u4E2A\u6536\u85CF",
+    synced_short: "\u5DF2\u540C\u6B65 {when}"
   },
   game: {
     back: "\u8FD4\u56DE\u6E38\u620F\u5E93",
@@ -8060,7 +8151,14 @@ var zh_hant_default = {
     card_rating: "{value}/10",
     community: "{value}/10 \u793E\u7FA4\u8A55\u5206",
     favorite: "\u6536\u85CF",
-    cancel_sync: "\u53D6\u6D88\u540C\u6B65"
+    cancel_sync: "\u53D6\u6D88\u540C\u6B65",
+    collection: "\u6536\u85CF",
+    in_collection: "\u5728\u6536\u85CF\u4E2D",
+    sections: "\u5206\u5340",
+    now_playing: "\u6B63\u5728\u904A\u73A9",
+    open_game: "\u958B\u555F",
+    favorites_count: "{count} \u500B\u6536\u85CF",
+    synced_short: "\u5DF2\u540C\u6B65 {when}"
   },
   game: {
     back: "\u8FD4\u56DE\u904A\u6232\u5EAB",
@@ -8545,8 +8643,8 @@ function injectStyles(doc, css, id = STYLE_ID) {
 
 // desktop/src/pages/App.js
 import {
-  Badge as Badge10,
-  Button as Button15,
+  Badge as Badge8,
+  Button as Button16,
   Codicon as Codicon9,
   DropdownMenu as DropdownMenu2,
   DropdownMenuContent as DropdownMenuContent2,
@@ -8554,12 +8652,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger as DropdownMenuTrigger2,
   ErrorState as ErrorState3,
-  SegmentedControl as SegmentedControl2,
+  SegmentedControl,
   Tip as Tip2,
   host as host5,
   pluginSettingsHref,
   queryClient as queryClient4,
-  useI18n as useI18n2,
+  useI18n as useI18n3,
   usePluginI18n as usePluginI18n4,
   useQuery as useQuery6
 } from "@hermes/plugin-sdk";
@@ -9711,6 +9809,13 @@ var FALLBACK = {
   "library.community": "{value}/10 community",
   "library.favorite": "Favorite",
   "library.cancel_sync": "Cancel sync",
+  "library.collection": "Collection",
+  "library.in_collection": "in collection",
+  "library.sections": "Sections",
+  "library.now_playing": "Now playing",
+  "library.open_game": "Open",
+  "library.favorites_count": "{count} favorites",
+  "library.synced_short": "synced {when}",
   "play.title": "What to play",
   "play.body": "Suggestions from your backlog and wishlist.",
   "play.empty": "Nothing to suggest yet \u2014 add games to your backlog or wishlist.",
@@ -11846,7 +11951,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 }
 
 // desktop/src/pages/LibraryPage.js
-import { usePluginI18n as usePluginI18n2, useQuery as useQuery4 } from "@hermes/plugin-sdk";
+import { Button as Button14, useI18n, usePluginI18n as usePluginI18n2, useQuery as useQuery4 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback3, useEffect as useEffect8, useLayoutEffect, useMemo, useRef as useRef4, useState as useState7 } from "react";
 import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 
@@ -11901,6 +12006,31 @@ function pageLabel(offset, limit, total) {
   const from = Math.min(start + 1, total);
   return { from, to: Math.min(start + size, total), total };
 }
+function collectionSummary(overview) {
+  const counts = new Map(
+    (overview?.sections ?? []).map((item) => [item.id, Number(item.count) || 0])
+  );
+  let rated = 0;
+  let total = 0;
+  for (const item of overview?.rating_histogram ?? []) {
+    if (item.rating === "unrated") continue;
+    const rating = Number(item.rating);
+    const count = Number(item.count) || 0;
+    if (!Number.isFinite(rating) || rating <= 0 || count <= 0) continue;
+    rated += count;
+    total += rating * count;
+  }
+  return {
+    total: Number(overview?.total) || 0,
+    playing: counts.get("playing") ?? 0,
+    completed: counts.get("completed") ?? 0,
+    favorites: counts.get("favorites") ?? 0,
+    average: rated ? Math.round(total / rated * 10) / 10 : 0
+  };
+}
+function spotlightVisible(filters) {
+  return (filters?.view ?? "grid") === "grid" && (!filters?.section || filters.section === "all") && (filters?.rating === null || filters?.rating === void 0) && !filters?.favorites && !filters?.q && !filters?.offset;
+}
 function sectionOrder(config) {
   const order = config?.appearance?.sections?.order ?? [];
   const rest = SECTIONS.filter((id) => id !== "all");
@@ -11920,39 +12050,101 @@ function orderedSections(config, counts) {
 }
 
 // desktop/src/components/FilterSidebar.js
-function FilterSidebar({ config, filters, onChange, sections, t }) {
+function FilterSidebar({ config, filters, onChange, sections, summary, t }) {
   const counts = new Map((sections ?? []).map((item) => [item.id, item.count]));
   const showCounts = config?.appearance?.showSectionCounts !== false;
+  const total = Number(summary?.total) || 0;
+  const completed = Number(summary?.completed) || 0;
+  const playing = Number(summary?.playing) || 0;
+  const favoritesCount = Number(summary?.favorites) || 0;
+  const average = Number(summary?.average);
+  const donePct = total ? Math.min(100, Math.round(completed / total * 100)) : 0;
+  const playingPct = total ? Math.min(100 - donePct, Math.round(playing / total * 100)) : 0;
+  const favoritesActive = Boolean(filters.favorites || filters.section === "favorites");
   return jsxs16("div", {
     className: "hg-sidebar",
     children: [
-      jsx20("div", {
+      total ? jsxs16("div", {
+        className: "hg-rail-card",
+        children: [
+          jsx20("span", {
+            className: "hg-rail-card__kicker",
+            children: t("library.collection")
+          }),
+          jsxs16("span", {
+            className: "hg-rail-card__big",
+            children: [String(total), jsx20("small", { children: t("library.in_collection") })]
+          }),
+          jsx20("div", {
+            className: "hg-rail-progress",
+            "aria-hidden": "true",
+            children: [
+              donePct ? jsx20("span", {
+                className: "hg-rail-progress__done",
+                style: { width: `${donePct}%` }
+              }) : null,
+              playingPct ? jsx20("span", {
+                className: "hg-rail-progress__playing",
+                style: { width: `${playingPct}%` }
+              }) : null
+            ]
+          }),
+          jsxs16("div", {
+            className: "hg-rail-card__stats",
+            children: [
+              jsxs16("span", {
+                children: [jsx20("b", { children: completed }), " ", t("stats.completed")]
+              }),
+              jsxs16("span", {
+                children: [
+                  jsx20("b", {
+                    children: Number.isFinite(average) && average > 0 ? average.toFixed(1) : "\u2014"
+                  }),
+                  " ",
+                  t("stats.average")
+                ]
+              })
+            ]
+          })
+        ]
+      }) : null,
+      jsxs16("div", {
         className: "hg-rail__group",
-        children: orderedSections(config, counts).map((id) => {
-          const active = filters.section === id;
-          const count = counts.get(id) ?? 0;
-          return jsxs16(
-            "button",
-            {
-              type: "button",
-              "aria-pressed": active,
-              className: "hg-rail-row",
-              onClick: () => onChange({ section: id }),
-              children: [
-                jsx20("span", { children: t(`sections.${id}`) }),
-                showCounts ? jsx20("span", { className: "hg-rail-row__count", children: count }) : null
-              ]
-            },
-            id
-          );
-        })
+        children: [
+          jsx20("div", { className: "hg-rail__heading", children: t("library.sections") }),
+          ...orderedSections(config, counts).filter((id) => id !== "favorites").map((id) => {
+            const active = filters.section === id;
+            const count = counts.get(id) ?? 0;
+            return jsxs16(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": active,
+                className: "hg-rail-row",
+                onClick: () => onChange({ section: id }),
+                children: [
+                  jsx20("span", {
+                    className: `hg-rail-dot hg-rail-dot--${id}`,
+                    "aria-hidden": "true"
+                  }),
+                  jsx20("span", {
+                    className: "hg-rail-row__label",
+                    children: t(`sections.${id}`)
+                  }),
+                  showCounts ? jsx20("span", { className: "hg-rail-row__count", children: count }) : null
+                ]
+              },
+              id
+            );
+          })
+        ]
       }),
       jsxs16("div", {
         className: "hg-rail__group",
         children: [
-          jsx20("div", { className: "hg-label hg-rail__title", children: t("filters.rating") }),
+          jsx20("div", { className: "hg-rail__heading", children: t("filters.rating") }),
           jsxs16("div", {
-            className: "hg-pills",
+            className: "hg-rating-grid",
             children: [
               ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
                 (value) => jsx20(
@@ -11970,7 +12162,7 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
               jsx20("button", {
                 type: "button",
                 "aria-pressed": filters.rating === NO_RATING,
-                className: "hg-pill",
+                className: "hg-pill hg-pill--wide",
                 onClick: () => onChange({ rating: filters.rating === NO_RATING ? null : NO_RATING }),
                 children: t("filters.no_rating")
               })
@@ -11980,12 +12172,18 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
       }),
       jsxs16("button", {
         type: "button",
-        "aria-pressed": filters.favorites,
-        className: "hg-rail-row",
-        onClick: () => onChange({ favorites: !filters.favorites }),
+        "aria-pressed": favoritesActive,
+        className: "hg-rail-row hg-rail-row--fav",
+        onClick: () => onChange(
+          favoritesActive ? {
+            favorites: false,
+            section: filters.section === "favorites" ? "all" : filters.section
+          } : { favorites: true }
+        ),
         children: [
-          jsx20(Codicon3, { name: "star-full" }),
-          jsx20("span", { children: t("filters.favorites") })
+          jsx20(Codicon3, { name: "star-full", className: "hg-rail-row__star" }),
+          jsx20("span", { className: "hg-rail-row__label", children: t("sections.favorites") }),
+          showCounts && favoritesCount ? jsx20("span", { className: "hg-rail-row__count", children: favoritesCount }) : null
         ]
       })
     ]
@@ -11993,7 +12191,7 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
 }
 
 // desktop/src/components/GameCard.js
-import { Badge as Badge7, Codicon as Codicon4, Skeleton as Skeleton7, host as host3 } from "@hermes/plugin-sdk";
+import { Codicon as Codicon4, Skeleton as Skeleton7, host as host3 } from "@hermes/plugin-sdk";
 import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/lib/rating.js
@@ -12007,10 +12205,6 @@ function ratingTone(rating) {
 }
 
 // desktop/src/components/GameCard.js
-function statusLabel(game, t) {
-  const first = game.statuses?.[0];
-  return first ? t(`status.${first}`) : null;
-}
 function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster", t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host3.openExternal(game.url);
@@ -12021,7 +12215,8 @@ function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster
     status: flags?.status !== false,
     community: flags?.community !== false
   };
-  const status = show.status ? statusLabel(game, t) : null;
+  const statusId = game.statuses?.[0] ?? null;
+  const status = show.status && statusId ? t(`status.${statusId}`) : null;
   const showCommunity = show.community && Boolean(community);
   return jsxs17("button", {
     type: "button",
@@ -12055,10 +12250,20 @@ function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster
       status || showCommunity ? jsxs17("span", {
         className: "hg-card__badges",
         children: [
-          status ? jsx21(Badge7, { variant: "secondary", children: status }) : null,
-          showCommunity ? jsx21(Badge7, {
-            variant: "outline",
-            children: t("library.community", { value: community })
+          status ? jsxs17("span", {
+            className: "hg-card__status",
+            children: [
+              jsx21("span", {
+                className: `hg-status-dot hg-status-dot--${statusId}`,
+                "aria-hidden": "true"
+              }),
+              jsx21("span", { className: "hg-card__status-text", children: status })
+            ]
+          }) : null,
+          showCommunity ? jsx21("span", {
+            className: "hg-card__community",
+            title: t("library.community", { value: community }),
+            children: `\u2605 ${community}`
           }) : null
         ]
       }) : null
@@ -12067,12 +12272,12 @@ function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster
 }
 
 // desktop/src/components/GameRow.js
-import { Badge as Badge8, Codicon as Codicon5, host as host4 } from "@hermes/plugin-sdk";
+import { Codicon as Codicon5, host as host4 } from "@hermes/plugin-sdk";
 import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 function GameRow({ flags, game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host4.openExternal(game.url);
-  const status = game.statuses?.[0];
+  const statusId = game.statuses?.[0] ?? null;
   const show = {
     title: flags?.title !== false,
     rating: flags?.rating !== false,
@@ -12080,7 +12285,7 @@ function GameRow({ flags, game, meta, onOpen, t }) {
     status: flags?.status !== false,
     community: flags?.community !== false
   };
-  const showStatus = show.status && Boolean(status);
+  const showStatus = show.status && Boolean(statusId);
   const showCommunity = show.community && Boolean(community);
   const showFavorite = show.favorite && Boolean(game.favorite);
   return jsxs18("button", {
@@ -12106,16 +12311,29 @@ function GameRow({ flags, game, meta, onOpen, t }) {
               showFavorite ? jsx22(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
             ]
           }) : null,
-          jsxs18("span", {
+          showStatus || showCommunity ? jsxs18("span", {
             className: "hg-card__badges",
             children: [
-              showStatus ? jsx22(Badge8, { variant: "secondary", children: t(`status.${status}`) }) : null,
-              showCommunity ? jsx22(Badge8, {
-                variant: "outline",
-                children: t("library.community", { value: community })
+              showStatus ? jsxs18("span", {
+                className: "hg-card__status",
+                children: [
+                  jsx22("span", {
+                    className: `hg-status-dot hg-status-dot--${statusId}`,
+                    "aria-hidden": "true"
+                  }),
+                  jsx22("span", {
+                    className: "hg-card__status-text",
+                    children: t(`status.${statusId}`)
+                  })
+                ]
+              }) : null,
+              showCommunity ? jsx22("span", {
+                className: "hg-card__community",
+                title: t("library.community", { value: community }),
+                children: `\u2605 ${community}`
               }) : null
             ]
-          })
+          }) : null
         ]
       }),
       show.rating && game.rating !== null && game.rating !== void 0 ? jsx22("span", {
@@ -12173,8 +12391,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-  SearchField,
-  SegmentedControl
+  SearchField
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect7, useRef as useRef3 } from "react";
 import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
@@ -12195,17 +12412,7 @@ function shouldFocusSearch(event) {
 }
 
 // desktop/src/components/Toolbar.js
-function Toolbar({
-  filters,
-  filtersPanel,
-  libraryTotal,
-  onChange,
-  onSearch,
-  search,
-  t,
-  total,
-  view
-}) {
+function Toolbar({ filters, filtersPanel, onChange, onSearch, search, subtitle, t, view }) {
   const searchRef = useRef3(null);
   const chips = filterChips(filters, t);
   useEffect7(() => {
@@ -12225,95 +12432,165 @@ function Toolbar({
     if (key === "q") onChange({ q: "" });
   };
   return jsxs20("div", {
-    className: "hg-toolbar",
+    className: "hg-library-head",
     children: [
-      jsx24(SearchField, {
-        containerClassName: "hg-toolbar__search",
-        inputRef: searchRef,
-        placeholder: t("app.search"),
-        value: search ?? "",
-        onChange: onSearch,
-        onClear: () => onSearch(""),
-        "aria-label": t("app.search")
-      }),
-      libraryTotal ? jsx24("span", {
-        className: "hg-note hg-num",
-        children: t("app.games_total", { count: libraryTotal })
-      }) : null,
-      ...chips.map(
-        (chip) => jsxs20(
-          "button",
-          {
-            type: "button",
-            className: "hg-chip",
-            onClick: () => clear(chip.key),
-            children: [jsx24("span", { children: chip.label }), jsx24(Codicon6, { name: "close" })]
-          },
-          chip.key
-        )
-      ),
-      chips.length ? jsx24(Button13, {
-        variant: "text",
-        size: "xs",
-        onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
-        children: t("filters.clear")
-      }) : null,
-      jsx24("div", { className: "hg-grow" }),
-      jsx24("span", { className: "hg-note hg-num", children: String(total ?? 0) }),
-      jsx24(DropdownMenu, {
+      jsxs20("div", {
+        className: "hg-library-head__row",
         children: [
-          jsx24(DropdownMenuTrigger, {
-            asChild: true,
-            children: jsx24(Button13, {
-              variant: "secondary",
-              size: "xs",
-              children: [
-                jsx24(Codicon6, { name: "sort-precedence" }),
-                jsx24("span", { children: t(`sort.${filters.sort}`) })
-              ]
-            })
+          jsxs20("div", {
+            className: "hg-library-head__titles",
+            children: [
+              jsx24("h1", {
+                className: "hg-library-head__title",
+                children: t("app.tab_library")
+              }),
+              subtitle ? jsx24("p", {
+                className: "hg-library-head__subtitle",
+                children: subtitle
+              }) : null
+            ]
           }),
-          jsx24(DropdownMenuContent, {
-            align: "end",
-            children: options.map(
-              (option) => jsx24(
-                DropdownMenuItem,
-                {
-                  onSelect: () => onChange({ sort: option.value, offset: 0 }),
-                  children: t(option.labelKey)
-                },
-                option.value
-              )
+          jsxs20("div", {
+            className: "hg-library-head__tools",
+            children: [
+              jsx24(SearchField, {
+                containerClassName: "hg-library-head__search",
+                inputRef: searchRef,
+                placeholder: t("app.search"),
+                value: search ?? "",
+                onChange: onSearch,
+                onClear: () => onSearch(""),
+                "aria-label": t("app.search")
+              }),
+              jsx24(DropdownMenu, {
+                children: [
+                  jsx24(DropdownMenuTrigger, {
+                    asChild: true,
+                    children: jsx24(Button13, {
+                      variant: "secondary",
+                      size: "xs",
+                      children: [
+                        jsx24(Codicon6, { name: "sort-precedence" }),
+                        jsx24("span", { children: t(`sort.${filters.sort}`) })
+                      ]
+                    })
+                  }),
+                  jsx24(DropdownMenuContent, {
+                    align: "end",
+                    children: options.map(
+                      (option) => jsx24(
+                        DropdownMenuItem,
+                        {
+                          onSelect: () => onChange({ sort: option.value, offset: 0 }),
+                          children: t(option.labelKey)
+                        },
+                        option.value
+                      )
+                    )
+                  })
+                ]
+              }),
+              jsx24("div", {
+                className: "hg-viewtoggle",
+                role: "group",
+                children: [
+                  jsx24(
+                    "button",
+                    {
+                      type: "button",
+                      "aria-pressed": view === "grid",
+                      "aria-label": t("library.view_grid"),
+                      title: t("library.view_grid"),
+                      className: `hg-viewtoggle__btn${view === "grid" ? " is-active" : ""}`,
+                      onClick: () => onChange({ view: "grid" }),
+                      children: jsx24("svg", {
+                        width: 12,
+                        height: 12,
+                        viewBox: "0 0 16 16",
+                        fill: "currentColor",
+                        "aria-hidden": "true",
+                        children: jsx24("path", {
+                          d: "M2 2h5v5H2V2Zm7 0h5v5H9V2ZM2 9h5v5H2V9Zm7 0h5v5H9V9Z"
+                        })
+                      })
+                    },
+                    "grid"
+                  ),
+                  jsx24(
+                    "button",
+                    {
+                      type: "button",
+                      "aria-pressed": view === "list",
+                      "aria-label": t("library.view_list"),
+                      title: t("library.view_list"),
+                      className: `hg-viewtoggle__btn${view === "list" ? " is-active" : ""}`,
+                      onClick: () => onChange({ view: "list" }),
+                      children: jsx24("svg", {
+                        width: 12,
+                        height: 12,
+                        viewBox: "0 0 16 16",
+                        fill: "none",
+                        stroke: "currentColor",
+                        strokeWidth: 1.6,
+                        strokeLinecap: "round",
+                        "aria-hidden": "true",
+                        children: jsx24("path", {
+                          d: "M5 4h9M5 8h9M5 12h9M2.5 4h.01M2.5 8h.01M2.5 12h.01"
+                        })
+                      })
+                    },
+                    "list"
+                  )
+                ]
+              }),
+              jsxs20(Popover, {
+                children: [
+                  jsx24(PopoverTrigger, {
+                    asChild: true,
+                    children: jsx24(Button13, {
+                      className: "hg-library__filters",
+                      variant: "secondary",
+                      size: "xs",
+                      children: [jsx24(Codicon6, { name: "filter" }), t("filters.show")]
+                    })
+                  }),
+                  jsx24(PopoverContent, {
+                    align: "end",
+                    className: "hg-filters-popover",
+                    children: filtersPanel
+                  })
+                ]
+              })
+            ]
+          })
+        ]
+      }),
+      chips.length ? jsxs20("div", {
+        className: "hg-library-head__chips",
+        children: [
+          ...chips.map(
+            (chip) => jsxs20(
+              "button",
+              {
+                type: "button",
+                className: "hg-chip",
+                onClick: () => clear(chip.key),
+                children: [
+                  jsx24("span", { children: chip.label }),
+                  jsx24(Codicon6, { name: "close" })
+                ]
+              },
+              chip.key
             )
+          ),
+          jsx24(Button13, {
+            variant: "text",
+            size: "xs",
+            onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
+            children: t("filters.clear")
           })
         ]
-      }),
-      jsx24(SegmentedControl, {
-        value: view,
-        onChange: (next) => onChange({ view: next }),
-        options: [
-          { id: "grid", label: t("library.view_grid") },
-          { id: "list", label: t("library.view_list") }
-        ]
-      }),
-      jsxs20(Popover, {
-        children: [
-          jsx24(PopoverTrigger, {
-            asChild: true,
-            children: jsx24(Button13, {
-              className: "hg-library__filters",
-              variant: "secondary",
-              size: "xs",
-              children: [jsx24(Codicon6, { name: "filter" }), t("filters.show")]
-            })
-          }),
-          jsx24(PopoverContent, {
-            align: "end",
-            className: "hg-filters-popover",
-            children: filtersPanel
-          })
-        ]
-      })
+      }) : null
     ]
   });
 }
@@ -12328,6 +12605,7 @@ function cardFlags(config) {
 var scrollMemory = 0;
 function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const t = makeT(usePluginI18n2(ID));
+  const { locale } = useI18n();
   const api = getApi();
   const storage = ctx?.storage;
   const scrollRef = useRef4(null);
@@ -12365,6 +12643,14 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     queryFn: () => api.overview(),
     staleTime: 3e4
   });
+  const summary = collectionSummary(overview.data);
+  const playing = useQuery4({
+    queryKey: [ID, "playing"],
+    queryFn: () => api.games({ section: "playing", sort: "played", limit: 1 }),
+    enabled: summary.playing > 0,
+    staleTime: 3e4
+  });
+  const playingGame = playing.data?.items?.[0] ?? null;
   useEffect8(() => {
     const sections = overview.data?.sections;
     if (!sections) return;
@@ -12398,11 +12684,16 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     if (node) node.scrollTop = scrollMemory;
   }, [items.length, filters.offset, filters.section, filters.q, filters.sort, filters.limit]);
   const slugs = useMemo(() => items.map((game) => game.slug), [items]);
+  const metaSlugs = useMemo(() => {
+    const list = [...slugs];
+    if (playingGame?.slug && !list.includes(playingGame.slug)) list.push(playingGame.slug);
+    return list;
+  }, [slugs, playingGame?.slug]);
   const flags = cardFlags(config);
   const meta = useQuery4({
-    queryKey: [ID, "meta", slugs.join(",")],
-    queryFn: () => api.meta(slugs),
-    enabled: flags.community && slugs.length > 0,
+    queryKey: [ID, "meta", metaSlugs.join(",")],
+    queryFn: () => api.meta(metaSlugs),
+    enabled: flags.community && metaSlugs.length > 0,
     staleTime: 10 * 6e4
   });
   const clear = () => {
@@ -12430,11 +12721,19 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     "--hg-card-radius": `${cardRadius}px`,
     "--hg-cover-radius": `${coverRadius}px`
   };
+  const syncedWhen = ageText(overview.data?.synced_at, Date.now(), locale);
+  const subtitle = [
+    libraryTotal ? t("app.games_total", { count: libraryTotal }) : null,
+    summary.favorites > 0 ? t("library.favorites_count", { count: summary.favorites }) : null,
+    syncedWhen ? t("library.synced_short", { when: syncedWhen }) : null
+  ].filter(Boolean).join(" \xB7 ");
+  const favorites = overview.data?.favorites ?? [];
   const sidebar = jsx25(FilterSidebar, {
     config,
     filters,
     onChange: update,
     sections: overview.data?.sections,
+    summary,
     t
   });
   return jsxs21("div", {
@@ -12447,12 +12746,11 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
           jsx25(Toolbar, {
             filters,
             filtersPanel: sidebar,
-            libraryTotal,
             onChange: update,
             onSearch,
             search,
+            subtitle,
             t,
-            total,
             view: filters.view
           }),
           jsx25("div", {
@@ -12476,12 +12774,15 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   });
   function body() {
     if (loading) {
-      return jsx25(LibrarySkeleton, {
-        t,
-        count: 12,
-        view: filters.view,
-        style: gridStyle,
-        ratio: coverRatio
+      return jsx25("div", {
+        className: "hg-library__body",
+        children: jsx25(LibrarySkeleton, {
+          t,
+          count: 12,
+          view: filters.view,
+          style: gridStyle,
+          ratio: coverRatio
+        })
       });
     }
     if (!items.length) {
@@ -12491,15 +12792,12 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
         t
       });
     }
-    if (filters.view === "list") {
-      return jsx25("div", {
-        className: "hg-list",
-        children: items.map(
-          (game) => jsx25(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug)
-        )
-      });
-    }
-    return jsx25("div", {
+    const content = filters.view === "list" ? jsx25("div", {
+      className: "hg-list",
+      children: items.map(
+        (game) => jsx25(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug)
+      )
+    }) : jsx25("div", {
       className: "hg-grid",
       style: gridStyle,
       children: items.map(
@@ -12510,11 +12808,126 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
         )
       )
     });
+    const spot = showSpotlight() ? spotlight() : null;
+    return jsxs21("div", {
+      className: "hg-library__body",
+      children: [spot, content]
+    });
+  }
+  function showSpotlight() {
+    return spotlightVisible(filters) && Boolean(playingGame || favorites.length);
+  }
+  function spotlight() {
+    const showFavorites = favorites.length > 0;
+    return jsxs21("div", {
+      className: `hg-spotlight${playingGame && showFavorites ? "" : " hg-spotlight--single"}`,
+      children: [
+        playingGame ? nowCard(playingGame) : null,
+        showFavorites ? favoritesCard(favorites) : null
+      ]
+    });
+  }
+  function nowCard(game) {
+    const community = meta.data?.[game.slug]?.community_rating;
+    const statusId = game.statuses?.[0] ?? "playing";
+    return jsxs21("section", {
+      className: "hg-now",
+      children: [
+        jsx25(Cover, {
+          className: "hg-now__cover",
+          fallback: game.title,
+          fallbackClassName: "hg-now__cover",
+          alt: game.title,
+          priority: true,
+          src: game.cover
+        }),
+        jsxs21("div", {
+          className: "hg-now__body",
+          children: [
+            jsx25("span", { className: "hg-now__kicker", children: t("library.now_playing") }),
+            jsx25("h2", {
+              className: "hg-now__title",
+              title: game.title,
+              children: game.title
+            }),
+            jsxs21("div", {
+              className: "hg-now__meta",
+              children: [
+                jsxs21("span", {
+                  className: "hg-now__status",
+                  children: [
+                    jsx25("span", {
+                      className: `hg-status-dot hg-status-dot--${statusId}`,
+                      "aria-hidden": "true"
+                    }),
+                    t(`status.${statusId}`)
+                  ]
+                }),
+                game.rating !== null && game.rating !== void 0 ? jsx25("span", {
+                  className: "hg-now__rating",
+                  children: t("library.card_rating", { value: game.rating })
+                }) : null,
+                community ? jsx25("span", { children: t("library.community", { value: community }) }) : null
+              ]
+            }),
+            jsx25(Button14, {
+              size: "xs",
+              onClick: () => onOpen?.(game),
+              children: t("library.open_game")
+            })
+          ]
+        })
+      ]
+    });
+  }
+  function favoritesCard(list) {
+    const shown = list.slice(0, 4);
+    return jsxs21("section", {
+      className: "hg-favs",
+      children: [
+        jsxs21("div", {
+          className: "hg-favs__head",
+          children: [
+            jsx25("h2", { className: "hg-favs__title", children: t("sections.favorites") }),
+            jsx25("span", {
+              className: "hg-favs__count",
+              children: t("library.favorites_count", {
+                count: summary.favorites || list.length
+              })
+            })
+          ]
+        }),
+        jsx25("div", {
+          className: "hg-favs__row",
+          children: shown.map(
+            (game, index) => jsx25(
+              "button",
+              {
+                type: "button",
+                className: "hg-favs__item",
+                title: game.title,
+                "aria-label": game.title,
+                onClick: () => onOpen?.(game),
+                children: jsx25(Cover, {
+                  className: "hg-favs__cover",
+                  fallback: game.title,
+                  fallbackClassName: "hg-favs__cover",
+                  alt: game.title,
+                  priority: index < 4,
+                  src: game.cover
+                })
+              },
+              game.slug
+            )
+          )
+        })
+      ]
+    });
   }
 }
 
 // desktop/src/pages/StatsPage.js
-import { Codicon as Codicon7, EmptyState as EmptyState2, Skeleton as Skeleton8, useI18n, usePluginI18n as usePluginI18n3, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { Codicon as Codicon7, EmptyState as EmptyState2, Skeleton as Skeleton8, useI18n as useI18n2, usePluginI18n as usePluginI18n3, useQuery as useQuery5 } from "@hermes/plugin-sdk";
 import { jsx as jsx30, jsxs as jsxs25 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/BarChart.js
@@ -12712,7 +13125,7 @@ var BUDGET_ROWS = [
 ];
 function StatsPage({ config, onOpenGame }) {
   const t = makeT(usePluginI18n3(ID));
-  const { locale } = useI18n();
+  const { locale } = useI18n2();
   const api = getApi();
   const stats = useQuery5({
     queryKey: [ID, "stats"],
@@ -13389,7 +13802,7 @@ function insightIcon(code) {
 }
 
 // desktop/src/pages/Onboarding.js
-import { Badge as Badge9, Button as Button14, Codicon as Codicon8, Input as Input3, Loader as Loader2 } from "@hermes/plugin-sdk";
+import { Badge as Badge7, Button as Button15, Codicon as Codicon8, Input as Input3, Loader as Loader2 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback4, useEffect as useEffect9, useState as useState8 } from "react";
 import { jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
 function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
@@ -13481,7 +13894,7 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
                   jsx31("div", { className: "hg-note", children: `@${name}` })
                 ]
               }),
-              total ? jsx31(Badge9, { variant: "secondary", children: String(total) }) : null
+              total ? jsx31(Badge7, { variant: "secondary", children: String(total) }) : null
             ]
           }),
           error ? jsx31("p", { role: "alert", className: "hg-error", children: error }) : null,
@@ -13508,19 +13921,19 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
           jsxs26("div", {
             className: "hg-row hg-row--wrap",
             children: [
-              jsx31(Button14, {
+              jsx31(Button15, {
                 onClick: startSync,
                 disabled: busy || syncing,
                 children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
               }),
-              syncing ? jsx31(Button14, {
+              syncing ? jsx31(Button15, {
                 variant: "ghost",
                 onClick: () => api.cancelSync().catch(() => {
                 }),
                 disabled: busy,
                 children: t("library.cancel_sync")
               }) : null,
-              step === "sync" && profile ? jsx31(Button14, {
+              step === "sync" && profile ? jsx31(Button15, {
                 variant: "ghost",
                 onClick: () => {
                   setProfile(null);
@@ -13558,7 +13971,7 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
               onChange: (event) => setValue(event.target.value),
               autoFocus: true
             }),
-            jsx31(Button14, {
+            jsx31(Button15, {
               type: "submit",
               disabled: !valid || busy,
               children: t("onboarding.connect")
@@ -13585,7 +13998,7 @@ var TABS2 = [
 ];
 function App({ ctx, initialTab, initialPlaying = false }) {
   const t = makeT(usePluginI18n4(ID));
-  const { locale } = useI18n2();
+  const { locale } = useI18n3();
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
   const api = getApi();
   const [tab, setTab] = useState9(() => initialTab ?? loadTab(ctx?.storage));
@@ -13689,7 +14102,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
         children: jsx32(ErrorState3, {
           title: t("app.error_title"),
           description: String((health.error || config.error)?.message ?? ""),
-          children: jsx32(Button15, { onClick: refresh, children: t("app.retry") })
+          children: jsx32(Button16, { onClick: refresh, children: t("app.retry") })
         })
       })
     });
@@ -13779,12 +14192,12 @@ function App({ ctx, initialTab, initialPlaying = false }) {
           width: 20
         }),
         jsx32("span", { className: "hg-page-header__title", children: t("app.title") }),
-        config.data?.account?.username ? jsx32(Badge10, {
+        config.data?.account?.username ? jsx32(Badge8, {
           className: "hg-page-header__account",
           variant: "secondary",
           children: config.data.account.username
         }) : null,
-        jsx32(SegmentedControl2, {
+        jsx32(SegmentedControl, {
           value: tab,
           onChange: setTab,
           options: TABS2.map((item) => ({ id: item.id, label: t(item.labelKey) }))
@@ -13792,7 +14205,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
         jsx32("div", { className: "hg-grow" }),
         jsx32(Tip2, {
           label: t("app.what_to_play"),
-          children: jsx32(Button15, {
+          children: jsx32(Button16, {
             variant: "secondary",
             size: "icon-xs",
             "aria-label": t("app.what_to_play"),
@@ -13807,7 +14220,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
           children: [
             jsx32(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx32(Button15, {
+              children: jsx32(Button16, {
                 variant: "ghost",
                 size: "icon-xs",
                 "aria-label": t("app.more"),
@@ -13861,7 +14274,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n5, useI18n as useI18n4, useQuery as useQuery12, queryClient as queryClient10 } from "@hermes/plugin-sdk";
+import { usePluginI18n as usePluginI18n5, useI18n as useI18n5, useQuery as useQuery12, queryClient as queryClient10 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback6, useEffect as useEffect12, useRef as useRef8, useState as useState15 } from "react";
 import { jsx as jsx45, jsxs as jsxs40 } from "react/jsx-runtime";
 
@@ -13886,12 +14299,12 @@ function mergeDeep(base, patch) {
 }
 
 // desktop/src/pages/settings/AccountSection.js
-import { Button as Button17, ConfirmDialog as ConfirmDialog3, Input as Input5, ListRow as ListRow2, host as host6, queryClient as queryClient6 } from "@hermes/plugin-sdk";
+import { Button as Button18, ConfirmDialog as ConfirmDialog3, Input as Input5, ListRow as ListRow2, host as host6, queryClient as queryClient6 } from "@hermes/plugin-sdk";
 import { useState as useState11 } from "react";
 import { jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
 
 // desktop/src/components/ConnectionCard.js
-import { Button as Button16, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow, queryClient as queryClient5, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Button as Button17, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow, queryClient as queryClient5, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState10 } from "react";
 import { jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
 function ConnectionCard({ api, config, save, t }) {
@@ -13967,7 +14380,7 @@ function ConnectionCard({ api, config, save, t }) {
         action: jsxs28("div", {
           className: "hg-connection__actions hg-row hg-row--wrap",
           children: [
-            jsx33(Button16, {
+            jsx33(Button17, {
               type: "button",
               variant: "secondary",
               size: "xs",
@@ -13975,7 +14388,7 @@ function ConnectionCard({ api, config, save, t }) {
               onClick: () => run("browser", () => api.connectBrowser()),
               children: t("settings.connection_browser_button")
             }),
-            connected ? jsx33(Button16, {
+            connected ? jsx33(Button17, {
               type: "button",
               variant: "ghost",
               size: "xs",
@@ -14001,7 +14414,7 @@ function ConnectionCard({ api, config, save, t }) {
                 placeholder: t("settings.connection_manual_placeholder"),
                 onChange: (event) => setCookie(event.target.value)
               }),
-              jsx33(Button16, {
+              jsx33(Button17, {
                 type: "button",
                 variant: "secondary",
                 size: "xs",
@@ -14057,7 +14470,7 @@ function ConnectionCard({ api, config, save, t }) {
                   (status) => jsx33("option", { value: status, children: t(`status.${status}`) }, status)
                 )
               }),
-              jsx33(Button16, {
+              jsx33(Button17, {
                 type: "button",
                 variant: "secondary",
                 size: "xs",
@@ -14120,20 +14533,20 @@ function AccountSection({ api, config, save, t }) {
         action: jsxs29("div", {
           className: "hg-row hg-row--wrap",
           children: [
-            account.profile_url ? jsx34(Button17, {
+            account.profile_url ? jsx34(Button18, {
               variant: "secondary",
               size: "xs",
               onClick: () => host6.openExternal(account.profile_url),
               children: t("settings.open_profile")
             }) : null,
-            jsx34(Button17, {
+            jsx34(Button18, {
               variant: "secondary",
               size: "xs",
               onClick: () => api.sync().catch(() => {
               }),
               children: t("settings.resync")
             }),
-            jsx34(Button17, {
+            jsx34(Button18, {
               variant: "ghost",
               size: "xs",
               onClick: () => setOpen(true),
@@ -14172,7 +14585,7 @@ function AccountSection({ api, config, save, t }) {
 }
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button18, ListRow as ListRow3, host as host7, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { Button as Button19, ListRow as ListRow3, host as host7, useQuery as useQuery8 } from "@hermes/plugin-sdk";
 import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
@@ -14188,7 +14601,7 @@ function AboutSection({ api, t }) {
       jsx35(ListRow3, {
         title: t("settings.version", { version: data?.version ?? "\u2014" }),
         description: t("settings.license"),
-        action: jsx35(Button18, {
+        action: jsx35(Button19, {
           variant: "secondary",
           size: "xs",
           onClick: () => host7.openExternal(REPO),
@@ -14210,7 +14623,7 @@ function AboutSection({ api, t }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button19, ConfirmDialog as ConfirmDialog4, Input as Input7, ListRow as ListRow4, queryClient as queryClient7, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { Button as Button20, ConfirmDialog as ConfirmDialog4, Input as Input7, ListRow as ListRow4, queryClient as queryClient7, useQuery as useQuery9 } from "@hermes/plugin-sdk";
 import { useRef as useRef6, useState as useState12 } from "react";
 import { jsx as jsx37, jsxs as jsxs32 } from "react/jsx-runtime";
 
@@ -14439,7 +14852,7 @@ function DataSection({ api, config, save, t }) {
           className: "hg-row hg-row--wrap",
           children: CACHE_KINDS.map(
             ([kind, labelKey]) => jsx37(
-              Button19,
+              Button20,
               {
                 variant: "secondary",
                 size: "xs",
@@ -14456,19 +14869,19 @@ function DataSection({ api, config, save, t }) {
         action: jsxs32("div", {
           className: "hg-row hg-row--wrap",
           children: [
-            jsx37(Button19, {
+            jsx37(Button20, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.exportUrl("json"), "_blank", "noopener,noreferrer"),
               children: "JSON"
             }),
-            jsx37(Button19, {
+            jsx37(Button20, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               children: "CSV"
             }),
-            jsx37(Button19, {
+            jsx37(Button20, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.wishlistIcsUrl(), "_blank", "noopener,noreferrer"),
@@ -14511,20 +14924,20 @@ function DataSection({ api, config, save, t }) {
                 ],
                 changeMode
               ),
-              jsx37(Button19, {
+              jsx37(Button20, {
                 variant: "secondary",
                 size: "xs",
                 disabled: busy !== "" || !importText.trim(),
                 onClick: () => void runPreview(importText, mode, importFormat),
                 children: t("settings.import_preview")
               }),
-              jsx37(Button19, {
+              jsx37(Button20, {
                 size: "xs",
                 disabled: busy !== "" || !importText.trim(),
                 onClick: () => void applyImport(),
                 children: t("settings.import_apply")
               }),
-              jsx37(Button19, {
+              jsx37(Button20, {
                 variant: "ghost",
                 size: "xs",
                 onClick: () => {
@@ -14585,7 +14998,7 @@ function DataSection({ api, config, save, t }) {
                 action: jsxs32("div", {
                   className: "hg-row",
                   children: [
-                    jsx37(Button19, {
+                    jsx37(Button20, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
@@ -14596,7 +15009,7 @@ function DataSection({ api, config, save, t }) {
                       }),
                       children: t("settings.backup_restore")
                     }),
-                    jsx37(Button19, {
+                    jsx37(Button20, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
@@ -14628,7 +15041,7 @@ function DataSection({ api, config, save, t }) {
                 action: jsxs32("div", {
                   className: "hg-row",
                   children: [
-                    jsx37(Button19, {
+                    jsx37(Button20, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
@@ -14639,7 +15052,7 @@ function DataSection({ api, config, save, t }) {
                       }),
                       children: t("settings.trash_restore")
                     }),
-                    jsx37(Button19, {
+                    jsx37(Button20, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
@@ -14846,11 +15259,11 @@ function GamePageSection({ config, save, t }) {
 }
 
 // desktop/src/pages/settings/LibrarySection.js
-import { ListRow as ListRow7, SegmentedControl as SegmentedControl3, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
+import { ListRow as ListRow7, SegmentedControl as SegmentedControl2, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
 import { jsx as jsx40, jsxs as jsxs35 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/OrderList.js
-import { Button as Button20, Codicon as Codicon10, ListRow as ListRow6 } from "@hermes/plugin-sdk";
+import { Button as Button21, Codicon as Codicon10, ListRow as ListRow6 } from "@hermes/plugin-sdk";
 import { jsx as jsx39, jsxs as jsxs34 } from "react/jsx-runtime";
 function OrderList({ items, onMove, onToggle, t }) {
   const last = items.length - 1;
@@ -14861,7 +15274,7 @@ function OrderList({ items, onMove, onToggle, t }) {
       const action = pinned ? null : jsxs34("div", {
         className: "hg-row",
         children: [
-          jsx39(Button20, {
+          jsx39(Button21, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
@@ -14870,7 +15283,7 @@ function OrderList({ items, onMove, onToggle, t }) {
             onClick: () => onToggle(item.id),
             children: jsx39(Codicon10, { name: item.visible ? "eye" : "eye-closed" })
           }),
-          jsx39(Button20, {
+          jsx39(Button21, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
@@ -14880,7 +15293,7 @@ function OrderList({ items, onMove, onToggle, t }) {
             onClick: () => onMove(item.id, -1),
             children: jsx39(Codicon10, { name: "arrow-up" })
           }),
-          jsx39(Button20, {
+          jsx39(Button21, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
@@ -14950,7 +15363,7 @@ function LibrarySection({ config, save, t, ctx }) {
         children: [
           jsx40(ListRow7, {
             title: t("settings.preset"),
-            action: jsx40(SegmentedControl3, {
+            action: jsx40(SegmentedControl2, {
               value: appearance.preset ?? "default",
               onChange: choosePreset,
               options: PRESET_IDS.map((id) => ({ id, label: t(`settings.preset_${id}`) }))
@@ -14994,7 +15407,7 @@ function LibrarySection({ config, save, t, ctx }) {
           }),
           jsx40(ListRow7, {
             title: t("settings.cover_ratio"),
-            action: jsx40(SegmentedControl3, {
+            action: jsx40(SegmentedControl2, {
               value: appearance.coverRatio ?? "poster",
               onChange: (value) => layout({ coverRatio: value }),
               options: COVER_RATIOS.map((id) => ({ id, label: t(`settings.cover_${id}`) }))
@@ -15068,7 +15481,7 @@ function LibrarySection({ config, save, t, ctx }) {
           }),
           jsx40(ListRow7, {
             title: t("settings.default_view"),
-            action: jsx40(SegmentedControl3, {
+            action: jsx40(SegmentedControl2, {
               value: appearance.defaultView ?? "grid",
               onChange: (value) => {
                 patchAppearance({ defaultView: value });
@@ -15089,15 +15502,15 @@ function LibrarySection({ config, save, t, ctx }) {
 
 // desktop/src/pages/settings/NotificationsSection.js
 import {
-  Badge as Badge11,
-  Button as Button21,
+  Badge as Badge9,
+  Button as Button22,
   Input as Input9,
   ListRow as ListRow8,
-  SegmentedControl as SegmentedControl4,
+  SegmentedControl as SegmentedControl3,
   ToggleRow as ToggleRow3,
   host as host8,
   queryClient as queryClient8,
-  useI18n as useI18n3,
+  useI18n as useI18n4,
   useQuery as useQuery10
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect11, useRef as useRef7, useState as useState13 } from "react";
@@ -15112,7 +15525,7 @@ function weekdayName(locale, index) {
 }
 function NotificationsSection({ t }) {
   const api = getApi();
-  const { locale } = useI18n3();
+  const { locale } = useI18n4();
   const status = useQuery10({
     queryKey: [ID, "notifications"],
     queryFn: () => api.notificationsStatus(),
@@ -15192,7 +15605,7 @@ function NotificationsSection({ t }) {
       status.error ? jsx41("p", { role: "alert", className: "hg-error", children: errorText(t, status.error) }) : null,
       jsxs36(ListRow8, {
         title: t("settings.notifications"),
-        action: jsx41(Badge11, {
+        action: jsx41(Badge9, {
           variant: active ? "secondary" : "outline",
           children: active ? t("settings.notify_active") : t("settings.notify_off")
         })
@@ -15214,7 +15627,7 @@ function NotificationsSection({ t }) {
       }),
       jsx41(ListRow8, {
         title: t("settings.notify_schedule"),
-        action: jsx41(SegmentedControl4, {
+        action: jsx41(SegmentedControl3, {
           onChange: (value) => void save({ schedule: value }),
           options: [
             { id: "daily", label: t("settings.notify_daily") },
@@ -15257,7 +15670,7 @@ function NotificationsSection({ t }) {
       }),
       jsx41(ListRow8, {
         title: t("settings.notify_test"),
-        action: jsx41(Button21, {
+        action: jsx41(Button22, {
           variant: "secondary",
           size: "xs",
           disabled: testing || data?.available === false,
@@ -15329,8 +15742,8 @@ function PricesSection({ config, save, t }) {
 
 // desktop/src/pages/settings/ProfileSection.js
 import {
-  Badge as Badge12,
-  Button as Button22,
+  Badge as Badge10,
+  Button as Button23,
   ConfirmDialog as ConfirmDialog5,
   ListRow as ListRow10,
   ToggleRow as ToggleRow5,
@@ -15442,7 +15855,7 @@ function ProfileSection({ t }) {
     children: [
       jsx43(ListRow10, {
         title: t("settings.profile_librarian"),
-        action: jsx43(Badge12, {
+        action: jsx43(Badge10, {
           variant: "secondary",
           children: t("settings.profile_linked")
         })
@@ -15450,7 +15863,7 @@ function ProfileSection({ t }) {
       jsx43(ListRow10, {
         title: linkedName,
         description: [linkedId, linked?.description].filter(Boolean).join(" \u2014 "),
-        action: jsx43(Badge12, {
+        action: jsx43(Badge10, {
           variant: linked?.personaApplied ? "secondary" : "outline",
           children: linked?.personaApplied ? t("settings.profile_persona_applied") : t("settings.profile_persona_missing")
         })
@@ -15459,14 +15872,14 @@ function ProfileSection({ t }) {
       jsxs38("div", {
         className: "hg-row hg-row--wrap",
         children: [
-          jsx43(Button22, {
+          jsx43(Button23, {
             variant: "secondary",
             size: "xs",
             disabled: Boolean(busy),
             onClick: () => setDialog({ kind: "apply", name: linkedId }),
             children: t("settings.profile_apply")
           }),
-          jsx43(Button22, {
+          jsx43(Button23, {
             variant: "ghost",
             size: "xs",
             disabled: Boolean(busy),
@@ -15482,7 +15895,7 @@ function ProfileSection({ t }) {
     children: [
       jsx43(ListRow10, {
         title: t("settings.profile_librarian"),
-        action: jsx43(Badge12, {
+        action: jsx43(Badge10, {
           variant: "outline",
           children: t("settings.profile_not_linked")
         })
@@ -15491,7 +15904,7 @@ function ProfileSection({ t }) {
       jsx43(ListRow10, {
         title: t("settings.profile_create"),
         description: createExists ? t("settings.profile_create_exists") : t("settings.profile_create_hint"),
-        action: createExists ? null : jsx43(Button22, {
+        action: createExists ? null : jsx43(Button23, {
           variant: "secondary",
           size: "xs",
           disabled: Boolean(busy),
@@ -15510,7 +15923,7 @@ function ProfileSection({ t }) {
         onChange: setApplyOnLink
       }),
       jsx43("p", { className: "hg-note", children: t("settings.profile_apply_hint") }),
-      jsx43(Button22, {
+      jsx43(Button23, {
         variant: "secondary",
         size: "xs",
         disabled: !selectedId || Boolean(busy),
@@ -15621,7 +16034,7 @@ var TITLES = {
 };
 function SettingsPage({ section = "account", ctx }) {
   const t = makeT(usePluginI18n5(ID));
-  const { locale } = useI18n4();
+  const { locale } = useI18n5();
   const api = getApi();
   const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef8({});
@@ -15712,7 +16125,7 @@ function settingsPage(ctx, pick) {
 function ComposerButton({ label }) {
   const config = useValue($config);
   if (config?.blocks?.chatButton === false) return null;
-  return jsx46(Button23, {
+  return jsx46(Button24, {
     variant: "ghost",
     size: "icon-sm",
     "aria-label": label,

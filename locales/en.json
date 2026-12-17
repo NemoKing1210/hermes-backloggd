@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "{value}/10 community",
     "favorite": "Favorite",
-    "cancel_sync": "Cancel sync"
+    "cancel_sync": "Cancel sync",
+    "collection": "Collection",
+    "in_collection": "in collection",
+    "sections": "Sections",
+    "now_playing": "Now playing",
+    "open_game": "Open",
+    "favorites_count": "{count} favorites",
+    "synced_short": "synced {when}"
   },
   "game": {
     "back": "Back to library",

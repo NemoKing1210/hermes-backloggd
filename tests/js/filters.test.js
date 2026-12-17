@@ -1,10 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  collectionSummary,
   filterChips,
   orderedSections,
   pageLabel,
   sortOptions,
+  spotlightVisible,
 } from '../../desktop/src/lib/filters.js'
 import { defaultFilters } from '../../desktop/src/lib/prefs.js'
 
@@ -113,4 +115,58 @@ test('sort options match the backend modes', () => {
       'shuffle',
     ],
   )
+})
+
+test('collection summary reads counts and average from the overview payload', () => {
+  const summary = collectionSummary({
+    total: 32,
+    sections: [
+      { id: 'playing', count: 4 },
+      { id: 'completed', count: 16 },
+      { id: 'favorites', count: 7 },
+    ],
+    rating_histogram: [
+      { rating: 10, count: 1 },
+      { rating: 9, count: 2 },
+      { rating: 8, count: 1 },
+      { rating: 'unrated', count: 4 },
+    ],
+  })
+  assert.deepEqual(summary, {
+    total: 32,
+    playing: 4,
+    completed: 16,
+    favorites: 7,
+    average: 9,
+  })
+  assert.deepEqual(collectionSummary(undefined), {
+    total: 0,
+    playing: 0,
+    completed: 0,
+    favorites: 0,
+    average: 0,
+  })
+  const unrated = collectionSummary({
+    total: 2,
+    rating_histogram: [{ rating: 'unrated', count: 2 }],
+  })
+  assert.equal(unrated.average, 0)
+})
+
+test('the spotlight only shows on the unfiltered grid', () => {
+  const base = {
+    section: 'all',
+    rating: null,
+    favorites: false,
+    q: '',
+    offset: 0,
+    view: 'grid',
+  }
+  assert.equal(spotlightVisible(base), true)
+  assert.equal(spotlightVisible({ ...base, section: 'backlog' }), false)
+  assert.equal(spotlightVisible({ ...base, rating: 9 }), false)
+  assert.equal(spotlightVisible({ ...base, favorites: true }), false)
+  assert.equal(spotlightVisible({ ...base, q: 'hades' }), false)
+  assert.equal(spotlightVisible({ ...base, offset: 48 }), false)
+  assert.equal(spotlightVisible({ ...base, view: 'list' }), false)
 })

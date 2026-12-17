@@ -149,7 +149,14 @@
     "card_rating": "{value} из 10",
     "community": "{value}/10 в сообществе",
     "favorite": "Избранное",
-    "cancel_sync": "Отменить синхронизацию"
+    "cancel_sync": "Отменить синхронизацию",
+    "collection": "Коллекция",
+    "in_collection": "в коллекции",
+    "sections": "Разделы",
+    "now_playing": "Сейчас играю",
+    "open_game": "Открыть",
+    "favorites_count": "{count} в избранном",
+    "synced_short": "синхронизировано {when}"
   },
   "game": {
     "back": "Назад в библиотеку",

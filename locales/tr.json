@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "Topluluk {value}/10",
     "favorite": "Favori",
-    "cancel_sync": "Eşitlemeyi iptal et"
+    "cancel_sync": "Eşitlemeyi iptal et",
+    "collection": "Koleksiyon",
+    "in_collection": "koleksiyonda",
+    "sections": "Bölümler",
+    "now_playing": "Şimdi oynuyorum",
+    "open_game": "Aç",
+    "favorites_count": "{count} favori",
+    "synced_short": "senkronize edildi {when}"
   },
   "game": {
     "back": "Kitaplığa dön",

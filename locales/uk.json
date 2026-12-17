@@ -149,7 +149,14 @@
     "card_rating": "{value} з 10",
     "community": "{value}/10 у спільноті",
     "favorite": "Обране",
-    "cancel_sync": "Скасувати синхронізацію"
+    "cancel_sync": "Скасувати синхронізацію",
+    "collection": "Колекція",
+    "in_collection": "у колекції",
+    "sections": "Розділи",
+    "now_playing": "Зараз граю",
+    "open_game": "Відкрити",
+    "favorites_count": "{count} в обраному",
+    "synced_short": "синхронізовано {when}"
   },
   "game": {
     "back": "Назад до бібліотеки",

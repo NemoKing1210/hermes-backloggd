@@ -7,7 +7,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [Unreleased]
+## [1.5.0] - 2026-12-17
 
 ### Added
 
@@ -19,13 +19,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Desktop connection/pending/game-action controls, add-game form, preview backend parity and
   localization of all new strings.
 - Skeleton loading states and preview presets (since 1.4.0).
+- Personal notes now open in a modal from a note button in the game hero.
+- Preview parity for mocked history diffs, insights, budgets, notifications and file exports.
+
+### Changed
+
+- Redesigned the Stats page with an overview strip, status mix bar, unified column/bar charts,
+  history sparkline and top-rated shelf.
+- Redesigned the Library page around a collection summary rail, header with sync summary and
+  search/sort/view controls, a "Now playing" and Favorites spotlight, cleaner cards/list rows and
+  a denser responsive grid.
+- Reworked the screenshot gallery with zoom/pan controls, keyboard navigation, centered thumbnail
+  strip and a dedicated dialog layout.
+- Refined similar-games cards and several settings/data screens; fixed dark-theme textarea contrast.
+- Formatted the repository to pass the ruff/Prettier CI gates and refreshed the desktop bundle.
 
 ### Fixed
 
 - Hardened auth session swap, mutation retries, sync/write serialization, ambiguous game
   resolution, post-write read-back handling, history snapshots, Steam/HLTB cache keys and
   non-Latin title normalization.
-- Documentation/security policy now reflects authenticated writes, stored session secrets and
+- Fixed empty-sync overwrite protection, HTTP charset/retry handling, path traversal validation,
+  Steam FX cache keys and several frontend state/error-handling issues found in the audit.
+- Documentation and security policy now reflect authenticated writes, stored session secrets and
   local private overlay data.
 
 ## [1.4.0] - 2026-12-17

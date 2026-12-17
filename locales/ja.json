@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "コミュニティ {value}/10",
     "favorite": "お気に入り",
-    "cancel_sync": "同期をキャンセル"
+    "cancel_sync": "同期をキャンセル",
+    "collection": "コレクション",
+    "in_collection": "コレクション内",
+    "sections": "セクション",
+    "now_playing": "プレイ中",
+    "open_game": "開く",
+    "favorites_count": "お気に入り {count}",
+    "synced_short": "{when}に同期"
   },
   "game": {
     "back": "ライブラリに戻る",

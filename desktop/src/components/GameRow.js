@@ -1,4 +1,4 @@
-import { Badge, Codicon, host } from '@hermes/plugin-sdk'
+import { Codicon, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from './Cover.js'
 import { ratingTone } from '../lib/rating.js'
@@ -6,7 +6,7 @@ import { ratingTone } from '../lib/rating.js'
 export function GameRow({ flags, game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating
   const open = () => (onOpen ? onOpen(game) : host.openExternal(game.url))
-  const status = game.statuses?.[0]
+  const statusId = game.statuses?.[0] ?? null
   const show = {
     title: flags?.title !== false,
     rating: flags?.rating !== false,
@@ -14,7 +14,7 @@ export function GameRow({ flags, game, meta, onOpen, t }) {
     status: flags?.status !== false,
     community: flags?.community !== false,
   }
-  const showStatus = show.status && Boolean(status)
+  const showStatus = show.status && Boolean(statusId)
   const showCommunity = show.community && Boolean(community)
   const showFavorite = show.favorite && Boolean(game.favorite)
 
@@ -45,20 +45,35 @@ export function GameRow({ flags, game, meta, onOpen, t }) {
                 ],
               })
             : null,
-          jsxs('span', {
-            className: 'hg-card__badges',
-            children: [
-              showStatus
-                ? jsx(Badge, { variant: 'secondary', children: t(`status.${status}`) })
-                : null,
-              showCommunity
-                ? jsx(Badge, {
-                    variant: 'outline',
-                    children: t('library.community', { value: community }),
-                  })
-                : null,
-            ],
-          }),
+          showStatus || showCommunity
+            ? jsxs('span', {
+                className: 'hg-card__badges',
+                children: [
+                  showStatus
+                    ? jsxs('span', {
+                        className: 'hg-card__status',
+                        children: [
+                          jsx('span', {
+                            className: `hg-status-dot hg-status-dot--${statusId}`,
+                            'aria-hidden': 'true',
+                          }),
+                          jsx('span', {
+                            className: 'hg-card__status-text',
+                            children: t(`status.${statusId}`),
+                          }),
+                        ],
+                      })
+                    : null,
+                  showCommunity
+                    ? jsx('span', {
+                        className: 'hg-card__community',
+                        title: t('library.community', { value: community }),
+                        children: `★ ${community}`,
+                      })
+                    : null,
+                ],
+              })
+            : null,
         ],
       }),
       show.rating && game.rating !== null && game.rating !== undefined

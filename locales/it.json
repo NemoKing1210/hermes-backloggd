@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "{value}/10 dalla community",
     "favorite": "Preferito",
-    "cancel_sync": "Annulla sincronizzazione"
+    "cancel_sync": "Annulla sincronizzazione",
+    "collection": "Collezione",
+    "in_collection": "nella collezione",
+    "sections": "Sezioni",
+    "now_playing": "In corso",
+    "open_game": "Apri",
+    "favorites_count": "{count} nei preferiti",
+    "synced_short": "sincronizzato {when}"
   },
   "game": {
     "back": "Torna alla libreria",

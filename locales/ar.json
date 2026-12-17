@@ -149,7 +149,14 @@
     "card_rating": "{value}/10",
     "community": "{value}/10 من المجتمع",
     "favorite": "مفضلة",
-    "cancel_sync": "إلغاء المزامنة"
+    "cancel_sync": "إلغاء المزامنة",
+    "collection": "المجموعة",
+    "in_collection": "في المجموعة",
+    "sections": "الأقسام",
+    "now_playing": "ألعب الآن",
+    "open_game": "فتح",
+    "favorites_count": "{count} في المفضلة",
+    "synced_short": "تمت المزامنة {when}"
   },
   "game": {
     "back": "العودة إلى المكتبة",

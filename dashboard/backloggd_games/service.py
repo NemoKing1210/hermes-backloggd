@@ -40,7 +40,7 @@ from .suggest import suggest as build_suggestions
 from .sync import SyncEngine
 from .writes import BackloggdWriter, patch_local_game
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 logger = logging.getLogger(__name__)
 MAX_BACKUP_COPIES = 5
 _BACKUP_RE = re.compile(r"^library\.backup-(\d{8}-\d{6})(?:-(\d+))?\.json$")

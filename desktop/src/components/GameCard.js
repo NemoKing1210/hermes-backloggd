@@ -1,12 +1,7 @@
-import { Badge, Codicon, Skeleton, host } from '@hermes/plugin-sdk'
+import { Codicon, Skeleton, host } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from './Cover.js'
 import { ratingTone } from '../lib/rating.js'
-
-function statusLabel(game, t) {
-  const first = game.statuses?.[0]
-  return first ? t(`status.${first}`) : null
-}
 
 export function GameCard({ flags, game, meta, onOpen, priority = false, ratio = 'poster', t }) {
   const community = meta?.[game.slug]?.community_rating
@@ -18,7 +13,8 @@ export function GameCard({ flags, game, meta, onOpen, priority = false, ratio = 
     status: flags?.status !== false,
     community: flags?.community !== false,
   }
-  const status = show.status ? statusLabel(game, t) : null
+  const statusId = game.statuses?.[0] ?? null
+  const status = show.status && statusId ? t(`status.${statusId}`) : null
   const showCommunity = show.community && Boolean(community)
 
   return jsxs('button', {
@@ -58,11 +54,23 @@ export function GameCard({ flags, game, meta, onOpen, priority = false, ratio = 
         ? jsxs('span', {
             className: 'hg-card__badges',
             children: [
-              status ? jsx(Badge, { variant: 'secondary', children: status }) : null,
+              status
+                ? jsxs('span', {
+                    className: 'hg-card__status',
+                    children: [
+                      jsx('span', {
+                        className: `hg-status-dot hg-status-dot--${statusId}`,
+                        'aria-hidden': 'true',
+                      }),
+                      jsx('span', { className: 'hg-card__status-text', children: status }),
+                    ],
+                  })
+                : null,
               showCommunity
-                ? jsx(Badge, {
-                    variant: 'outline',
-                    children: t('library.community', { value: community }),
+                ? jsx('span', {
+                    className: 'hg-card__community',
+                    title: t('library.community', { value: community }),
+                    children: `★ ${community}`,
                   })
                 : null,
             ],

@@ -53,6 +53,42 @@ export function clearFilters(filters) {
   return { ...filters, section: 'all', rating: null, favorites: false, q: '', offset: 0 }
 }
 
+/** Aggregate counts and the average score from `/overview` for the rail card. */
+export function collectionSummary(overview) {
+  const counts = new Map(
+    (overview?.sections ?? []).map((item) => [item.id, Number(item.count) || 0]),
+  )
+  let rated = 0
+  let total = 0
+  for (const item of overview?.rating_histogram ?? []) {
+    if (item.rating === 'unrated') continue
+    const rating = Number(item.rating)
+    const count = Number(item.count) || 0
+    if (!Number.isFinite(rating) || rating <= 0 || count <= 0) continue
+    rated += count
+    total += rating * count
+  }
+  return {
+    total: Number(overview?.total) || 0,
+    playing: counts.get('playing') ?? 0,
+    completed: counts.get('completed') ?? 0,
+    favorites: counts.get('favorites') ?? 0,
+    average: rated ? Math.round((total / rated) * 10) / 10 : 0,
+  }
+}
+
+/** The overview row replaces the grid only while browsing the whole shelf. */
+export function spotlightVisible(filters) {
+  return (
+    (filters?.view ?? 'grid') === 'grid' &&
+    (!filters?.section || filters.section === 'all') &&
+    (filters?.rating === null || filters?.rating === undefined) &&
+    !filters?.favorites &&
+    !filters?.q &&
+    !filters?.offset
+  )
+}
+
 export function sectionOrder(config) {
   const order = config?.appearance?.sections?.order ?? []
   const rest = SECTIONS.filter((id) => id !== 'all')
