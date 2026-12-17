@@ -7,6 +7,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-17
+
+### Added
+
+- Plugin icon in the desktop page header, the READMEs and the preview, with the resized header copy
+  embedded in the bundle.
+
+### Changed
+
+- Page size is configured only in Settings → Library; the duplicate "Per page" selector is gone from
+  the library pagination bar and the unused `library.page_size` string from all 14 catalogs.
+
 ## [1.3.0] - 2026-12-17
 
 ### Added
