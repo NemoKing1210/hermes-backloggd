@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import html as html_lib
+import json
+import re
+import urllib.parse
 from datetime import date
 
-from .errors import error
+from .errors import PluginError, error
 from .library import franchise, recount_library, search_key, tokens
 from .models import Game
 
@@ -427,7 +431,240 @@ def patch_local_game(library, game: dict, operation: str, params: dict, *, creat
     return target
 
 
+BASE_URL = "https://backloggd.com"
+ACCEPT_JSON = "application/json, text/javascript, */*; q=0.01"
+GAME_ID_RE = re.compile(r'\bgame_id=["\'](\d+)["\']')
+OG_TITLE_RE = re.compile(
+    r'<meta\b[^>]*\bproperty=["\']og:title["\'][^>]*\bcontent=["\']([^"\']+)["\']',
+    re.IGNORECASE,
+)
+H1_RE = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+class _AmbiguousError(Exception):
+    pass
+
+
+def _headers(session: dict) -> dict:
+    return {
+        "accept": ACCEPT_JSON,
+        "x-requested-with": "XMLHttpRequest",
+        "x-csrf-token": str(session.get("csrf_token") or ""),
+    }
+
+
+class BackloggdWriter:
+    """Authenticated Backloggd log reader/writer."""
+
+    def __init__(self, auth):
+        self.auth = auth
+
+    def _client(self):
+        return self.auth.client()
+
+    def current_log(self, game_id: str) -> dict:
+        url = f"{BASE_URL}/log/edit/{urllib.parse.quote(str(game_id))}"
+        response = self._client().get(
+            url,
+            headers={"accept": ACCEPT_JSON, "x-requested-with": "XMLHttpRequest"},
+        )
+        if response.status in (401, 403):
+            raise error("auth_expired", status=401)
+        if response.status >= 400:
+            raise error("write_failed", status=502)
+        try:
+            payload = json.loads(response.text)
+        except (TypeError, ValueError):
+            raise error("write_failed", status=502) from None
+        return parse_log_edit(payload)
+
+    def _game_page(self, slug: str) -> dict:
+        response = self._client().get(f"{BASE_URL}/games/{urllib.parse.quote(slug)}/")
+        if response.status >= 400:
+            raise error("game_not_found", status=404, query=slug)
+        text = response.text or ""
+        id_match = GAME_ID_RE.search(text)
+        if not id_match:
+            raise error("game_not_found", status=404, query=slug)
+        title = ""
+        og_match = OG_TITLE_RE.search(text)
+        if og_match:
+            title = html_lib.unescape(og_match.group(1))
+        if not title:
+            h1_match = H1_RE.search(text)
+            if h1_match:
+                title = html_lib.unescape(TAG_RE.sub("", h1_match.group(1)))
+        title = re.sub(r"\s*[\(\|·•].*$", "", title).strip() or slug
+        return {"id": id_match.group(1), "slug": slug, "title": title}
+
+    def resolve_game(self, query: str, *, slug: str | None = None, game_id: str | None = None) -> dict:
+        query = (query or "").strip()
+        slug = (slug or "").strip()
+        if game_id is not None and str(game_id).strip():
+            ident = str(game_id).strip()
+            return {"id": ident, "slug": slug, "title": query or slug or ident}
+        lookup = query or slug
+        if not lookup:
+            raise error("validation_error", field="game")
+        url = f"{BASE_URL}/autocomplete?query={urllib.parse.quote(lookup)}"
+        response = self._client().get(
+            url,
+            headers={"accept": ACCEPT_JSON, "x-requested-with": "XMLHttpRequest"},
+        )
+        if response.status in (401, 403):
+            raise error("auth_expired", status=401)
+        if response.status >= 400:
+            raise error("write_failed", status=502)
+        try:
+            payload = json.loads(response.text)
+        except (TypeError, ValueError):
+            raise error("write_failed", status=502) from None
+        candidates = parse_autocomplete(payload)
+        if slug:
+            for candidate in candidates:
+                if candidate["slug"].casefold() == slug.casefold():
+                    return candidate
+            return self._game_page(slug)
+        if query:
+            for candidate in candidates:
+                if candidate["title"].casefold() == query.casefold():
+                    return candidate
+        if len(candidates) == 1:
+            return candidates[0]
+        if len(candidates) > 1:
+            names = ", ".join(item["title"] for item in candidates[:5])
+            raise error(
+                "game_ambiguous",
+                status=400,
+                query=query,
+                names=names,
+                candidates=candidates,
+            )
+        raise error("game_not_found", status=404, query=lookup)
+
+    def _request(self, method: str, url: str, data=None, state=None):
+        state = state if state is not None else {"refreshed": False}
+        client = self._client()
+        while True:
+            session = self.auth.require_session()
+            headers = _headers(session)
+            try:
+                if method == "POST":
+                    response = client.post(url, data=data, headers=headers)
+                elif method == "DELETE":
+                    response = client.delete(url, headers=headers)
+                else:
+                    response = client.get(url, headers=headers)
+            except PluginError as exc:
+                if exc.code == "network_error":
+                    raise _AmbiguousError() from exc
+                raise
+            except (OSError, TimeoutError) as exc:
+                raise _AmbiguousError() from exc
+            if response.status in (401, 422) and not state.get("refreshed"):
+                state["refreshed"] = True
+                self.auth.refresh_csrf()
+                continue
+            if response.status >= 500:
+                raise _AmbiguousError()
+            return response
+
+    @staticmethod
+    def _applied(log: dict, operation: str, params: dict) -> bool:
+        if operation == "remove":
+            return not (log.get("playthrough_ids") or [])
+        if operation in ("add", "status"):
+            expected = status_flags(params.get("status"))
+            flags = log.get("flags") or {}
+            return log.get("status") == params.get("status") and all(
+                bool(flags.get(key)) == bool(value) for key, value in expected["form"].items()
+            )
+        if operation == "rate":
+            playthrough = log.get("playthrough") or {}
+            return playthrough.get("rating") == params.get("rating")
+        if operation == "favorite":
+            return bool(log.get("game_liked")) == bool(params.get("favorite"))
+        if operation == "fields":
+            playthrough = log.get("playthrough") or {}
+            mapping = {
+                "review": "review",
+                "reviewSpoilers": "review_spoilers",
+                "startDate": "start_date",
+                "finishDate": "finish_date",
+                "platform": "platform",
+                "hours": "hours_played",
+                "minutes": "mins_played",
+            }
+            for key, target in mapping.items():
+                if key not in params:
+                    continue
+                expected = params[key]
+                actual = playthrough.get(target)
+                if target == "review_spoilers":
+                    actual = bool(actual)
+                    expected = bool(expected)
+                if actual != expected:
+                    return False
+            return True
+        return False
+
+    def _status_error(self, response):
+        if response.status == 429:
+            raise error("rate_limited", status=429)
+        if response.status in (401, 403):
+            raise error("auth_expired", status=401)
+        raise error("write_failed", status=502)
+
+    def apply(self, operation: str, params: dict, game: dict) -> dict:
+        session = self.auth.require_session()
+        del session
+        client = self._client()
+        del client
+        current = self.current_log(game["id"])
+        state = {"refreshed": False}
+        if operation == "remove":
+            ids = list(current.get("playthrough_ids") or [])
+            if not ids:
+                raise error("log_missing", status=409)
+            try:
+                for playthrough_id in ids:
+                    response = self._request(
+                        "DELETE",
+                        f"{BASE_URL}/playthrough/{int(playthrough_id)}",
+                        state=state,
+                    )
+                    if response.status >= 400:
+                        self._status_error(response)
+            except _AmbiguousError:
+                refreshed = self.current_log(game["id"])
+                if not (refreshed.get("playthrough_ids") or []):
+                    return {"game": game, "removed": True, "log": refreshed}
+                raise error("write_unconfirmed", status=502) from None
+            refreshed = self.current_log(game["id"])
+            if refreshed.get("playthrough_ids") or []:
+                raise error("write_failed", status=502)
+            return {"game": game, "removed": True, "log": refreshed}
+
+        if operation not in ("add", "status") and not current.get("exists"):
+            raise error("log_missing", status=409)
+        form = build_log_form(current, str(game["id"]), operation, params)
+        url = f"{BASE_URL}/api/user/{self.auth.user_id()}/log/{urllib.parse.quote(str(game['id']))}"
+        try:
+            response = self._request("POST", url, data=form, state=state)
+            if response.status >= 400:
+                self._status_error(response)
+        except _AmbiguousError:
+            refreshed = self.current_log(game["id"])
+            if self._applied(refreshed, operation, params):
+                return {"game": game, "log": refreshed, "applied": True}
+            raise error("write_unconfirmed", status=502) from None
+        refreshed = self.current_log(game["id"])
+        return {"game": game, "log": refreshed, "applied": True}
+
+
 __all__ = [
+    "BackloggdWriter",
     "FIELD_KEYS",
     "OPERATIONS",
     "WRITE_STATUSES",

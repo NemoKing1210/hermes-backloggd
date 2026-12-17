@@ -219,3 +219,265 @@ def test_patch_local_game_status_rate_favorite_add_remove():
     assert "wishlist" in created.lists
     writes.patch_local_game(library, new_game, "remove", {})
     assert "celeste" not in library.games
+
+
+from backloggd_games.http import Response
+from backloggd_games.writes import BackloggdWriter
+
+
+def resp(status, text="", headers=None, url="https://backloggd.com/"):
+    return Response(status, url, text, headers or {})
+
+
+class FakeAuth:
+    def __init__(self, client, user_id=4242, username="NemoKing"):
+        self._client = client
+        self.session = {
+            "user_id": user_id,
+            "username": username,
+            "csrf_token": "csrf-test-token",
+        }
+        self.refresh_count = 0
+
+    def require_session(self):
+        return dict(self.session)
+
+    def client(self):
+        return self._client
+
+    def refresh_csrf(self):
+        self.refresh_count += 1
+        self.session["csrf_token"] = "csrf-new-token"
+        return "csrf-new-token"
+
+    def user_id(self):
+        return self.session["user_id"]
+
+    def username(self):
+        return self.session["username"]
+
+
+class ScriptedClient:
+    def __init__(self, get=None, post=None, delete=None):
+        self.get_fn = get
+        self.post_fn = post
+        self.delete_fn = delete
+        self.calls = []
+
+    def get(self, url, headers=None):
+        self.calls.append(("GET", url, headers))
+        if callable(self.get_fn):
+            return self.get_fn(url, headers)
+        if isinstance(self.get_fn, list):
+            return self.get_fn.pop(0)
+        return resp(404, "{}")
+
+    def post(self, url, data=None, headers=None):
+        self.calls.append(("POST", url, data, headers))
+        if callable(self.post_fn):
+            return self.post_fn(url, data, headers)
+        if isinstance(self.post_fn, list):
+            return self.post_fn.pop(0)
+        return resp(200, "{}")
+
+    def delete(self, url, headers=None):
+        self.calls.append(("DELETE", url, headers))
+        if callable(self.delete_fn):
+            return self.delete_fn(url, headers)
+        if isinstance(self.delete_fn, list):
+            return self.delete_fn.pop(0)
+        return resp(200, "{}")
+
+
+GAME = {"id": "101", "slug": "hades", "title": "Hades"}
+
+
+def test_writer_current_log_and_errors():
+    log_text = json.dumps(load_json("log_edit.json"))
+    client = ScriptedClient(get=lambda url, headers: resp(200, log_text))
+    writer = BackloggdWriter(FakeAuth(client))
+    parsed = writer.current_log("101")
+    assert parsed["exists"] is True and parsed["playthrough_id"] == 7001
+    assert client.calls[0][1] == "https://backloggd.com/log/edit/101"
+    assert client.calls[0][2]["x-requested-with"] == "XMLHttpRequest"
+    for status, code in ((401, "auth_expired"), (500, "write_failed")):
+        client = ScriptedClient(get=lambda url, headers, s=status: resp(s, "{}"))
+        with pytest.raises(PluginError) as exc:
+            BackloggdWriter(FakeAuth(client)).current_log("101")
+        assert exc.value.code == code
+    client = ScriptedClient(get=lambda url, headers: resp(200, "not-json"))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).current_log("101")
+    assert exc.value.code == "write_failed"
+
+
+def test_writer_resolve_game_autocomplete_and_ambiguity():
+    auto = json.dumps(load_json("autocomplete.json"))
+    client = ScriptedClient(get=lambda url, headers: resp(200, auto))
+    writer = BackloggdWriter(FakeAuth(client))
+    assert writer.resolve_game("Hades") == {"id": "101", "slug": "hades", "title": "Hades"}
+    assert writer.resolve_game("Hades II")["id"] == "102"
+    client = ScriptedClient(get=lambda url, headers: resp(200, auto))
+    writer = BackloggdWriter(FakeAuth(client))
+    with pytest.raises(PluginError) as exc:
+        writer.resolve_game("Hade")
+    assert exc.value.code == "game_ambiguous"
+    assert [item["id"] for item in exc.value.params["candidates"]] == ["101", "102"]
+    explicit = writer.resolve_game("", game_id="555", slug="hades")
+    assert explicit["id"] == "555"
+    empty = ScriptedClient(get=lambda url, headers: resp(200, '{"suggestions": []}'))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(empty)).resolve_game("Nothing")
+    assert exc.value.code == "game_not_found"
+
+
+def test_writer_apply_status_posts_full_form_and_preserves_fields():
+    log_text = json.dumps(load_json("log_edit.json"))
+    post_calls = []
+
+    def post(url, data, headers):
+        post_calls.append((url, data, headers))
+        return resp(200, "{}")
+
+    client = ScriptedClient(get=lambda url, headers: resp(200, log_text), post=post)
+    result = BackloggdWriter(FakeAuth(client)).apply("status", {"status": "playing"}, GAME)
+    assert result["applied"] is True
+    assert result["log"]["status"] == "completed"
+    url, form, headers = post_calls[0]
+    assert url == "https://backloggd.com/api/user/4242/log/101"
+    assert headers["x-csrf-token"] == "csrf-test-token"
+    assert headers["x-requested-with"] == "XMLHttpRequest"
+    assert form["log[is_play]"] == "true"
+    assert form["log[is_playing]"] == "true"
+    assert form["log[is_backlog]"] == "false"
+    assert form["log[is_wishlist]"] == "false"
+    assert form["playthroughs[0][id]"] == "7001"
+    assert form["playthroughs[0][rating]"] == "9"
+    assert form["dates[-1][0][range_start_date]"] == "2026-01-01"
+
+
+def test_writer_apply_rate_fields_favorite_and_missing_log():
+    log_text = json.dumps(load_json("log_edit.json"))
+    posts = []
+
+    def post(url, data, headers):
+        posts.append(data)
+        return resp(200, "{}")
+
+    client = ScriptedClient(get=lambda url, headers: resp(200, log_text), post=post)
+    writer = BackloggdWriter(FakeAuth(client))
+    writer.apply("rate", {"rating": 10}, GAME)
+    assert posts[-1]["playthroughs[0][rating]"] == "10"
+    assert posts[-1]["log[is_play]"] == "true"
+    writer.apply("fields", {"review": "Nice"}, GAME)
+    assert posts[-1]["playthroughs[0][review]"] == "Nice"
+    assert posts[-1]["playthroughs[0][rating]"] == "9"
+    writer.apply("favorite", {"favorite": False}, GAME)
+    assert posts[-1]["log[game_liked]"] == "false"
+
+    empty_text = json.dumps({"game_log": {}, "playthroughs": []})
+    empty = ScriptedClient(get=lambda url, headers: resp(200, empty_text), post=lambda u, d, h: resp(200, "{}"))
+    writer = BackloggdWriter(FakeAuth(empty))
+    for operation, params in (("rate", {"rating": 5}), ("favorite", {"favorite": True}), ("fields", {"review": "x"})):
+        with pytest.raises(PluginError) as exc:
+            writer.apply(operation, params, GAME)
+        assert exc.value.code == "log_missing"
+    writer.apply("add", {"status": "backlog"}, GAME)
+    post_data = [call for call in empty.calls if call[0] == "POST"][0][2]
+    assert post_data["playthroughs[0][id]"] == "-1"
+    assert post_data["log[is_backlog]"] == "true"
+    assert post_data["log[is_wishlist]"] == "false"
+
+
+def test_writer_refreshes_csrf_once_on_401_or_422():
+    log_text = json.dumps(load_json("log_edit.json"))
+
+    for status, code in ((401, "auth_expired"), (422, "write_failed")):
+        responses = [resp(status, "{}"), resp(status, "{}")]
+
+        def post(url, data, headers, queue=responses):
+            return queue.pop(0)
+
+        client = ScriptedClient(get=lambda url, headers: resp(200, log_text), post=post)
+        auth = FakeAuth(client)
+        writer = BackloggdWriter(auth)
+        with pytest.raises(PluginError) as exc:
+            writer.apply("rate", {"rating": 8}, GAME)
+        assert exc.value.code == code
+        assert auth.refresh_count == 1
+        posts = [call for call in client.calls if call[0] == "POST"]
+        assert len(posts) == 2
+
+    responses = [resp(422, "{}"), resp(200, "{}")]
+    client = ScriptedClient(
+        get=lambda url, headers: resp(200, log_text),
+        post=lambda url, data, headers: responses.pop(0),
+    )
+    auth = FakeAuth(client)
+    BackloggdWriter(auth).apply("rate", {"rating": 8}, GAME)
+    assert auth.refresh_count == 1
+    posts = [call for call in client.calls if call[0] == "POST"]
+    assert posts[1][3]["x-csrf-token"] == "csrf-new-token"
+
+
+def test_writer_remove_deletes_each_playthrough():
+    payload = load_json("log_edit.json")
+    payload["playthroughs"].append({"id": 7002, "title": "Replay"})
+    log_text = json.dumps(payload)
+    empty_text = json.dumps({"game_log": {}, "playthroughs": []})
+    gets = [resp(200, log_text), resp(200, empty_text)]
+    client = ScriptedClient(
+        get=lambda url, headers: gets.pop(0),
+        delete=lambda url, headers: resp(200, "{}"),
+    )
+    result = BackloggdWriter(FakeAuth(client)).apply("remove", {}, GAME)
+    assert result["removed"] is True
+    deletes = [call[1] for call in client.calls if call[0] == "DELETE"]
+    assert deletes == [
+        "https://backloggd.com/playthrough/7001",
+        "https://backloggd.com/playthrough/7002",
+    ]
+    empty = ScriptedClient(get=lambda url, headers: resp(200, empty_text))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(empty)).apply("remove", {}, GAME)
+    assert exc.value.code == "log_missing"
+
+
+def test_writer_ambiguous_network_failure_reads_back_once():
+    log_text = json.dumps(load_json("log_edit.json"))
+    playing = load_json("log_edit.json")
+    playing["game_log"]["status"] = "playing"
+    playing["game_log"]["is_playing"] = True
+    playing_text = json.dumps(playing)
+    posts = []
+
+    def failing_post(url, data, headers):
+        posts.append(data)
+        raise PluginError("network_error", status=502)
+
+    gets = [resp(200, log_text), resp(200, playing_text)]
+    client = ScriptedClient(get=lambda url, headers: gets.pop(0), post=failing_post)
+    result = BackloggdWriter(FakeAuth(client)).apply("status", {"status": "playing"}, GAME)
+    assert result["applied"] is True
+    assert len(posts) == 1
+
+    gets = [resp(200, log_text), resp(200, log_text)]
+    client = ScriptedClient(get=lambda url, headers: gets.pop(0), post=failing_post)
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).apply("status", {"status": "playing"}, GAME)
+    assert exc.value.code == "write_unconfirmed"
+    assert len([c for c in client.calls if c[0] == "POST"]) == 1
+
+
+def test_writer_maps_rate_limit_and_server_error():
+    log_text = json.dumps(load_json("log_edit.json"))
+    client = ScriptedClient(get=lambda url, headers: resp(200, log_text), post=lambda u, d, h: resp(429, "{}"))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 5}, GAME)
+    assert exc.value.code == "rate_limited"
+
+    gets = [resp(200, log_text), resp(200, log_text)]
+    client = ScriptedClient(get=lambda url, headers: gets.pop(0), post=lambda u, d, h: resp(500, "{}"))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 5}, GAME)
+    assert exc.value.code == "write_unconfirmed"
