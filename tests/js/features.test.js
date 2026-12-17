@@ -4,6 +4,30 @@ import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
 
+test('profile section is wired into settings with create, link, apply and unlink', () => {
+  const page = read('pages/SettingsPage.js')
+  assert.match(page, /ProfileSection/)
+  assert.match(page, /settings\.profile/)
+  const section = read('pages/settings/ProfileSection.js')
+  for (const token of [
+    'api.profiles',
+    'createProfile',
+    'linkProfile',
+    'applyProfile',
+    'unlinkProfile',
+    "role: 'alert'",
+    "role: 'status'",
+    'profile_create',
+    'profile_link',
+    'profile_apply',
+    'profile_unlink',
+    'profile_apply_on_link',
+    'ConfirmDialog',
+  ]) {
+    assert.ok(section.includes(token), `ProfileSection must include ${token}`)
+  }
+})
+
 test('notifications section is wired into settings with errors and preview', () => {
   const page = read('pages/SettingsPage.js')
   assert.match(page, /NotificationsSection/)

@@ -42,6 +42,7 @@ test('mergeDeep replaces arrays instead of merging their indexes', () => {
 test('settings sections follow the grouped layout', () => {
   assert.deepEqual(SETTINGS_SECTIONS, [
     'account',
+    'profile',
     'library',
     'game',
     'stats',

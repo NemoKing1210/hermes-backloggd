@@ -15,10 +15,12 @@ import { GamePageSection } from './settings/GamePageSection.js'
 import { LibrarySection } from './settings/LibrarySection.js'
 import { NotificationsSection } from './settings/NotificationsSection.js'
 import { PricesSection } from './settings/PricesSection.js'
+import { ProfileSection } from './settings/ProfileSection.js'
 import { StatsSection } from './settings/StatsSection.js'
 
 const TITLES = {
   account: 'settings.account',
+  profile: 'settings.profile',
   library: 'settings.library',
   game: 'settings.game',
   stats: 'settings.stats',
@@ -101,6 +103,7 @@ export function SettingsPage({ section = 'account', ctx }) {
       return jsx('p', { className: 'hg-note', children: t('app.loading') })
     }
     const shared = { api, config: config.data, save, t, ctx }
+    if (section === 'profile') return jsx(ProfileSection, shared)
     if (section === 'library') return jsx(LibrarySection, shared)
     if (section === 'game') return jsx(GamePageSection, shared)
     if (section === 'stats') return jsx(StatsSection, shared)

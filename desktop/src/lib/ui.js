@@ -286,6 +286,10 @@ export const FALLBACK = {
   'settings.request_delay': 'Delay between requests (ms)',
   'settings.max_pages': 'Maximum list pages per sync',
   'errors.validation_error': 'Check the “{field}” field.',
+  'errors.profiles_unavailable': 'Hermes profiles are unavailable in this install.',
+  'errors.hermes_profile_not_found': 'That Hermes profile does not exist.',
+  'errors.hermes_profile_exists': 'A Hermes profile with that name already exists.',
+  'errors.profile_create_failed': 'Could not create the Hermes profile.',
   'errors.game_ambiguous':
     'Several games match “{query}”: {names}. Use a more specific title or slug.',
   'errors.storage_error':
@@ -360,6 +364,39 @@ export const FALLBACK = {
   'settings.trash_restore': 'Restore',
   'settings.trash_delete': 'Delete forever',
   'settings.corrupt_files': 'Quarantined files',
+  'settings.profile': 'Profile',
+  'settings.profile_librarian': 'Librarian profile',
+  'settings.profile_linked': 'Linked',
+  'settings.profile_not_linked': 'Not linked',
+  'settings.profile_none': 'No librarian profile is linked yet.',
+  'settings.profile_create': 'Create Backloggd',
+  'settings.profile_create_hint':
+    'Creates the Hermes profile “backloggd” with the Backloggd role, memory and icon, and copies the current library data.',
+  'settings.profile_create_exists':
+    'The “backloggd” profile already exists. Link it from the list below.',
+  'settings.profile_link_existing': 'Pick an existing Hermes profile to link.',
+  'settings.profile_link': 'Link',
+  'settings.profile_select': 'Profile',
+  'settings.profile_apply_on_link': 'Also apply the Backloggd role, memory and icon',
+  'settings.profile_apply_hint':
+    'Existing SOUL.md, memory, profile metadata and avatar are backed up first.',
+  'settings.profile_apply': 'Apply Backloggd role',
+  'settings.profile_unlink': 'Unlink',
+  'settings.profile_persona_applied': 'Role applied',
+  'settings.profile_persona_missing': 'Role not applied',
+  'settings.profile_plugin_missing': 'The Backloggd plugin is not installed in this profile.',
+  'settings.profile_current': 'current',
+  'settings.profile_default': 'default',
+  'settings.profile_created': 'Created profile “{profile}”.',
+  'settings.profile_linked_notice': 'Linked profile “{profile}”.',
+  'settings.profile_unlinked': 'Unlinked.',
+  'settings.profile_applied_notice': 'Backloggd role applied.',
+  'settings.profile_confirm_apply': 'Apply the Backloggd role to “{profile}”?',
+  'settings.profile_confirm_apply_body':
+    'SOUL.md will be replaced and memory entries merged. Existing files are backed up first.',
+  'settings.profile_confirm_unlink': 'Unlink “{profile}”?',
+  'settings.profile_confirm_unlink_body': 'The profile files stay untouched.',
+  'settings.profile_warnings': '{count} memory entries were skipped because memory is full.',
 }
 
 /** Wrap a plugin translator with the English fallback and `{param}` formatting. */

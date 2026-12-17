@@ -26,6 +26,7 @@ export const SECTIONS = [
 ]
 export const SETTINGS_SECTIONS = [
   'account',
+  'profile',
   'library',
   'game',
   'stats',

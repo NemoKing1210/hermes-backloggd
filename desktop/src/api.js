@@ -79,5 +79,11 @@ export function createApi(rest) {
     notificationsStatus: () => get('/notifications/status'),
     saveNotifications: (settings) => call('/notifications', { method: 'PUT', body: settings }),
     testNotifications: (target) => post('/notifications/test', target ? { target } : {}),
+    profiles: () => get('/profiles'),
+    createProfile: () => post('/profiles/create'),
+    linkProfile: (name, apply = false) =>
+      call('/profiles/link', { method: 'PUT', body: { name, apply } }),
+    applyProfile: (name) => post('/profiles/apply', { name }),
+    unlinkProfile: () => call('/profiles/link', { method: 'DELETE' }),
   }
 }

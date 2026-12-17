@@ -1,15 +1,15 @@
 // desktop/src/index.js
 import {
-  Button as Button19,
+  Button as Button20,
   Codicon as Codicon10,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
-  host as host9,
+  host as host10,
   useValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx41 } from "react/jsx-runtime";
+import { jsx as jsx42 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
 var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-stack--sm {\n  gap: 8px;\n}\n\n.hg-stack--xs {\n  gap: 4px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  margin: 0;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\n   which clips a real header. While a page route shows the band belongs to\n   the page, so let that one slot span it. */\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: block;\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  object-fit: contain;\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-banner__loader {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n\n.hg-banner__dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--ui-yellow);\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    inset-inline-start: -35%;\n  }\n  to {\n    inset-inline-start: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.hg-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.hg-chip:hover {\n  border-color: var(--ui-stroke-tertiary);\n  color: var(--ui-text-primary);\n}\n\n.hg-chip:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-filters-popover {\n  width: min(280px, 80vw);\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-inline-start: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--hg-card-radius, var(--radius-md));\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card__poster--poster {\n  aspect-ratio: 3 / 4;\n}\n\n.hg-card__poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-card__poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: var(--hg-cover-radius, 0);\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n/* Covers fade in once decoded; the fallback keeps the same box. */\n.hg-cover {\n  opacity: 0;\n  transition: opacity 0.18s ease-out;\n}\n\n.hg-cover--loaded {\n  opacity: 1;\n}\n\n.hg-list-row__cover.hg-cover-fallback,\n.hg-hero__cover.hg-cover-fallback,\n.hg-choice__cover.hg-cover-fallback,\n.hg-similar__cover.hg-cover-fallback,\n.hg-series-row__cover.hg-cover-fallback,\n.hg-top__cover.hg-cover-fallback {\n  display: block;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 4px;\n  inset-inline-end: 4px;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  color: var(--ui-yellow);\n  filter: drop-shadow(\n    0 1px 2px\n      light-dark(\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\n      )\n  );\n}\n\n.hg-card__fav .codicon {\n  font-size: 20px;\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  inset-inline-start: 6px;\n  padding: 2px 7px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n/* A dot carries the band; the number keeps full text contrast. */\n.hg-card__rating::before,\n.hg-list-row__rating::before {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  margin-inline-end: 4px;\n  border-radius: 999px;\n  background: var(--ui-text-quaternary);\n  content: '';\n  vertical-align: 1px;\n}\n\n.hg-rating--high::before {\n  background: var(--ui-green);\n}\n\n.hg-rating--mid::before {\n  background: var(--ui-yellow);\n}\n\n.hg-rating--low::before {\n  background: var(--ui-red);\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  width: 100%;\n  min-width: 0;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-game-page .hg-content {\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\n}\n\n.hg-hero {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: 16px;\n  min-width: 0;\n  padding: 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated)\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-hero__cover {\n  width: clamp(88px, 12cqi, 152px);\n  height: auto;\n  aspect-ratio: 3 / 4;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__main {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-hero__title {\n  margin: 0;\n  font-size: clamp(20px, 2.4cqi, 30px);\n  font-weight: 600;\n  line-height: 1.2;\n  overflow-wrap: anywhere;\n}\n\n.hg-hero__facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-hero__rating {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-hero__summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px 12px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-bento {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: minmax(0, 1fr);\n  grid-auto-flow: dense;\n}\n\n.hg-section--wide,\n.hg-section--narrow {\n  grid-column: span 1;\n  min-width: 0;\n}\n\n.hg-bento .hg-section {\n  grid-template-rows: auto 1fr;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid .hg-metric {\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-steam__top {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hg-steam__price {\n  display: grid;\n  gap: 4px;\n  justify-items: start;\n}\n\n.hg-steam__reviews .hg-meter {\n  max-width: none;\n}\n\n.hg-steam__facts {\n  display: grid;\n  gap: 4px 12px;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-meta__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n}\n\n.hg-meta__rating {\n  color: var(--ui-text-primary);\n  font-size: 16px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-meta__distribution {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\n}\n\n.hg-shot {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot-button {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.hg-shot-button:hover .hg-shot,\n.hg-shot-button:focus-visible .hg-shot {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-shot-button:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  display: block;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-similar__grid {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n}\n\n.hg-similar__group {\n  gap: 6px;\n}\n\n.hg-similar__group .hg-label {\n  padding-inline: 2px;\n}\n\n.hg-similar__card {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: start;\n  gap: 12px;\n  width: 100%;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    border-color 0.12s,\n    background-color 0.12s,\n    box-shadow 0.12s,\n    transform 0.12s;\n}\n\n.hg-similar__card:hover {\n  border-color: var(--ui-stroke-tertiary);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-similar__card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-similar__card .hg-choice__title {\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.hg-similar__cover {\n  width: 56px;\n  height: 75px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-similar__score {\n  align-self: start;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-series-row__cover {\n  width: 28px;\n  height: 37px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-tiles {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n}\n\n.hg-tile {\n  display: grid;\n  gap: 2px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-tile__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-tile__value {\n  font-size: 20px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-charts {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n}\n\n.hg-chart-card {\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chart {\n  display: grid;\n  gap: 5px;\n}\n\n.hg-chart__row {\n  display: grid;\n  grid-template-columns: minmax(56px, 34%) minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-chart__label {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-chart__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-chart__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-chart__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-hist {\n  display: flex;\n  align-items: flex-end;\n  gap: 3px;\n  min-height: 92px;\n  margin: 0;\n  padding-bottom: 2px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-hist__col {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-hist__bar {\n  width: 100%;\n  border-radius: 2px 2px 0 0;\n  background: var(--ui-accent);\n  opacity: 0.85;\n  transition: opacity 0.12s;\n}\n\n.hg-hist__col:hover .hg-hist__bar {\n  opacity: 1;\n}\n\n.hg-hist__tick {\n  color: var(--ui-text-quaternary);\n  font-size: 9px;\n}\n\n.hg-donut {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  margin: 0;\n}\n\n.hg-donut__legend {\n  display: grid;\n  gap: 4px;\n  min-width: 0;\n  font-size: 11px;\n}\n\n.hg-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-donut__swatch {\n  flex: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hg-donut__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-donut__count {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 6px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table--series .hg-table__row {\n  grid-template-columns: minmax(0, 1.1fr) 40px 40px 48px minmax(0, 1.2fr);\n}\n\n.hg-table--series .hg-table__head {\n  padding-bottom: 4px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-top {\n  display: grid;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 4px;\n  padding: 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-top__item:hover {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-top__item:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-top__cover {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-onboard__spinner {\n  flex: none;\n  width: 24px;\n  height: 24px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  gap: 8px;\n  width: 92vw;\n  max-width: 92vw;\n  height: 90vh;\n  padding: 12px;\n}\n\n.hg-visually-hidden {\n  position: absolute;\n  inset-inline-start: -9999px;\n}\n\n.hg-viewer__tools {\n  position: absolute;\n  top: 8px;\n  inset-inline-end: 8px;\n  display: flex;\n  gap: 4px;\n}\n\n.hg-viewer__nav {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n}\n\n.hg-viewer__nav--prev {\n  inset-inline-start: 8px;\n}\n\n.hg-viewer__nav--next {\n  inset-inline-end: 8px;\n}\n\n.hg-viewer__thumb-img {\n  display: block;\n  width: 84px;\n  height: 48px;\n  object-fit: cover;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  min-height: 0;\n  overflow: hidden;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transform-origin: center;\n}\n\n.hg-viewer__image img {\n  max-width: 100%;\n  max-height: 100%;\n  object-fit: contain;\n  user-select: none;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  gap: 6px;\n  padding: 2px;\n  overflow-x: auto;\n}\n\n.hg-viewer__thumb {\n  flex: none;\n  padding: 0;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 4px;\n  background: transparent;\n  cursor: pointer;\n  opacity: 0.6;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n.hg-viewer__thumb:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 2px;\n  opacity: 1;\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n.hg-settings-section {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-settings-group {\n  display: grid;\n  gap: 2px;\n  margin-top: 12px;\n}\n\n.hg-settings-group__title {\n  margin: 0;\n  padding: 2px 0;\n}\n\n.hg-input--num {\n  width: 90px;\n}\n\n.hg-select-trigger {\n  min-width: 150px;\n}\n\n.hg-pre {\n  max-height: 220px;\n  margin: 0;\n  padding: 8px;\n  overflow: auto;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  font-family: var(--font-mono);\n  font-size: 10px;\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n}\n\n@container (min-width: 560px) {\n  .hg-bento {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-bento {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (max-width: 520px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n\n/* ---- personal overlay, digests and import ------------------------------ */\n\n.hg-field {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 6px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-input);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  resize: vertical;\n}\n\n.hg-textarea:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-check-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-digest {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  white-space: pre-line;\n}\n";
@@ -85,7 +85,12 @@ function createApi(rest) {
     deleteBackup: (name) => post("/backups/delete", { name }),
     notificationsStatus: () => get("/notifications/status"),
     saveNotifications: (settings) => call("/notifications", { method: "PUT", body: settings }),
-    testNotifications: (target) => post("/notifications/test", target ? { target } : {})
+    testNotifications: (target) => post("/notifications/test", target ? { target } : {}),
+    profiles: () => get("/profiles"),
+    createProfile: () => post("/profiles/create"),
+    linkProfile: (name, apply = false) => call("/profiles/link", { method: "PUT", body: { name, apply } }),
+    applyProfile: (name) => post("/profiles/apply", { name }),
+    unlinkProfile: () => call("/profiles/link", { method: "DELETE" })
   };
 }
 
@@ -130,7 +135,11 @@ var ar_default = {
     backup_not_found: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.",
     trash_not_found: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062D\u0630\u0648\u0641.",
     notifications_unavailable: "\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0641\u064A \u062A\u062B\u0628\u064A\u062A Hermes \u0647\u0630\u0627.",
-    notifications_failed: "\u062A\u0639\u0630\u0651\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0623\u0648 \u062C\u062F\u0648\u0644\u062A\u0647\u0627."
+    notifications_failed: "\u062A\u0639\u0630\u0651\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0623\u0648 \u062C\u062F\u0648\u0644\u062A\u0647\u0627.",
+    profiles_unavailable: "\u0645\u0644\u0641\u0627\u062A \u062A\u0639\u0631\u064A\u0641 Hermes \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u062B\u0628\u064A\u062A.",
+    hermes_profile_not_found: "\u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \u0647\u0630\u0627 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.",
+    hermes_profile_exists: "\u064A\u0648\u062C\u062F \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645 \u0628\u0627\u0644\u0641\u0639\u0644.",
+    profile_create_failed: "\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes."
   },
   status: {
     completed: "\u0645\u0643\u062A\u0645\u0644\u0629",
@@ -446,7 +455,36 @@ var ar_default = {
     trash_empty: "\u0644\u0645 \u064A\u064F\u062D\u0630\u0641 \u0634\u064A\u0621 \u0628\u0639\u062F.",
     trash_restore: "\u0627\u0633\u062A\u0639\u0627\u062F\u0629",
     trash_delete: "\u062D\u0630\u0641 \u0646\u0647\u0627\u0626\u064A",
-    corrupt_files: "\u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0645\u0639\u0632\u0648\u0644\u0629"
+    corrupt_files: "\u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0645\u0639\u0632\u0648\u0644\u0629",
+    profile: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A",
+    profile_librarian: "\u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 \u0623\u0645\u064A\u0646 \u0627\u0644\u0645\u0643\u062A\u0628\u0629",
+    profile_linked: "\u0645\u0631\u062A\u0628\u0637",
+    profile_not_linked: "\u063A\u064A\u0631 \u0645\u0631\u062A\u0628\u0637",
+    profile_none: "\u0644\u0645 \u064A\u062A\u0645 \u0631\u0628\u0637 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 \u0623\u0645\u064A\u0646 \u0645\u0643\u062A\u0628\u0629 \u0628\u0639\u062F.",
+    profile_create: "\u0625\u0646\u0634\u0627\u0621 Backloggd",
+    profile_create_hint: "\u064A\u0646\u0634\u0626 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \xABbackloggd\xBB \u0628\u062F\u0648\u0631 Backloggd \u0648\u0630\u0627\u0643\u0631\u062A\u0647 \u0648\u0623\u064A\u0642\u0648\u0646\u062A\u0647\u060C \u0648\u064A\u0646\u0633\u062E \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0628\u0629 \u0627\u0644\u062D\u0627\u0644\u064A\u0629.",
+    profile_create_exists: "\u0645\u0644\u0641 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \xABbackloggd\xBB \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644. \u0627\u0631\u0628\u0637\u0647 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0623\u062F\u0646\u0627\u0647.",
+    profile_link_existing: "\u0627\u062E\u062A\u0631 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \u0645\u0648\u062C\u0648\u062F\u064B\u0627 \u0644\u0631\u0628\u0637\u0647.",
+    profile_link: "\u0631\u0628\u0637",
+    profile_select: "\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A",
+    profile_apply_on_link: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0648\u0631 Backloggd \u0648\u0630\u0627\u0643\u0631\u062A\u0647 \u0648\u0623\u064A\u0642\u0648\u0646\u062A\u0647 \u0623\u064A\u0636\u064B\u0627",
+    profile_apply_hint: "\u064A\u062A\u0645 \u0646\u0633\u062E SOUL.md \u0648\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0648\u0628\u064A\u0627\u0646\u0627\u062A \u0648\u0635\u0641 \u0627\u0644\u0645\u0644\u0641 \u0648\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0631\u0645\u0632\u064A\u0629 \u0627\u0644\u062D\u0627\u0644\u064A\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u064B\u0627 \u0623\u0648\u0644\u064B\u0627.",
+    profile_apply: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0648\u0631 Backloggd",
+    profile_unlink: "\u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0631\u0628\u0637",
+    profile_persona_applied: "\u062A\u0645 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u062F\u0648\u0631",
+    profile_persona_missing: "\u0644\u0645 \u064A\u062A\u0645 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u062F\u0648\u0631",
+    profile_plugin_missing: "\u0625\u0636\u0627\u0641\u0629 Backloggd \u063A\u064A\u0631 \u0645\u062B\u0628\u062A\u0629 \u0641\u064A \u0645\u0644\u0641 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \u0647\u0630\u0627.",
+    profile_current: "\u0627\u0644\u062D\u0627\u0644\u064A",
+    profile_default: "\u0627\u0644\u0627\u0641\u062A\u0631\u0627\u0636\u064A",
+    profile_created: "\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \xAB{profile}\xBB.",
+    profile_linked_notice: "\u062A\u0645 \u0631\u0628\u0637 \u0645\u0644\u0641 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \xAB{profile}\xBB.",
+    profile_unlinked: "\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0631\u0628\u0637.",
+    profile_applied_notice: "\u062A\u0645 \u062A\u0637\u0628\u064A\u0642 \u062F\u0648\u0631 Backloggd.",
+    profile_confirm_apply: "\u062A\u0637\u0628\u064A\u0642 \u062F\u0648\u0631 Backloggd \u0639\u0644\u0649 \u0645\u0644\u0641 \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \xAB{profile}\xBB\u061F",
+    profile_confirm_apply_body: "\u0633\u064A\u062A\u0645 \u0627\u0633\u062A\u0628\u062F\u0627\u0644 SOUL.md \u0648\u062F\u0645\u062C \u0625\u062F\u062E\u0627\u0644\u0627\u062A \u0627\u0644\u0630\u0627\u0643\u0631\u0629. \u064A\u062A\u0645 \u0646\u0633\u062E \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u062D\u0627\u0644\u064A\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u064B\u0627 \u0623\u0648\u0644\u064B\u0627.",
+    profile_confirm_unlink: "\u0625\u0644\u063A\u0627\u0621 \u0631\u0628\u0637 \xAB{profile}\xBB\u061F",
+    profile_confirm_unlink_body: "\u062A\u0628\u0642\u0649 \u0645\u0644\u0641\u0627\u062A \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \u062F\u0648\u0646 \u062A\u063A\u064A\u064A\u0631.",
+    profile_warnings: "\u062A\u0645 \u062A\u062E\u0637\u064A {count} \u0645\u0646 \u0625\u062F\u062E\u0627\u0644\u0627\u062A \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0644\u0623\u0646 \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0645\u0645\u062A\u0644\u0626\u0629."
   },
   a11y: {
     loading: "\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628",
@@ -611,7 +649,11 @@ var de_default = {
     backup_not_found: "Diese Sicherung wurde nicht gefunden.",
     trash_not_found: "Dieser gel\xF6schte Eintrag wurde nicht gefunden.",
     notifications_unavailable: "Benachrichtigungen sind in dieser Hermes-Installation nicht verf\xFCgbar.",
-    notifications_failed: "Benachrichtigungen konnten nicht gesendet oder geplant werden."
+    notifications_failed: "Benachrichtigungen konnten nicht gesendet oder geplant werden.",
+    profiles_unavailable: "Hermes-Profile sind in dieser Installation nicht verf\xFCgbar.",
+    hermes_profile_not_found: "Dieses Hermes-Profil existiert nicht.",
+    hermes_profile_exists: "Ein Hermes-Profil mit diesem Namen existiert bereits.",
+    profile_create_failed: "Das Hermes-Profil konnte nicht erstellt werden."
   },
   status: {
     completed: "Abgeschlossen",
@@ -927,7 +969,36 @@ var de_default = {
     trash_empty: "Noch nichts gel\xF6scht.",
     trash_restore: "Wiederherstellen",
     trash_delete: "Endg\xFCltig l\xF6schen",
-    corrupt_files: "Isolierte Dateien"
+    corrupt_files: "Isolierte Dateien",
+    profile: "Profil",
+    profile_librarian: "Bibliothekar-Profil",
+    profile_linked: "Verkn\xFCpft",
+    profile_not_linked: "Nicht verkn\xFCpft",
+    profile_none: "Noch kein Bibliothekar-Profil verkn\xFCpft.",
+    profile_create: "Backloggd erstellen",
+    profile_create_hint: "Erstellt das Hermes-Profil \u201Ebackloggd\u201C mit Rolle, Ged\xE4chtnis und Symbol von Backloggd und kopiert die aktuellen Bibliotheksdaten.",
+    profile_create_exists: "Das Profil \u201Ebackloggd\u201C existiert bereits. Verkn\xFCpfe es in der Liste unten.",
+    profile_link_existing: "W\xE4hle ein vorhandenes Hermes-Profil zum Verkn\xFCpfen.",
+    profile_link: "Verkn\xFCpfen",
+    profile_select: "Profil",
+    profile_apply_on_link: "Auch Rolle, Ged\xE4chtnis und Symbol von Backloggd anwenden",
+    profile_apply_hint: "Vorhandene SOUL.md, Ged\xE4chtnis, Profilmetadaten und Avatar werden zuerst gesichert.",
+    profile_apply: "Backloggd-Rolle anwenden",
+    profile_unlink: "Trennen",
+    profile_persona_applied: "Rolle angewendet",
+    profile_persona_missing: "Rolle nicht angewendet",
+    profile_plugin_missing: "Das Backloggd-Plugin ist in diesem Profil nicht installiert.",
+    profile_current: "aktuell",
+    profile_default: "Standard",
+    profile_created: "Profil \u201E{profile}\u201C erstellt.",
+    profile_linked_notice: "Profil \u201E{profile}\u201C verkn\xFCpft.",
+    profile_unlinked: "Verkn\xFCpfung getrennt.",
+    profile_applied_notice: "Backloggd-Rolle angewendet.",
+    profile_confirm_apply: "Backloggd-Rolle auf \u201E{profile}\u201C anwenden?",
+    profile_confirm_apply_body: "SOUL.md wird ersetzt und Ged\xE4chtniseintr\xE4ge werden zusammengef\xFChrt. Vorhandene Dateien werden zuerst gesichert.",
+    profile_confirm_unlink: "\u201E{profile}\u201C trennen?",
+    profile_confirm_unlink_body: "Die Profildateien bleiben unver\xE4ndert.",
+    profile_warnings: "{count} Ged\xE4chtniseintr\xE4ge wurden \xFCbersprungen, weil das Ged\xE4chtnis voll ist."
   },
   a11y: {
     loading: "Spiele werden geladen",
@@ -1092,7 +1163,11 @@ var en_default = {
     backup_not_found: "That backup was not found.",
     trash_not_found: "That deleted item was not found.",
     notifications_unavailable: "Notifications are unavailable in this Hermes install.",
-    notifications_failed: "Could not send or schedule notifications."
+    notifications_failed: "Could not send or schedule notifications.",
+    profiles_unavailable: "Hermes profiles are unavailable in this install.",
+    hermes_profile_not_found: "That Hermes profile does not exist.",
+    hermes_profile_exists: "A Hermes profile with that name already exists.",
+    profile_create_failed: "Could not create the Hermes profile."
   },
   status: {
     completed: "Completed",
@@ -1408,7 +1483,36 @@ var en_default = {
     trash_empty: "Nothing deleted yet.",
     trash_restore: "Restore",
     trash_delete: "Delete forever",
-    corrupt_files: "Quarantined files"
+    corrupt_files: "Quarantined files",
+    profile: "Profile",
+    profile_librarian: "Librarian profile",
+    profile_linked: "Linked",
+    profile_not_linked: "Not linked",
+    profile_none: "No librarian profile is linked yet.",
+    profile_create: "Create Backloggd",
+    profile_create_hint: "Creates the Hermes profile \u201Cbackloggd\u201D with the Backloggd role, memory and icon, and copies the current library data.",
+    profile_create_exists: "The \u201Cbackloggd\u201D profile already exists. Link it from the list below.",
+    profile_link_existing: "Pick an existing Hermes profile to link.",
+    profile_link: "Link",
+    profile_select: "Profile",
+    profile_apply_on_link: "Also apply the Backloggd role, memory and icon",
+    profile_apply_hint: "Existing SOUL.md, memory, profile metadata and avatar are backed up first.",
+    profile_apply: "Apply Backloggd role",
+    profile_unlink: "Unlink",
+    profile_persona_applied: "Role applied",
+    profile_persona_missing: "Role not applied",
+    profile_plugin_missing: "The Backloggd plugin is not installed in this profile.",
+    profile_current: "current",
+    profile_default: "default",
+    profile_created: "Created profile \u201C{profile}\u201D.",
+    profile_linked_notice: "Linked profile \u201C{profile}\u201D.",
+    profile_unlinked: "Unlinked.",
+    profile_applied_notice: "Backloggd role applied.",
+    profile_confirm_apply: "Apply the Backloggd role to \u201C{profile}\u201D?",
+    profile_confirm_apply_body: "SOUL.md will be replaced and memory entries merged. Existing files are backed up first.",
+    profile_confirm_unlink: "Unlink \u201C{profile}\u201D?",
+    profile_confirm_unlink_body: "The profile files stay untouched.",
+    profile_warnings: "{count} memory entries were skipped because memory is full."
   },
   a11y: {
     loading: "Loading games",
@@ -1573,7 +1677,11 @@ var es_default = {
     backup_not_found: "No se encontr\xF3 esa copia de seguridad.",
     trash_not_found: "No se encontr\xF3 ese elemento eliminado.",
     notifications_unavailable: "Las notificaciones no est\xE1n disponibles en esta instalaci\xF3n de Hermes.",
-    notifications_failed: "No se pudieron enviar ni programar las notificaciones."
+    notifications_failed: "No se pudieron enviar ni programar las notificaciones.",
+    profiles_unavailable: "Los perfiles de Hermes no est\xE1n disponibles en esta instalaci\xF3n.",
+    hermes_profile_not_found: "Ese perfil de Hermes no existe.",
+    hermes_profile_exists: "Ya existe un perfil de Hermes con ese nombre.",
+    profile_create_failed: "No se pudo crear el perfil de Hermes."
   },
   status: {
     completed: "Completado",
@@ -1889,7 +1997,36 @@ var es_default = {
     trash_empty: "A\xFAn no se ha eliminado nada.",
     trash_restore: "Restaurar",
     trash_delete: "Eliminar para siempre",
-    corrupt_files: "Archivos en cuarentena"
+    corrupt_files: "Archivos en cuarentena",
+    profile: "Perfil",
+    profile_librarian: "Perfil bibliotecario",
+    profile_linked: "Vinculado",
+    profile_not_linked: "No vinculado",
+    profile_none: "A\xFAn no hay ning\xFAn perfil bibliotecario vinculado.",
+    profile_create: "Crear Backloggd",
+    profile_create_hint: "Crea el perfil de Hermes \xABbackloggd\xBB con la funci\xF3n, memoria e icono de Backloggd y copia los datos actuales de la biblioteca.",
+    profile_create_exists: "El perfil \xABbackloggd\xBB ya existe. Vinc\xFAlalo desde la lista de abajo.",
+    profile_link_existing: "Elige un perfil de Hermes existente para vincular.",
+    profile_link: "Vincular",
+    profile_select: "Perfil",
+    profile_apply_on_link: "Aplicar tambi\xE9n la funci\xF3n, memoria e icono de Backloggd",
+    profile_apply_hint: "Primero se hacen copias de seguridad de SOUL.md, la memoria, los metadatos del perfil y el avatar existentes.",
+    profile_apply: "Aplicar funci\xF3n de Backloggd",
+    profile_unlink: "Desvincular",
+    profile_persona_applied: "Funci\xF3n aplicada",
+    profile_persona_missing: "Funci\xF3n no aplicada",
+    profile_plugin_missing: "El plugin Backloggd no est\xE1 instalado en este perfil.",
+    profile_current: "actual",
+    profile_default: "predeterminado",
+    profile_created: "Perfil \xAB{profile}\xBB creado.",
+    profile_linked_notice: "Perfil \xAB{profile}\xBB vinculado.",
+    profile_unlinked: "Desvinculado.",
+    profile_applied_notice: "Funci\xF3n de Backloggd aplicada.",
+    profile_confirm_apply: "\xBFAplicar la funci\xF3n de Backloggd al perfil \xAB{profile}\xBB?",
+    profile_confirm_apply_body: "Se reemplazar\xE1 SOUL.md y se combinar\xE1n las entradas de memoria. Primero se hacen copias de seguridad de los archivos existentes.",
+    profile_confirm_unlink: "\xBFDesvincular \xAB{profile}\xBB?",
+    profile_confirm_unlink_body: "Los archivos del perfil no se modificar\xE1n.",
+    profile_warnings: "Se omitieron {count} entradas de memoria porque la memoria est\xE1 llena."
   },
   a11y: {
     loading: "Cargando juegos",
@@ -2054,7 +2191,11 @@ var fr_default = {
     backup_not_found: "Cette sauvegarde est introuvable.",
     trash_not_found: "Cet \xE9l\xE9ment supprim\xE9 est introuvable.",
     notifications_unavailable: "Les notifications ne sont pas disponibles dans cette installation de Hermes.",
-    notifications_failed: "Impossible d\u2019envoyer ou de planifier les notifications."
+    notifications_failed: "Impossible d\u2019envoyer ou de planifier les notifications.",
+    profiles_unavailable: "Les profils Hermes ne sont pas disponibles dans cette installation.",
+    hermes_profile_not_found: "Ce profil Hermes n'existe pas.",
+    hermes_profile_exists: "Un profil Hermes portant ce nom existe d\xE9j\xE0.",
+    profile_create_failed: "Impossible de cr\xE9er le profil Hermes."
   },
   status: {
     completed: "Termin\xE9",
@@ -2370,7 +2511,36 @@ var fr_default = {
     trash_empty: "Rien de supprim\xE9 pour l\u2019instant.",
     trash_restore: "Restaurer",
     trash_delete: "Supprimer d\xE9finitivement",
-    corrupt_files: "Fichiers mis en quarantaine"
+    corrupt_files: "Fichiers mis en quarantaine",
+    profile: "Profil",
+    profile_librarian: "Profil biblioth\xE9caire",
+    profile_linked: "Li\xE9",
+    profile_not_linked: "Non li\xE9",
+    profile_none: "Aucun profil biblioth\xE9caire n'est encore li\xE9.",
+    profile_create: "Cr\xE9er Backloggd",
+    profile_create_hint: "Cr\xE9e le profil Hermes \xAB backloggd \xBB avec le r\xF4le, la m\xE9moire et l'ic\xF4ne de Backloggd, et copie les donn\xE9es actuelles de la biblioth\xE8que.",
+    profile_create_exists: "Le profil \xAB backloggd \xBB existe d\xE9j\xE0. Liez-le depuis la liste ci-dessous.",
+    profile_link_existing: "Choisissez un profil Hermes existant \xE0 lier.",
+    profile_link: "Lier",
+    profile_select: "Profil",
+    profile_apply_on_link: "Appliquer aussi le r\xF4le, la m\xE9moire et l'ic\xF4ne de Backloggd",
+    profile_apply_hint: "Les SOUL.md, m\xE9moire, m\xE9tadonn\xE9es de profil et avatar existants sont d'abord sauvegard\xE9s.",
+    profile_apply: "Appliquer le r\xF4le Backloggd",
+    profile_unlink: "D\xE9lier",
+    profile_persona_applied: "R\xF4le appliqu\xE9",
+    profile_persona_missing: "R\xF4le non appliqu\xE9",
+    profile_plugin_missing: "Le plugin Backloggd n'est pas install\xE9 dans ce profil.",
+    profile_current: "actuel",
+    profile_default: "par d\xE9faut",
+    profile_created: "Profil \xAB {profile} \xBB cr\xE9\xE9.",
+    profile_linked_notice: "Profil \xAB {profile} \xBB li\xE9.",
+    profile_unlinked: "D\xE9tach\xE9.",
+    profile_applied_notice: "R\xF4le Backloggd appliqu\xE9.",
+    profile_confirm_apply: "Appliquer le r\xF4le Backloggd au profil \xAB {profile} \xBB ?",
+    profile_confirm_apply_body: "SOUL.md sera remplac\xE9 et les entr\xE9es de m\xE9moire fusionn\xE9es. Les fichiers existants sont d'abord sauvegard\xE9s.",
+    profile_confirm_unlink: "D\xE9lier \xAB {profile} \xBB ?",
+    profile_confirm_unlink_body: "Les fichiers du profil restent intacts.",
+    profile_warnings: "{count} entr\xE9es de m\xE9moire ont \xE9t\xE9 ignor\xE9es car la m\xE9moire est pleine."
   },
   a11y: {
     loading: "Chargement des jeux",
@@ -2535,7 +2705,11 @@ var it_default = {
     backup_not_found: "Backup non trovato.",
     trash_not_found: "Elemento eliminato non trovato.",
     notifications_unavailable: "Le notifiche non sono disponibili in questa installazione di Hermes.",
-    notifications_failed: "Impossibile inviare o pianificare le notifiche."
+    notifications_failed: "Impossibile inviare o pianificare le notifiche.",
+    profiles_unavailable: "I profili Hermes non sono disponibili in questa installazione.",
+    hermes_profile_not_found: "Quel profilo Hermes non esiste.",
+    hermes_profile_exists: "Esiste gi\xE0 un profilo Hermes con quel nome.",
+    profile_create_failed: "Impossibile creare il profilo Hermes."
   },
   status: {
     completed: "Completato",
@@ -2851,7 +3025,36 @@ var it_default = {
     trash_empty: "Niente di eliminato ancora.",
     trash_restore: "Ripristina",
     trash_delete: "Elimina definitivamente",
-    corrupt_files: "File in quarantena"
+    corrupt_files: "File in quarantena",
+    profile: "Profilo",
+    profile_librarian: "Profilo bibliotecario",
+    profile_linked: "Collegato",
+    profile_not_linked: "Non collegato",
+    profile_none: "Nessun profilo bibliotecario collegato.",
+    profile_create: "Crea Backloggd",
+    profile_create_hint: "Crea il profilo Hermes \xABbackloggd\xBB con ruolo, memoria e icona di Backloggd e copia i dati attuali della libreria.",
+    profile_create_exists: "Il profilo \xABbackloggd\xBB esiste gi\xE0. Collegalo dall'elenco qui sotto.",
+    profile_link_existing: "Scegli un profilo Hermes esistente da collegare.",
+    profile_link: "Collega",
+    profile_select: "Profilo",
+    profile_apply_on_link: "Applica anche ruolo, memoria e icona di Backloggd",
+    profile_apply_hint: "SOUL.md, memoria, metadati del profilo e avatar esistenti vengono prima salvati in un backup.",
+    profile_apply: "Applica ruolo Backloggd",
+    profile_unlink: "Scollega",
+    profile_persona_applied: "Ruolo applicato",
+    profile_persona_missing: "Ruolo non applicato",
+    profile_plugin_missing: "Il plugin Backloggd non \xE8 installato in questo profilo.",
+    profile_current: "attuale",
+    profile_default: "predefinito",
+    profile_created: "Profilo \xAB{profile}\xBB creato.",
+    profile_linked_notice: "Profilo \xAB{profile}\xBB collegato.",
+    profile_unlinked: "Scollegato.",
+    profile_applied_notice: "Ruolo Backloggd applicato.",
+    profile_confirm_apply: "Applicare il ruolo Backloggd al profilo \xAB{profile}\xBB?",
+    profile_confirm_apply_body: "SOUL.md verr\xE0 sostituito e le voci di memoria unite. I file esistenti vengono prima salvati in un backup.",
+    profile_confirm_unlink: "Scollegare \xAB{profile}\xBB?",
+    profile_confirm_unlink_body: "I file del profilo restano invariati.",
+    profile_warnings: "{count} voci di memoria sono state saltate perch\xE9 la memoria \xE8 piena."
   },
   a11y: {
     loading: "Caricamento giochi",
@@ -3016,7 +3219,11 @@ var ja_default = {
     backup_not_found: "\u305D\u306E\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u306F\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
     trash_not_found: "\u305D\u306E\u524A\u9664\u6E08\u307F\u30A2\u30A4\u30C6\u30E0\u306F\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
     notifications_unavailable: "\u3053\u306E Hermes \u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u3067\u306F\u901A\u77E5\u3092\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002",
-    notifications_failed: "\u901A\u77E5\u3092\u9001\u4FE1\u307E\u305F\u306F\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
+    notifications_failed: "\u901A\u77E5\u3092\u9001\u4FE1\u307E\u305F\u306F\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+    profiles_unavailable: "\u3053\u306E\u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u3067\u306F Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002",
+    hermes_profile_not_found: "\u305D\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306F\u5B58\u5728\u3057\u307E\u305B\u3093\u3002",
+    hermes_profile_exists: "\u540C\u3058\u540D\u524D\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u304C\u65E2\u306B\u5B58\u5728\u3057\u307E\u3059\u3002",
+    profile_create_failed: "Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u4F5C\u6210\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
   },
   status: {
     completed: "\u5B8C\u4E86",
@@ -3332,7 +3539,36 @@ var ja_default = {
     trash_empty: "\u307E\u3060\u4F55\u3082\u524A\u9664\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
     trash_restore: "\u5FA9\u5143",
     trash_delete: "\u5B8C\u5168\u306B\u524A\u9664",
-    corrupt_files: "\u9694\u96E2\u3055\u308C\u305F\u30D5\u30A1\u30A4\u30EB"
+    corrupt_files: "\u9694\u96E2\u3055\u308C\u305F\u30D5\u30A1\u30A4\u30EB",
+    profile: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB",
+    profile_librarian: "\u53F8\u66F8\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB",
+    profile_linked: "\u30EA\u30F3\u30AF\u6E08\u307F",
+    profile_not_linked: "\u672A\u30EA\u30F3\u30AF",
+    profile_none: "\u53F8\u66F8\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306F\u307E\u3060\u30EA\u30F3\u30AF\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
+    profile_create: "Backloggd \u3092\u4F5C\u6210",
+    profile_create_hint: "Backloggd \u306E\u5F79\u5272\u3001\u30E1\u30E2\u30EA\u3001\u30A2\u30A4\u30B3\u30F3\u4ED8\u304D\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u300Cbackloggd\u300D\u3092\u4F5C\u6210\u3057\u3001\u73FE\u5728\u306E\u30E9\u30A4\u30D6\u30E9\u30EA\u30C7\u30FC\u30BF\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3059\u3002",
+    profile_create_exists: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u300Cbackloggd\u300D\u306F\u65E2\u306B\u5B58\u5728\u3057\u307E\u3059\u3002\u4E0B\u306E\u30EA\u30B9\u30C8\u304B\u3089\u30EA\u30F3\u30AF\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    profile_link_existing: "\u30EA\u30F3\u30AF\u3059\u308B\u65E2\u5B58\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    profile_link: "\u30EA\u30F3\u30AF",
+    profile_select: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB",
+    profile_apply_on_link: "Backloggd \u306E\u5F79\u5272\u3001\u30E1\u30E2\u30EA\u3001\u30A2\u30A4\u30B3\u30F3\u3082\u9069\u7528\u3059\u308B",
+    profile_apply_hint: "\u65E2\u5B58\u306E SOUL.md\u3001\u30E1\u30E2\u30EA\u3001\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306E\u30E1\u30BF\u30C7\u30FC\u30BF\u3001\u30A2\u30D0\u30BF\u30FC\u306F\u5148\u306B\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u3055\u308C\u307E\u3059\u3002",
+    profile_apply: "Backloggd \u306E\u5F79\u5272\u3092\u9069\u7528",
+    profile_unlink: "\u30EA\u30F3\u30AF\u89E3\u9664",
+    profile_persona_applied: "\u5F79\u5272\u9069\u7528\u6E08\u307F",
+    profile_persona_missing: "\u5F79\u5272\u672A\u9069\u7528",
+    profile_plugin_missing: "\u3053\u306E\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306B\u306F Backloggd \u30D7\u30E9\u30B0\u30A4\u30F3\u304C\u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
+    profile_current: "\u73FE\u5728",
+    profile_default: "\u30C7\u30D5\u30A9\u30EB\u30C8",
+    profile_created: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u300C{profile}\u300D\u3092\u4F5C\u6210\u3057\u307E\u3057\u305F\u3002",
+    profile_linked_notice: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u300C{profile}\u300D\u3092\u30EA\u30F3\u30AF\u3057\u307E\u3057\u305F\u3002",
+    profile_unlinked: "\u30EA\u30F3\u30AF\u3092\u89E3\u9664\u3057\u307E\u3057\u305F\u3002",
+    profile_applied_notice: "Backloggd \u306E\u5F79\u5272\u3092\u9069\u7528\u3057\u307E\u3057\u305F\u3002",
+    profile_confirm_apply: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u300C{profile}\u300D\u306B Backloggd \u306E\u5F79\u5272\u3092\u9069\u7528\u3057\u307E\u3059\u304B\uFF1F",
+    profile_confirm_apply_body: "SOUL.md \u306F\u7F6E\u304D\u63DB\u3048\u3089\u308C\u3001\u30E1\u30E2\u30EA\u9805\u76EE\u306F\u7D71\u5408\u3055\u308C\u307E\u3059\u3002\u65E2\u5B58\u306E\u30D5\u30A1\u30A4\u30EB\u306F\u5148\u306B\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u3055\u308C\u307E\u3059\u3002",
+    profile_confirm_unlink: "\u300C{profile}\u300D\u306E\u30EA\u30F3\u30AF\u3092\u89E3\u9664\u3057\u307E\u3059\u304B\uFF1F",
+    profile_confirm_unlink_body: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306E\u30D5\u30A1\u30A4\u30EB\u306F\u5909\u66F4\u3055\u308C\u307E\u305B\u3093\u3002",
+    profile_warnings: "\u30E1\u30E2\u30EA\u304C\u3044\u3063\u3071\u3044\u306E\u305F\u3081 {count} \u4EF6\u306E\u30E1\u30E2\u30EA\u9805\u76EE\u3092\u30B9\u30AD\u30C3\u30D7\u3057\u307E\u3057\u305F\u3002"
   },
   a11y: {
     loading: "\u30B2\u30FC\u30E0\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D",
@@ -3497,7 +3733,11 @@ var ko_default = {
     backup_not_found: "\uD574\uB2F9 \uBC31\uC5C5\uC744 \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
     trash_not_found: "\uD574\uB2F9 \uC0AD\uC81C\uB41C \uD56D\uBAA9\uC744 \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
     notifications_unavailable: "\uC774 Hermes \uC124\uCE58\uC5D0\uC11C\uB294 \uC54C\uB9BC\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
-    notifications_failed: "\uC54C\uB9BC\uC744 \uBCF4\uB0B4\uAC70\uB098 \uC608\uC57D\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    notifications_failed: "\uC54C\uB9BC\uC744 \uBCF4\uB0B4\uAC70\uB098 \uC608\uC57D\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    profiles_unavailable: "\uC774 \uC124\uCE58\uC5D0\uC11C\uB294 Hermes \uD504\uB85C\uD544\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    hermes_profile_not_found: "\uD574\uB2F9 Hermes \uD504\uB85C\uD544\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    hermes_profile_exists: "\uAC19\uC740 \uC774\uB984\uC758 Hermes \uD504\uB85C\uD544\uC774 \uC774\uBBF8 \uC788\uC2B5\uB2C8\uB2E4.",
+    profile_create_failed: "Hermes \uD504\uB85C\uD544\uC744 \uB9CC\uB4E4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4."
   },
   status: {
     completed: "\uC644\uB8CC",
@@ -3813,7 +4053,36 @@ var ko_default = {
     trash_empty: "\uC544\uC9C1 \uC0AD\uC81C\uB41C \uD56D\uBAA9\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
     trash_restore: "\uBCF5\uC6D0",
     trash_delete: "\uC601\uAD6C \uC0AD\uC81C",
-    corrupt_files: "\uACA9\uB9AC\uB41C \uD30C\uC77C"
+    corrupt_files: "\uACA9\uB9AC\uB41C \uD30C\uC77C",
+    profile: "\uD504\uB85C\uD544",
+    profile_librarian: "\uC0AC\uC11C \uD504\uB85C\uD544",
+    profile_linked: "\uC5F0\uACB0\uB428",
+    profile_not_linked: "\uC5F0\uACB0 \uC548 \uB428",
+    profile_none: "\uC544\uC9C1 \uC5F0\uACB0\uB41C \uC0AC\uC11C \uD504\uB85C\uD544\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    profile_create: "Backloggd \uB9CC\uB4E4\uAE30",
+    profile_create_hint: "Backloggd \uC5ED\uD560, \uBA54\uBAA8\uB9AC, \uC544\uC774\uCF58\uC774 \uC788\uB294 Hermes \uD504\uB85C\uD544 'backloggd'\uB97C \uB9CC\uB4E4\uACE0 \uD604\uC7AC \uB77C\uC774\uBE0C\uB7EC\uB9AC \uB370\uC774\uD130\uB97C \uBCF5\uC0AC\uD569\uB2C8\uB2E4.",
+    profile_create_exists: "'backloggd' \uD504\uB85C\uD544\uC774 \uC774\uBBF8 \uC788\uC2B5\uB2C8\uB2E4. \uC544\uB798 \uBAA9\uB85D\uC5D0\uC11C \uC5F0\uACB0\uD558\uC138\uC694.",
+    profile_link_existing: "\uC5F0\uACB0\uD560 \uAE30\uC874 Hermes \uD504\uB85C\uD544\uC744 \uC120\uD0DD\uD558\uC138\uC694.",
+    profile_link: "\uC5F0\uACB0",
+    profile_select: "\uD504\uB85C\uD544",
+    profile_apply_on_link: "Backloggd \uC5ED\uD560, \uBA54\uBAA8\uB9AC, \uC544\uC774\uCF58\uB3C4 \uC801\uC6A9",
+    profile_apply_hint: "\uAE30\uC874 SOUL.md, \uBA54\uBAA8\uB9AC, \uD504\uB85C\uD544 \uBA54\uD0C0\uB370\uC774\uD130, \uC544\uBC14\uD0C0\uB97C \uBA3C\uC800 \uBC31\uC5C5\uD569\uB2C8\uB2E4.",
+    profile_apply: "Backloggd \uC5ED\uD560 \uC801\uC6A9",
+    profile_unlink: "\uC5F0\uACB0 \uD574\uC81C",
+    profile_persona_applied: "\uC5ED\uD560 \uC801\uC6A9\uB428",
+    profile_persona_missing: "\uC5ED\uD560 \uC801\uC6A9 \uC548 \uB428",
+    profile_plugin_missing: "\uC774 \uD504\uB85C\uD544\uC5D0\uB294 Backloggd \uD50C\uB7EC\uADF8\uC778\uC774 \uC124\uCE58\uB418\uC5B4 \uC788\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    profile_current: "\uD604\uC7AC",
+    profile_default: "\uAE30\uBCF8",
+    profile_created: "\uD504\uB85C\uD544 '{profile}'\uC744(\uB97C) \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4.",
+    profile_linked_notice: "\uD504\uB85C\uD544 '{profile}'\uC744(\uB97C) \uC5F0\uACB0\uD588\uC2B5\uB2C8\uB2E4.",
+    profile_unlinked: "\uC5F0\uACB0\uC744 \uD574\uC81C\uD588\uC2B5\uB2C8\uB2E4.",
+    profile_applied_notice: "Backloggd \uC5ED\uD560\uC744 \uC801\uC6A9\uD588\uC2B5\uB2C8\uB2E4.",
+    profile_confirm_apply: "\uD504\uB85C\uD544 '{profile}'\uC5D0 Backloggd \uC5ED\uD560\uC744 \uC801\uC6A9\uD560\uAE4C\uC694?",
+    profile_confirm_apply_body: "SOUL.md\uAC00 \uAD50\uCCB4\uB418\uACE0 \uBA54\uBAA8\uB9AC \uD56D\uBAA9\uC774 \uBCD1\uD569\uB429\uB2C8\uB2E4. \uAE30\uC874 \uD30C\uC77C\uC744 \uBA3C\uC800 \uBC31\uC5C5\uD569\uB2C8\uB2E4.",
+    profile_confirm_unlink: "'{profile}' \uC5F0\uACB0\uC744 \uD574\uC81C\uD560\uAE4C\uC694?",
+    profile_confirm_unlink_body: "\uD504\uB85C\uD544 \uD30C\uC77C\uC740 \uBCC0\uACBD\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    profile_warnings: "\uBA54\uBAA8\uB9AC\uAC00 \uAC00\uB4DD \uCC28\uC11C \uBA54\uBAA8\uB9AC \uD56D\uBAA9 {count}\uAC1C\uB97C \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4."
   },
   a11y: {
     loading: "\uAC8C\uC784 \uBD88\uB7EC\uC624\uB294 \uC911",
@@ -3978,7 +4247,11 @@ var pt_default = {
     backup_not_found: "Esse backup n\xE3o foi encontrado.",
     trash_not_found: "Esse item exclu\xEDdo n\xE3o foi encontrado.",
     notifications_unavailable: "As notifica\xE7\xF5es n\xE3o est\xE3o dispon\xEDveis nesta instala\xE7\xE3o do Hermes.",
-    notifications_failed: "N\xE3o foi poss\xEDvel enviar ou agendar as notifica\xE7\xF5es."
+    notifications_failed: "N\xE3o foi poss\xEDvel enviar ou agendar as notifica\xE7\xF5es.",
+    profiles_unavailable: "Os perfis do Hermes n\xE3o est\xE3o dispon\xEDveis nesta instala\xE7\xE3o.",
+    hermes_profile_not_found: "Esse perfil do Hermes n\xE3o existe.",
+    hermes_profile_exists: "J\xE1 existe um perfil do Hermes com esse nome.",
+    profile_create_failed: "N\xE3o foi poss\xEDvel criar o perfil do Hermes."
   },
   status: {
     completed: "Conclu\xEDdo",
@@ -4294,7 +4567,36 @@ var pt_default = {
     trash_empty: "Nada exclu\xEDdo ainda.",
     trash_restore: "Restaurar",
     trash_delete: "Excluir para sempre",
-    corrupt_files: "Arquivos em quarentena"
+    corrupt_files: "Arquivos em quarentena",
+    profile: "Perfil",
+    profile_librarian: "Perfil bibliotec\xE1rio",
+    profile_linked: "Vinculado",
+    profile_not_linked: "N\xE3o vinculado",
+    profile_none: "Nenhum perfil bibliotec\xE1rio vinculado ainda.",
+    profile_create: "Criar Backloggd",
+    profile_create_hint: "Cria o perfil do Hermes \xABbackloggd\xBB com o papel, a mem\xF3ria e o \xEDcone do Backloggd e copia os dados atuais da biblioteca.",
+    profile_create_exists: "O perfil \xABbackloggd\xBB j\xE1 existe. Vincule-o na lista abaixo.",
+    profile_link_existing: "Escolha um perfil do Hermes existente para vincular.",
+    profile_link: "Vincular",
+    profile_select: "Perfil",
+    profile_apply_on_link: "Aplicar tamb\xE9m o papel, a mem\xF3ria e o \xEDcone do Backloggd",
+    profile_apply_hint: "SOUL.md, mem\xF3ria, metadados do perfil e avatar existentes s\xE3o copiados como backup primeiro.",
+    profile_apply: "Aplicar papel do Backloggd",
+    profile_unlink: "Desvincular",
+    profile_persona_applied: "Papel aplicado",
+    profile_persona_missing: "Papel n\xE3o aplicado",
+    profile_plugin_missing: "O plugin Backloggd n\xE3o est\xE1 instalado neste perfil.",
+    profile_current: "atual",
+    profile_default: "padr\xE3o",
+    profile_created: "Perfil \xAB{profile}\xBB criado.",
+    profile_linked_notice: "Perfil \xAB{profile}\xBB vinculado.",
+    profile_unlinked: "Desvinculado.",
+    profile_applied_notice: "Papel do Backloggd aplicado.",
+    profile_confirm_apply: "Aplicar o papel do Backloggd ao perfil \xAB{profile}\xBB?",
+    profile_confirm_apply_body: "SOUL.md ser\xE1 substitu\xEDdo e as entradas de mem\xF3ria mescladas. Os arquivos existentes s\xE3o copiados como backup primeiro.",
+    profile_confirm_unlink: "Desvincular \xAB{profile}\xBB?",
+    profile_confirm_unlink_body: "Os arquivos do perfil permanecem intactos.",
+    profile_warnings: "{count} entradas de mem\xF3ria foram ignoradas porque a mem\xF3ria est\xE1 cheia."
   },
   a11y: {
     loading: "Carregando jogos",
@@ -4459,7 +4761,11 @@ var ru_default = {
     backup_not_found: "\u0422\u0430\u043A\u043E\u0439 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u043E\u0439 \u043A\u043E\u043F\u0438\u0438 \u043D\u0435\u0442.",
     trash_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u0433\u043E \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0435\u0442.",
     notifications_unavailable: "\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u0432 \u044D\u0442\u043E\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0435 Hermes.",
-    notifications_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0438\u043B\u0438 \u0437\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F."
+    notifications_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0438\u043B\u0438 \u0437\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F.",
+    profiles_unavailable: "\u041F\u0440\u043E\u0444\u0438\u043B\u0438 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u0432 \u044D\u0442\u043E\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0435.",
+    hermes_profile_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0444\u0438\u043B\u044F Hermes \u043D\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442.",
+    hermes_profile_exists: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C Hermes \u0441 \u0442\u0430\u043A\u0438\u043C \u0438\u043C\u0435\u043D\u0435\u043C \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442.",
+    profile_create_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u043F\u0440\u043E\u0444\u0438\u043B\u044C Hermes."
   },
   status: {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -4775,7 +5081,36 @@ var ru_default = {
     trash_empty: "\u041F\u043E\u043A\u0430 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0443\u0434\u0430\u043B\u0435\u043D\u043E.",
     trash_restore: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C",
     trash_delete: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043D\u0430\u0432\u0441\u0435\u0433\u0434\u0430",
-    corrupt_files: "\u041A\u0430\u0440\u0430\u043D\u0442\u0438\u043D\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u044B"
+    corrupt_files: "\u041A\u0430\u0440\u0430\u043D\u0442\u0438\u043D\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u044B",
+    profile: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C",
+    profile_librarian: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C-\u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u0440\u044C",
+    profile_linked: "\u041F\u0440\u0438\u0432\u044F\u0437\u0430\u043D",
+    profile_not_linked: "\u041D\u0435 \u043F\u0440\u0438\u0432\u044F\u0437\u0430\u043D",
+    profile_none: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C-\u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430\u0440\u044C \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u0440\u0438\u0432\u044F\u0437\u0430\u043D.",
+    profile_create: "\u0421\u043E\u0437\u0434\u0430\u0442\u044C Backloggd",
+    profile_create_hint: "\u0421\u043E\u0437\u0434\u0430\u0451\u0442 \u043F\u0440\u043E\u0444\u0438\u043B\u044C Hermes \xABbackloggd\xBB \u0441 \u0440\u043E\u043B\u044C\u044E, \u043F\u0430\u043C\u044F\u0442\u044C\u044E \u0438 \u0438\u043A\u043E\u043D\u043A\u043E\u0439 Backloggd \u0438 \u043A\u043E\u043F\u0438\u0440\u0443\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0438\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438.",
+    profile_create_exists: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C \xABbackloggd\xBB \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442. \u041F\u0440\u0438\u0432\u044F\u0436\u0438 \u0435\u0433\u043E \u0438\u0437 \u0441\u043F\u0438\u0441\u043A\u0430 \u043D\u0438\u0436\u0435.",
+    profile_link_existing: "\u0412\u044B\u0431\u0435\u0440\u0438 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C Hermes \u0434\u043B\u044F \u043F\u0440\u0438\u0432\u044F\u0437\u043A\u0438.",
+    profile_link: "\u041F\u0440\u0438\u0432\u044F\u0437\u0430\u0442\u044C",
+    profile_select: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C",
+    profile_apply_on_link: "\u0422\u0430\u043A\u0436\u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0440\u043E\u043B\u044C, \u043F\u0430\u043C\u044F\u0442\u044C \u0438 \u0438\u043A\u043E\u043D\u043A\u0443 Backloggd",
+    profile_apply_hint: "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 SOUL.md, \u043F\u0430\u043C\u044F\u0442\u044C, \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u043D\u044B\u0435 \u043F\u0440\u043E\u0444\u0438\u043B\u044F \u0438 \u0430\u0432\u0430\u0442\u0430\u0440 \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E.",
+    profile_apply: "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0440\u043E\u043B\u044C Backloggd",
+    profile_unlink: "\u041E\u0442\u0432\u044F\u0437\u0430\u0442\u044C",
+    profile_persona_applied: "\u0420\u043E\u043B\u044C \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0430",
+    profile_persona_missing: "\u0420\u043E\u043B\u044C \u043D\u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0430",
+    profile_plugin_missing: "\u041F\u043B\u0430\u0433\u0438\u043D Backloggd \u043D\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D \u0432 \u044D\u0442\u043E\u043C \u043F\u0440\u043E\u0444\u0438\u043B\u0435.",
+    profile_current: "\u0442\u0435\u043A\u0443\u0449\u0438\u0439",
+    profile_default: "\u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+    profile_created: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C \xAB{profile}\xBB \u0441\u043E\u0437\u0434\u0430\u043D.",
+    profile_linked_notice: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C \xAB{profile}\xBB \u043F\u0440\u0438\u0432\u044F\u0437\u0430\u043D.",
+    profile_unlinked: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C \u043E\u0442\u0432\u044F\u0437\u0430\u043D.",
+    profile_applied_notice: "\u0420\u043E\u043B\u044C Backloggd \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0430.",
+    profile_confirm_apply: "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0440\u043E\u043B\u044C Backloggd \u043A \u043F\u0440\u043E\u0444\u0438\u043B\u044E \xAB{profile}\xBB?",
+    profile_confirm_apply_body: "SOUL.md \u0431\u0443\u0434\u0435\u0442 \u0437\u0430\u043C\u0435\u043D\u0451\u043D, \u0430 \u0437\u0430\u043F\u0438\u0441\u0438 \u043F\u0430\u043C\u044F\u0442\u0438 \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u044B. \u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u0444\u0430\u0439\u043B\u044B \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E.",
+    profile_confirm_unlink: "\u041E\u0442\u0432\u044F\u0437\u0430\u0442\u044C \xAB{profile}\xBB?",
+    profile_confirm_unlink_body: "\u0424\u0430\u0439\u043B\u044B \u043F\u0440\u043E\u0444\u0438\u043B\u044F \u043E\u0441\u0442\u0430\u043D\u0443\u0442\u0441\u044F \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439.",
+    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u043F\u0430\u043C\u044F\u0442\u0438: {count} \u2014 \u043F\u0430\u043C\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430."
   },
   a11y: {
     loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0438\u0433\u0440",
@@ -4940,7 +5275,11 @@ var tr_default = {
     backup_not_found: "Bu yedek bulunamad\u0131.",
     trash_not_found: "Bu silinmi\u015F \xF6\u011Fe bulunamad\u0131.",
     notifications_unavailable: "Bildirimler bu Hermes kurulumunda kullan\u0131lam\u0131yor.",
-    notifications_failed: "Bildirimler g\xF6nderilemedi veya planlanamad\u0131."
+    notifications_failed: "Bildirimler g\xF6nderilemedi veya planlanamad\u0131.",
+    profiles_unavailable: "Hermes profilleri bu kurulumda kullan\u0131lam\u0131yor.",
+    hermes_profile_not_found: "Bu Hermes profili mevcut de\u011Fil.",
+    hermes_profile_exists: "Bu adda bir Hermes profili zaten var.",
+    profile_create_failed: "Hermes profili olu\u015Fturulamad\u0131."
   },
   status: {
     completed: "Tamamland\u0131",
@@ -5256,7 +5595,36 @@ var tr_default = {
     trash_empty: "Hen\xFCz silinen bir \u015Fey yok.",
     trash_restore: "Geri y\xFCkle",
     trash_delete: "Kal\u0131c\u0131 olarak sil",
-    corrupt_files: "Karantinaya al\u0131nan dosyalar"
+    corrupt_files: "Karantinaya al\u0131nan dosyalar",
+    profile: "Profil",
+    profile_librarian: "K\xFCt\xFCphaneci profili",
+    profile_linked: "Ba\u011Fl\u0131",
+    profile_not_linked: "Ba\u011Fl\u0131 de\u011Fil",
+    profile_none: "Hen\xFCz ba\u011Fl\u0131 bir k\xFCt\xFCphaneci profili yok.",
+    profile_create: "Backloggd olu\u015Ftur",
+    profile_create_hint: "Backloggd rol\xFC, belle\u011Fi ve simgesiyle Hermes \xABbackloggd\xBB profilini olu\u015Fturur ve mevcut kitapl\u0131k verilerini kopyalar.",
+    profile_create_exists: "\xABbackloggd\xBB profili zaten var. A\u015Fa\u011F\u0131daki listeden ba\u011Flay\u0131n.",
+    profile_link_existing: "Ba\u011Flamak i\xE7in mevcut bir Hermes profili se\xE7in.",
+    profile_link: "Ba\u011Fla",
+    profile_select: "Profil",
+    profile_apply_on_link: "Backloggd rol\xFCn\xFC, belle\u011Fini ve simgesini de uygula",
+    profile_apply_hint: "Mevcut SOUL.md, bellek, profil meta verileri ve avatar \xF6nce yedeklenir.",
+    profile_apply: "Backloggd rol\xFCn\xFC uygula",
+    profile_unlink: "Ba\u011Flant\u0131y\u0131 kald\u0131r",
+    profile_persona_applied: "Rol uyguland\u0131",
+    profile_persona_missing: "Rol uygulanmad\u0131",
+    profile_plugin_missing: "Backloggd eklentisi bu profilde y\xFCkl\xFC de\u011Fil.",
+    profile_current: "ge\xE7erli",
+    profile_default: "varsay\u0131lan",
+    profile_created: "\xAB{profile}\xBB profili olu\u015Fturuldu.",
+    profile_linked_notice: "\xAB{profile}\xBB profili ba\u011Fland\u0131.",
+    profile_unlinked: "Ba\u011Flant\u0131 kald\u0131r\u0131ld\u0131.",
+    profile_applied_notice: "Backloggd rol\xFC uyguland\u0131.",
+    profile_confirm_apply: "Backloggd rol\xFC \xAB{profile}\xBB profiline uygulans\u0131n m\u0131?",
+    profile_confirm_apply_body: "SOUL.md de\u011Fi\u015Ftirilecek ve bellek girdileri birle\u015Ftirilecek. Mevcut dosyalar \xF6nce yedeklenir.",
+    profile_confirm_unlink: "\xAB{profile}\xBB ba\u011Flant\u0131s\u0131 kald\u0131r\u0131ls\u0131n m\u0131?",
+    profile_confirm_unlink_body: "Profil dosyalar\u0131 de\u011Fi\u015Fmeden kal\u0131r.",
+    profile_warnings: "Bellek dolu oldu\u011Fu i\xE7in {count} bellek girdisi atland\u0131."
   },
   a11y: {
     loading: "Oyunlar y\xFCkleniyor",
@@ -5421,7 +5789,11 @@ var uk_default = {
     backup_not_found: "\u0422\u0430\u043A\u043E\u0457 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u043E\u0457 \u043A\u043E\u043F\u0456\u0457 \u043D\u0435\u043C\u0430\u0454.",
     trash_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u0432\u0438\u0434\u0430\u043B\u0435\u043D\u043E\u0433\u043E \u0435\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0435\u043C\u0430\u0454.",
     notifications_unavailable: "\u0421\u043F\u043E\u0432\u0456\u0449\u0435\u043D\u043D\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0456 \u0432 \u0446\u0456\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0446\u0456 Hermes.",
-    notifications_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043D\u0430\u0434\u0456\u0441\u043B\u0430\u0442\u0438 \u0430\u0431\u043E \u0437\u0430\u043F\u043B\u0430\u043D\u0443\u0432\u0430\u0442\u0438 \u0441\u043F\u043E\u0432\u0456\u0449\u0435\u043D\u043D\u044F."
+    notifications_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043D\u0430\u0434\u0456\u0441\u043B\u0430\u0442\u0438 \u0430\u0431\u043E \u0437\u0430\u043F\u043B\u0430\u043D\u0443\u0432\u0430\u0442\u0438 \u0441\u043F\u043E\u0432\u0456\u0449\u0435\u043D\u043D\u044F.",
+    profiles_unavailable: "\u041F\u0440\u043E\u0444\u0456\u043B\u0456 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0456 \u0432 \u0446\u0456\u0439 \u0456\u043D\u0441\u0442\u0430\u043B\u044F\u0446\u0456\u0457.",
+    hermes_profile_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0444\u0456\u043B\u044E Hermes \u043D\u0435 \u0456\u0441\u043D\u0443\u0454.",
+    hermes_profile_exists: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C Hermes \u0437 \u0442\u0430\u043A\u0438\u043C \u0456\u043C'\u044F\u043C \u0443\u0436\u0435 \u0456\u0441\u043D\u0443\u0454.",
+    profile_create_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0441\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Hermes."
   },
   status: {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -5737,7 +6109,36 @@ var uk_default = {
     trash_empty: "\u0429\u0435 \u043D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0432\u0438\u0434\u0430\u043B\u0435\u043D\u043E.",
     trash_restore: "\u0412\u0456\u0434\u043D\u043E\u0432\u0438\u0442\u0438",
     trash_delete: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u043D\u0430\u0437\u0430\u0432\u0436\u0434\u0438",
-    corrupt_files: "\u041A\u0430\u0440\u0430\u043D\u0442\u0438\u043D\u043D\u0456 \u0444\u0430\u0439\u043B\u0438"
+    corrupt_files: "\u041A\u0430\u0440\u0430\u043D\u0442\u0438\u043D\u043D\u0456 \u0444\u0430\u0439\u043B\u0438",
+    profile: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C",
+    profile_librarian: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C-\u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0430\u0440",
+    profile_linked: "\u041F\u0440\u0438\u0432'\u044F\u0437\u0430\u043D\u043E",
+    profile_not_linked: "\u041D\u0435 \u043F\u0440\u0438\u0432'\u044F\u0437\u0430\u043D\u043E",
+    profile_none: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C-\u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0430\u0440 \u0449\u0435 \u043D\u0435 \u043F\u0440\u0438\u0432'\u044F\u0437\u0430\u043D\u043E.",
+    profile_create: "\u0421\u0442\u0432\u043E\u0440\u0438\u0442\u0438 Backloggd",
+    profile_create_hint: "\u0421\u0442\u0432\u043E\u0440\u044E\u0454 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Hermes \xABbackloggd\xBB \u0456\u0437 \u0440\u043E\u043B\u043B\u044E, \u043F\u0430\u043C'\u044F\u0442\u0442\u044E \u0442\u0430 \u0456\u043A\u043E\u043D\u043A\u043E\u044E Backloggd \u0456 \u043A\u043E\u043F\u0456\u044E\u0454 \u043F\u043E\u0442\u043E\u0447\u043D\u0456 \u0434\u0430\u043D\u0456 \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0438.",
+    profile_create_exists: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C \xABbackloggd\xBB \u0443\u0436\u0435 \u0456\u0441\u043D\u0443\u0454. \u041F\u0440\u0438\u0432'\u044F\u0436\u0438 \u0439\u043E\u0433\u043E \u0437\u0456 \u0441\u043F\u0438\u0441\u043A\u0443 \u043D\u0438\u0436\u0447\u0435.",
+    profile_link_existing: "\u0412\u0438\u0431\u0435\u0440\u0456\u0442\u044C \u043D\u0430\u044F\u0432\u043D\u0438\u0439 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Hermes \u0434\u043B\u044F \u043F\u0440\u0438\u0432'\u044F\u0437\u043A\u0438.",
+    profile_link: "\u041F\u0440\u0438\u0432'\u044F\u0437\u0430\u0442\u0438",
+    profile_select: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C",
+    profile_apply_on_link: "\u0422\u0430\u043A\u043E\u0436 \u0437\u0430\u0441\u0442\u043E\u0441\u0443\u0432\u0430\u0442\u0438 \u0440\u043E\u043B\u044C, \u043F\u0430\u043C'\u044F\u0442\u044C \u0442\u0430 \u0456\u043A\u043E\u043D\u043A\u0443 Backloggd",
+    profile_apply_hint: "\u041D\u0430\u044F\u0432\u043D\u0456 SOUL.md, \u043F\u0430\u043C'\u044F\u0442\u044C, \u043C\u0435\u0442\u0430\u0434\u0430\u043D\u0456 \u043F\u0440\u043E\u0444\u0456\u043B\u044E \u0442\u0430 \u0430\u0432\u0430\u0442\u0430\u0440 \u0441\u043F\u0435\u0440\u0448\u0443 \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u044E\u0442\u044C\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443 \u043A\u043E\u043F\u0456\u044E.",
+    profile_apply: "\u0417\u0430\u0441\u0442\u043E\u0441\u0443\u0432\u0430\u0442\u0438 \u0440\u043E\u043B\u044C Backloggd",
+    profile_unlink: "\u0412\u0456\u0434\u0432'\u044F\u0437\u0430\u0442\u0438",
+    profile_persona_applied: "\u0420\u043E\u043B\u044C \u0437\u0430\u0441\u0442\u043E\u0441\u043E\u0432\u0430\u043D\u043E",
+    profile_persona_missing: "\u0420\u043E\u043B\u044C \u043D\u0435 \u0437\u0430\u0441\u0442\u043E\u0441\u043E\u0432\u0430\u043D\u043E",
+    profile_plugin_missing: "\u041F\u043B\u0430\u0433\u0456\u043D Backloggd \u043D\u0435 \u0432\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u0432 \u0446\u044C\u043E\u043C\u0443 \u043F\u0440\u043E\u0444\u0456\u043B\u0456.",
+    profile_current: "\u043F\u043E\u0442\u043E\u0447\u043D\u0438\u0439",
+    profile_default: "\u0437\u0430 \u0437\u0430\u043C\u043E\u0432\u0447\u0443\u0432\u0430\u043D\u043D\u044F\u043C",
+    profile_created: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C \xAB{profile}\xBB \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u043E.",
+    profile_linked_notice: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C \xAB{profile}\xBB \u043F\u0440\u0438\u0432'\u044F\u0437\u0430\u043D\u043E.",
+    profile_unlinked: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C \u0432\u0456\u0434\u0432'\u044F\u0437\u0430\u043D\u043E.",
+    profile_applied_notice: "\u0420\u043E\u043B\u044C Backloggd \u0437\u0430\u0441\u0442\u043E\u0441\u043E\u0432\u0430\u043D\u043E.",
+    profile_confirm_apply: "\u0417\u0430\u0441\u0442\u043E\u0441\u0443\u0432\u0430\u0442\u0438 \u0440\u043E\u043B\u044C Backloggd \u0434\u043E \u043F\u0440\u043E\u0444\u0456\u043B\u044E \xAB{profile}\xBB?",
+    profile_confirm_apply_body: "SOUL.md \u0431\u0443\u0434\u0435 \u0437\u0430\u043C\u0456\u043D\u0435\u043D\u043E, \u0430 \u0437\u0430\u043F\u0438\u0441\u0438 \u043F\u0430\u043C'\u044F\u0442\u0456 \u043E\u0431'\u0454\u0434\u043D\u0430\u043D\u043E. \u041D\u0430\u044F\u0432\u043D\u0456 \u0444\u0430\u0439\u043B\u0438 \u0441\u043F\u0435\u0440\u0448\u0443 \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u044E\u0442\u044C\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443 \u043A\u043E\u043F\u0456\u044E.",
+    profile_confirm_unlink: "\u0412\u0456\u0434\u0432'\u044F\u0437\u0430\u0442\u0438 \xAB{profile}\xBB?",
+    profile_confirm_unlink_body: "\u0424\u0430\u0439\u043B\u0438 \u043F\u0440\u043E\u0444\u0456\u043B\u044E \u0437\u0430\u043B\u0438\u0448\u0430\u0442\u044C\u0441\u044F \u0431\u0435\u0437 \u0437\u043C\u0456\u043D.",
+    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0456\u0432 \u043F\u0430\u043C'\u044F\u0442\u0456: {count} \u2014 \u043F\u0430\u043C'\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u0432\u043D\u0435\u043D\u0430."
   },
   a11y: {
     loading: "\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0456\u0433\u043E\u0440",
@@ -5902,7 +6303,11 @@ var zh_default = {
     backup_not_found: "\u672A\u627E\u5230\u8BE5\u5907\u4EFD\u3002",
     trash_not_found: "\u672A\u627E\u5230\u8BE5\u5DF2\u5220\u9664\u9879\u76EE\u3002",
     notifications_unavailable: "\u6B64 Hermes \u5B89\u88C5\u4E0D\u652F\u6301\u901A\u77E5\u3002",
-    notifications_failed: "\u65E0\u6CD5\u53D1\u9001\u6216\u5B89\u6392\u901A\u77E5\u3002"
+    notifications_failed: "\u65E0\u6CD5\u53D1\u9001\u6216\u5B89\u6392\u901A\u77E5\u3002",
+    profiles_unavailable: "\u6B64\u5B89\u88C5\u4E2D\u65E0\u6CD5\u4F7F\u7528 Hermes \u914D\u7F6E\u6587\u4EF6\u3002",
+    hermes_profile_not_found: "\u8BE5 Hermes \u914D\u7F6E\u6587\u4EF6\u4E0D\u5B58\u5728\u3002",
+    hermes_profile_exists: "\u5DF2\u5B58\u5728\u540C\u540D Hermes \u914D\u7F6E\u6587\u4EF6\u3002",
+    profile_create_failed: "\u65E0\u6CD5\u521B\u5EFA Hermes \u914D\u7F6E\u6587\u4EF6\u3002"
   },
   status: {
     completed: "\u5DF2\u5B8C\u6210",
@@ -6218,7 +6623,36 @@ var zh_default = {
     trash_empty: "\u5C1A\u672A\u5220\u9664\u4EFB\u4F55\u5185\u5BB9\u3002",
     trash_restore: "\u6062\u590D",
     trash_delete: "\u6C38\u4E45\u5220\u9664",
-    corrupt_files: "\u9694\u79BB\u6587\u4EF6"
+    corrupt_files: "\u9694\u79BB\u6587\u4EF6",
+    profile: "\u914D\u7F6E\u6587\u4EF6",
+    profile_librarian: "\u56FE\u4E66\u7BA1\u7406\u5458\u914D\u7F6E\u6587\u4EF6",
+    profile_linked: "\u5DF2\u5173\u8054",
+    profile_not_linked: "\u672A\u5173\u8054",
+    profile_none: "\u5C1A\u672A\u5173\u8054\u56FE\u4E66\u7BA1\u7406\u5458\u914D\u7F6E\u6587\u4EF6\u3002",
+    profile_create: "\u521B\u5EFA Backloggd",
+    profile_create_hint: "\u521B\u5EFA\u5E26\u6709 Backloggd \u89D2\u8272\u3001\u8BB0\u5FC6\u548C\u56FE\u6807\u7684 Hermes \u914D\u7F6E\u6587\u4EF6\u201Cbackloggd\u201D\uFF0C\u5E76\u590D\u5236\u5F53\u524D\u6E38\u620F\u5E93\u6570\u636E\u3002",
+    profile_create_exists: "\u914D\u7F6E\u6587\u4EF6\u201Cbackloggd\u201D\u5DF2\u5B58\u5728\u3002\u8BF7\u4ECE\u4E0B\u65B9\u5217\u8868\u5173\u8054\u3002",
+    profile_link_existing: "\u9009\u62E9\u4E00\u4E2A\u73B0\u6709\u7684 Hermes \u914D\u7F6E\u6587\u4EF6\u8FDB\u884C\u5173\u8054\u3002",
+    profile_link: "\u5173\u8054",
+    profile_select: "\u914D\u7F6E\u6587\u4EF6",
+    profile_apply_on_link: "\u540C\u65F6\u5E94\u7528 Backloggd \u7684\u89D2\u8272\u3001\u8BB0\u5FC6\u548C\u56FE\u6807",
+    profile_apply_hint: "\u4F1A\u5148\u5907\u4EFD\u73B0\u6709\u7684 SOUL.md\u3001\u8BB0\u5FC6\u3001\u914D\u7F6E\u6587\u4EF6\u5143\u6570\u636E\u548C\u5934\u50CF\u3002",
+    profile_apply: "\u5E94\u7528 Backloggd \u89D2\u8272",
+    profile_unlink: "\u53D6\u6D88\u5173\u8054",
+    profile_persona_applied: "\u5DF2\u5E94\u7528\u89D2\u8272",
+    profile_persona_missing: "\u672A\u5E94\u7528\u89D2\u8272",
+    profile_plugin_missing: "\u6B64\u914D\u7F6E\u6587\u4EF6\u4E2D\u672A\u5B89\u88C5 Backloggd \u63D2\u4EF6\u3002",
+    profile_current: "\u5F53\u524D",
+    profile_default: "\u9ED8\u8BA4",
+    profile_created: "\u5DF2\u521B\u5EFA\u914D\u7F6E\u6587\u4EF6\u201C{profile}\u201D\u3002",
+    profile_linked_notice: "\u5DF2\u5173\u8054\u914D\u7F6E\u6587\u4EF6\u201C{profile}\u201D\u3002",
+    profile_unlinked: "\u5DF2\u53D6\u6D88\u5173\u8054\u3002",
+    profile_applied_notice: "\u5DF2\u5E94\u7528 Backloggd \u89D2\u8272\u3002",
+    profile_confirm_apply: "\u5C06 Backloggd \u89D2\u8272\u5E94\u7528\u5230\u914D\u7F6E\u6587\u4EF6\u201C{profile}\u201D\uFF1F",
+    profile_confirm_apply_body: "\u5C06\u66FF\u6362 SOUL.md \u5E76\u5408\u5E76\u8BB0\u5FC6\u6761\u76EE\u3002\u4F1A\u5148\u5907\u4EFD\u73B0\u6709\u6587\u4EF6\u3002",
+    profile_confirm_unlink: "\u53D6\u6D88\u5173\u8054\u201C{profile}\u201D\uFF1F",
+    profile_confirm_unlink_body: "\u914D\u7F6E\u6587\u4EF6\u4E2D\u7684\u6587\u4EF6\u4FDD\u6301\u4E0D\u53D8\u3002",
+    profile_warnings: "\u7531\u4E8E\u8BB0\u5FC6\u5DF2\u6EE1\uFF0C\u8DF3\u8FC7\u4E86 {count} \u6761\u8BB0\u5FC6\u6761\u76EE\u3002"
   },
   a11y: {
     loading: "\u6B63\u5728\u52A0\u8F7D\u6E38\u620F",
@@ -6383,7 +6817,11 @@ var zh_hant_default = {
     backup_not_found: "\u627E\u4E0D\u5230\u8A72\u5099\u4EFD\u3002",
     trash_not_found: "\u627E\u4E0D\u5230\u8A72\u5DF2\u522A\u9664\u9805\u76EE\u3002",
     notifications_unavailable: "\u6B64 Hermes \u5B89\u88DD\u4E0D\u652F\u63F4\u901A\u77E5\u3002",
-    notifications_failed: "\u7121\u6CD5\u50B3\u9001\u6216\u6392\u5B9A\u901A\u77E5\u3002"
+    notifications_failed: "\u7121\u6CD5\u50B3\u9001\u6216\u6392\u5B9A\u901A\u77E5\u3002",
+    profiles_unavailable: "\u6B64\u5B89\u88DD\u4E2D\u7121\u6CD5\u4F7F\u7528 Hermes \u8A2D\u5B9A\u6A94\u3002",
+    hermes_profile_not_found: "\u8A72 Hermes \u8A2D\u5B9A\u6A94\u4E0D\u5B58\u5728\u3002",
+    hermes_profile_exists: "\u5DF2\u5B58\u5728\u540C\u540D\u7684 Hermes \u8A2D\u5B9A\u6A94\u3002",
+    profile_create_failed: "\u7121\u6CD5\u5EFA\u7ACB Hermes \u8A2D\u5B9A\u6A94\u3002"
   },
   status: {
     completed: "\u5DF2\u5B8C\u6210",
@@ -6699,7 +7137,36 @@ var zh_hant_default = {
     trash_empty: "\u5C1A\u672A\u522A\u9664\u4EFB\u4F55\u5167\u5BB9\u3002",
     trash_restore: "\u9084\u539F",
     trash_delete: "\u6C38\u4E45\u522A\u9664",
-    corrupt_files: "\u9694\u96E2\u6A94\u6848"
+    corrupt_files: "\u9694\u96E2\u6A94\u6848",
+    profile: "\u8A2D\u5B9A\u6A94",
+    profile_librarian: "\u5716\u66F8\u7BA1\u7406\u54E1\u8A2D\u5B9A\u6A94",
+    profile_linked: "\u5DF2\u95DC\u806F",
+    profile_not_linked: "\u672A\u95DC\u806F",
+    profile_none: "\u5C1A\u672A\u95DC\u806F\u5716\u66F8\u7BA1\u7406\u54E1\u8A2D\u5B9A\u6A94\u3002",
+    profile_create: "\u5EFA\u7ACB Backloggd",
+    profile_create_hint: "\u5EFA\u7ACB\u5177\u6709 Backloggd \u89D2\u8272\u3001\u8A18\u61B6\u8207\u5716\u793A\u7684 Hermes \u8A2D\u5B9A\u6A94\u300Cbackloggd\u300D\uFF0C\u4E26\u8907\u88FD\u76EE\u524D\u7684\u904A\u6232\u5EAB\u8CC7\u6599\u3002",
+    profile_create_exists: "\u8A2D\u5B9A\u6A94\u300Cbackloggd\u300D\u5DF2\u5B58\u5728\u3002\u8ACB\u5F9E\u4E0B\u65B9\u6E05\u55AE\u95DC\u806F\u3002",
+    profile_link_existing: "\u9078\u64C7\u73FE\u6709\u7684 Hermes \u8A2D\u5B9A\u6A94\u9032\u884C\u95DC\u806F\u3002",
+    profile_link: "\u95DC\u806F",
+    profile_select: "\u8A2D\u5B9A\u6A94",
+    profile_apply_on_link: "\u540C\u6642\u5957\u7528 Backloggd \u7684\u89D2\u8272\u3001\u8A18\u61B6\u8207\u5716\u793A",
+    profile_apply_hint: "\u6703\u5148\u5099\u4EFD\u73FE\u6709\u7684 SOUL.md\u3001\u8A18\u61B6\u3001\u8A2D\u5B9A\u6A94\u4E2D\u7E7C\u8CC7\u6599\u8207\u982D\u50CF\u3002",
+    profile_apply: "\u5957\u7528 Backloggd \u89D2\u8272",
+    profile_unlink: "\u53D6\u6D88\u95DC\u806F",
+    profile_persona_applied: "\u5DF2\u5957\u7528\u89D2\u8272",
+    profile_persona_missing: "\u672A\u5957\u7528\u89D2\u8272",
+    profile_plugin_missing: "\u6B64\u8A2D\u5B9A\u6A94\u4E2D\u672A\u5B89\u88DD Backloggd \u5916\u639B\u3002",
+    profile_current: "\u76EE\u524D",
+    profile_default: "\u9810\u8A2D",
+    profile_created: "\u5DF2\u5EFA\u7ACB\u8A2D\u5B9A\u6A94\u300C{profile}\u300D\u3002",
+    profile_linked_notice: "\u5DF2\u95DC\u806F\u8A2D\u5B9A\u6A94\u300C{profile}\u300D\u3002",
+    profile_unlinked: "\u5DF2\u53D6\u6D88\u95DC\u806F\u3002",
+    profile_applied_notice: "\u5DF2\u5957\u7528 Backloggd \u89D2\u8272\u3002",
+    profile_confirm_apply: "\u8981\u5C07 Backloggd \u89D2\u8272\u5957\u7528\u5230\u8A2D\u5B9A\u6A94\u300C{profile}\u300D\u55CE\uFF1F",
+    profile_confirm_apply_body: "\u5C07\u53D6\u4EE3 SOUL.md \u4E26\u5408\u4F75\u8A18\u61B6\u9805\u76EE\u3002\u6703\u5148\u5099\u4EFD\u73FE\u6709\u6A94\u6848\u3002",
+    profile_confirm_unlink: "\u8981\u53D6\u6D88\u95DC\u806F\u300C{profile}\u300D\u55CE\uFF1F",
+    profile_confirm_unlink_body: "\u8A2D\u5B9A\u6A94\u4E2D\u7684\u6A94\u6848\u4FDD\u6301\u4E0D\u8B8A\u3002",
+    profile_warnings: "\u7531\u65BC\u8A18\u61B6\u5DF2\u6EFF\uFF0C\u7565\u904E\u4E86 {count} \u689D\u8A18\u61B6\u9805\u76EE\u3002"
   },
   a11y: {
     loading: "\u6B63\u5728\u8F09\u5165\u904A\u6232",
@@ -7016,8 +7483,8 @@ function validateAccountInput(value) {
     } catch {
       return false;
     }
-    const host10 = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host10 !== "backloggd.com") return false;
+    const host11 = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (host11 !== "backloggd.com") return false;
     const parts = url.pathname.split("/").filter(Boolean);
     return parts.length === 2 && parts[0].toLowerCase() === "u" && NAME.test(parts[1]);
   }
@@ -7601,6 +8068,10 @@ var FALLBACK = {
   "settings.request_delay": "Delay between requests (ms)",
   "settings.max_pages": "Maximum list pages per sync",
   "errors.validation_error": "Check the \u201C{field}\u201D field.",
+  "errors.profiles_unavailable": "Hermes profiles are unavailable in this install.",
+  "errors.hermes_profile_not_found": "That Hermes profile does not exist.",
+  "errors.hermes_profile_exists": "A Hermes profile with that name already exists.",
+  "errors.profile_create_failed": "Could not create the Hermes profile.",
   "errors.game_ambiguous": "Several games match \u201C{query}\u201D: {names}. Use a more specific title or slug.",
   "errors.storage_error": "Could not read or write plugin data. Check disk space, permissions and the data folder.",
   "chat.help": "/games \u2014 library summary\n/games help \u2014 this help\n/games status \u2014 sync state and account\n/games setup <user> \u2014 connect a profile and sync\n/games sync \u2014 start a sync\n/games lang <code> \u2014 set the chat language\n/games top [N] \u2014 highest-rated games\n/games suggest [N] \u2014 what to play next\n/games playing|backlog|wishlist|completed|dropped \u2014 list a section\n/games <text> \u2014 search your library",
@@ -7670,7 +8141,36 @@ var FALLBACK = {
   "settings.trash_empty": "Nothing deleted yet.",
   "settings.trash_restore": "Restore",
   "settings.trash_delete": "Delete forever",
-  "settings.corrupt_files": "Quarantined files"
+  "settings.corrupt_files": "Quarantined files",
+  "settings.profile": "Profile",
+  "settings.profile_librarian": "Librarian profile",
+  "settings.profile_linked": "Linked",
+  "settings.profile_not_linked": "Not linked",
+  "settings.profile_none": "No librarian profile is linked yet.",
+  "settings.profile_create": "Create Backloggd",
+  "settings.profile_create_hint": "Creates the Hermes profile \u201Cbackloggd\u201D with the Backloggd role, memory and icon, and copies the current library data.",
+  "settings.profile_create_exists": "The \u201Cbackloggd\u201D profile already exists. Link it from the list below.",
+  "settings.profile_link_existing": "Pick an existing Hermes profile to link.",
+  "settings.profile_link": "Link",
+  "settings.profile_select": "Profile",
+  "settings.profile_apply_on_link": "Also apply the Backloggd role, memory and icon",
+  "settings.profile_apply_hint": "Existing SOUL.md, memory, profile metadata and avatar are backed up first.",
+  "settings.profile_apply": "Apply Backloggd role",
+  "settings.profile_unlink": "Unlink",
+  "settings.profile_persona_applied": "Role applied",
+  "settings.profile_persona_missing": "Role not applied",
+  "settings.profile_plugin_missing": "The Backloggd plugin is not installed in this profile.",
+  "settings.profile_current": "current",
+  "settings.profile_default": "default",
+  "settings.profile_created": "Created profile \u201C{profile}\u201D.",
+  "settings.profile_linked_notice": "Linked profile \u201C{profile}\u201D.",
+  "settings.profile_unlinked": "Unlinked.",
+  "settings.profile_applied_notice": "Backloggd role applied.",
+  "settings.profile_confirm_apply": "Apply the Backloggd role to \u201C{profile}\u201D?",
+  "settings.profile_confirm_apply_body": "SOUL.md will be replaced and memory entries merged. Existing files are backed up first.",
+  "settings.profile_confirm_unlink": "Unlink \u201C{profile}\u201D?",
+  "settings.profile_confirm_unlink_body": "The profile files stay untouched.",
+  "settings.profile_warnings": "{count} memory entries were skipped because memory is full."
 };
 function makeT(t) {
   return (key, params) => {
@@ -7967,6 +8467,7 @@ var SECTIONS = [
 ];
 var SETTINGS_SECTIONS = [
   "account",
+  "profile",
   "library",
   "game",
   "stats",
@@ -10766,9 +11267,9 @@ function App({ ctx }) {
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n5, useI18n as useI18n3, useQuery as useQuery8, queryClient as queryClient5 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback6, useEffect as useEffect9, useRef as useRef6, useState as useState11 } from "react";
-import { jsx as jsx40, jsxs as jsxs36 } from "react/jsx-runtime";
+import { usePluginI18n as usePluginI18n5, useI18n as useI18n3, useQuery as useQuery9, queryClient as queryClient6 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback6, useEffect as useEffect9, useRef as useRef6, useState as useState12 } from "react";
+import { jsx as jsx41, jsxs as jsxs37 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
@@ -11985,9 +12486,232 @@ function PricesSection({ config, save, t }) {
   });
 }
 
-// desktop/src/pages/settings/StatsSection.js
-import { ListRow as ListRow9, ToggleRow as ToggleRow5 } from "@hermes/plugin-sdk";
+// desktop/src/pages/settings/ProfileSection.js
+import {
+  Badge as Badge12,
+  Button as Button19,
+  ConfirmDialog as ConfirmDialog3,
+  ListRow as ListRow9,
+  ToggleRow as ToggleRow5,
+  host as host9,
+  queryClient as queryClient5,
+  useQuery as useQuery8
+} from "@hermes/plugin-sdk";
+import { useState as useState11 } from "react";
 import { jsx as jsx39, jsxs as jsxs35 } from "react/jsx-runtime";
+function ProfileSection({ t }) {
+  const api = getApi();
+  const query = useQuery8({
+    queryKey: [ID, "profiles"],
+    queryFn: () => api.profiles(),
+    staleTime: 5e3
+  });
+  const data = query.data;
+  const profiles = Array.isArray(data?.profiles) ? data.profiles : [];
+  const linkedId = typeof data?.linked === "string" ? data.linked : "";
+  const linked = profiles.find((item) => item?.id === linkedId) || null;
+  const targetId = typeof data?.target === "string" ? data.target : "backloggd";
+  const selectedDefault = profiles.find((item) => item?.id !== data?.current) || profiles[0] || null;
+  const [selected, setSelected] = useState11("");
+  const [applyOnLink, setApplyOnLink] = useState11(false);
+  const [busy, setBusy] = useState11("");
+  const [error, setError] = useState11("");
+  const [notice, setNotice] = useState11("");
+  const [dialog, setDialog] = useState11(null);
+  const selectedId = profiles.some((item) => item?.id === selected) ? selected : selectedDefault?.id || "";
+  const createExists = profiles.some((item) => item?.id === targetId);
+  const options = profiles.map((item) => {
+    const label = item.title && item.title !== item.id ? `${item.title} (${item.id})` : item.id;
+    const parts = [label];
+    if (item.isCurrent) parts.push(t("settings.profile_current"));
+    if (item.isDefault) parts.push(t("settings.profile_default"));
+    return [item.id, parts.join(" \xB7 ")];
+  });
+  const warningsText = (warnings) => Array.isArray(warnings) && warnings.length ? ` ${t("settings.profile_warnings", { count: warnings.length })}` : "";
+  const announce = (message) => {
+    setNotice(message);
+    host9.notify?.({ kind: "info", message });
+  };
+  const run = async (key, action) => {
+    if (busy) return;
+    setBusy(key);
+    setError("");
+    setNotice("");
+    try {
+      await action();
+    } catch (err) {
+      setError(errorText(t, err));
+      await queryClient5.invalidateQueries?.({ queryKey: [ID, "profiles"] });
+    } finally {
+      setBusy("");
+    }
+  };
+  const refresh = async () => {
+    const updated = await api.profiles();
+    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    return updated;
+  };
+  const create = () => run("create", async () => {
+    const updated = await api.createProfile();
+    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    announce(
+      t("settings.profile_created", { profile: targetId }) + warningsText(updated?.result?.applied?.warnings)
+    );
+  });
+  const link = () => {
+    if (!selectedId) return;
+    run("link", async () => {
+      const updated = await api.linkProfile(selectedId, applyOnLink);
+      queryClient5.setQueryData?.([ID, "profiles"], updated);
+      announce(
+        t("settings.profile_linked_notice", { profile: selectedId }) + warningsText(updated?.result?.applied?.warnings)
+      );
+    });
+  };
+  const apply = (name) => run("apply", async () => {
+    const response = await api.applyProfile(name);
+    await refresh();
+    announce(t("settings.profile_applied_notice") + warningsText(response?.result?.warnings));
+  });
+  const unlink = () => run("unlink", async () => {
+    const updated = await api.unlinkProfile();
+    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    announce(t("settings.profile_unlinked"));
+  });
+  if (query.error) {
+    return jsx39("p", {
+      role: "alert",
+      className: "hg-error",
+      children: errorText(t, query.error)
+    });
+  }
+  if (!data) {
+    return jsx39("p", { className: "hg-note", children: t("app.loading") });
+  }
+  if (data.available === false) {
+    return jsx39("p", {
+      role: "status",
+      className: "hg-note",
+      children: errorText(t, data.error || { code: "profiles_unavailable" })
+    });
+  }
+  const linkedName = linked?.title || linkedId;
+  const linkedBody = jsxs35("div", {
+    className: "hg-stack hg-stack--xs",
+    children: [
+      jsx39(ListRow9, {
+        title: t("settings.profile_librarian"),
+        action: jsx39(Badge12, {
+          variant: "secondary",
+          children: t("settings.profile_linked")
+        })
+      }),
+      jsx39(ListRow9, {
+        title: linkedName,
+        description: [linkedId, linked?.description].filter(Boolean).join(" \u2014 "),
+        action: jsx39(Badge12, {
+          variant: linked?.personaApplied ? "secondary" : "outline",
+          children: linked?.personaApplied ? t("settings.profile_persona_applied") : t("settings.profile_persona_missing")
+        })
+      }),
+      linked && !linked.pluginInstalled ? jsx39("p", { className: "hg-note", children: t("settings.profile_plugin_missing") }) : null,
+      jsxs35("div", {
+        className: "hg-row hg-row--wrap",
+        children: [
+          jsx39(Button19, {
+            variant: "secondary",
+            size: "xs",
+            disabled: Boolean(busy),
+            onClick: () => setDialog({ kind: "apply", name: linkedId }),
+            children: t("settings.profile_apply")
+          }),
+          jsx39(Button19, {
+            variant: "ghost",
+            size: "xs",
+            disabled: Boolean(busy),
+            onClick: () => setDialog({ kind: "unlink", name: linkedId }),
+            children: t("settings.profile_unlink")
+          })
+        ]
+      })
+    ]
+  });
+  const unlinkedBody = jsxs35("div", {
+    className: "hg-stack hg-stack--xs",
+    children: [
+      jsx39(ListRow9, {
+        title: t("settings.profile_librarian"),
+        action: jsx39(Badge12, {
+          variant: "outline",
+          children: t("settings.profile_not_linked")
+        })
+      }),
+      jsx39("p", { className: "hg-note", children: t("settings.profile_none") }),
+      jsx39(ListRow9, {
+        title: t("settings.profile_create"),
+        description: createExists ? t("settings.profile_create_exists") : t("settings.profile_create_hint"),
+        action: createExists ? null : jsx39(Button19, {
+          variant: "secondary",
+          size: "xs",
+          disabled: Boolean(busy),
+          onClick: create,
+          children: t("settings.profile_create")
+        })
+      }),
+      jsx39(ListRow9, {
+        title: t("settings.profile_select"),
+        description: t("settings.profile_link_existing"),
+        action: select(selectedId, options, setSelected)
+      }),
+      jsx39(ToggleRow5, {
+        label: t("settings.profile_apply_on_link"),
+        checked: applyOnLink,
+        onChange: setApplyOnLink
+      }),
+      jsx39("p", { className: "hg-note", children: t("settings.profile_apply_hint") }),
+      jsx39(Button19, {
+        variant: "secondary",
+        size: "xs",
+        disabled: !selectedId || Boolean(busy),
+        onClick: link,
+        children: t("settings.profile_link")
+      })
+    ]
+  });
+  return jsxs35("div", {
+    className: "hg-settings-section",
+    children: [
+      linkedId ? linkedBody : unlinkedBody,
+      error ? jsx39("p", { role: "alert", className: "hg-error", children: error }) : null,
+      notice ? jsx39("p", {
+        role: "status",
+        "aria-live": "polite",
+        className: "hg-note",
+        children: notice
+      }) : null,
+      jsx39(ConfirmDialog3, {
+        open: dialog !== null,
+        onClose: () => setDialog(null),
+        onConfirm: async () => {
+          const current = dialog;
+          setDialog(null);
+          if (!current) return;
+          if (current.kind === "apply") await apply(current.name);
+          else await unlink();
+        },
+        title: dialog?.kind === "unlink" ? t("settings.profile_confirm_unlink", { profile: dialog?.name || "" }) : t("settings.profile_confirm_apply", { profile: dialog?.name || "" }),
+        description: dialog?.kind === "unlink" ? t("settings.profile_confirm_unlink_body") : t("settings.profile_confirm_apply_body"),
+        confirmLabel: dialog?.kind === "unlink" ? t("settings.profile_unlink") : t("settings.profile_apply"),
+        busyLabel: t("settings.saving"),
+        destructive: true
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/StatsSection.js
+import { ListRow as ListRow10, ToggleRow as ToggleRow6 } from "@hermes/plugin-sdk";
+import { jsx as jsx40, jsxs as jsxs36 } from "react/jsx-runtime";
 var LIMITS = [
   { key: "topCount", label: "settings.stats_top_count", min: 1, max: 10, fallback: 6 },
   { key: "genreCount", label: "settings.stats_genre_count", min: 1, max: 24, fallback: 12 },
@@ -12003,14 +12727,14 @@ function StatsSection({ config, save, t }) {
     save({ stats: { ...stats, hidden: next } });
   };
   const setLimit = (key, value) => save({ stats: { ...stats, [key]: value } });
-  return jsxs35("div", {
+  return jsxs36("div", {
     className: "hg-settings-section",
     children: [
-      jsxs35(Group, {
+      jsxs36(Group, {
         title: t("settings.group_cards"),
         children: STATS_CARD_IDS.map(
-          (id) => jsx39(
-            ToggleRow5,
+          (id) => jsx40(
+            ToggleRow6,
             {
               label: t(id === "tiles" ? "settings.stats_tiles" : `stats.${id}`),
               checked: !hidden.has(id),
@@ -12020,11 +12744,11 @@ function StatsSection({ config, save, t }) {
           )
         )
       }),
-      jsxs35(Group, {
+      jsxs36(Group, {
         title: t("settings.group_limits"),
         children: LIMITS.map(
-          (limit) => jsx39(
-            ListRow9,
+          (limit) => jsx40(
+            ListRow10,
             {
               title: t(limit.label),
               action: numberInput({
@@ -12045,6 +12769,7 @@ function StatsSection({ config, save, t }) {
 // desktop/src/pages/SettingsPage.js
 var TITLES = {
   account: "settings.account",
+  profile: "settings.profile",
   library: "settings.library",
   game: "settings.game",
   stats: "settings.stats",
@@ -12057,10 +12782,10 @@ function SettingsPage({ section = "account", ctx }) {
   const t = makeT(usePluginI18n5(ID));
   const { locale } = useI18n3();
   const api = getApi();
-  const config = useQuery8({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery9({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef6({});
   const timer = useRef6(null);
-  const [status, setStatus] = useState11("idle");
+  const [status, setStatus] = useState12("idle");
   const flush = useCallback6(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -12068,18 +12793,18 @@ function SettingsPage({ section = "account", ctx }) {
     try {
       const updated = await api.saveConfig(patch);
       if (!Object.keys(pending.current).length) {
-        queryClient5.setQueryData?.([ID, "config"], updated);
+        queryClient6.setQueryData?.([ID, "config"], updated);
       }
       setStatus("saved");
     } catch {
-      queryClient5.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient6.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback6(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
-      queryClient5.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
+      queryClient6.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(flush, 400);
@@ -12093,13 +12818,13 @@ function SettingsPage({ section = "account", ctx }) {
     };
   }, [flush]);
   if (config.error) {
-    return jsx40(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx41(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
-  return jsxs36("div", {
+  return jsxs37("div", {
     className: "hg-settings",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
-      status !== "idle" ? jsx40("div", {
+      status !== "idle" ? jsx41("div", {
         role: "status",
         "aria-live": "polite",
         className: `hg-settings__status${status === "error" ? " hg-settings__error" : ""}`,
@@ -12110,17 +12835,18 @@ function SettingsPage({ section = "account", ctx }) {
   });
   function body() {
     if (config.isPending) {
-      return jsx40("p", { className: "hg-note", children: t("app.loading") });
+      return jsx41("p", { className: "hg-note", children: t("app.loading") });
     }
     const shared = { api, config: config.data, save, t, ctx };
-    if (section === "library") return jsx40(LibrarySection, shared);
-    if (section === "game") return jsx40(GamePageSection, shared);
-    if (section === "stats") return jsx40(StatsSection, shared);
-    if (section === "prices") return jsx40(PricesSection, shared);
-    if (section === "notifications") return jsx40(NotificationsSection, shared);
-    if (section === "data") return jsx40(DataSection, shared);
-    if (section === "about") return jsx40(AboutSection, { api, t });
-    return jsx40(AccountSection, shared);
+    if (section === "profile") return jsx41(ProfileSection, shared);
+    if (section === "library") return jsx41(LibrarySection, shared);
+    if (section === "game") return jsx41(GamePageSection, shared);
+    if (section === "stats") return jsx41(StatsSection, shared);
+    if (section === "prices") return jsx41(PricesSection, shared);
+    if (section === "notifications") return jsx41(NotificationsSection, shared);
+    if (section === "data") return jsx41(DataSection, shared);
+    if (section === "about") return jsx41(AboutSection, { api, t });
+    return jsx41(AccountSection, shared);
   }
 }
 function settingsPage(ctx, pick) {
@@ -12129,11 +12855,11 @@ function settingsPage(ctx, pick) {
     title: pick("settings.title", "Backloggd"),
     icon: "game",
     order: 41,
-    render: () => jsx40(SettingsPage, { section: "account", ctx }),
+    render: () => jsx41(SettingsPage, { section: "account", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx40(SettingsPage, { section: id, ctx })
+      render: () => jsx41(SettingsPage, { section: id, ctx })
     }))
   };
 }
@@ -12142,13 +12868,13 @@ function settingsPage(ctx, pick) {
 function ComposerButton({ label }) {
   const config = useValue($config);
   if (config?.blocks?.chatButton === false) return null;
-  return jsx41(Button19, {
+  return jsx42(Button20, {
     variant: "ghost",
     size: "icon-sm",
     "aria-label": label,
     title: label,
-    onClick: () => host9.navigate(PAGE_PATH),
-    children: jsx41(Codicon10, { name: "game" })
+    onClick: () => host10.navigate(PAGE_PATH),
+    children: jsx42(Codicon10, { name: "game" })
   });
 }
 function translate(ctx) {
@@ -12164,7 +12890,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx41(App, { ctx })
+      render: () => jsx42(App, { ctx })
     },
     {
       id: "nav",
@@ -12179,7 +12905,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.open",
         label: pick("palette.open", "Games: open library"),
         keywords: ["games", "backloggd"],
-        run: () => host9.navigate(PAGE_PATH)
+        run: () => host10.navigate(PAGE_PATH)
       }
     },
     {
@@ -12189,7 +12915,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.suggest",
         label: pick("palette.suggest", "Games: what to play"),
         keywords: ["suggest", "play"],
-        run: () => host9.navigate(PAGE_PATH)
+        run: () => host10.navigate(PAGE_PATH)
       }
     },
     {
@@ -12209,13 +12935,13 @@ function contributions(ctx) {
         id: "hermes-backloggd.settings",
         label: pick("palette.settings", "Games: settings"),
         keywords: ["settings"],
-        run: () => host9.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
+        run: () => host10.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx41(ComposerButton, { label: pick("composer.games", "Games") })
+      render: () => jsx42(ComposerButton, { label: pick("composer.games", "Games") })
     }
   ];
 }

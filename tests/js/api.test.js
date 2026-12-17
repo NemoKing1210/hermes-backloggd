@@ -27,6 +27,28 @@ test('api builds paths and methods', async () => {
   assert.deepEqual(calls[3], ['/cache/clear', { method: 'POST', body: { kind: 'steam' } }])
 })
 
+test('api exposes the librarian profile routes', async () => {
+  const calls = []
+  const rest = async (path, opts) => {
+    calls.push([path, opts])
+    return {}
+  }
+  const api = createApi(rest)
+  await api.profiles()
+  await api.createProfile()
+  await api.linkProfile('other', true)
+  await api.applyProfile('other')
+  await api.unlinkProfile()
+  assert.deepEqual(calls[0], ['/profiles', undefined])
+  assert.deepEqual(calls[1], ['/profiles/create', { method: 'POST', body: {} }])
+  assert.deepEqual(calls[2], [
+    '/profiles/link',
+    { method: 'PUT', body: { name: 'other', apply: true } },
+  ])
+  assert.deepEqual(calls[3], ['/profiles/apply', { method: 'POST', body: { name: 'other' } }])
+  assert.deepEqual(calls[4], ['/profiles/link', { method: 'DELETE' }])
+})
+
 test('default filters follow config', () => {
   const f = defaultFilters({ appearance: { defaultSort: 'rating', defaultView: 'list' } })
   assert.equal(f.sort, 'rating')
