@@ -20,6 +20,7 @@ import {
 } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import pluginIcon from '../../assets/plugin-icon.png'
 import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { PageHeader } from '../components/PageHeader.js'
@@ -249,9 +250,12 @@ export function App({ ctx }) {
   function pageHeader() {
     return jsx(PageHeader, {
       children: [
-        jsx('span', {
+        jsx('img', {
+          alt: '',
           className: 'hg-page-header__icon',
-          children: jsx(Codicon, { name: 'game' }),
+          height: 20,
+          src: pluginIcon,
+          width: 20,
         }),
         jsx('span', { className: 'hg-page-header__title', children: t('app.title') }),
         config.data?.account?.username

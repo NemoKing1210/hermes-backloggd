@@ -52,7 +52,6 @@ export const FALLBACK = {
   'library.load_more': 'Load more',
   'library.prev': 'Previous page',
   'library.next': 'Next page',
-  'library.page_size': 'Per page',
   'library.view_grid': 'Grid',
   'library.view_list': 'List',
   'library.error_title': 'Could not load your library',

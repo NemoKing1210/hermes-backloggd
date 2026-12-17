@@ -27,6 +27,13 @@ test('bundle carries and injects the plugin stylesheet', () => {
   assert.match(src, /injectStyles/)
 })
 
+test('bundle embeds the plugin icon', () => {
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: ROOT })
+  const icon = readFileSync(join(ROOT, 'desktop', 'assets', 'plugin-icon.png'))
+  const src = readFileSync(BUNDLE, 'utf8')
+  assert.ok(src.includes(`data:image/png;base64,${icon.toString('base64')}`))
+})
+
 test('check mode fails when the checked-in bundle is stale', () => {
   try {
     execFileSync(process.execPath, ['scripts/build.mjs', '--check'], { cwd: ROOT })

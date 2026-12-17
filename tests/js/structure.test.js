@@ -18,6 +18,16 @@ test('preview config declares the plugin identity and icon', () => {
   assert.ok(statSync(new URL('../../docs/assets/plugin-icon.png', import.meta.url)).size > 0)
 })
 
+test('the page header shows the plugin icon before its title', () => {
+  const app = read('pages/App.js')
+  assert.match(app, /import pluginIcon from '\.\.\/\.\.\/assets\/plugin-icon\.png'/)
+  assert.match(app, /jsx\('img',\s*\{[^}]*className: 'hg-page-header__icon'[^}]*src: pluginIcon/)
+  assert.ok(
+    app.indexOf("className: 'hg-page-header__icon'") <
+      app.indexOf("className: 'hg-page-header__title'"),
+  )
+})
+
 test('the series table labels its numeric columns', () => {
   const source = read('pages/StatsPage.js')
   assert.match(source, /hg-table__head/)
@@ -205,6 +215,13 @@ test('the order control is accessible', () => {
 
 test('library defaults reset the matching local override', () => {
   assert.match(read('pages/settings/LibrarySection.js'), /clearPrefs/)
+})
+
+test('page size is changed only from settings, not the pagination bar', () => {
+  const pagination = read('components/Pagination.js')
+  assert.doesNotMatch(pagination, /Select/)
+  assert.doesNotMatch(pagination, /library\.page_size/)
+  assert.match(read('pages/settings/LibrarySection.js'), /settings\.page_size/)
 })
 
 test('the composer button toggle moves with the game blocks', () => {

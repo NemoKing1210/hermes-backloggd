@@ -114,9 +114,11 @@
 }
 
 .hg-page-header__icon {
-  display: flex;
+  display: block;
   flex-shrink: 0;
-  color: var(--ui-text-tertiary);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 
 .hg-page-header__title {

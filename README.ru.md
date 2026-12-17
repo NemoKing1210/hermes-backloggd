@@ -1,5 +1,9 @@
 # hermes-backloggd
 
+<p align="center">
+  <img src="docs/assets/plugin-icon.png" alt="Иконка Hermes Backloggd" width="96">
+</p>
+
 [English](README.md) · **Русский**
 
 [![CI](https://github.com/NemoKing1210/hermes-backloggd/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/hermes-backloggd/actions/workflows/ci.yml)

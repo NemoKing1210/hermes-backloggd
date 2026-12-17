@@ -1,11 +1,4 @@
-import {
-  Button,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@hermes/plugin-sdk'
+import { Button } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { PAGE_SIZES, pageLabel } from '../lib/filters.js'
 
@@ -17,22 +10,6 @@ export function Pagination({ limit, offset, onChange, t, total }) {
   return jsxs('div', {
     className: 'hg-pagination',
     children: [
-      jsx('span', { children: t('library.page_size') }),
-      jsxs(Select, {
-        value: String(limit),
-        onValueChange: (value) => onChange({ limit: Number(value), offset: 0 }),
-        children: [
-          jsx(SelectTrigger, {
-            'aria-label': t('library.page_size'),
-            children: jsx(SelectValue, {}),
-          }),
-          jsx(SelectContent, {
-            children: PAGE_SIZES.map((size) =>
-              jsx(SelectItem, { value: String(size), children: size }, size),
-            ),
-          }),
-        ],
-      }),
       jsx('span', { className: 'hg-pagination__spacer' }),
       jsx('span', { className: 'hg-num', children: t('library.results', { from, to, total }) }),
       jsx(Button, {

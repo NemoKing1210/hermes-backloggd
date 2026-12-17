@@ -1,7 +1,8 @@
 # Assets
 
-`plugin-icon.png` is the preview sandbox icon (toolbar and browser tab, configured in
-`preview/config.json`).
+`plugin-icon.png` is the Hermes Backloggd icon used in the READMEs and preview sandbox (toolbar
+and browser tab, configured in `preview/config.json`). The resized copy in
+`desktop/assets/plugin-icon.png` is embedded in the desktop bundle for the page header.
 
 Screenshots referenced by the READMEs are captured here:
 
