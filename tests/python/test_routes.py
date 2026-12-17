@@ -214,3 +214,96 @@ def test_backups_notifications_and_ics_routes(monkeypatch):
     assert r.headers["content-type"].startswith("text/calendar")
     assert "backloggd-wishlist.ics" in r.headers["content-disposition"]
     assert "VCALENDAR" in r.text
+
+
+def test_auth_write_log_and_pending_routes(monkeypatch):
+    seen = {}
+
+    class S:
+        def auth_status(self):
+            return {"connected": False, "browserAvailable": True}
+
+        def connect_manual(self, cookie):
+            seen["manual"] = cookie
+            return {"connected": True, "source": "manual"}
+
+        def connect_browser(self):
+            return {"connected": True, "source": "browser"}
+
+        def disconnect_auth(self):
+            return {"connected": False}
+
+        def current_log(self, game_id):
+            seen["log"] = game_id
+            return {"game": {"slug": game_id}, "log": {"exists": True}}
+
+        def write(self, operation, game=None, fields=None, *, slug=None, game_id=None):
+            seen["write"] = (operation, game, fields, slug, game_id)
+            return {"ok": True, "game": {"slug": game or slug or game_id}}
+
+        def list_pending(self):
+            return {"items": [{"id": "p1", "status": "pending"}]}
+
+        def approve_pending(self, pending_id):
+            return {"id": pending_id, "status": "done"}
+
+        def reject_pending(self, pending_id):
+            return {"id": pending_id, "status": "rejected"}
+
+    c = client(monkeypatch, S())
+    base = "/api/plugins/hermes-backloggd"
+    assert c.get(f"{base}/auth").json() == {"connected": False, "browserAvailable": True}
+    r = c.post(f"{base}/auth/manual", json={"cookie": "_backloggd_session=abc"})
+    assert r.status_code == 200 and seen["manual"] == "_backloggd_session=abc"
+    assert c.post(f"{base}/auth/browser", json={}).json()["source"] == "browser"
+    assert c.delete(f"{base}/auth").json() == {"connected": False}
+    assert c.get(f"{base}/games/hades/log").json()["log"]["exists"] is True
+    assert seen["log"] == "hades"
+
+    r = c.post(
+        f"{base}/writes",
+        json={"operation": "status", "game": "Hades", "fields": {"status": "backlog"}},
+    )
+    assert r.status_code == 200
+    assert seen["write"] == ("status", "Hades", {"status": "backlog"}, None, None)
+
+    r = c.post(f"{base}/writes", json={"operation": "remove", "slug": "hades"})
+    assert r.status_code == 200
+    assert seen["write"] == ("remove", None, None, "hades", None)
+
+    r = c.post(f"{base}/writes", json={"operation": "rate", "gameId": "101", "fields": {"rating": 9}})
+    assert r.status_code == 200
+    assert seen["write"] == ("rate", None, {"rating": 9}, None, "101")
+
+    assert c.get(f"{base}/pending").json()["items"][0]["id"] == "p1"
+    assert c.post(f"{base}/pending/p1/approve", json={}).json()["status"] == "done"
+    assert c.post(f"{base}/pending/p1/reject", json={}).json()["status"] == "rejected"
+
+
+def test_auth_and_write_route_validation(monkeypatch):
+    class S:
+        def write(self, *args, **kwargs):
+            raise AssertionError("should not be called")
+
+    c = client(monkeypatch, S())
+    base = "/api/plugins/hermes-backloggd"
+
+    r = c.post(f"{base}/auth/manual", json={"cookie": 123})
+    assert r.status_code == 400 and r.json()["code"] == "bad_request"
+
+    r = c.post(f"{base}/writes", json={"operation": "status", "game": "Hades", "fields": "nope"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "bad_request"
+
+    r = c.post(f"{base}/writes", json={"game": "Hades"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "validation_error"
+    assert r.json()["params"]["field"] == "operation"
+
+    r = c.post(f"{base}/writes", json={"operation": "status", "fields": {"status": "backlog"}})
+    assert r.status_code == 400
+    assert r.json()["code"] == "validation_error"
+    assert r.json()["params"]["field"] == "game"
+
+    r = c.post(f"{base}/writes", json={"operation": "status", "game": 5})
+    assert r.status_code == 400 and r.json()["code"] == "bad_request"

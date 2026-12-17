@@ -133,6 +133,32 @@ async def client_locale(body: dict = Body(default_factory=dict)):
     return await _run(run)
 
 
+@router.get("/auth")
+async def auth_status():
+    return await _run(lambda: get_service().auth_status())
+
+
+@router.post("/auth/manual")
+async def auth_manual(body: dict = Body(default_factory=dict)):
+    def run():
+        cookie = body.get("cookie") if isinstance(body, dict) else None
+        if not isinstance(cookie, str):
+            raise error("bad_request", status=400)
+        return get_service().connect_manual(cookie)
+
+    return await _run(run)
+
+
+@router.post("/auth/browser")
+async def auth_browser():
+    return await _run(lambda: get_service().connect_browser())
+
+
+@router.delete("/auth")
+async def auth_disconnect():
+    return await _run(lambda: get_service().disconnect_auth())
+
+
 @router.get("/overview")
 async def overview():
     return await _run(lambda: get_service().overview())
@@ -162,9 +188,62 @@ async def games(
     return await _run(lambda: get_service().games(params))
 
 
+@router.get("/games/{game_id}/log")
+async def game_log(game_id: str):
+    return await _run(lambda: get_service().current_log(game_id))
+
+
 @router.get("/games/{game_id}")
 async def game(game_id: str):
     return await _run(lambda: get_service().game(game_id))
+
+
+@router.post("/writes")
+async def write_game(body: dict = Body(default_factory=dict)):
+    def run():
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        operation = body.get("operation")
+        if not isinstance(operation, str) or not operation.strip():
+            raise error("validation_error", status=400, field="operation")
+        game_value = body.get("game")
+        if game_value is not None and not isinstance(game_value, str):
+            raise error("bad_request", status=400)
+        fields = body.get("fields")
+        if fields is not None and not isinstance(fields, dict):
+            raise error("bad_request", status=400)
+        slug = body.get("slug")
+        game_id = body.get("gameId")
+        if slug is not None and not isinstance(slug, str):
+            raise error("bad_request", status=400)
+        if game_id is not None and not isinstance(game_id, str):
+            raise error("bad_request", status=400)
+        if not (game_value or "").strip() and not (slug or "").strip() and not (game_id or "").strip():
+            raise error("validation_error", status=400, field="game")
+        return get_service().write(
+            operation.strip(),
+            game_value,
+            fields,
+            slug=slug,
+            game_id=game_id,
+        )
+
+    return await _run(run)
+
+
+@router.get("/pending")
+async def pending_list():
+    return await _run(lambda: get_service().list_pending())
+
+
+@router.post("/pending/{pending_id}/approve")
+async def pending_approve(pending_id: str):
+    return await _run(lambda: get_service().approve_pending(pending_id))
+
+
+@router.post("/pending/{pending_id}/reject")
+async def pending_reject(pending_id: str):
+    return await _run(lambda: get_service().reject_pending(pending_id))
 
 
 @router.get("/similar/{game_id}")
