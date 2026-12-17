@@ -81,6 +81,40 @@ class HttpClient:
     def post(self, url: str, data: dict | str, headers: dict | None = None) -> Response:
         return self._request("POST", url, data=data, headers=headers)
 
+    def delete(self, url: str, headers: dict | None = None) -> Response:
+        return self._request("DELETE", url, headers=headers)
+
+    def add_cookie(
+        self,
+        name: str,
+        value: str,
+        *,
+        domain: str = ".backloggd.com",
+        path: str = "/",
+        secure: bool = True,
+    ) -> None:
+        cookie = http.cookiejar.Cookie(
+            version=0,
+            name=name,
+            value=value,
+            port=None,
+            port_specified=False,
+            domain=domain,
+            domain_specified=True,
+            domain_initial_dot=domain.startswith("."),
+            path=path or "/",
+            path_specified=True,
+            secure=bool(secure),
+            expires=None,
+            discard=False,
+            comment=None,
+            comment_url=None,
+            rest={},
+            rfc2109=False,
+        )
+        self._jar.set_cookie(cookie)
+        self._save_cookies()
+
     def close(self) -> None:
         self._save_cookies()
 

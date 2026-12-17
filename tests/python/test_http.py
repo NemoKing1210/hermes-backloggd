@@ -50,3 +50,24 @@ def test_cookies_persist_between_clients(tmp_path):
     HttpClient(tmp_path / "c.txt", opener=op, sleep=lambda s: None).get("https://example.test/")
     assert (tmp_path / "c.txt").exists()
     assert "session=abc" in (tmp_path / "c.txt").read_text()
+
+
+def test_add_cookie_persists_and_delete_method_exists(tmp_path):
+    c = HttpClient(tmp_path / "c.txt", opener=FakeOpener([]), sleep=lambda s: None)
+    c.add_cookie("_backloggd_session", "abc")
+    assert "_backloggd_session" in (tmp_path / "c.txt").read_text()
+    assert hasattr(c, "delete")
+
+
+def test_delete_uses_delete_method(tmp_path):
+    seen = []
+
+    class Opener:
+        def open(self, req, timeout=None):
+            seen.append(req.get_method())
+            return Response(200, req.full_url, "{}", {})
+
+    c = HttpClient(tmp_path / "c.txt", opener=Opener(), sleep=lambda s: None)
+    r = c.delete("https://backloggd.com/playthrough/1", headers={"x-csrf-token": "t"})
+    assert r.status == 200
+    assert seen == ["DELETE"]

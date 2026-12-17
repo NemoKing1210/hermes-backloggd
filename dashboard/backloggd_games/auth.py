@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import html as html_lib
+import os
 import re
 import urllib.parse
+from datetime import UTC, datetime
+from pathlib import Path
 
 from .errors import error
 
@@ -138,4 +141,174 @@ def parse_cookie_header(value: str) -> dict[str, str]:
     return cookies
 
 
-__all__ = ["parse_cookie_header", "parse_logged_in_page"]
+BASE_URL = "https://backloggd.com"
+
+
+def _now_iso() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+class AuthManager:
+    """Session metadata in ``session.json`` plus cookies in ``auth-cookies.txt``."""
+
+    def __init__(self, data_dir, *, client_factory=None, browser_loader=None):
+        from .storage import JsonStore
+
+        self.data_dir = Path(data_dir)
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        self.session_path = self.data_dir / "session.json"
+        self.cookies_path = self.data_dir / "auth-cookies.txt"
+        self._store = JsonStore(self.session_path)
+        self._client_factory = client_factory
+        self._browser_loader = browser_loader
+        self._client = None
+
+    def _new_client(self):
+        if self._client_factory is not None:
+            return self._client_factory()
+        from .http import HttpClient
+
+        return HttpClient(self.cookies_path)
+
+    def client(self):
+        if self._client is None:
+            self._client = self._new_client()
+        return self._client
+
+    def _read_session(self) -> dict | None:
+        raw = self._store.read(None)
+        return raw if isinstance(raw, dict) else None
+
+    def _write_session(self, session: dict) -> None:
+        from .storage import write_json_atomic
+
+        write_json_atomic(self.session_path, session)
+        try:
+            os.chmod(self.session_path, 0o600)
+        except OSError:
+            pass
+
+    def _empty_status(self, browser_available: bool) -> dict:
+        return {
+            "connected": False,
+            "source": None,
+            "username": "",
+            "user_id": None,
+            "connected_at": None,
+            "last_validated_at": None,
+            "browserAvailable": browser_available,
+        }
+
+    def _complete(self, session: dict | None) -> bool:
+        if not isinstance(session, dict):
+            return False
+        user_id = session.get("user_id")
+        return (
+            isinstance(user_id, int)
+            and not isinstance(user_id, bool)
+            and user_id > 0
+            and isinstance(session.get("csrf_token"), str)
+            and bool(session.get("csrf_token"))
+            and self.cookies_path.exists()
+        )
+
+    def status(self) -> dict:
+        browser_available = self._browser_loader is not None
+        session = self._read_session()
+        if not isinstance(session, dict):
+            return self._empty_status(browser_available)
+        connected = self._complete(session)
+        return {
+            "connected": connected,
+            "source": session.get("source") if connected else None,
+            "username": session.get("username", "") if connected else "",
+            "user_id": session.get("user_id") if connected else None,
+            "connected_at": session.get("connected_at") if connected else None,
+            "last_validated_at": session.get("last_validated_at") if connected else None,
+            "browserAvailable": browser_available,
+        }
+
+    def require_session(self) -> dict:
+        if not self.session_path.exists():
+            raise error("auth_required", status=400)
+        session = self._read_session()
+        if not self._complete(session):
+            raise error("auth_expired", status=401)
+        return dict(session)
+
+    def _validate_and_store(self, cookie_header: str, source: str) -> dict:
+        cookies = parse_cookie_header(cookie_header)
+        try:
+            if self.cookies_path.exists():
+                self.cookies_path.unlink()
+        except OSError:
+            pass
+        client = self._new_client()
+        for name, value in cookies.items():
+            client.add_cookie(name, value)
+        response = client.get(BASE_URL + "/")
+        if response.status >= 400:
+            raise error("auth_invalid", status=401)
+        parsed = parse_logged_in_page(response.text)
+        if not parsed["logged_in"] or not parsed["user_id"] or not parsed["csrf_token"]:
+            raise error("auth_invalid", status=401)
+        self.cookies_path.parent.mkdir(parents=True, exist_ok=True)
+        if not self.cookies_path.exists():
+            try:
+                self.cookies_path.touch()
+            except OSError:
+                pass
+        now = _now_iso()
+        session = {
+            "version": 1,
+            "source": source,
+            "username": parsed["username"],
+            "user_id": parsed["user_id"],
+            "csrf_token": parsed["csrf_token"],
+            "connected_at": now,
+            "last_validated_at": now,
+        }
+        self._write_session(session)
+        self._client = client
+        return self.status()
+
+    def connect_manual(self, cookie_header: str) -> dict:
+        return self._validate_and_store(cookie_header, "manual")
+
+    def connect_browser(self) -> dict:
+        if self._browser_loader is None:
+            raise error("browser_unavailable", status=503)
+        header = self._browser_loader()
+        return self._validate_and_store(header, "browser")
+
+    def disconnect(self) -> dict:
+        for path in (self.session_path, self.cookies_path):
+            try:
+                if path.exists():
+                    path.unlink()
+            except OSError:
+                pass
+        self._client = None
+        return self.status()
+
+    def refresh_csrf(self) -> str:
+        session = self.require_session()
+        response = self.client().get(BASE_URL + "/")
+        if response.status >= 400:
+            raise error("auth_expired", status=401)
+        parsed = parse_logged_in_page(response.text)
+        if not parsed["logged_in"] or not parsed["csrf_token"]:
+            raise error("auth_expired", status=401)
+        session["csrf_token"] = parsed["csrf_token"]
+        session["last_validated_at"] = _now_iso()
+        self._write_session(session)
+        return parsed["csrf_token"]
+
+    def user_id(self) -> int:
+        return int(self.require_session()["user_id"])
+
+    def username(self) -> str:
+        return str(self.require_session().get("username") or "")
+
+
+__all__ = ["AuthManager", "BASE_URL", "parse_cookie_header", "parse_logged_in_page"]

@@ -53,3 +53,106 @@ def test_parse_cookie_header_rejects_empty_and_malformed_without_echo():
         if value.strip():
             assert value.strip() not in str(exc.value.params)
             assert value.strip() not in exc.value.detail
+
+
+from backloggd_games.http import Response
+
+
+def http_response(status, text, headers=None):
+    return Response(status, "https://backloggd.com/", text, headers or {})
+
+
+def make_auth(tmp_path, page_html):
+    calls = []
+
+    class FakeClient:
+        def __init__(self):
+            self.cookies = {}
+
+        def add_cookie(self, name, value, **kwargs):
+            self.cookies[name] = value
+
+        def get(self, url, headers=None):
+            calls.append(("GET", url, headers))
+            if url.rstrip("/") == "https://backloggd.com":
+                return http_response(200, page_html)
+            return http_response(404, "")
+
+        def delete(self, url, headers=None):
+            calls.append(("DELETE", url, headers))
+            return http_response(200, "{}")
+
+        def close(self):
+            pass
+
+    client = FakeClient()
+    manager = auth.AuthManager(tmp_path / "data", client_factory=lambda: client)
+    return manager, client, calls
+
+
+def test_connect_manual_saves_session_without_cookie_secrets(tmp_path):
+    html = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    manager, client, calls = make_auth(tmp_path, html)
+    status = manager.connect_manual("Cookie: _backloggd_session=abc123; other=1")
+    assert status["connected"] is True
+    assert status["source"] == "manual"
+    assert status["username"] == "NemoKing"
+    assert status["user_id"] == 4242
+    assert status["browserAvailable"] is False
+    assert client.cookies == {"_backloggd_session": "abc123", "other": "1"}
+    assert calls and calls[0][0] == "GET"
+    session_text = manager.session_path.read_text(encoding="utf-8")
+    assert "_backloggd_session" not in session_text and "abc123" not in session_text
+    assert manager.status() == status
+
+
+def test_connect_manual_rejects_signed_out_page(tmp_path):
+    html = (FIXTURES / "signed_out_page.html").read_text(encoding="utf-8")
+    manager, _client, _calls = make_auth(tmp_path, html)
+    with pytest.raises(PluginError) as exc:
+        manager.connect_manual("_backloggd_session=abc123")
+    assert exc.value.code == "auth_invalid"
+    assert not manager.session_path.exists()
+
+
+def test_connect_manual_rejects_malformed_cookie_without_echo(tmp_path):
+    html = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    manager, _client, _calls = make_auth(tmp_path, html)
+    raw = "broken-cookie-value"
+    with pytest.raises(PluginError) as exc:
+        manager.connect_manual(raw)
+    assert exc.value.code == "auth_invalid"
+    assert raw not in str(exc.value.params)
+    assert raw not in exc.value.detail
+
+
+def test_require_session_errors_and_disconnect(tmp_path):
+    html = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    manager, _client, _calls = make_auth(tmp_path, html)
+    with pytest.raises(PluginError) as exc:
+        manager.require_session()
+    assert exc.value.code == "auth_required"
+    manager.connect_manual("_backloggd_session=abc123")
+    assert manager.require_session()["user_id"] == 4242
+    manager.cookies_path.unlink()
+    with pytest.raises(PluginError) as exc:
+        manager.require_session()
+    assert exc.value.code == "auth_expired"
+    manager.connect_manual("_backloggd_session=abc123")
+    status = manager.disconnect()
+    assert status["connected"] is False
+    assert not manager.session_path.exists()
+    assert not manager.cookies_path.exists()
+
+
+def test_refresh_csrf_updates_session(tmp_path):
+    logged_in = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    manager, _client, _calls = make_auth(tmp_path, logged_in)
+    manager.connect_manual("_backloggd_session=abc123")
+    refreshed = logged_in.replace("csrf-test-token", "csrf-new-token")
+    _client.get = lambda url, headers=None: http_response(200, refreshed)
+    token = manager.refresh_csrf()
+    assert token == "csrf-new-token"
+    session = manager.require_session()
+    assert session["csrf_token"] == "csrf-new-token"
+    assert session["last_validated_at"] >= session["connected_at"]
