@@ -73,7 +73,8 @@
     "shelved": "已搁置",
     "abandoned": "已弃玩",
     "played_only": "无状态但玩过",
-    "favorites": "收藏"
+    "favorites": "收藏",
+    "dropped": "已弃坑"
   },
   "sort": {
     "played": "最近玩过",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "连接你的 Backloggd 个人资料",
-    "body": "输入你的 Backloggd 昵称或个人资料链接。数据不会离开你的设备 — 插件直接读取你的公开资料。",
+    "body": "输入你的 Backloggd 昵称或个人资料链接。数据不会离开你的设备 — 插件直接读取你的公开资料。 在设置中连接 Backloggd 会话即可在网站上修改数据。",
     "placeholder": "昵称或 https://backloggd.com/u/…",
     "connect": "继续",
     "hint": "你的个人资料必须是公开的。",
@@ -172,6 +173,7 @@
     "total": "游戏",
     "rated": "已评分",
     "unrated": "未评分",
+    "unrated_count": "{count} 款未评分",
     "average": "平均分",
     "favorites": "收藏",
     "completed": "已完成",
@@ -422,7 +424,12 @@
     "pending_status_done": "已应用",
     "pending_status_rejected": "已拒绝",
     "pending_status_failed": "失败",
-    "pending_status_expired": "已过期"
+    "pending_status_expired": "已过期",
+    "connection_last_validated": "最后检查",
+    "backup_restore_body": "恢复此备份？当前库将被替换。",
+    "backup_delete_body": "永久删除此备份？",
+    "trash_restore_body": "恢复此条目？它将替换该游戏更新的个人数据。",
+    "trash_delete_body": "永久删除此条目？"
   },
   "a11y": {
     "loading": "正在加载游戏",
@@ -520,7 +527,9 @@
     "close": "关闭查看器",
     "prev": "上一张截图",
     "next": "下一张截图",
-    "go_to": "截图 {index}"
+    "go_to": "截图 {index}",
+    "zoom_in": "放大",
+    "zoom_out": "缩小"
   },
   "play": {
     "title": "玩什么",
@@ -546,7 +555,9 @@
     "queue": "在我的游玩队列中",
     "completed": "完成日期",
     "save": "保存",
-    "delete": "清除"
+    "delete": "清除",
+    "open": "个人笔记",
+    "description": "私人笔记、标签、队列和完成日期仅保存在此设备上。"
   },
   "writes": {
     "op_add": "添加到库",
@@ -574,10 +585,14 @@
     "unrated": "无评分",
     "value_on": "开",
     "value_off": "关",
-    "fields_count": "{count} 个字段"
+    "fields_count": "{count} 个字段",
+    "add_game_placeholder": "游戏名称、slug 或 id"
   },
   "tools": {
     "pending_created": "等待批准：{operation}（{game}）",
     "write_done": "已在 Backloggd 更新 {game}"
+  },
+  "series": {
+    "empty": "此系列没有其他游戏。"
   }
 }

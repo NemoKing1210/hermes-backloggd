@@ -6,6 +6,7 @@ import {
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   host,
+  pluginSettingsHref,
   useValue,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
@@ -90,7 +91,7 @@ function contributions(ctx) {
         id: 'hermes-backloggd.settings',
         label: pick('palette.settings', 'Games: settings'),
         keywords: ['settings'],
-        run: () => host.navigate('/settings?tab=plugins&plugin=hermes-backloggd'),
+        run: () => host.navigate(pluginSettingsHref('hermes-backloggd')),
       },
     },
     {
@@ -110,10 +111,9 @@ export default {
     ctx.i18n?.register?.(BUNDLES)
 
     const disposeStyles = injectStyles(typeof document === 'undefined' ? null : document, styles)
-    ctx.onDispose?.(disposeStyles)
-
     let disposeContributions = null
     let disposeSettings = null
+    let disposeLocale = null
 
     const contribute = () => {
       disposeContributions?.()
@@ -123,6 +123,17 @@ export default {
     }
 
     contribute()
-    ctx.i18n?.onLocaleChange?.(contribute)
+    disposeLocale = ctx.i18n?.onLocaleChange?.(contribute)
+    ctx.onDispose?.(() => {
+      disposeLocale?.()
+      disposeContributions?.()
+      disposeSettings?.()
+      disposeStyles?.()
+    })
+    Promise.resolve(ctx.rest?.('/config'))
+      .then((config) => {
+        if (config && typeof config === 'object') $config.set(config)
+      })
+      .catch(() => {})
   },
 }

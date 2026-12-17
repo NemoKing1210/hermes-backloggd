@@ -306,9 +306,7 @@ def test_write_and_pending_handlers(tmp_path, monkeypatch):
     assert len(service._writer.calls) == 2
 
     queued_two = parse(handlers["backloggd_log"]({"operation": "rate", "game": "Hades", "rating": 8}))
-    rejected = parse(
-        handlers["backloggd_pending"]({"action": "reject", "id": queued_two["pending"]["id"]})
-    )
+    rejected = parse(handlers["backloggd_pending"]({"action": "reject", "id": queued_two["pending"]["id"]}))
     assert rejected["ok"] is True and rejected["item"]["status"] == "rejected"
 
     missing = parse(handlers["backloggd_pending"]({"action": "approve"}))

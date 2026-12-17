@@ -73,7 +73,8 @@
     "shelved": "Rafa kaldırılanlar",
     "abandoned": "Bırakılanlar",
     "played_only": "Durumsuz oynananlar",
-    "favorites": "Favoriler"
+    "favorites": "Favoriler",
+    "dropped": "Bırakılan"
   },
   "sort": {
     "played": "Son oynananlar",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "Backloggd profilinizi bağlayın",
-    "body": "Backloggd takma adınızı veya profil bağlantınızı girin. Hiçbir şey makinenizden çıkmaz — eklenti herkese açık profilinizi doğrudan okur.",
+    "body": "Backloggd takma adınızı veya profil bağlantınızı girin. Hiçbir şey makinenizden çıkmaz — eklenti herkese açık profilinizi doğrudan okur. Sitede değişiklik yapmak için Ayarlar'dan bir Backloggd oturumu bağlayın.",
     "placeholder": "Takma ad veya https://backloggd.com/u/…",
     "connect": "Devam et",
     "hint": "Profiliniz herkese açık olmalı.",
@@ -172,6 +173,7 @@
     "total": "Oyunlar",
     "rated": "Puanlanan",
     "unrated": "Puanlanmayan",
+    "unrated_count": "{count} puanlanmayan",
     "average": "Ortalama",
     "favorites": "Favoriler",
     "completed": "Tamamlanan",
@@ -422,7 +424,12 @@
     "pending_status_done": "Uygulandı",
     "pending_status_rejected": "Reddedildi",
     "pending_status_failed": "Başarısız",
-    "pending_status_expired": "Süresi doldu"
+    "pending_status_expired": "Süresi doldu",
+    "connection_last_validated": "Son kontrol",
+    "backup_restore_body": "Bu yedek geri yüklensin mi? Mevcut kitaplık değiştirilecek.",
+    "backup_delete_body": "Bu yedek kalıcı olarak silinsin mi?",
+    "trash_restore_body": "Bu kayıt geri yüklensin mi? Daha yeni kişisel verilerin yerine geçer.",
+    "trash_delete_body": "Bu kayıt kalıcı olarak silinsin mi?"
   },
   "a11y": {
     "loading": "Oyunlar yükleniyor",
@@ -520,7 +527,9 @@
     "close": "Görüntüleyiciyi kapat",
     "prev": "Önceki ekran görüntüsü",
     "next": "Sonraki ekran görüntüsü",
-    "go_to": "Ekran görüntüsü {index}"
+    "go_to": "Ekran görüntüsü {index}",
+    "zoom_in": "Yakınlaştır",
+    "zoom_out": "Uzaklaştır"
   },
   "play": {
     "title": "Ne oynasam",
@@ -546,7 +555,9 @@
     "queue": "Oyun sıramda",
     "completed": "Tamamlanma tarihi",
     "save": "Kaydet",
-    "delete": "Temizle"
+    "delete": "Temizle",
+    "open": "Kişisel notlar",
+    "description": "Özel notlar, etiketler, kuyruk ve tamamlanma tarihi bu cihazda kalır."
   },
   "writes": {
     "op_add": "Kitaplığa ekle",
@@ -574,10 +585,14 @@
     "unrated": "Puan yok",
     "value_on": "Açık",
     "value_off": "Kapalı",
-    "fields_count": "{count} alan"
+    "fields_count": "{count} alan",
+    "add_game_placeholder": "Oyun adı, slug veya id"
   },
   "tools": {
     "pending_created": "Onay bekliyor: {game} için {operation}",
     "write_done": "{game} Backloggd'de güncellendi"
+  },
+  "series": {
+    "empty": "Bu seride başka oyun yok."
   }
 }

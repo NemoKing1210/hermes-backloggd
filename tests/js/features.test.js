@@ -70,11 +70,14 @@ test('data settings expose import, backups, trash, ics and quarantined files', (
   }
 })
 
-test('game page renders the personal overlay block and reports errors', () => {
+test('game page opens the personal overlay through a modal dialog', () => {
   const page = read('pages/GamePage.js')
-  assert.match(page, /PersonalBlock/)
-  const block = read('components/blocks/PersonalBlock.js')
+  assert.match(page, /PersonalDialog/)
+  assert.match(page, /hg-hero__note/)
+  assert.match(page, /personal\.open/)
+  const dialog = read('components/PersonalDialog.js')
   for (const token of [
+    'DialogContent',
     'saveOverlay',
     'deleteOverlay',
     'personal.note',
@@ -84,7 +87,7 @@ test('game page renders the personal overlay block and reports errors', () => {
     "role: 'alert'",
     "role: 'status'",
   ]) {
-    assert.ok(block.includes(token), `PersonalBlock must include ${token}`)
+    assert.ok(dialog.includes(token), `PersonalDialog must include ${token}`)
   }
 })
 

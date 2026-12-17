@@ -193,7 +193,9 @@ class HermesProfilesBridge:
         home = self._active_home().resolve(strict=False)
         if home == root:
             return "default"
-        if home.parent == (root / "profiles").resolve(strict=False) and librarian.is_valid_profile_id(home.name):
+        if home.parent == (root / "profiles").resolve(strict=False) and librarian.is_valid_profile_id(
+            home.name
+        ):
             return home.name
         return "default"
 
@@ -342,7 +344,9 @@ class HermesProfilesBridge:
         for rel in relatives:
             _write_bytes_atomic(backup_dir / rel, (target / rel).read_bytes())
         if profile_backups.is_dir():
-            dirs = sorted((child for child in profile_backups.iterdir() if child.is_dir()), key=lambda p: p.name)
+            dirs = sorted(
+                (child for child in profile_backups.iterdir() if child.is_dir()), key=lambda p: p.name
+            )
             while len(dirs) > librarian.MAX_BACKUP_DIRS:
                 shutil.rmtree(dirs.pop(0), ignore_errors=True)
         return backup_dir
@@ -437,9 +441,7 @@ class HermesProfilesBridge:
         files.append("SOUL.md")
 
         memory_path = target / "memories" / "MEMORY.md"
-        existing_memory = (
-            "" if replace_memory else (_read_text(memory_path) if memory_path.exists() else "")
-        )
+        existing_memory = "" if replace_memory else (_read_text(memory_path) if memory_path.exists() else "")
         merged_memory, warnings = _merge_memory_entries(
             existing_memory, librarian.MEMORY_ENTRIES, memory_limit
         )

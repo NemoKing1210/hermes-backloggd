@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import re
 import time
+import urllib.parse
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from .. import anubis
 from ..errors import PluginError
 from ..scraper import BASE_URL
 from ..storage import JsonStore
@@ -132,8 +134,16 @@ def parse_meta_page(html: str) -> dict:
     return data
 
 
+SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def valid_slug(slug: str) -> bool:
+    text = str(slug or "")
+    return bool(SLUG_RE.fullmatch(text)) and ".." not in text
+
+
 def meta_url(slug: str) -> str:
-    return f"{BASE_URL}/games/{slug}/"
+    return f"{BASE_URL}/games/{urllib.parse.quote(str(slug), safe='')}/"
 
 
 def _now() -> datetime:
@@ -175,7 +185,7 @@ class MetaEnricher:
         cache = self.store.read({})
         if not isinstance(cache, dict):
             cache = {}
-        wanted = [str(slug) for slug in slugs][:MAX_BATCH]
+        wanted = [str(slug) for slug in slugs if valid_slug(slug)][:MAX_BATCH]
         result: dict[str, dict | None] = {}
         pending: list[str] = []
         for slug in wanted:
@@ -186,25 +196,36 @@ class MetaEnricher:
                 pending.append(slug)
 
         dirty = False
+        added: dict[str, dict] = {}
         for index, slug in enumerate(pending):
             try:
-                response = self._get_client().get(meta_url(slug))
+                url = meta_url(slug)
+                response = self._get_client().get(url)
                 if response.status >= 400:
                     result[slug] = None
                     continue
-                data = parse_meta_page(response.text)
+                text = anubis.solve_page(self._get_client(), url, response.text)
+                data = parse_meta_page(text)
             except PluginError:
                 result[slug] = None
                 continue
             except Exception:  # noqa: BLE001 - one game must not break the batch
                 result[slug] = None
                 continue
-            cache[slug] = {"v": CACHE_VERSION, "at": _now().isoformat(), "data": data}
+            entry = {"v": CACHE_VERSION, "at": _now().isoformat(), "data": data}
+            cache[slug] = entry
+            added[slug] = entry
             result[slug] = data
             dirty = True
             if index < len(pending) - 1 and self._delay:
                 self._sleep(self._delay)
 
         if dirty:
-            self.store.write(cache)
+
+            def merge(current):
+                merged = dict(current) if isinstance(current, dict) else {}
+                merged.update(added)
+                return merged
+
+            self.store.update({}, merge)
         return result

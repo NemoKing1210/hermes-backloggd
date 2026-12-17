@@ -21,21 +21,21 @@ import the router; the runtime itself is standard library only).
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `just setup` | `pip install -e ".[dev]"` + `npm ci` |
-| `just build` | esbuild `desktop/src/index.js` → `desktop/plugin.js` |
-| `just build-check` | fails if the committed bundle differs from a fresh build |
-| `just test-py` | `python -m pytest -q --cov=backloggd_games --cov-fail-under=80` |
-| `just test-js` | `node --test "tests/js/**/*.test.js"` |
-| `just test-js-coverage` | `npm run test:coverage` — c8 coverage gate (85% lines/statements) |
-| `just test` | both suites |
-| `just lint` | `ruff check .` + `eslint` |
-| `just fmt` | `ruff format .` + `prettier --write` |
-| `just i18n` | `npm run i18n:check` |
-| `just preview` | `npm run preview` — browser preview sandbox |
-| `just preview-build` | `npm run preview:build` — static preview in `dist/preview/` (part of CI) |
-| `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
+| Command                 | What it does                                                             |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `just setup`            | `pip install -e ".[dev]"` + `npm ci`                                     |
+| `just build`            | esbuild `desktop/src/index.js` → `desktop/plugin.js`                     |
+| `just build-check`      | fails if the committed bundle differs from a fresh build                 |
+| `just test-py`          | `python -m pytest -q --cov=backloggd_games --cov-fail-under=80`          |
+| `just test-js`          | `node --test "tests/js/**/*.test.js"`                                    |
+| `just test-js-coverage` | `npm run test:coverage` — c8 coverage gate (85% lines/statements)        |
+| `just test`             | both suites                                                              |
+| `just lint`             | `ruff check .` + `eslint`                                                |
+| `just fmt`              | `ruff format .` + `prettier --write`                                     |
+| `just i18n`             | `npm run i18n:check`                                                     |
+| `just preview`          | `npm run preview` — browser preview sandbox                              |
+| `just preview-build`    | `npm run preview:build` — static preview in `dist/preview/` (part of CI) |
+| `just ci`               | build-check, lint, i18n, tests — exactly what CI runs                    |
 
 Without `just`, run the underlying commands: `python -m pytest -q --cov=backloggd_games
 --cov-fail-under=80`, `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`,
@@ -130,7 +130,7 @@ and `state.json` there are safe to hand-edit while debugging — they are normal
 ## Debugging
 
 - **`/games status`** in chat reports sync state and the configured account.
-- **`GET /diagnostics`** (or **Settings → About → Diagnostics**) lists versions, paths, cache sizes and
+- **`GET /diagnostics`** (or **Settings → About → Diagnostics**) lists versions, paths, cache presence flags and
   whether the old `backloggd-games` plugin is still installed.
 - **Structured errors** carry a code; find it in `locales/en.json` under `errors.` to see the intended
   copy, then look for where the code is raised in `dashboard/backloggd_games/`.
@@ -139,7 +139,8 @@ and `state.json` there are safe to hand-edit while debugging — they are normal
 ## Release
 
 1. Update `CHANGELOG.md`.
-2. Bump `version` in `plugin.yaml` and `pyproject.toml` (keep them equal).
+2. Bump `version` in `plugin.yaml`, `package.json`, `package-lock.json`, `pyproject.toml` and
+   `dashboard/backloggd_games/service.py` (`VERSION`) — keep all five equal.
 3. Commit, tag `vX.Y.Z`, push the tag.
 4. The [`release` workflow](../.github/workflows/release.yml) re-runs CI, builds
    `hermes-backloggd-vX.Y.Z.zip` without tests, scripts, node_modules or `docs/superpowers`, writes

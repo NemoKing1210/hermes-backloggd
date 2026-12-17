@@ -107,7 +107,7 @@ def parse_logged_in_page(html: str) -> dict:
     username = _username_from_nav(text) or _username_fallback(text)
     has_sign_out = bool(SIGN_OUT_RE.search(text))
     has_sign_in = bool(SIGN_IN_RE.search(text))
-    has_marker = bool(user_id is not None or username or has_sign_out)
+    has_marker = bool(username or has_sign_out or (user_id is not None and not has_sign_in))
     logged_in = bool(csrf_token and has_marker and not (has_sign_in and not has_marker))
     return {
         "logged_in": logged_in,
@@ -152,7 +152,15 @@ def _now_iso() -> str:
 class AuthManager:
     """Session metadata in ``session.json`` plus cookies in ``auth-cookies.txt``."""
 
-    def __init__(self, data_dir, *, client_factory=None, browser_loader=None, delay_getter=None):
+    def __init__(
+        self,
+        data_dir,
+        *,
+        client_factory=None,
+        browser_loader=None,
+        delay_getter=None,
+        browser_available_getter=None,
+    ):
         from .storage import JsonStore
 
         self.data_dir = Path(data_dir)
@@ -163,6 +171,7 @@ class AuthManager:
         self._client_factory = client_factory
         self._browser_loader = browser_loader
         self._delay_getter = delay_getter
+        self._browser_available_getter = browser_available_getter
         self._client = None
 
     def _new_client(self, path=None):
@@ -170,13 +179,8 @@ class AuthManager:
             return self._client_factory()
         from .http import HttpClient
 
-        delay = 0.5
-        if self._delay_getter is not None:
-            try:
-                delay = max(0.0, float(self._delay_getter()))
-            except (TypeError, ValueError):
-                delay = 0.5
-        return HttpClient(path or self.cookies_path, delay=delay)
+        delay_getter = self._delay_getter
+        return HttpClient(path or self.cookies_path, delay_getter=delay_getter)
 
     def client(self):
         if self._client is None:
@@ -211,18 +215,27 @@ class AuthManager:
         if not isinstance(session, dict):
             return False
         user_id = session.get("user_id")
-        return (
+        if not (
             isinstance(user_id, int)
             and not isinstance(user_id, bool)
             and user_id > 0
             and isinstance(session.get("csrf_token"), str)
             and bool(session.get("csrf_token"))
-            and self.cookies_path.exists()
-            and self.cookies_path.stat().st_size > 0
-        )
+        ):
+            return False
+        try:
+            return self.cookies_path.exists() and self.cookies_path.stat().st_size > 0
+        except OSError:
+            return False
 
     def status(self) -> dict:
-        browser_available = self._browser_loader is not None
+        if self._browser_available_getter is not None:
+            try:
+                browser_available = bool(self._browser_available_getter())
+            except Exception:  # noqa: BLE001 - capability probe must not break auth status
+                browser_available = False
+        else:
+            browser_available = self._browser_loader is not None
         session = self._read_session()
         if not isinstance(session, dict):
             return self._empty_status(browser_available)
@@ -262,6 +275,10 @@ class AuthManager:
             if not temp_path.exists() or temp_path.stat().st_size == 0:
                 temp_path.write_text("# managed by AuthManager\n", encoding="utf-8")
             os.replace(temp_path, self.cookies_path)
+            try:
+                os.chmod(self.cookies_path, 0o600)
+            except OSError:
+                pass
             now = _now_iso()
             session = {
                 "version": 1,
@@ -324,4 +341,4 @@ class AuthManager:
         return str(self.require_session().get("username") or "")
 
 
-__all__ = ["AuthManager", "BASE_URL", "parse_cookie_header", "parse_logged_in_page"]
+__all__ = ["BASE_URL", "AuthManager", "parse_cookie_header", "parse_logged_in_page"]

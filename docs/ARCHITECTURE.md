@@ -95,19 +95,19 @@ keyed by title or slug. Batch prefetch runs at low priority with the configured 
 
 Everything lives in `plugin_data_dir("hermes-backloggd")`:
 
-| File | Contents |
-| --- | --- |
-| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian`, `writes`) |
-| `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
-| `state.json` | sync status, chat locale, migration flags, `write_seq` |
-| `session.json` | authenticated Backloggd session metadata, CSRF token, user id (mode `0600`, never exported) |
-| `auth-cookies.txt` | authenticated Backloggd cookie jar (never exported/backed up) |
-| `pending.json` | pending bot write operations awaiting approval (24h expiry) |
-| `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
-| `overlay.json`, `trash.json` | local personal notes/tags/queue/dates and deleted entries |
-| `history.json` | compact library snapshots for diffs and insights |
-| `library.backup-*.json` | rotating pre-sync/pre-import backups (five kept) |
-| `*.corrupt*` | quarantined unreadable documents (three rotating copies) |
+| File                                                     | Contents                                                                                                                                                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `config.json`                                            | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian`, `writes`) |
+| `library.json`                                           | the synced library (profile, lists, order, favorites, timestamp)                                                                                                                       |
+| `state.json`                                             | sync status, chat locale, migration flags, `write_seq`                                                                                                                                 |
+| `session.json`                                           | authenticated Backloggd session metadata, CSRF token, user id (mode `0600`, never exported)                                                                                            |
+| `auth-cookies.txt`                                       | authenticated Backloggd cookie jar (never exported/backed up)                                                                                                                          |
+| `pending.json`                                           | pending bot write operations awaiting approval (24h expiry)                                                                                                                            |
+| `meta_cache.json`, `hltb_cache.json`, `steam_cache.json` | enrichment caches with timestamps                                                                                                                                                      |
+| `overlay.json`, `trash.json`                             | local personal notes/tags/queue/dates and deleted entries                                                                                                                              |
+| `history.json`                                           | compact library snapshots for diffs and insights                                                                                                                                       |
+| `library.backup-*.json`                                  | rotating pre-sync/pre-import backups (five kept)                                                                                                                                       |
+| `*.corrupt*`                                             | quarantined unreadable documents (three rotating copies)                                                                                                                               |
 
 Writes go through `write_json_atomic` (temporary file + `os.replace`). Reads tolerate missing,
 truncated or older-schema files by returning an empty store and recording a diagnostic. A corrupt
@@ -134,9 +134,9 @@ calendar. `notifications.py` builds a localized digest from suggestions and stal
 
 `service.chat_reply` renders the localized `/games` command: summary, `help`, `status`, `setup`,
 `sync`, `lang`, `top`, `suggest`, section lists (including `dropped`) and search, with Russian
-aliases for common subcommands. `agent_tools.py` registers nine tools in the `backloggd` toolset
-through `ctx.register_tool()` (declared in `plugin.yaml` as `provides_tools`): status, list, game,
-stats, suggest, top, sync, setup and lang. Handlers return JSON strings, never raise, and carry a
+aliases for common subcommands. `agent_tools.py` registers eleven tools in the `backloggd`
+toolset through `ctx.register_tool()` (declared in `plugin.yaml` as `provides_tools`): status,
+list, game, stats, suggest, top, sync, setup, lang, log and pending. Handlers return JSON strings, never raise, and carry a
 structured `code`, `params` and localized `message` on failure. Both surfaces call `actions.py` for
 locale resolution, filter validation, game resolution (slug/id/exact title/unique substring),
 suggestions, language switching and sync start.
@@ -161,7 +161,7 @@ Profile section drives the five `/profiles*` routes; preview backends provide in
 - a route at `/backloggd` and a sidebar entry (order 61, `game` codicon),
 - four command-palette entries (open library, what to play, sync now, settings),
 - a composer button (skippable via `blocks.chatButton`),
-- one settings page with seven child sections.
+- one settings page with nine child sections.
 
 Locale changes re-register the contributions so labels follow the app language. Every registration
 returns a disposer, and the plugin disposes them all on unload.

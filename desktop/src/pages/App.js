@@ -57,6 +57,7 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
   const [forceConnect, setForceConnect] = useState(false)
   const [openGame, setOpenGame] = useState(null)
   const [playing, setPlaying] = useState(Boolean(initialPlaying))
+  const [playExcluded, setPlayExcluded] = useState([])
   const [sync, setSync] = useState(null)
   const pendingFocus = useRef('')
   const cancelFocus = useRef(null)
@@ -106,15 +107,17 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
     await queryClient.invalidateQueries?.({ queryKey: [ID] })
   }, [health, config])
 
+  const suggestLimit = Number(config.data?.suggest?.limit ?? 5)
   const suggestions = useQuery({
-    queryKey: [ID, 'play'],
-    queryFn: () => api.suggest({ limit: 8 }),
+    queryKey: [ID, 'play', playExcluded, suggestLimit],
+    queryFn: () => api.suggest({ limit: suggestLimit, exclude: playExcluded.join(',') }),
     enabled: playing,
     staleTime: 0,
   })
 
   const hasLibrary = Boolean(health.data?.has_library)
 
+  const syncRunning = Boolean(sync?.running)
   useEffect(() => {
     if (!hasLibrary || !ctx?.setInterval) return undefined
     let alive = true
@@ -127,12 +130,12 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
       }
     }
     tick()
-    const stop = ctx.setInterval(tick, 3000)
+    const stop = ctx.setInterval(tick, syncRunning ? 3000 : 15000)
     return () => {
       alive = false
       stop?.()
     }
-  }, [api, ctx, hasLibrary])
+  }, [api, ctx, hasLibrary, syncRunning])
 
   useEffect(() => {
     const key = syncKey(sync)
@@ -191,6 +194,8 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
   const syncNow = async () => {
     try {
       await api.sync()
+    } catch (err) {
+      host.notify?.({ kind: 'error', message: String(err?.message ?? err) })
     } finally {
       refresh()
     }
@@ -225,9 +230,16 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
         ? jsx(PlayDialog, {
             error: suggestions.error,
             items: suggestions.data?.items,
-            loading: suggestions.isPending,
-            onAnother: () => suggestions.refetch?.(),
-            onClose: () => setPlaying(false),
+            loading: suggestions.isPending || suggestions.isFetching,
+            onAnother: () => {
+              const slugs = (suggestions.data?.items ?? []).map((item) => item.slug).filter(Boolean)
+              if (slugs.length) setPlayExcluded((current) => [...new Set([...current, ...slugs])])
+              else suggestions.refetch?.()
+            },
+            onClose: () => {
+              setPlaying(false)
+              setPlayExcluded([])
+            },
             onOpen: (item) => {
               setPlaying(false)
               openGameFrom(item)
@@ -268,7 +280,10 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
             variant: 'secondary',
             size: 'icon-xs',
             'aria-label': t('app.what_to_play'),
-            onClick: () => setPlaying(true),
+            onClick: () => {
+              setPlayExcluded([])
+              setPlaying(true)
+            },
             children: jsx(Codicon, { name: 'play' }),
           }),
         }),

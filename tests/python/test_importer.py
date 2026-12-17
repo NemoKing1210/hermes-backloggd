@@ -144,3 +144,24 @@ def test_service_export_protects_formula_cells_and_backups_restore(tmp_path, mon
     with pytest.raises(PluginError) as exc:
         service.restore_backup("../evil.json")
     assert exc.value.code == "backup_not_found"
+
+
+def test_bom_csv_and_non_latin_slugs_are_distinct():
+    from backloggd_games import importer
+
+    entries = importer.parse_import_payload("\ufefftitle\nゼルダ\nマリオ\n", format="csv")
+    assert [entry["slug"] for entry in entries] != ["game", "game"]
+    assert len({entry["slug"] for entry in entries}) == 2
+    assert all(entry["slug"].startswith("game-") for entry in entries)
+
+
+def test_imported_urls_are_canonical_backloggd_urls():
+    from backloggd_games import importer
+
+    plan = importer.plan_import(
+        {"games": {}},
+        [{"title": "Hades", "slug": "hades", "url": "file:///etc/passwd"}],
+        mode="merge",
+        now="2026-01-01T00:00:00+00:00",
+    )
+    assert plan["library"]["games"]["hades"]["url"] == "https://backloggd.com/games/hades/"

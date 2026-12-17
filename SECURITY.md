@@ -13,32 +13,36 @@ reasoned decline within thirty days. Credit is given in the release notes unless
 ## Supported versions
 
 | Version | Supported |
-| --- | --- |
-| 1.x | Yes |
+| ------- | --------- |
+| 1.x     | Yes       |
 
 Fixes ship to the latest 1.x release. The plugin has no LTS branch.
 
 ## Threat model
 
 `hermes-backloggd` is a local plugin. It runs inside the Hermes process (Python) and inside the
-Hermes Desktop renderer (JavaScript), and it reads public web pages. The relevant risks are
+Hermes Desktop renderer (JavaScript). It reads public web pages and can optionally use a
+user-provided Backloggd session to write to the user's own library. The relevant risks are
 therefore:
 
 ### Data leaving the machine
 
-The plugin sends nothing you did not ask for. It has no telemetry, no analytics and no accounts.
-Outbound requests go only to these hosts:
+The plugin sends nothing you did not ask for. It has no telemetry, no analytics and no accounts
+of its own. Outbound requests go only to these hosts:
 
-| Host | Data sent | When |
-| --- | --- | --- |
-| `backloggd.com` | the profile nickname in a URL | onboarding, sync, game pages |
-| `store.steampowered.com` | a game title or App ID in a URL | when a game page shows the Steam block |
-| `steamspy.com` | a game title in a URL | Steam App ID lookup |
-| `howlongtobeat.com` | a game title in a URL | when the HLTB block is requested |
-| `open.er-api.com` | nothing but the request itself | only if currency conversion is on |
+| Host                     | Data sent                                                                                                   | When                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `backloggd.com`          | profile nickname/slug in a URL, or the user's authenticated session cookie + CSRF token and log form fields | public reads; authenticated writes only after an explicit connect |
+| `store.steampowered.com` | a game title or App ID in a URL                                                                             | when a game page shows the Steam block                            |
+| `steamspy.com`           | a game title in a URL                                                                                       | Steam App ID lookup                                               |
+| `howlongtobeat.com`      | a game title in a URL                                                                                       | when the HLTB block is requested                                  |
+| `open.er-api.com`        | nothing but the request itself                                                                              | only if currency conversion is on                                 |
 
-No cookies, credentials, API keys or local paths are included in any request. The plugin never
-writes to the remote services.
+Public reads send no credentials. When the user connects a session (Hermes browser via CDP or a
+manually pasted `Cookie` header), the plugin sends that session's cookies and CSRF token only to
+`backloggd.com` and performs `POST /api/user/{id}/log/{game}` or
+`DELETE /playthrough/{playthrough_id}` for explicit UI/agent actions (optionally gated by bot
+confirmation). It never collects or sends the user's password.
 
 ### Untrusted input
 
@@ -46,7 +50,7 @@ Scraped HTML, JSON from Steam, SteamSpy, HLTB and the exchange-rate API, and fil
 directory are all treated as untrusted:
 
 - HTML is parsed with tolerant regular expressions and typed helpers; a changed page yields a
-  structured `parse_error`, never a crash loop.
+  structured error or an empty result instead of a crash loop.
 - Every parsed value is normalized (enums clamped to known sets, numbers range-checked, strings
   trimmed and length-capped) before it reaches the UI or storage.
 - JSON files are read defensively; a corrupted or older-schema cache is ignored and reported as a
@@ -59,8 +63,12 @@ directory are all treated as untrusted:
 Library, configuration and caches live in the plugin data directory
 (`plugin_data_dir("hermes-backloggd")`, normally `~/.hermes/plugin-data/hermes-backloggd/`). Writes
 are atomic (`os.replace` on a temporary file in the same directory), so a crash cannot leave a
-half-written cache. The plugin stores no secrets, and the data directory contains nothing that is
-not already public on Backloggd.
+half-written cache. When a session is connected, `session.json` stores session metadata and the
+CSRF token, and `auth-cookies.txt` stores the Backloggd cookies; both are restricted to the current
+user (mode `0600` where supported) and are excluded from exports, backups, diagnostics, profile
+copies and API responses. `overlay.json` contains private personal notes/tags/dates and is also
+excluded from profile copies by default. Session secrets can be removed immediately with
+Disconnect or by deleting those two files.
 
 ### The desktop half
 

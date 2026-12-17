@@ -73,7 +73,8 @@
     "shelved": "Mis de côté",
     "abandoned": "Abandonnés",
     "played_only": "Joués sans statut",
-    "favorites": "Favoris"
+    "favorites": "Favoris",
+    "dropped": "Abandonnés"
   },
   "sort": {
     "played": "Joués récemment",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "Connectez votre profil Backloggd",
-    "body": "Saisissez votre pseudo Backloggd ou le lien de votre profil. Rien ne quitte votre machine — le plugin lit directement votre profil public.",
+    "body": "Saisissez votre pseudo Backloggd ou le lien de votre profil. Rien ne quitte votre machine — le plugin lit directement votre profil public. Connectez une session Backloggd dans les paramètres pour modifier les données sur le site.",
     "placeholder": "Pseudo ou https://backloggd.com/u/…",
     "connect": "Continuer",
     "hint": "Votre profil doit être public.",
@@ -172,6 +173,7 @@
     "total": "Jeux",
     "rated": "Notés",
     "unrated": "Non notés",
+    "unrated_count": "{count} non notés",
     "average": "Moyenne",
     "favorites": "Favoris",
     "completed": "Terminés",
@@ -422,7 +424,12 @@
     "pending_status_done": "Appliqué",
     "pending_status_rejected": "Rejeté",
     "pending_status_failed": "Échec",
-    "pending_status_expired": "Expiré"
+    "pending_status_expired": "Expiré",
+    "connection_last_validated": "Dernière vérification",
+    "backup_restore_body": "Restaurer cette sauvegarde ? La bibliothèque actuelle sera remplacée.",
+    "backup_delete_body": "Supprimer définitivement cette sauvegarde ?",
+    "trash_restore_body": "Restaurer cette entrée ? Elle remplacera les données personnelles plus récentes.",
+    "trash_delete_body": "Supprimer définitivement cette entrée ?"
   },
   "a11y": {
     "loading": "Chargement des jeux",
@@ -520,7 +527,9 @@
     "close": "Fermer la visionneuse",
     "prev": "Capture précédente",
     "next": "Capture suivante",
-    "go_to": "Capture {index}"
+    "go_to": "Capture {index}",
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière"
   },
   "play": {
     "title": "À quoi jouer",
@@ -546,7 +555,9 @@
     "queue": "Dans ma file de jeux",
     "completed": "Terminé le",
     "save": "Enregistrer",
-    "delete": "Effacer"
+    "delete": "Effacer",
+    "open": "Notes personnelles",
+    "description": "Les notes privées, tags, file d'attente et date de fin restent sur cet appareil."
   },
   "writes": {
     "op_add": "Ajouter à la bibliothèque",
@@ -574,10 +585,14 @@
     "unrated": "Sans note",
     "value_on": "Activé",
     "value_off": "Désactivé",
-    "fields_count": "{count} champ(s)"
+    "fields_count": "{count} champ(s)",
+    "add_game_placeholder": "Titre, slug ou id du jeu"
   },
   "tools": {
     "pending_created": "En attente d'approbation : {operation} pour {game}",
     "write_done": "{game} mis à jour sur Backloggd"
+  },
+  "series": {
+    "empty": "Aucun autre jeu dans cette série."
   }
 }

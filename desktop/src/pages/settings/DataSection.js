@@ -1,5 +1,5 @@
 import { Button, ConfirmDialog, Input, ListRow, queryClient, useQuery } from '@hermes/plugin-sdk'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
@@ -26,6 +26,8 @@ export function DataSection({ api, config, save, t }) {
   const [importError, setImportError] = useState('')
   const [busy, setBusy] = useState('')
   const [actionError, setActionError] = useState('')
+  const [destructive, setDestructive] = useState(null)
+  const previewSeq = useRef(0)
   const apiClient = api ?? getApi()
 
   const diagnostics = useQuery({
@@ -56,6 +58,7 @@ export function DataSection({ api, config, save, t }) {
   }
 
   const runPreview = async (text, nextMode, format) => {
+    const seq = ++previewSeq.current
     setBusy('preview')
     setImportError('')
     setPreview(null)
@@ -66,11 +69,11 @@ export function DataSection({ api, config, save, t }) {
         preview: true,
         format,
       })
-      setPreview(result)
+      if (seq === previewSeq.current) setPreview(result)
     } catch (err) {
-      setImportError(errorText(t, err))
+      if (seq === previewSeq.current) setImportError(errorText(t, err))
     } finally {
-      setBusy('')
+      if (seq === previewSeq.current) setBusy('')
     }
   }
 
@@ -295,44 +298,44 @@ export function DataSection({ api, config, save, t }) {
           busy === 'preview'
             ? jsx(ImportPreviewSkeleton, { t })
             : preview
-            ? jsxs('div', {
-                className: 'hg-stack hg-stack--xs',
-                children: [
-                  jsx('p', {
-                    role: 'status',
-                    className: 'hg-note',
-                    children: preview.applied
-                      ? t('settings.import_done')
-                      : t('settings.import_summary', {
-                          created: preview.created ?? 0,
-                          updated: preview.updated ?? 0,
-                          skipped: preview.skipped ?? 0,
-                        }),
-                  }),
-                  importErrors.length
-                    ? jsxs('div', {
-                        className: 'hg-stack hg-stack--xs',
-                        children: [
-                          jsx('span', {
-                            className: 'hg-label',
-                            children: t('settings.import_errors'),
+              ? jsxs('div', {
+                  className: 'hg-stack hg-stack--xs',
+                  children: [
+                    jsx('p', {
+                      role: 'status',
+                      className: 'hg-note',
+                      children: preview.applied
+                        ? t('settings.import_done')
+                        : t('settings.import_summary', {
+                            created: preview.created ?? 0,
+                            updated: preview.updated ?? 0,
+                            skipped: preview.skipped ?? 0,
                           }),
-                          importErrors.map((item, index) =>
-                            jsx(
-                              'p',
-                              {
-                                className: 'hg-error',
-                                children: `${item.title || '#'} — ${errorText(t, item.code)}`,
-                              },
-                              `${item.index}-${index}`,
+                    }),
+                    importErrors.length
+                      ? jsxs('div', {
+                          className: 'hg-stack hg-stack--xs',
+                          children: [
+                            jsx('span', {
+                              className: 'hg-label',
+                              children: t('settings.import_errors'),
+                            }),
+                            importErrors.map((item, index) =>
+                              jsx(
+                                'p',
+                                {
+                                  className: 'hg-error',
+                                  children: `${item.title || '#'} — ${errorText(t, item.code)}`,
+                                },
+                                `${item.index}-${index}`,
+                              ),
                             ),
-                          ),
-                        ],
-                      })
-                    : null,
-                ],
-              })
-            : null,
+                          ],
+                        })
+                      : null,
+                  ],
+                })
+              : null,
           importError
             ? jsx('p', { role: 'alert', className: 'hg-error', children: importError })
             : null,
@@ -357,7 +360,12 @@ export function DataSection({ api, config, save, t }) {
                           size: 'xs',
                           disabled: busy !== '',
                           onClick: () =>
-                            void runAction('restore', () => apiClient.restoreBackup(item.name)),
+                            setDestructive({
+                              title: t('settings.backup_restore'),
+                              body: t('settings.backup_restore_body'),
+                              run: () =>
+                                runAction('restore', () => apiClient.restoreBackup(item.name)),
+                            }),
                           children: t('settings.backup_restore'),
                         }),
                         jsx(Button, {
@@ -365,7 +373,12 @@ export function DataSection({ api, config, save, t }) {
                           size: 'xs',
                           disabled: busy !== '',
                           onClick: () =>
-                            void runAction('delete', () => apiClient.deleteBackup(item.name)),
+                            setDestructive({
+                              title: t('settings.backup_delete'),
+                              body: t('settings.backup_delete_body'),
+                              run: () =>
+                                runAction('delete', () => apiClient.deleteBackup(item.name)),
+                            }),
                           children: t('settings.backup_delete'),
                         }),
                       ],
@@ -396,7 +409,12 @@ export function DataSection({ api, config, save, t }) {
                           size: 'xs',
                           disabled: busy !== '',
                           onClick: () =>
-                            void runAction('restore', () => apiClient.restoreTrash(item.id)),
+                            setDestructive({
+                              title: t('settings.trash_restore'),
+                              body: t('settings.trash_restore_body'),
+                              run: () =>
+                                runAction('restore', () => apiClient.restoreTrash(item.id)),
+                            }),
                           children: t('settings.trash_restore'),
                         }),
                         jsx(Button, {
@@ -404,7 +422,11 @@ export function DataSection({ api, config, save, t }) {
                           size: 'xs',
                           disabled: busy !== '',
                           onClick: () =>
-                            void runAction('delete', () => apiClient.deleteTrash(item.id)),
+                            setDestructive({
+                              title: t('settings.trash_delete'),
+                              body: t('settings.trash_delete_body'),
+                              run: () => runAction('delete', () => apiClient.deleteTrash(item.id)),
+                            }),
                           children: t('settings.trash_delete'),
                         }),
                       ],
@@ -443,12 +465,31 @@ export function DataSection({ api, config, save, t }) {
           })
         : null,
       jsx(ConfirmDialog, {
+        open: destructive !== null,
+        onClose: () => setDestructive(null),
+        onConfirm: async () => {
+          const action = destructive
+          setDestructive(null)
+          if (action) await action.run()
+        },
+        title: destructive?.title ?? '',
+        description: destructive?.body ?? '',
+        confirmLabel: destructive?.title ?? '',
+        busyLabel: t('settings.saving'),
+        destructive: true,
+      }),
+      jsx(ConfirmDialog, {
         open: confirm !== null,
         onClose: () => setConfirm(null),
         onConfirm: async () => {
-          await apiClient.clearCache(confirm)
-          setConfirm(null)
-          await refresh()
+          try {
+            await apiClient.clearCache(confirm)
+          } catch (err) {
+            setActionError(errorText(t, err))
+          } finally {
+            setConfirm(null)
+            await refresh()
+          }
         },
         title: t('settings.confirm_clear', { kind: confirm ?? '' }),
         description: t('settings.confirm_clear_body'),

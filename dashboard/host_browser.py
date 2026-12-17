@@ -35,9 +35,13 @@ def filter_cookie_header(cookies: list[dict], domain: str = "backloggd.com", now
         if not _cookie_domain_matches(str(item.get("domain") or ""), domain):
             continue
         expires = item.get("expires")
-        if isinstance(expires, (int, float)) and not isinstance(expires, bool) and expires > 0:
-            if expires < moment:
-                continue
+        if (
+            isinstance(expires, (int, float))
+            and not isinstance(expires, bool)
+            and expires > 0
+            and expires < moment
+        ):
+            continue
         parts.append(f"{name}={value}")
     return "; ".join(parts)
 
@@ -55,7 +59,7 @@ def _resolve_endpoint(cdp) -> str:
             url = str((info or {}).get("cdp_url") or "").strip()
             if url:
                 return url
-    except Exception as exc:  # noqa: BLE001 - Hermes internals may move or be absent
+    except Exception as exc:
         raise error("browser_unavailable", status=503) from exc
     del cdp
     raise error("browser_unavailable", status=503)
@@ -72,7 +76,7 @@ def _hermes_cdp_call(method: str, params: dict) -> dict:
         return result if isinstance(result, dict) else {}
     except PluginError:
         raise
-    except Exception as exc:  # noqa: BLE001 - never leak CDP URLs/tokens in the message
+    except Exception as exc:
         raise error("browser_unavailable", status=503) from exc
 
 
@@ -89,4 +93,14 @@ def read_backloggd_cookie_header() -> str:
     return header
 
 
-__all__ = ["filter_cookie_header", "read_backloggd_cookie_header"]
+def available() -> bool:
+    """Whether Hermes' browser/CDP modules are importable in this process."""
+    try:
+        from browser.session_cdp import get_cdp_override  # noqa: F401
+        from tools import browser_cdp_tool  # noqa: F401
+    except Exception:  # noqa: BLE001 - unavailable outside Hermes
+        return False
+    return True
+
+
+__all__ = ["available", "filter_cookie_header", "read_backloggd_cookie_header"]

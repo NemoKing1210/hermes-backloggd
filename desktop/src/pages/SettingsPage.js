@@ -8,6 +8,7 @@ import { ID } from '../const.js'
 import { isRtlLocale } from '../i18n.js'
 import { mergeDeep } from '../lib/settings.js'
 import { makeT } from '../lib/ui.js'
+import { $config } from '../state.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
 import { AccountSection } from './settings/AccountSection.js'
 import { AboutSection } from './settings/AboutSection.js'
@@ -66,6 +67,10 @@ export function SettingsPage({ section = 'account', ctx }) {
     },
     [flush],
   )
+
+  useEffect(() => {
+    if (config.data) $config.set(config.data)
+  }, [config.data])
 
   useEffect(() => {
     return () => {

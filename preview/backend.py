@@ -31,13 +31,14 @@ from hermes_preview.adapter import BackendContext
 from hermes_preview.adapter import PreviewBackend as BasePreviewBackend
 from hermes_preview.responses import FileResponse
 
+from backloggd_games import notifications as notifications_module
+from backloggd_games import writes as writes_module
 from backloggd_games.config import normalize_config
 from backloggd_games.enrich.hltb import HltbEnricher
 from backloggd_games.enrich.meta import MetaEnricher
 from backloggd_games.enrich.steam import SteamEnricher, resolve_store_region
 from backloggd_games.errors import PluginError, error
 from backloggd_games.library import build_library, search_key
-from backloggd_games import writes as writes_module
 from backloggd_games.scraper import Profile, RawCard, parse_profile_input, profile_url
 from backloggd_games.service import Service
 from backloggd_games.storage import write_json_atomic
@@ -342,7 +343,9 @@ class PreviewGateway:
         self.job = {
             "name": "hermes-backloggd-notifications",
             "enabled": True,
-            "schedule": f"{int(time_value.split(':')[1])} {int(time_value.split(':')[0])} * * *",
+            "schedule": notifications_module.schedule_expression(
+                time_value, None if schedule == "daily" else int(weekday)
+            ),
             "deliver": target,
         }
         return dict(self.job)
@@ -613,6 +616,13 @@ class PreviewBackend(BasePreviewBackend):
                         "owners": "20,000 .. 50,000",
                         "average_playtime": int(float((game.get("hours") or [10])[0]) * 60),
                     },
+                }
+            if game.get("release"):
+                steam_cache[f"game:{search_key(game['title'])}"] = {
+                    "v": 1,
+                    "at": now,
+                    "kind": "game",
+                    "data": {"release": game.get("release")},
                 }
         write_json_atomic(self.data_dir / "meta_cache.json", meta_cache)
         write_json_atomic(self.data_dir / "hltb_cache.json", hltb_cache)
@@ -892,9 +902,7 @@ def _preview_log(game) -> dict:
 
 def _preview_find_game(service: PreviewService, body: dict):
     library = service._require_library()
-    wanted = str(
-        body.get("slug") or body.get("gameId") or body.get("game") or ""
-    ).strip()
+    wanted = str(body.get("slug") or body.get("gameId") or body.get("game") or "").strip()
     if not wanted:
         raise error("validation_error", status=400, field="game")
     token = wanted.rstrip("/").rsplit("/", 1)[-1].lower()
@@ -915,7 +923,7 @@ def _preview_apply_write(backend: PreviewBackend, service: PreviewService, opera
     service._index_cache = None
     try:
         service.record_snapshot(library)
-    except Exception:  # noqa: BLE001 - preview snapshots are best effort
+    except Exception:  # noqa: BLE001, S110 - preview snapshots are best effort
         pass
     if operation == "remove":
         return {"ok": True, "game": dict(game), "removed": True}
@@ -976,7 +984,9 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         return _preview_auth_status(backend, service)
     if method == "POST" and path == "/auth/manual":
         cookie = body.get("cookie") if isinstance(body, dict) else None
-        if not isinstance(cookie, str) or not cookie.strip():
+        if not isinstance(cookie, str):
+            raise error("bad_request", status=400)
+        if not cookie.strip():
             raise error("auth_invalid", status=401)
         backend.auth_state = {"source": "manual", "connected_at": _now_iso()}
         return _preview_auth_status(backend, service)
@@ -1003,10 +1013,12 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         if not isinstance(body, dict):
             raise error("bad_request", status=400)
         operation = body.get("operation")
+        if "fields" in body and body.get("fields") is not None and not isinstance(body.get("fields"), dict):
+            raise error("bad_request", status=400)
         fields = body.get("fields") if isinstance(body.get("fields"), dict) else {}
         normalized = writes_module.normalize_operation(operation, fields)
         game = _preview_find_game(service, body)
-        if body.get("pending") is True or body.get("source") == "tool":
+        if body.get("source") == "tool" and service.get_config()["writes"]["confirmBots"]:
             moment = datetime.now(UTC)
             item = {
                 "id": uuid.uuid4().hex,
@@ -1024,9 +1036,7 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
             }
             backend.preview_pending.append(item)
             return {"ok": True, "pending": dict(item)}
-        return _preview_apply_write(
-            backend, service, normalized["operation"], normalized["params"], game
-        )
+        return _preview_apply_write(backend, service, normalized["operation"], normalized["params"], game)
     if method == "GET" and path == "/pending":
         return {"items": [dict(item) for item in reversed(backend.preview_pending)]}
     pending_match = re.match(r"^/pending/([^/]+)/(approve|reject)$", path)
@@ -1034,15 +1044,29 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         _require_preview_auth(backend)
         item = _preview_pending_item(backend, unquote(pending_match.group(1)))
         action = pending_match.group(2)
+        expires = str(item.get("expires_at") or "")
+        if item.get("status") == "pending" and expires:
+            try:
+                if datetime.fromisoformat(expires) <= datetime.now(UTC):
+                    item["status"] = "expired"
+                    item["decided_at"] = _now_iso()
+            except ValueError:
+                pass
+        if item.get("status") == "expired":
+            raise error("pending_expired", status=409)
         if item.get("status") != "pending":
             raise error("pending_conflict", status=409)
         if action == "reject":
             item["status"] = "rejected"
             item["decided_at"] = _now_iso()
             return dict(item)
-        result = _preview_apply_write(
-            backend, service, item["operation"], item["params"], item["game"]
-        )
+        try:
+            result = _preview_apply_write(backend, service, item["operation"], item["params"], item["game"])
+        except PluginError as exc:
+            item["status"] = "failed"
+            item["error"] = {"code": exc.code, "params": dict(exc.params)}
+            item["decided_at"] = _now_iso()
+            return dict(item)
         item["status"] = "done"
         item["result"] = result
         item["decided_at"] = _now_iso()
@@ -1058,9 +1082,11 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
     if method == "GET" and path == "/stats":
         return service.stats()
     if method == "GET" and path == "/suggest":
+        raw_exclude = _qget(query, "exclude", "") or ""
         return service.suggest(
             source=_qget(query, "source", None),
             limit=_qint(query, "limit", None),
+            exclude=[item.strip() for item in raw_exclude.split(",") if item.strip()],
         )
     if method == "GET" and path == "/meta":
         raw = _qget(query, "slugs", "") or ""

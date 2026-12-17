@@ -40,7 +40,7 @@ def make_engine(tmp_path, monkeypatch, pages, profile=None):
 
 
 def test_successful_sync_writes_library(tmp_path, monkeypatch):
-    pages = {"game_status:completed": "<html></html>"}
+    pages = {"game_status:completed": "<html></html>", "by/last_played": "<html></html>"}
     eng, events = make_engine(tmp_path, monkeypatch, pages)
     monkeypatch.setattr(
         "backloggd_games.sync.fetch_list", lambda *a, **k: [RawCard("1", "hades", "Hades", 9, None)]
@@ -121,14 +121,16 @@ def test_stale_sync_discards_result_and_restarts(tmp_path, monkeypatch):
 
     eng = SyncEngine(
         tmp_path,
-        client_factory=lambda: FakeScraperClient({}),
+        client_factory=lambda: FakeScraperClient({"by/last_played": "<html></html>"}),
         library_store=store,
         state_store=JsonStore(tmp_path / "state.json"),
         emit=events.append,
         write_seq_getter=lambda: seq["value"],
     )
     monkeypatch.setattr("backloggd_games.sync.fetch_profile", fake_profile)
-    monkeypatch.setattr("backloggd_games.sync.fetch_list", lambda *a, **k: [])
+    monkeypatch.setattr(
+        "backloggd_games.sync.fetch_list", lambda *a, **k: [RawCard("1", "hades", "New", 1, None)]
+    )
     eng.start()
     deadline = time.time() + 5
     while time.time() < deadline:

@@ -425,14 +425,20 @@ def test_writer_apply_rate_fields_favorite_and_missing_log():
     assert posts[-1]["log[game_liked]"] == "false"
 
     empty_text = json.dumps({"game_log": {}, "playthroughs": []})
-    empty = ScriptedClient(get=lambda url, headers: resp(200, empty_text), post=lambda u, d, h: resp(200, "{}"))
+    empty = ScriptedClient(
+        get=lambda url, headers: resp(200, empty_text), post=lambda u, d, h: resp(200, "{}")
+    )
     writer = BackloggdWriter(FakeAuth(empty))
-    for operation, params in (("rate", {"rating": 5}), ("favorite", {"favorite": True}), ("fields", {"review": "x"})):
+    for operation, params in (
+        ("rate", {"rating": 5}),
+        ("favorite", {"favorite": True}),
+        ("fields", {"review": "x"}),
+    ):
         with pytest.raises(PluginError) as exc:
             writer.apply(operation, params, GAME)
         assert exc.value.code == "log_missing"
     writer.apply("add", {"status": "backlog"}, GAME)
-    post_data = [call for call in empty.calls if call[0] == "POST"][0][2]
+    post_data = next(call for call in empty.calls if call[0] == "POST")[2]
     assert post_data["playthroughs[0][id]"] == "-1"
     assert post_data["log[is_backlog]"] == "true"
     assert post_data["log[is_wishlist]"] == "false"
@@ -546,7 +552,9 @@ def test_writer_ambiguous_readback_failure_is_unconfirmed():
 
 def test_writer_maps_rate_limit_and_server_error():
     log_text = json.dumps(load_json("log_edit.json"))
-    client = ScriptedClient(get=lambda url, headers: resp(200, log_text), post=lambda u, d, h: resp(429, "{}"))
+    client = ScriptedClient(
+        get=lambda url, headers: resp(200, log_text), post=lambda u, d, h: resp(429, "{}")
+    )
     with pytest.raises(PluginError) as exc:
         BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 5}, GAME)
     assert exc.value.code == "rate_limited"
@@ -556,3 +564,33 @@ def test_writer_maps_rate_limit_and_server_error():
     with pytest.raises(PluginError) as exc:
         BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 5}, GAME)
     assert exc.value.code == "write_unconfirmed"
+
+
+def test_writer_maps_sign_in_page_to_auth_expired():
+    signin = '<html><a href="/users/sign_in">Sign in</a></html>'
+    client = ScriptedClient(get=lambda url, headers: resp(200, signin))
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).current_log("101")
+    assert exc.value.code == "auth_expired"
+
+
+def test_writer_returns_success_when_post_success_refresh_fails():
+    log_text = json.dumps(load_json("log_edit.json"))
+    gets = [resp(200, log_text), resp(500, "{}")]
+    client = ScriptedClient(
+        get=lambda url, headers: gets.pop(0),
+        post=lambda url, data, headers: resp(200, "{}"),
+    )
+    result = BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 8}, GAME)
+    assert result["applied"] is True and result["log"] is None
+
+
+def test_writer_rejects_path_traversal_ids_and_slugs():
+    client = ScriptedClient(get=lambda url, headers: resp(200, "{}"))
+    writer = BackloggdWriter(FakeAuth(client))
+    with pytest.raises(PluginError) as exc:
+        writer.resolve_game("", game_id="../users")
+    assert exc.value.code == "validation_error"
+    with pytest.raises(PluginError) as exc:
+        writer.resolve_game("", slug="../users")
+    assert exc.value.code == "validation_error"

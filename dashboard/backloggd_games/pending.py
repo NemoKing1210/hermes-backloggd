@@ -7,7 +7,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from .errors import PluginError, error as make_error
+from .errors import error as make_error
 from .storage import JsonStore
 
 PENDING_MAX_ITEMS = 100
@@ -48,6 +48,8 @@ class PendingStore:
         if len(items) > PENDING_MAX_ITEMS:
             pending = [item for item in items if item.get("status") == "pending"]
             decided = [item for item in items if item.get("status") != "pending"]
+            if len(pending) > PENDING_MAX_ITEMS:
+                pending = pending[-PENDING_MAX_ITEMS:]
             keep_decided = max(0, PENDING_MAX_ITEMS - len(pending))
             items = pending + decided[-keep_decided:] if keep_decided else pending
         self._store.write({"version": 1, "items": items})
@@ -72,7 +74,11 @@ class PendingStore:
             "expires_at": (moment + timedelta(hours=ttl_hours)).isoformat(),
             "user_id": user_id,
             "operation": operation,
-            "game": {"slug": game.get("slug", ""), "id": str(game.get("id", "")), "title": game.get("title", "")},
+            "game": {
+                "slug": game.get("slug", ""),
+                "id": str(game.get("id", "")),
+                "title": game.get("title", ""),
+            },
             "params": dict(params or {}),
             "source": source,
             "status": "pending",

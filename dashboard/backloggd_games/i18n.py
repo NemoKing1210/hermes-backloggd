@@ -67,6 +67,10 @@ def resolve(locale: str | None) -> str:
     candidate = locale.strip().lower().replace("_", "-")
     if candidate in SUPPORTED_LOCALES:
         return candidate
+    if candidate.startswith("zh-hant") or candidate in ("zh-tw", "zh-hk", "zh-mo"):
+        return "zh-hant"
+    if candidate.startswith("zh-hans"):
+        return "zh"
     base = candidate.split("-", 1)[0]
     return base if base in SUPPORTED_LOCALES else FALLBACK
 

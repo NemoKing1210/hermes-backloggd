@@ -23,7 +23,7 @@ test('loading control offers off and the five skeleton targets', () => {
   assert.equal(control.visibleWhen({}, {}), false)
   assert.deepEqual(
     control.options.map((option) => option.value),
-    LOADING_TARGETS
+    LOADING_TARGETS,
   )
 })
 
@@ -70,4 +70,3 @@ test('queryKeyForTarget maps skeleton targets to query keys', () => {
   assert.equal(queryKeyForTarget('none'), null)
   assert.equal(queryKeyForTarget('bogus'), null)
 })
-

@@ -25,6 +25,10 @@ lint:
     ruff check .
     npm run lint
 
+fmt-check:
+    ruff format --check .
+    npm run format:check
+
 fmt:
     ruff format .
     npm run format
@@ -38,4 +42,4 @@ preview:
 preview-build:
     npm run preview:build
 
-ci: build-check preview-build lint i18n test test-js-coverage
+ci: build-check preview-build lint fmt-check i18n test test-js-coverage

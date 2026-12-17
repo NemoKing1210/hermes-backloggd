@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 
 from .constants import DROP_STATUSES, PLAYED_STATUSES
-from .library import PSEUDO_STATUS
+from .library import PSEUDO_STATUS, search_key
 
 PARTITION_ORDER: tuple[str, ...] = (
     "completed",
@@ -48,6 +48,7 @@ def _band(rating: int) -> str:
 def _game_row(game) -> dict:
     return {
         "slug": game.slug,
+        "id": str(game.id),
         "title": game.title,
         "rating": game.rating,
         "cover": game.cover,
@@ -103,7 +104,7 @@ def compute_stats(library, meta: dict[str, dict] | None = None, hltb: dict[str, 
 
     lengths = Counter()
     for game in games:
-        entry = hltb.get(game.slug) or {}
+        entry = hltb.get(search_key(game.title)) or hltb.get(game.slug) or {}
         hours = entry.get("main")
         if isinstance(hours, (int, float)) and hours > 0:
             lengths[_length_bucket(float(hours))] += 1

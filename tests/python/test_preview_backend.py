@@ -311,11 +311,12 @@ def test_preview_auth_writes_and_pending_routes(tmp_path):
     backend.handle("POST", "/writes", {}, {"operation": "rate", "game": "hades", "fields": {"rating": 8}})
     assert backend.handle("GET", "/games/hades", {}, None)["game"]["rating"] == 8
 
+    backend.handle("PUT", "/config", {}, {"patch": {"writes": {"confirmBots": True}}})
     queued = backend.handle(
         "POST",
         "/writes",
         {},
-        {"operation": "favorite", "game": "hades", "fields": {"favorite": True}, "pending": True},
+        {"operation": "favorite", "game": "hades", "fields": {"favorite": True}, "source": "tool"},
     )
     item = queued["pending"]
     assert item["status"] == "pending"
@@ -329,7 +330,7 @@ def test_preview_auth_writes_and_pending_routes(tmp_path):
         "POST",
         "/writes",
         {},
-        {"operation": "rate", "game": "hades", "fields": {"rating": 5}, "pending": True},
+        {"operation": "rate", "game": "hades", "fields": {"rating": 5}, "source": "tool"},
     )
     rejected = backend.handle("POST", f"/pending/{queued_two['pending']['id']}/reject", {}, {})
     assert rejected["status"] == "rejected"

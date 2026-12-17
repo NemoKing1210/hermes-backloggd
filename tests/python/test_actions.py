@@ -34,7 +34,9 @@ def test_write_and_pending_actions_delegate():
     calls = {}
 
     class S:
-        def submit_bot_write(self, operation, game=None, fields=None, *, slug=None, game_id=None, source="tool"):
+        def submit_bot_write(
+            self, operation, game=None, fields=None, *, slug=None, game_id=None, source="tool"
+        ):
             calls["write"] = (operation, game, fields, slug, game_id, source)
             return {"ok": True, "game": {"slug": game}}
 

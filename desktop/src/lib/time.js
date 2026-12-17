@@ -19,3 +19,15 @@ export function ageText(iso, now = Date.now(), locale = 'en') {
     unit,
   )
 }
+
+/** A compact calendar date in the user's locale; falls back to `YYYY-MM-DD`. */
+export function shortDate(iso, locale = 'en') {
+  if (!iso) return ''
+  const then = Date.parse(iso)
+  if (Number.isNaN(then)) return String(iso).slice(0, 10)
+  return new Intl.DateTimeFormat(locale || 'en', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(then)
+}

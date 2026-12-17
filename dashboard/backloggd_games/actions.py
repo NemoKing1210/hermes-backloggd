@@ -203,6 +203,10 @@ def resolve_language(code: str) -> str | None:
         return None
     if candidate in i18n.SUPPORTED_LOCALES:
         return i18n.resolve(candidate)
+    if candidate.startswith("zh-hant") or candidate in ("zh-tw", "zh-hk", "zh-mo"):
+        return "zh-hant"
+    if candidate.startswith("zh-hans"):
+        return "zh"
     base = candidate.split("-", 1)[0]
     if base in i18n.SUPPORTED_LOCALES:
         return base
@@ -213,10 +217,7 @@ def set_language(service, code: str) -> str:
     resolved = resolve_language(code)
     if resolved is None:
         raise error("validation_error", field="locale")
-    state = service.state_store.read({})
-    state = state if isinstance(state, dict) else {}
-    state["chat_locale"] = resolved
-    service.state_store.write(state)
+    service.state_store.update({}, lambda state: {**state, "chat_locale": resolved})
     return resolved
 
 

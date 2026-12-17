@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import io
 import json
 import re
+import urllib.parse
 from datetime import UTC, datetime
 
 from .constants import LISTS, SECTION_IDS, STATUS_LISTS, STATUS_ORDER
@@ -32,12 +34,30 @@ def _unprotect_cell(value: str) -> str:
 
 
 def _slug_from_url(url: str) -> str:
-    match = _URL_SLUG_RE.search(url or "")
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    if raw.startswith("/"):
+        path = raw
+    else:
+        parts = urllib.parse.urlsplit(raw)
+        if parts.scheme not in ("http", "https") or (parts.hostname or "").lower() not in (
+            "backloggd.com",
+            "www.backloggd.com",
+        ):
+            return ""
+        path = parts.path or ""
+    match = _URL_SLUG_RE.search(path)
     return match.group(1).strip().lower() if match else ""
 
 
 def slugify(title: str) -> str:
-    return "-".join(search_key(title).split()) or "game"
+    base = "-".join(search_key(title).split())
+    ascii_base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    if ascii_base:
+        return ascii_base
+    digest = hashlib.sha1((title or "").encode("utf-8")).hexdigest()[:8]
+    return f"game-{digest}"
 
 
 def _split_names(value) -> list[str]:
@@ -58,6 +78,7 @@ def _split_names(value) -> list[str]:
 
 
 def _parse_csv(raw_text: str) -> list[dict]:
+    raw_text = raw_text.lstrip("\ufeff")
     reader = csv.DictReader(io.StringIO(raw_text))
     if not reader.fieldnames:
         raise error("import_invalid")
@@ -266,10 +287,11 @@ def plan_import(
             if statuses_provided and not lists_provided:
                 lists = list(statuses)
             played_rank = _play_rank(raw.get("played_rank")) if "played_rank" in raw else None
-            url = raw.get("url") if isinstance(raw.get("url"), str) else ""
-            url = url.strip()
+            raw_url = raw.get("url") if isinstance(raw.get("url"), str) else ""
+            raw_url = raw_url.strip()
             slug = raw.get("slug") if isinstance(raw.get("slug"), str) else ""
-            slug = slug.strip().lower() or _slug_from_url(url) or slugify(title)
+            slug = slug.strip().lower() or _slug_from_url(raw_url) or slugify(title)
+            url = f"https://backloggd.com/games/{slug}/"
             cover = raw.get("cover") if isinstance(raw.get("cover"), str) else None
             ident = raw.get("id")
             ident = str(ident) if ident not in (None, "") and not isinstance(ident, bool) else slug
@@ -315,8 +337,7 @@ def plan_import(
                 entry["lists"] = lists
             if "played_rank" in raw:
                 entry["played_rank"] = played_rank
-            if url:
-                entry["url"] = url
+            entry["url"] = url
             if "cover" in raw and isinstance(raw.get("cover"), str):
                 entry["cover"] = cover
             if "id" in raw:
@@ -337,7 +358,7 @@ def plan_import(
         entry = {
             "id": ident,
             "title": title,
-            "url": url or f"https://backloggd.com/games/{slug}/",
+            "url": url,
             "cover": cover,
             "rating": rating if rating_provided else None,
             "favorite": favorite if favorite_provided else False,

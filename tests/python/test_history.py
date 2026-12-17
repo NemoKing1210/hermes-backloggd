@@ -82,3 +82,18 @@ def test_service_records_snapshots_and_exposes_history(tmp_path, monkeypatch):
     # Recording the same sync twice is deduplicated.
     service.record_snapshot()
     assert len(service.history()["snapshots"]) == 2
+
+
+def test_local_write_snapshot_is_not_deduplicated_by_same_synced_at():
+    from backloggd_games import history
+    from backloggd_games.library import build_library
+    from backloggd_games.scraper import Profile, RawCard
+
+    lib = build_library(
+        Profile("u", "U", None, {}, []), {"played": [RawCard("1", "hades", "Hades", 9, None)]}, [], "t"
+    )
+    first = history.snapshot_from_library(lib, captured_at="2026-01-01T00:00:00+00:00")
+    lib.games["hades"].rating = 10
+    second = history.snapshot_from_library(lib, captured_at="2026-01-01T00:01:00+00:00")
+    snapshots = history.add_snapshot(history.add_snapshot([], first), second)
+    assert len(snapshots) == 2

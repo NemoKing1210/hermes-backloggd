@@ -5,12 +5,12 @@ This document describes what it fetches, how it parses, and how it behaves when 
 
 ## What is fetched
 
-| URL | Purpose |
-| --- | --- |
-| `https://backloggd.com/u/<name>/` | profile: display name, avatar, favorites, privacy signal |
-| `https://backloggd.com/u/<name>/games/<list>/` | a library list, paginated |
-| `https://backloggd.com/u/<name>/games/` | play order, paginated |
-| `https://backloggd.com/games/<slug>/` | game page: metadata, community rating, genres, platforms, developer, release date, screenshots, Metacritic |
+| URL                                            | Purpose                                                                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `https://backloggd.com/u/<name>/`              | profile: display name, avatar, favorites, privacy signal                                                   |
+| `https://backloggd.com/u/<name>/games/<list>/` | a library list, paginated                                                                                  |
+| `https://backloggd.com/u/<name>/games/`        | play order, paginated                                                                                      |
+| `https://backloggd.com/games/<slug>/`          | game page: metadata, community rating, genres, platforms, developer, release date, screenshots, Metacritic |
 
 Lists read per sync: `played`, `playing`, `backlog`, `wishlist`, plus the status lists `completed`,
 `retired`, `shelved`, `abandoned` (all of which live under `games/played` with a status filter on the
@@ -63,8 +63,8 @@ the runtime is stdlib-only. The rules:
   section order come from the data, not from the DOM position.
 - **Private profiles.** `is_private(html)` looks for the site's "private profile" marker; the service
   turns that into `profile_private` instead of an empty library.
-- **Pagination.** `has_next_page(html, card_count)` stops the loop when a page returns no cards or no
-  next link, whichever comes first; `maxPages` is the hard stop.
+- **Pagination.** `has_next_page(html, card_count)` stops when a page has fewer than 40 cards;
+  `fetch_list` also stops on an empty page, and `maxPages` is the hard stop.
 
 ## What a sync does
 

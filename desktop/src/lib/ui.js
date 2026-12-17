@@ -3,16 +3,27 @@ import { format } from '../i18n.js'
 /** English safety net: shown until a catalog carries the key (Task 31 fills
  *  all 14 locales from this same list). Keys mirror `locales/en.json`. */
 export const FALLBACK = {
+  'sections.dropped': 'Dropped',
+  'series.empty': 'No other games in this series.',
+  'settings.connection_last_validated': 'Last checked',
+  'settings.backup_restore_body': 'Restore this backup? The current library will be replaced.',
+  'settings.backup_delete_body': 'Delete this backup permanently?',
+  'settings.trash_restore_body':
+    'Restore this entry? It will replace any newer personal data for that game.',
+  'settings.trash_delete_body': 'Delete this entry permanently?',
+  'writes.add_game_placeholder': 'Game title, slug or id',
   // Writes / connection
   'errors.auth_required': 'Connect a Backloggd session first.',
   'errors.auth_expired': 'Your Backloggd session has expired. Reconnect it.',
   'errors.auth_invalid': 'The Backloggd session could not be verified.',
   'errors.auth_mismatch': 'This pending change belongs to a different Backloggd account.',
-  'errors.browser_unavailable': 'Hermes browser access is unavailable. Paste your cookie manually instead.',
+  'errors.browser_unavailable':
+    'Hermes browser access is unavailable. Paste your cookie manually instead.',
   'errors.browser_no_session': 'No Backloggd session was found in the Hermes browser.',
   'errors.log_missing': 'No Backloggd log exists for this game.',
   'errors.write_failed': 'The change could not be saved to Backloggd.',
-  'errors.write_unconfirmed': 'The change may not have reached Backloggd. Check the site before retrying.',
+  'errors.write_unconfirmed':
+    'The change may not have reached Backloggd. Check the site before retrying.',
   'errors.write_unsupported': 'This change is not supported.',
   'errors.pending_not_found': 'That pending change was not found.',
   'errors.pending_conflict': 'That pending change was already decided.',
@@ -27,9 +38,11 @@ export const FALLBACK = {
   'settings.connection_manual_placeholder': 'Paste the Cookie header from backloggd.com',
   'settings.connection_manual_button': 'Connect',
   'settings.connection_disconnect': 'Disconnect',
-  'settings.connection_disconnect_body': 'The plugin will forget the saved Backloggd session. Your library stays on disk.',
+  'settings.connection_disconnect_body':
+    'The plugin will forget the saved Backloggd session. Your library stays on disk.',
   'settings.connection_confirm_bots': 'Confirm bot changes',
-  'settings.connection_confirm_bots_body': 'Ask for approval before a bot adds, edits or removes a Backloggd log.',
+  'settings.connection_confirm_bots_body':
+    'Ask for approval before a bot adds, edits or removes a Backloggd log.',
   'settings.pending_title': 'Pending changes',
   'settings.pending_empty': 'No pending changes.',
   'settings.pending_approve': 'Approve',
@@ -203,11 +216,14 @@ export const FALLBACK = {
   'viewer.prev': 'Previous screenshot',
   'viewer.next': 'Next screenshot',
   'viewer.go_to': 'Screenshot {index}',
+  'viewer.zoom_in': 'Zoom in',
+  'viewer.zoom_out': 'Zoom out',
   'stats.placeholder_title': 'Stats are on their way',
   'stats.placeholder_body': 'Charts and highlights land in a later step.',
   'stats.total': 'Games',
   'stats.rated': 'Rated',
   'stats.unrated': 'Unrated',
+  'stats.unrated_count': '{count} unrated',
   'stats.average': 'Average',
   'stats.favorites': 'Favorites',
   'stats.completed': 'Completed',
@@ -375,6 +391,8 @@ export const FALLBACK = {
   'personal.completed': 'Completed on',
   'personal.save': 'Save',
   'personal.delete': 'Clear',
+  'personal.open': 'Personal notes',
+  'personal.description': 'Private notes, tags, queue and completion date stay on this device.',
   'stats.history': 'History',
   'stats.budget': 'Time budget',
   'stats.budget_backlog': 'Backlog',

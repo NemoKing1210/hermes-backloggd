@@ -17,7 +17,7 @@ const PENDING_STATUSES = ['pending', 'done', 'rejected', 'failed', 'expired']
 function optionalNumber(value) {
   if (value === '' || value === null || value === undefined) return null
   const number = Number(value)
-  return Number.isFinite(number) ? number : null
+  return Number.isFinite(number) ? number : undefined
 }
 
 export function writeFields(operation, form = {}) {
@@ -32,9 +32,12 @@ export function writeFields(operation, form = {}) {
     if ('review' in form) out.review = form.review == null ? '' : String(form.review)
     if ('reviewSpoilers' in form) out.reviewSpoilers = Boolean(form.reviewSpoilers)
     if ('startDate' in form) out.startDate = form.startDate == null ? '' : String(form.startDate)
-    if ('finishDate' in form) out.finishDate = form.finishDate == null ? '' : String(form.finishDate)
+    if ('finishDate' in form)
+      out.finishDate = form.finishDate == null ? '' : String(form.finishDate)
     for (const key of NUMERIC_FIELDS) {
-      if (key in form) out[key] = optionalNumber(form[key])
+      if (!(key in form)) continue
+      const parsed = optionalNumber(form[key])
+      if (parsed !== undefined) out[key] = parsed
     }
     return out
   }
@@ -51,7 +54,10 @@ export function pendingText(t, item) {
   if (operation === 'add' || operation === 'status') {
     detail = params.status ? t(`status.${params.status}`) : ''
   } else if (operation === 'rate') {
-    detail = params.rating === null || params.rating === undefined ? t('writes.unrated') : String(params.rating)
+    detail =
+      params.rating === null || params.rating === undefined
+        ? t('writes.unrated')
+        : String(params.rating)
   } else if (operation === 'favorite') {
     detail = params.favorite ? t('writes.value_on') : t('writes.value_off')
   } else if (operation === 'fields') {

@@ -73,7 +73,8 @@
     "shelved": "已擱置",
     "abandoned": "已棄玩",
     "played_only": "無狀態但玩過",
-    "favorites": "收藏"
+    "favorites": "收藏",
+    "dropped": "已棄坑"
   },
   "sort": {
     "played": "最近玩過",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "連結你的 Backloggd 個人檔案",
-    "body": "輸入你的 Backloggd 暱稱或個人檔案連結。資料不會離開你的裝置 — 外掛會直接讀取你的公開個人檔案。",
+    "body": "輸入你的 Backloggd 暱稱或個人檔案連結。資料不會離開你的裝置 — 外掛會直接讀取你的公開個人檔案。 在設定中連接 Backloggd 工作階段即可在網站上修改資料。",
     "placeholder": "暱稱或 https://backloggd.com/u/…",
     "connect": "繼續",
     "hint": "你的個人檔案必須是公開的。",
@@ -172,6 +173,7 @@
     "total": "遊戲",
     "rated": "已評分",
     "unrated": "未評分",
+    "unrated_count": "{count} 款未評分",
     "average": "平均",
     "favorites": "收藏",
     "completed": "已完成",
@@ -422,7 +424,12 @@
     "pending_status_done": "已套用",
     "pending_status_rejected": "已拒絕",
     "pending_status_failed": "失敗",
-    "pending_status_expired": "已過期"
+    "pending_status_expired": "已過期",
+    "connection_last_validated": "最後檢查",
+    "backup_restore_body": "還原此備份？目前的媒體庫將被取代。",
+    "backup_delete_body": "永久刪除此備份？",
+    "trash_restore_body": "還原此項目？它將取代該遊戲較新的個人資料。",
+    "trash_delete_body": "永久刪除此項目？"
   },
   "a11y": {
     "loading": "正在載入遊戲",
@@ -520,7 +527,9 @@
     "close": "關閉檢視器",
     "prev": "上一張截圖",
     "next": "下一張截圖",
-    "go_to": "截圖 {index}"
+    "go_to": "截圖 {index}",
+    "zoom_in": "放大",
+    "zoom_out": "縮小"
   },
   "play": {
     "title": "玩什麼",
@@ -546,7 +555,9 @@
     "queue": "在我的遊玩佇列中",
     "completed": "完成日期",
     "save": "儲存",
-    "delete": "清除"
+    "delete": "清除",
+    "open": "個人筆記",
+    "description": "私人筆記、標籤、佇列和完成日期僅儲存在此裝置上。"
   },
   "writes": {
     "op_add": "加入媒體庫",
@@ -574,10 +585,14 @@
     "unrated": "無評分",
     "value_on": "開",
     "value_off": "關",
-    "fields_count": "{count} 個欄位"
+    "fields_count": "{count} 個欄位",
+    "add_game_placeholder": "遊戲名稱、slug 或 id"
   },
   "tools": {
     "pending_created": "等待核准：{operation}（{game}）",
     "write_done": "已在 Backloggd 更新 {game}"
+  },
+  "series": {
+    "empty": "此系列沒有其他遊戲。"
   }
 }

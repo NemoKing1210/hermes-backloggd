@@ -40,6 +40,7 @@ export function Onboarding({ ctx, dir, onDone, step: initialStep, t, username })
       if (profile) await api.setAccount(name)
       await api.sync()
       setSyncing(true)
+      setBusy(false)
     } catch (exc) {
       setError(errorText(t, exc))
       setBusy(false)

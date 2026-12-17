@@ -93,6 +93,9 @@ class SteamEnricher:
         self.data_dir = Path(data_dir)
         self._client_factory = client_factory
         self._client = None
+        self._last_json_ok = False
+        self._last_search_ok = False
+        self._last_appdetails_ok = False
         self.convert = convert
         self.currency = (currency or "USD").upper()
         self._sleep = sleep
@@ -124,6 +127,7 @@ class SteamEnricher:
         return _now() - stamped < timedelta(seconds=ttl)
 
     def _json(self, url: str) -> dict:
+        self._last_json_ok = False
         try:
             response = self._get_client().get(url)
         except Exception:  # noqa: BLE001 - one failed source must not break a page
@@ -134,7 +138,10 @@ class SteamEnricher:
             payload = json.loads(response.text or "")
         except ValueError:
             return {}
-        return payload if isinstance(payload, dict) else {}
+        if not isinstance(payload, dict):
+            return {}
+        self._last_json_ok = True
+        return payload
 
     def _cached_json(self, cache: dict, key: str, ttl: int) -> dict | None:
         entry = cache.get(key)
@@ -144,14 +151,19 @@ class SteamEnricher:
 
     # -- lookups ------------------------------------------------------------
 
-    def _search(self, title: str) -> dict:
+    def _search(self, title: str, *, force: bool = False) -> dict:
         cache = self._cache()
         key = f"search:{search_key(title)}"
-        cached = self._cached_json(cache, key, SEARCH_TTL)
+        cached = None if force else self._cached_json(cache, key, SEARCH_TTL)
         if cached is not None:
+            self._last_search_ok = True
             return cached
         query = urllib.parse.urlencode({"term": title, "cc": "us", "l": "en"})
         payload = self._json(f"{SEARCH_URL}?{query}")
+        if not self._last_json_ok:
+            self._last_search_ok = False
+            return {"appid": None, "name": "", "match": 0.0}
+        self._last_search_ok = True
         best: dict = {"appid": None, "name": "", "match": 0.0}
         for item in payload.get("items") or []:
             if not isinstance(item, dict):
@@ -181,13 +193,19 @@ class SteamEnricher:
             return cached.get("data"), cached.get("region", region)
 
         data, used_region = None, region
+        any_ok = False
         for cc, lang in ((region, language), ("us", "en")):
             query = urllib.parse.urlencode({"appids": appid, "cc": cc, "l": lang})
             payload = self._json(f"{APPDETAILS_URL}?{query}")
+            any_ok = any_ok or self._last_json_ok
             node = payload.get(str(appid)) or {}
             if node.get("success") and isinstance(node.get("data"), dict):
                 data, used_region = node["data"], cc
                 break
+        self._last_appdetails_ok = any_ok
+        if not any_ok:
+            return None, region
+        cache = self._cache()
         cache[key] = {
             "v": CACHE_VERSION,
             "at": _now().isoformat(),
@@ -205,8 +223,11 @@ class SteamEnricher:
             return cached
         url = REVIEWS_URL.format(appid=appid) + "?json=1&language=all&purchase_type=all"
         payload = self._json(url)
+        if not self._last_json_ok:
+            return {}
         summary = payload.get("query_summary")
         reviews = summary if isinstance(summary, dict) else {}
+        cache = self._cache()
         cache[key] = {"v": CACHE_VERSION, "at": _now().isoformat(), "kind": "reviews", "data": reviews}
         self._save(cache)
         return reviews
@@ -218,6 +239,8 @@ class SteamEnricher:
         if cached is not None:
             return cached
         payload = self._json(f"{STEAMSPY_URL}?request=appdetails&appid={appid}")
+        if not self._last_json_ok:
+            return {"tags": [], "owners": None, "average_playtime": None, "positive": None, "negative": None}
         raw_tags = payload.get("tags")
         tags: list[str] = []
         if isinstance(raw_tags, dict):
@@ -230,6 +253,7 @@ class SteamEnricher:
             "positive": payload.get("positive"),
             "negative": payload.get("negative"),
         }
+        cache = self._cache()
         cache[key] = {"v": CACHE_VERSION, "at": _now().isoformat(), "kind": "tags", "data": data}
         self._save(cache)
         return data
@@ -261,37 +285,49 @@ class SteamEnricher:
         key = f"fx:{source_currency}:{target}"
         cached = self._cached_json(cache, key, FX_TTL)
         if cached is not None:
-            return cached
+            result = dict(cached)
+            rate = result.get("rate")
+            if isinstance(rate, (int, float)):
+                result["amount"] = round(price * float(rate), 2)
+            return result
         payload = self._json(FX_URL.format(currency=source_currency))
+        if not self._last_json_ok:
+            return None
         rate = (payload.get("rates") or {}).get(target)
         if not isinstance(rate, (int, float)):
             return None
         data = {
             "currency": target,
-            "amount": round(price * float(rate), 2),
             "rate": float(rate),
             "date": payload.get("time_last_update_utc"),
             "source": "open.er-api.com",
         }
+        cache = self._cache()
         cache[key] = {"v": CACHE_VERSION, "at": _now().isoformat(), "kind": "fx", "data": data}
         self._save(cache)
-        return data
+        return {**data, "amount": round(price * float(rate), 2)}
 
     # -- public API ---------------------------------------------------------
 
-    def game(self, title: str, *, region: str, language: str, appid: int | None = None) -> dict | None:
-        search = self._search(title)
+    def game(
+        self, title: str, *, region: str, language: str, appid: int | None = None, refresh: bool = False
+    ) -> dict | None:
+        search = self._search(title, force=refresh)
         if appid is None:
+            if not self._last_search_ok:
+                return None
             appid = search.get("appid")
         match = search.get("match", 0.0)
         cache = self._cache()
         key = f"game:{appid or 'none'}:{region}:{language}:{search_key(title)}"
-        if self._valid(cache.get(key), DETAILS_TTL):
+        if not refresh and self._valid(cache.get(key), DETAILS_TTL):
             return cache[key]["data"]
 
         result = None
         if appid:
             details, used_region = self._appdetails(int(appid), region, language)
+            if details is None and not self._last_appdetails_ok:
+                return None
             if details is not None:
                 price_overview = details.get("price_overview") or {}
                 price = (
@@ -349,6 +385,7 @@ class SteamEnricher:
                 }
                 result["fx"] = self._fx(price, currency)
 
+        cache = self._cache()
         cache[key] = {"v": CACHE_VERSION, "at": _now().isoformat(), "kind": "game", "data": result}
         self._save(cache)
         return result

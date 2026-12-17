@@ -68,6 +68,13 @@ const NAVIGATION = [
         icon: icons.Settings,
       },
       {
+        id: 'settings:profile',
+        label: 'Profile',
+        view: 'settings',
+        section: 'profile',
+        icon: icons.Settings,
+      },
+      {
         id: 'settings:library',
         label: 'Library',
         view: 'settings',
@@ -93,6 +100,13 @@ const NAVIGATION = [
         label: 'Prices',
         view: 'settings',
         section: 'prices',
+        icon: icons.Clock,
+      },
+      {
+        id: 'settings:notifications',
+        label: 'Notifications',
+        view: 'settings',
+        section: 'notifications',
         icon: icons.Clock,
       },
       {

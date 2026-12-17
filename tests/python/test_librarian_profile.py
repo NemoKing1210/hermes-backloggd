@@ -21,12 +21,39 @@ def make_service(tmp_path, monkeypatch, bridge):
 class FakeProfilesBridge:
     def __init__(self):
         self.profiles = [
-            {"id": "default", "name": "default", "title": "default", "description": "", "isDefault": True,
-             "isCurrent": True, "hasAvatar": False, "personaApplied": False, "pluginInstalled": True},
-            {"id": "other", "name": "other", "title": "Other", "description": "Notes", "isDefault": False,
-             "isCurrent": False, "hasAvatar": False, "personaApplied": False, "pluginInstalled": False},
-            {"id": "librarian", "name": "librarian", "title": "Librarian", "description": "", "isDefault": False,
-             "isCurrent": False, "hasAvatar": True, "personaApplied": True, "pluginInstalled": True},
+            {
+                "id": "default",
+                "name": "default",
+                "title": "default",
+                "description": "",
+                "isDefault": True,
+                "isCurrent": True,
+                "hasAvatar": False,
+                "personaApplied": False,
+                "pluginInstalled": True,
+            },
+            {
+                "id": "other",
+                "name": "other",
+                "title": "Other",
+                "description": "Notes",
+                "isDefault": False,
+                "isCurrent": False,
+                "hasAvatar": False,
+                "personaApplied": False,
+                "pluginInstalled": False,
+            },
+            {
+                "id": "librarian",
+                "name": "librarian",
+                "title": "Librarian",
+                "description": "",
+                "isDefault": False,
+                "isCurrent": False,
+                "hasAvatar": True,
+                "personaApplied": True,
+                "pluginInstalled": True,
+            },
         ]
         self.calls = []
         self.available = True
@@ -55,9 +82,15 @@ class FakeProfilesBridge:
         if self.fail_create:
             raise error("hermes_profile_exists", status=409, profile=profile_id)
         item = {
-            "id": profile_id, "name": profile_id, "title": "Backloggd", "description": "",
-            "isDefault": False, "isCurrent": False, "hasAvatar": False,
-            "personaApplied": False, "pluginInstalled": True,
+            "id": profile_id,
+            "name": profile_id,
+            "title": "Backloggd",
+            "description": "",
+            "isDefault": False,
+            "isCurrent": False,
+            "hasAvatar": False,
+            "personaApplied": False,
+            "pluginInstalled": True,
         }
         self.profiles.append(item)
         return pathlib.Path(profile_id)

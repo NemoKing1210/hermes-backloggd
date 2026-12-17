@@ -21,15 +21,17 @@ const options = {
 
 const result = await build(options)
 const output = result.outputFiles[0].text
+const outIndex = process.argv.indexOf('--out')
+const target = outIndex !== -1 && process.argv[outIndex + 1] ? process.argv[outIndex + 1] : OUT
 
 if (process.argv.includes('--check')) {
   let current = ''
   try {
-    current = readFileSync(OUT, 'utf8')
+    current = readFileSync(target, 'utf8')
   } catch {
     process.exit(1)
   }
   process.exit(current === output ? 0 : 1)
 }
 
-writeFileSync(OUT, output)
+writeFileSync(target, output)

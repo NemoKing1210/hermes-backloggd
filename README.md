@@ -47,10 +47,11 @@ Backloggd directly, and all state lives on your machine.
   reporting, cancel, and a cache that survives a failed or cancelled run.
 - **Chat and agent tools.** `/games` (plus `help`, `status`, `setup <user>`, `sync`, `lang <code>`,
   `top [N]`, `suggest [N]`, sections, search, and Russian aliases) works in the Hermes chat without
-  opening the page. Nine Hermes agent tools (`backloggd_status`, `backloggd_list`,
+  opening the page. Eleven Hermes agent tools (`backloggd_status`, `backloggd_list`,
   `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`, `backloggd_sync`,
-  `backloggd_setup`, `backloggd_lang`) let natural-language requests work in any Hermes chat,
-  including the Telegram gateway bot.
+  `backloggd_setup`, `backloggd_lang`, `backloggd_log`, `backloggd_pending`) let natural-language
+  requests work in any Hermes chat, including the Telegram gateway bot, and optionally change the
+  real Backloggd library with confirmation gating.
 - **Librarian profile.** **Settings → Backloggd → Profile** can create the Bot Mode profile
   **Backloggd** (id `backloggd`) or link an existing Hermes profile. Creating it clones your current
   profile, applies the Backloggd gamer-librarian `SOUL.md`, seeded memory, title and plugin icon,
@@ -108,17 +109,17 @@ Your profile must be **public**. Private profiles cannot be read and are reporte
 
 ## Settings
 
-| Section | What it controls |
-| --- | --- |
-| **Account** | Nickname or profile link, preview, change account, re-sync, sign out of the local library |
-| **Profile** | Create the Backloggd librarian Hermes profile (role, memory, icon, Bot Mode title) or link an existing profile; apply the persona with backups, unlink |
-| **Library** | Preset and layout (card width, gap, card and cover corners, cover shape), what each card shows, sidebar section visibility and order, and the default section, sort, view and page size |
-| **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, personal, composer button; details inside the blocks, similar-games and series limits, and what to play |
-| **Statistics** | Which statistics cards appear, and the size limits for the top, genre, year and series lists |
-| **Prices** | Show native store price, store region, store language, currency conversion and target currency |
-| **Notifications** | Gateway digest toggle, send time, daily/weekly schedule and weekday, delivery target, what-to-play and stale-library toggles, preview and test message |
-| **Data & sync** | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, caches, library export (JSON/CSV) and wishlist `.ics`, JSON/CSV import with preview, backups, trash and quarantined files |
-| **About** | Version, license, repository link, data path, diagnostics |
+| Section           | What it controls                                                                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Account**       | Nickname or profile link, preview, change account, re-sync, sign out of the local library                                                                                                                             |
+| **Profile**       | Create the Backloggd librarian Hermes profile (role, memory, icon, Bot Mode title) or link an existing profile; apply the persona with backups, unlink                                                                |
+| **Library**       | Preset and layout (card width, gap, card and cover corners, cover shape), what each card shows, sidebar section visibility and order, and the default section, sort, view and page size                               |
+| **Game page**     | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, personal, composer button; details inside the blocks, similar-games and series limits, and what to play |
+| **Statistics**    | Which statistics cards appear, and the size limits for the top, genre, year and series lists                                                                                                                          |
+| **Prices**        | Show native store price, store region, store language, currency conversion and target currency                                                                                                                        |
+| **Notifications** | Gateway digest toggle, send time, daily/weekly schedule and weekday, delivery target, what-to-play and stale-library toggles, preview and test message                                                                |
+| **Data & sync**   | Auto-sync schedule, staleness window, metadata batch size, request delay, page cap, caches, library export (JSON/CSV) and wishlist `.ics`, JSON/CSV import with preview, backups, trash and quarantined files         |
+| **About**         | Version, license, repository link, data path, diagnostics                                                                                                                                                             |
 
 The library defaults apply the next time the library opens; the toolbar keeps a per-device
 view, sort and page-size choice. All settings are stored as versioned JSON in the plugin's data
@@ -144,10 +145,10 @@ Russian aliases work for common subcommands (`статус`, `помощь`, `с
 
 ### Natural language with Hermes agent tools
 
-The plugin registers nine Hermes tools in the `backloggd` toolset (`backloggd_status`,
+The plugin registers eleven Hermes tools in the `backloggd` toolset (`backloggd_status`,
 `backloggd_list`, `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`,
-`backloggd_sync`, `backloggd_setup`, `backloggd_lang`), declared under `provides_tools` in
-`plugin.yaml`. The Hermes agent — including the Telegram gateway bot — can answer questions such as
+`backloggd_sync`, `backloggd_setup`, `backloggd_lang`, `backloggd_log`, `backloggd_pending`),
+declared under `provides_tools` in `plugin.yaml`. The Hermes agent — including the Telegram gateway bot — can answer questions such as
 “What should I play next?” or “Do I own Hollow Knight?” and call `backloggd_setup` or
 `backloggd_sync` when the library needs connecting or refreshing. Tool handlers always return
 structured JSON and never raise.
@@ -158,15 +159,18 @@ Errors come back as structured codes translated by the client, never as raw trac
 
 The plugin talks only to these hosts, and only when you ask it to:
 
-| Host | Why |
-| --- | --- |
-| `backloggd.com` (and its image CDN) | profile, library, game pages, covers, screenshots, Metacritic score |
-| `store.steampowered.com` | price, review summary, screenshots |
-| `steamspy.com` | Steam App ID lookup by title |
-| `howlongtobeat.com` | completion-time estimates |
-| `open.er-api.com` | exchange rates, only if currency conversion is enabled |
+| Host                                | Why                                                                                                                                       |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `backloggd.com` (and its image CDN) | public profile/library/game pages, covers, screenshots, Metacritic score; authenticated log writes only after an explicit session connect |
+| `store.steampowered.com`            | price, review summary, screenshots                                                                                                        |
+| `steamspy.com`                      | Steam App ID lookup by title                                                                                                              |
+| `howlongtobeat.com`                 | completion-time estimates                                                                                                                 |
+| `open.er-api.com`                   | exchange rates, only if currency conversion is enabled                                                                                    |
 
-No credentials are sent anywhere. Your library, settings and caches stay in
+Public reads send no credentials. If you connect a Backloggd session in **Settings → Backloggd →
+Account** (Hermes browser or a pasted Cookie header), its cookies stay in the local plugin data
+directory (`session.json` / `auth-cookies.txt`, restricted to your user) and are sent only to
+`backloggd.com` for the writes you trigger. Your library, settings and caches stay in
 `~/.hermes/plugin-data/hermes-backloggd/` (or the active Hermes profile's data directory) and can
 be deleted at any time from **Settings → Data & sync**.
 

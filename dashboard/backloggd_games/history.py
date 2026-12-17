@@ -54,9 +54,13 @@ def snapshot_from_library(library, captured_at: str | None = None) -> dict:
 
 
 def add_snapshot(snapshots: list[dict], snapshot: dict, *, max_snapshots: int = MAX_SNAPSHOTS) -> list[dict]:
-    """Append ``snapshot``, skipping a duplicate of the latest sync timestamp."""
+    """Append ``snapshot``, skipping only an identical repeat of the latest one."""
     items = [item for item in (snapshots or []) if isinstance(item, dict)]
-    if items and items[-1].get("synced_at") == snapshot.get("synced_at"):
+    if (
+        items
+        and items[-1].get("synced_at") == snapshot.get("synced_at")
+        and items[-1].get("games") == snapshot.get("games")
+    ):
         return items
     items.append(snapshot)
     if len(items) > max_snapshots:

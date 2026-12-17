@@ -246,7 +246,6 @@ test('static preview serves librarian profile routes', async () => {
   )
 })
 
-
 test('static preview serves auth, writes and pending routes', async () => {
   const { engine, clock } = makeBackend()
   await engine.reset('demo')
@@ -280,9 +279,13 @@ test('static preview serves auth, writes and pending routes', async () => {
   })
   assert.equal((await engine.request('/games/hades')).game.rating, 8)
 
+  await engine.request('/config', {
+    method: 'PUT',
+    body: { patch: { writes: { confirmBots: true } } },
+  })
   const queued = await engine.request('/writes', {
     method: 'POST',
-    body: { operation: 'favorite', game: 'hades', fields: { favorite: true }, pending: true },
+    body: { operation: 'favorite', game: 'hades', fields: { favorite: true }, source: 'tool' },
   })
   assert.equal(queued.pending.status, 'pending')
   const listed = await engine.request('/pending')
@@ -296,7 +299,7 @@ test('static preview serves auth, writes and pending routes', async () => {
 
   const queuedTwo = await engine.request('/writes', {
     method: 'POST',
-    body: { operation: 'rate', game: 'hades', fields: { rating: 5 }, pending: true },
+    body: { operation: 'rate', game: 'hades', fields: { rating: 5 }, source: 'tool' },
   })
   const rejected = await engine.request(`/pending/${queuedTwo.pending.id}/reject`, {
     method: 'POST',

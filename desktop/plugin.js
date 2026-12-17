@@ -1,18 +1,19 @@
 // desktop/src/index.js
 import {
   Button as Button23,
-  Codicon as Codicon10,
+  Codicon as Codicon11,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   host as host10,
+  pluginSettingsHref as pluginSettingsHref2,
   useValue
 } from "@hermes/plugin-sdk";
 import { jsx as jsx46 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\r\n   Every colour, stroke and surface comes from the app's theme tokens, so the\r\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\r\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\r\n\r\n.hg-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  height: 100%;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  background: var(--ui-surface-background);\r\n  color: var(--ui-text-primary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-content {\r\n  padding: 12px 16px 24px;\r\n}\r\n\r\n.hg-stack {\r\n  display: grid;\r\n  gap: 16px;\r\n}\r\n\r\n.hg-stack--sm {\r\n  gap: 8px;\r\n}\r\n\r\n.hg-stack--xs {\r\n  gap: 4px;\r\n}\r\n\r\n.hg-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-row--wrap {\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.hg-grow {\r\n  flex: 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-label {\r\n  margin: 0;\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.04em;\r\n  color: var(--ui-text-quaternary);\r\n}\r\n\r\n.hg-note {\r\n  margin: 0;\r\n  font-size: 12px;\r\n  color: var(--ui-text-tertiary);\r\n}\r\n\r\n.hg-error {\r\n  margin: 0;\r\n  font-size: 13px;\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-num {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- page header cluster ------------------------------------------------ */\r\n\r\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\r\n   which clips a real header. While a page route shows the band belongs to\r\n   the page, so let that one slot span it. */\r\n[data-panel-page-header] > [data-slot='pane-tab'] {\r\n  flex: 1 1 auto;\r\n  max-width: none;\r\n}\r\n\r\n.hg-page-header {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  padding: 0 8px;\r\n  color: var(--ui-text-secondary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-page-header--inline {\r\n  height: auto;\r\n  flex-shrink: 0;\r\n  padding: 6px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-page-header__icon {\r\n  display: block;\r\n  flex-shrink: 0;\r\n  width: 20px;\r\n  height: 20px;\r\n  object-fit: contain;\r\n}\r\n\r\n.hg-page-header__title {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n  color: var(--ui-text-primary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ---- toolbar and banner ------------------------------------------------- */\r\n\r\n.hg-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-surface-background);\r\n}\r\n\r\n.hg-toolbar__search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  min-width: 160px;\r\n}\r\n\r\n.hg-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 5px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-secondary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-banner--stale {\r\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-banner__text {\r\n  min-width: 0;\r\n  flex: 1;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-banner__loader {\r\n  flex: none;\r\n  width: 14px;\r\n  height: 14px;\r\n}\r\n\r\n.hg-banner__dot {\r\n  flex: none;\r\n  width: 7px;\r\n  height: 7px;\r\n  border-radius: 999px;\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-progress {\r\n  position: relative;\r\n  flex: 0 1 160px;\r\n  height: 3px;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-quaternary);\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-progress::after {\r\n  position: absolute;\r\n  inset-block: 0;\r\n  width: 35%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n  content: '';\r\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes hg-indeterminate {\r\n  from {\r\n    inset-inline-start: -35%;\r\n  }\r\n  to {\r\n    inset-inline-start: 100%;\r\n  }\r\n}\r\n\r\n/* ---- library ------------------------------------------------------------ */\r\n\r\n.hg-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  overflow-y: auto;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-rail__group {\r\n  display: grid;\r\n  gap: 1px;\r\n}\r\n\r\n.hg-sidebar {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n}\r\n\r\n.hg-chip {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-chip:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-chip:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-filters-popover {\r\n  width: min(280px, 80vw);\r\n}\r\n\r\n.hg-rail__title {\r\n  padding: 2px 8px;\r\n}\r\n\r\n.hg-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  min-height: 26px;\r\n  padding: 3px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-rail-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row[aria-pressed='true'] {\r\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-rail-row__count {\r\n  margin-inline-start: auto;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n  padding: 0 8px;\r\n}\r\n\r\n.hg-pill {\r\n  min-width: 26px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-pill:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-pill[aria-pressed='true'] {\r\n  border-color: transparent;\r\n  background: var(--ui-accent);\r\n  color: var(--dt-primary-foreground);\r\n}\r\n\r\n.hg-pill:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-library__main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-library__scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-library__filters {\r\n  display: none;\r\n}\r\n\r\n.hg-grid {\r\n  display: grid;\r\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\r\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\r\n}\r\n\r\n.hg-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  padding: 0;\r\n  border: 0;\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-card__poster {\r\n  position: relative;\r\n  aspect-ratio: 3 / 4;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--hg-card-radius, var(--radius-md));\r\n  background: var(--ui-bg-tertiary);\r\n  transition:\r\n    border-color 0.12s,\r\n    transform 0.12s,\r\n    box-shadow 0.12s;\r\n}\r\n\r\n.hg-card__poster--poster {\r\n  aspect-ratio: 3 / 4;\r\n}\r\n\r\n.hg-card__poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-card__poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-card:hover .hg-card__poster {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-card__img {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  border-radius: var(--hg-cover-radius, 0);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-card__fallback {\r\n  display: grid;\r\n  place-items: center;\r\n  height: 100%;\r\n  padding: 8px;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  text-align: center;\r\n}\r\n\r\n/* Covers fade in once decoded; the fallback keeps the same box. */\r\n.hg-cover {\r\n  opacity: 0;\r\n  transition: opacity 0.18s ease-out;\r\n}\r\n\r\n.hg-cover--loaded {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-list-row__cover.hg-cover-fallback,\r\n.hg-hero__cover.hg-cover-fallback,\r\n.hg-choice__cover.hg-cover-fallback,\r\n.hg-similar__cover.hg-cover-fallback,\r\n.hg-series-row__cover.hg-cover-fallback,\r\n.hg-top__cover.hg-cover-fallback {\r\n  display: block;\r\n}\r\n\r\n.hg-card__fav {\r\n  position: absolute;\r\n  top: 4px;\r\n  inset-inline-end: 4px;\r\n  display: grid;\r\n  place-items: center;\r\n  width: 28px;\r\n  height: 28px;\r\n  color: var(--ui-yellow);\r\n  filter: drop-shadow(\r\n    0 1px 2px\r\n      light-dark(\r\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\r\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\r\n      )\r\n  );\r\n}\r\n\r\n.hg-card__fav .codicon {\r\n  font-size: 20px;\r\n}\r\n\r\n.hg-card__rating {\r\n  position: absolute;\r\n  bottom: 6px;\r\n  inset-inline-start: 6px;\r\n  padding: 2px 7px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-xs);\r\n  color: var(--ui-text-primary);\r\n  font-size: 11px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-card__title {\r\n  display: -webkit-box;\r\n  overflow: hidden;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  -webkit-box-orient: vertical;\r\n  -webkit-line-clamp: 2;\r\n}\r\n\r\n.hg-card__badges {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-list {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-list-row {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 4px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-list-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-list-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-list-row__cover {\r\n  width: 32px;\r\n  height: 43px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-list-row__main {\r\n  display: grid;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-list-row__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-list-row__title > span:first-child {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-list-row__rating {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* A dot carries the band; the number keeps full text contrast. */\r\n.hg-card__rating::before,\r\n.hg-list-row__rating::before {\r\n  display: inline-block;\r\n  width: 6px;\r\n  height: 6px;\r\n  margin-inline-end: 4px;\r\n  border-radius: 999px;\r\n  background: var(--ui-text-quaternary);\r\n  content: '';\r\n  vertical-align: 1px;\r\n}\r\n\r\n.hg-rating--high::before {\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-rating--mid::before {\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-rating--low::before {\r\n  background: var(--ui-red);\r\n}\r\n\r\n.hg-pagination {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 10px 16px;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-pagination__spacer {\r\n  flex: 1;\r\n}\r\n\r\n.hg-empty {\r\n  display: grid;\r\n  place-items: center;\r\n  gap: 12px;\r\n  min-height: 240px;\r\n  padding: 24px;\r\n  text-align: center;\r\n}\r\n\r\n.hg-skeleton {\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-skeleton--poster {\r\n  aspect-ratio: 3 / 4;\r\n  width: 100%;\r\n}\r\n\r\n.hg-skeleton--line {\r\n  height: 12px;\r\n  width: 80%;\r\n  border-radius: 3px;\r\n}\r\n\r\n/* ---- shared card sections ---------------------------------------------- */\r\n\r\n.hg-section {\r\n  display: grid;\r\n  gap: 8px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-section__head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 20px;\r\n}\r\n\r\n.hg-section__head .hg-label {\r\n  flex: 1;\r\n}\r\n\r\n.hg-panel {\r\n  min-width: 0;\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chips {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n/* ---- game detail -------------------------------------------------------- */\r\n\r\n.hg-game {\r\n  display: grid;\r\n  gap: 16px;\r\n  width: 100%;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-game-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-game-page .hg-content {\r\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\r\n}\r\n\r\n.hg-hero {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr);\r\n  align-items: center;\r\n  gap: 16px;\r\n  min-width: 0;\r\n  padding: 16px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: linear-gradient(\r\n    135deg,\r\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\r\n    var(--ui-bg-elevated)\r\n  );\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-hero__cover {\r\n  width: clamp(88px, 12cqi, 152px);\r\n  height: auto;\r\n  aspect-ratio: 3 / 4;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-hero__main {\r\n  display: grid;\r\n  gap: 10px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hero__title {\r\n  margin: 0;\r\n  font-size: clamp(20px, 2.4cqi, 30px);\r\n  font-weight: 600;\r\n  line-height: 1.2;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-hero__facts {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-hero__rating {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 8px;\r\n  border-radius: 999px;\r\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\r\n  color: var(--ui-text-primary);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-hero__summary {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px 12px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-bento {\r\n  display: grid;\r\n  gap: 16px;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  grid-auto-flow: dense;\r\n}\r\n\r\n.hg-section--wide,\r\n.hg-section--narrow {\r\n  grid-column: span 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-bento .hg-section {\r\n  grid-template-rows: auto 1fr;\r\n}\r\n\r\n.hg-bar {\r\n  display: grid;\r\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-bar__label,\r\n.hg-bar__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-bar__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-bar__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-stats {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid .hg-metric {\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-metric {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-metric__value {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-metric__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-price {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 10px;\r\n}\r\n\r\n.hg-price__native {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-steam__top {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\r\n  align-items: start;\r\n}\r\n\r\n.hg-steam__price {\r\n  display: grid;\r\n  gap: 4px;\r\n  justify-items: start;\r\n}\r\n\r\n.hg-steam__reviews .hg-meter {\r\n  max-width: none;\r\n}\r\n\r\n.hg-steam__facts {\r\n  display: grid;\r\n  gap: 4px 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-meta__head {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 4px 12px;\r\n}\r\n\r\n.hg-meta__rating {\r\n  color: var(--ui-text-primary);\r\n  font-size: 16px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-meta__distribution {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-meter {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 280px;\r\n}\r\n\r\n.hg-meter__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-meter__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-shots {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\r\n}\r\n\r\n.hg-shot {\r\n  display: block;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n  transition: border-color 0.12s;\r\n}\r\n\r\n.hg-shot-button {\r\n  display: block;\r\n  width: 100%;\r\n  padding: 0;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  cursor: zoom-in;\r\n}\r\n\r\n.hg-shot-button:hover .hg-shot,\r\n.hg-shot-button:focus-visible .hg-shot {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-shot-button:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hg-choice {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-choice:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-choice:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-choice__cover {\r\n  width: 40px;\r\n  height: 53px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-choice__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-choice__meta {\r\n  display: block;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-similar__grid {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\r\n}\r\n\r\n.hg-similar__group {\r\n  gap: 6px;\r\n}\r\n\r\n.hg-similar__group .hg-label {\r\n  padding-inline: 2px;\r\n}\r\n\r\n.hg-similar__card {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: start;\r\n  gap: 12px;\r\n  width: 100%;\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    border-color 0.12s,\r\n    background-color 0.12s,\r\n    box-shadow 0.12s,\r\n    transform 0.12s;\r\n}\r\n\r\n.hg-similar__card:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-similar__card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-similar__card .hg-choice__title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 1.3;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-similar__cover {\r\n  width: 56px;\r\n  height: 75px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-similar__score {\r\n  align-self: start;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-series-row {\r\n  display: grid;\r\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  padding: 4px 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-series-row__cover {\r\n  width: 28px;\r\n  height: 37px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-series-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-series-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-series-row__index {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- stats -------------------------------------------------------------- */\r\n\r\n.hg-tiles {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n}\r\n\r\n.hg-tile {\r\n  display: grid;\r\n  gap: 2px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-tile__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-tile__value {\r\n  font-size: 20px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-tile__hint {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-charts {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\r\n}\r\n\r\n.hg-chart-card {\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chart {\r\n  display: grid;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-chart__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(56px, 34%) minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-chart__label {\r\n  overflow: hidden;\r\n  color: var(--ui-text-secondary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-chart__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-chart__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-chart__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n  text-align: end;\r\n}\r\n\r\n.hg-hist {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  gap: 3px;\r\n  min-height: 92px;\r\n  margin: 0;\r\n  padding-bottom: 2px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-hist__col {\r\n  display: flex;\r\n  flex: 1;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: flex-end;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hist__bar {\r\n  width: 100%;\r\n  border-radius: 2px 2px 0 0;\r\n  background: var(--ui-accent);\r\n  opacity: 0.85;\r\n  transition: opacity 0.12s;\r\n}\r\n\r\n.hg-hist__col:hover .hg-hist__bar {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-hist__tick {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 9px;\r\n}\r\n\r\n.hg-donut {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 16px;\r\n  margin: 0;\r\n}\r\n\r\n.hg-donut__legend {\r\n  display: grid;\r\n  gap: 4px;\r\n  min-width: 0;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-donut__item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-donut__swatch {\r\n  flex: none;\r\n  width: 8px;\r\n  height: 8px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.hg-donut__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-donut__count {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-table {\r\n  display: grid;\r\n  gap: 2px;\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-table__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 3px 6px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-table__row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-table--series .hg-table__row {\r\n  grid-template-columns: minmax(0, 1.1fr) 40px 40px 48px minmax(0, 1.2fr);\r\n}\r\n\r\n.hg-table--series .hg-table__head {\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-table__head {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-table__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-table__num {\r\n  color: var(--ui-text-tertiary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-top {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\r\n}\r\n\r\n.hg-top__item {\r\n  display: grid;\r\n  gap: 4px;\r\n  padding: 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-top__item:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-top__item:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-top__cover {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-top__title {\r\n  overflow: hidden;\r\n  font-size: 11px;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-top__meta {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n/* ---- onboarding --------------------------------------------------------- */\r\n\r\n.hg-onboard {\r\n  display: grid;\r\n  flex: 1;\r\n  place-items: center;\r\n  padding: 32px 16px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.hg-onboard__card {\r\n  display: grid;\r\n  gap: 12px;\r\n  width: 100%;\r\n  max-width: 560px;\r\n  padding: 20px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-onboard__icon {\r\n  display: grid;\r\n  place-items: center;\r\n  width: 40px;\r\n  height: 40px;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-onboard__title {\r\n  margin: 0;\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-onboard__body {\r\n  margin: 0;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 13px;\r\n}\r\n\r\n.hg-onboard__form {\r\n  display: flex;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.hg-onboard__account {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-onboard__avatar {\r\n  width: 48px;\r\n  height: 48px;\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-onboard__progress {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-onboard__spinner {\r\n  flex: none;\r\n  width: 24px;\r\n  height: 24px;\r\n}\r\n\r\n/* ---- dialogs ------------------------------------------------------------ */\r\n\r\n.hg-dialog {\r\n  display: grid;\r\n  gap: 12px;\r\n}\r\n\r\n.hg-dialog__list {\r\n  display: grid;\r\n  gap: 2px;\r\n  max-height: min(60vh, 420px);\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-viewer {\r\n  display: grid;\r\n  grid-template-rows: minmax(0, 1fr) auto;\r\n  gap: 8px;\r\n  width: 92vw;\r\n  max-width: 92vw;\r\n  height: 90vh;\r\n  padding: 12px;\r\n}\r\n\r\n.hg-visually-hidden {\r\n  position: absolute;\r\n  inset-inline-start: -9999px;\r\n}\r\n\r\n.hg-viewer__tools {\r\n  position: absolute;\r\n  top: 8px;\r\n  inset-inline-end: 8px;\r\n  display: flex;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-viewer__nav {\r\n  position: absolute;\r\n  top: 50%;\r\n  transform: translateY(-50%);\r\n}\r\n\r\n.hg-viewer__nav--prev {\r\n  inset-inline-start: 8px;\r\n}\r\n\r\n.hg-viewer__nav--next {\r\n  inset-inline-end: 8px;\r\n}\r\n\r\n.hg-viewer__thumb-img {\r\n  display: block;\r\n  width: 84px;\r\n  height: 48px;\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-viewer__frame {\r\n  position: relative;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-viewer__image {\r\n  position: absolute;\r\n  inset: 0;\r\n  display: grid;\r\n  place-items: center;\r\n  transform-origin: center;\r\n}\r\n\r\n.hg-viewer__image img {\r\n  max-width: 100%;\r\n  max-height: 100%;\r\n  object-fit: contain;\r\n  user-select: none;\r\n}\r\n\r\n.hg-viewer__thumbs {\r\n  display: flex;\r\n  gap: 6px;\r\n  padding: 2px;\r\n  overflow-x: auto;\r\n}\r\n\r\n.hg-viewer__thumb {\r\n  flex: none;\r\n  padding: 0;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 4px;\r\n  background: transparent;\r\n  cursor: pointer;\r\n  opacity: 0.6;\r\n}\r\n\r\n.hg-viewer__thumb[aria-current='true'] {\r\n  border-color: var(--ui-accent);\r\n  opacity: 1;\r\n}\r\n\r\n.hg-viewer__thumb:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  opacity: 1;\r\n}\r\n\r\n/* ---- settings ----------------------------------------------------------- */\r\n\r\n.hg-settings {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 720px;\r\n  padding: 4px 0 24px;\r\n}\r\n\r\n.hg-settings__status {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 18px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-settings__error {\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-settings-section {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-settings-group {\r\n  display: grid;\r\n  gap: 2px;\r\n  margin-top: 12px;\r\n}\r\n\r\n.hg-settings-group__title {\r\n  margin: 0;\r\n  padding: 2px 0;\r\n}\r\n\r\n.hg-input--num {\r\n  width: 90px;\r\n}\r\n\r\n.hg-select-trigger {\r\n  min-width: 150px;\r\n}\r\n\r\n.hg-pre {\r\n  max-height: 220px;\r\n  margin: 0;\r\n  padding: 8px;\r\n  overflow: auto;\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  font-family: var(--font-mono);\r\n  font-size: 10px;\r\n}\r\n\r\n/* ---- responsive --------------------------------------------------------- */\r\n\r\n@container (max-width: 720px) {\r\n  .hg-library {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n\r\n  .hg-rail {\r\n    display: none;\r\n  }\r\n\r\n  .hg-library__filters {\r\n    display: inline-flex;\r\n  }\r\n}\r\n\r\n@container (min-width: 560px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (min-width: 900px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (max-width: 520px) {\r\n  .hg-page-header__account {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-page *,\r\n  .hg-dialog *,\r\n  .hg-viewer * {\r\n    animation: none !important;\r\n    transition: none !important;\r\n  }\r\n}\r\n\r\n/* ---- personal overlay, digests and import ------------------------------ */\r\n\r\n.hg-field {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-textarea {\r\n  width: 100%;\r\n  min-height: 72px;\r\n  padding: 6px 8px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-input);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  resize: vertical;\r\n}\r\n\r\n.hg-textarea:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-check-row {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-digest {\r\n  padding: 8px 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n  white-space: pre-line;\r\n}\r\n\r\n/* ---- loading skeletons -------------------------------------------------- */\r\n\r\n.hg-skel {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hg-skeleton-page {\r\n  gap: 0;\r\n}\r\n\r\n.hg-skeleton-header {\r\n  flex: 0 0 auto;\r\n  height: auto;\r\n  min-height: 46px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-icon {\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-title {\r\n  width: 132px;\r\n  height: 15px;\r\n}\r\n\r\n.hg-skel-badge {\r\n  width: 28px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-tabs {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-tab {\r\n  width: 58px;\r\n  height: 24px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-action {\r\n  width: 76px;\r\n  height: 26px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-action--icon {\r\n  width: 26px;\r\n}\r\n\r\n.hg-skeleton-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 7px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-note {\r\n  height: 9px;\r\n}\r\n\r\n.hg-skeleton-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-skel-rail-group {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  height: 18px;\r\n}\r\n\r\n.hg-skel-count {\r\n  width: 22px;\r\n  height: 10px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-skel-pill {\r\n  width: 26px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  height: 28px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-chip {\r\n  width: 64px;\r\n  height: 20px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-skel-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-skel-poster {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-skel-poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-skel-poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-skel-line {\r\n  height: 11px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-line--title {\r\n  max-width: 88%;\r\n}\r\n\r\n.hg-skel-line--meta {\r\n  width: 46px;\r\n  height: 9px;\r\n}\r\n\r\n.hg-skel-line--value {\r\n  height: 16px;\r\n}\r\n\r\n.hg-skel-badge-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-list-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 8px 10px;\r\n}\r\n\r\n.hg-skel-row-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-list-main {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skeleton-stats-body {\r\n  gap: 16px;\r\n}\r\n\r\n.hg-skel-tile {\r\n  display: grid;\r\n  gap: 6px;\r\n  align-content: center;\r\n  min-height: 64px;\r\n}\r\n\r\n.hg-skel-chart-card {\r\n  display: grid;\r\n  gap: 10px;\r\n  align-content: start;\r\n  min-height: 160px;\r\n}\r\n\r\n.hg-skel-heading {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-chart {\r\n  width: 100%;\r\n  height: 112px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-history {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-history-line {\r\n  width: 86%;\r\n  height: 10px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-history-line--short {\r\n  width: 54%;\r\n}\r\n\r\n.hg-skeleton-settings {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-section-head {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-setting-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 16px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-setting-text {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-setting-label {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-setting-hint {\r\n  max-width: 100%;\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-setting-control {\r\n  flex-shrink: 0;\r\n  width: 128px;\r\n  height: 28px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-setting-control--toggle {\r\n  width: 32px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skel-setting-note {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 2px;\r\n}\r\n\r\n.hg-skeleton-play {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px;\r\n}\r\n\r\n.hg-skel-choice-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-choice-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice-title {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-choice-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skeleton-import {\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-import-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px 0;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-import-row:first-child {\r\n  padding-top: 0;\r\n  border-top: none;\r\n}\r\n\r\n.hg-skel-import-check {\r\n  width: 16px;\r\n  height: 16px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-import-body {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-skel-import-name {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-import-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-import-action {\r\n  width: 72px;\r\n  height: 26px;\r\n  border-radius: 6px;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-skel {\r\n    animation: none;\r\n  }\r\n}\r\n\r\n\r\n/* ---- authenticated writes ---------------------------------------------- */\r\n\r\n.hg-connection {\r\n  padding: 8px 0;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-connection__actions {\r\n  min-width: 0;\r\n}\r\n\r\n.hg-pending {\r\n  padding: 8px 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-pending--compact {\r\n  margin: 0 16px 8px;\r\n}\r\n\r\n.hg-pending__item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-pending__text {\r\n  font-size: 12px;\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-pending__actions {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hg-game-actions {\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.hg-game-actions__row {\r\n  align-items: flex-end;\r\n}\r\n\r\n.hg-game-actions__form {\r\n  min-width: 0;\r\n}\r\n\r\n.hg-select {\r\n  min-width: 140px;\r\n  padding: 4px 8px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-input);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-select:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n";
+var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hg-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hg-body {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n\n.hg-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-content {\n  padding: 12px 16px 24px;\n}\n\n.hg-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.hg-stack--sm {\n  gap: 8px;\n}\n\n.hg-stack--xs {\n  gap: 4px;\n}\n\n.hg-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hg-row--wrap {\n  flex-wrap: wrap;\n}\n\n.hg-grow {\n  flex: 1;\n  min-width: 0;\n}\n\n.hg-label {\n  margin: 0;\n  font-size: 11px;\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-note {\n  margin: 0;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-error {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dt-destructive);\n}\n\n.hg-num {\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- page header cluster ------------------------------------------------ */\n\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\n   which clips a real header. While a page route shows the band belongs to\n   the page, so let that one slot span it. */\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hg-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hg-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-page-header__icon {\n  display: block;\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  object-fit: contain;\n}\n\n.hg-page-header__title {\n  min-width: 0;\n  overflow: hidden;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- toolbar and banner ------------------------------------------------- */\n\n.hg-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-surface-background);\n}\n\n.hg-toolbar__search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  min-width: 160px;\n}\n\n.hg-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 12px;\n}\n\n.hg-banner--stale {\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-banner__text {\n  min-width: 0;\n  flex: 1;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-banner__loader {\n  flex: none;\n  width: 14px;\n  height: 14px;\n}\n\n.hg-banner__dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 999px;\n  background: var(--ui-yellow);\n}\n\n.hg-progress {\n  position: relative;\n  flex: 0 1 160px;\n  height: 3px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hg-progress::after {\n  position: absolute;\n  inset-block: 0;\n  width: 35%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  content: '';\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\n}\n\n@keyframes hg-indeterminate {\n  from {\n    inset-inline-start: -35%;\n  }\n  to {\n    inset-inline-start: 100%;\n  }\n}\n\n/* ---- library ------------------------------------------------------------ */\n\n.hg-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  overflow-y: auto;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-rail__group {\n  display: grid;\n  gap: 1px;\n}\n\n.hg-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n\n.hg-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.hg-chip:hover {\n  border-color: var(--ui-stroke-tertiary);\n  color: var(--ui-text-primary);\n}\n\n.hg-chip:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-filters-popover {\n  width: min(280px, 80vw);\n}\n\n.hg-rail__title {\n  padding: 2px 8px;\n}\n\n.hg-rail-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  min-height: 26px;\n  padding: 3px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-rail-row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row[aria-pressed='true'] {\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n  color: var(--ui-text-primary);\n}\n\n.hg-rail-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-rail-row__count {\n  margin-inline-start: auto;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 0 8px;\n}\n\n.hg-pill {\n  min-width: 26px;\n  padding: 2px 6px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 11px;\n  cursor: pointer;\n  transition:\n    background-color 0.12s,\n    color 0.12s;\n}\n\n.hg-pill:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hg-pill[aria-pressed='true'] {\n  border-color: transparent;\n  background: var(--ui-accent);\n  color: var(--dt-primary-foreground);\n}\n\n.hg-pill:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-library__main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-library__scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hg-library__filters {\n  display: none;\n}\n\n.hg-grid {\n  display: grid;\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\n}\n\n.hg-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-card__poster {\n  position: relative;\n  aspect-ratio: 3 / 4;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--hg-card-radius, var(--radius-md));\n  background: var(--ui-bg-tertiary);\n  transition:\n    border-color 0.12s,\n    transform 0.12s,\n    box-shadow 0.12s;\n}\n\n.hg-card__poster--poster {\n  aspect-ratio: 3 / 4;\n}\n\n.hg-card__poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-card__poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-card:hover .hg-card__poster {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  border-radius: var(--radius-md);\n}\n\n.hg-card__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: var(--hg-cover-radius, 0);\n  object-fit: cover;\n}\n\n.hg-card__fallback {\n  display: grid;\n  place-items: center;\n  height: 100%;\n  padding: 8px;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  text-align: center;\n}\n\n/* Covers fade in once decoded; the fallback keeps the same box. */\n.hg-cover {\n  opacity: 0;\n  transition: opacity 0.18s ease-out;\n}\n\n.hg-cover--loaded {\n  opacity: 1;\n}\n\n.hg-list-row__cover.hg-cover-fallback,\n.hg-hero__cover.hg-cover-fallback,\n.hg-choice__cover.hg-cover-fallback,\n.hg-similar__cover.hg-cover-fallback,\n.hg-series-row__cover.hg-cover-fallback,\n.hg-top__cover.hg-cover-fallback {\n  display: block;\n}\n\n.hg-card__fav {\n  position: absolute;\n  top: 4px;\n  inset-inline-end: 4px;\n  display: grid;\n  place-items: center;\n  width: 28px;\n  height: 28px;\n  color: var(--ui-yellow);\n  filter: drop-shadow(\n    0 1px 2px\n      light-dark(\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\n      )\n  );\n}\n\n.hg-card__fav .codicon {\n  font-size: 20px;\n}\n\n.hg-card__rating {\n  position: absolute;\n  bottom: 6px;\n  inset-inline-start: 6px;\n  padding: 2px 7px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n  color: var(--ui-text-primary);\n  font-size: 11px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-card__title {\n  display: -webkit-box;\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.hg-card__badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-list {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-list-row {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 4px 8px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-list-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-list-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-list-row__cover {\n  width: 32px;\n  height: 43px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-list-row__main {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-list-row__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.hg-list-row__title > span:first-child {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-list-row__rating {\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n/* A dot carries the band; the number keeps full text contrast. */\n.hg-card__rating::before,\n.hg-list-row__rating::before {\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  margin-inline-end: 4px;\n  border-radius: 999px;\n  background: var(--ui-text-quaternary);\n  content: '';\n  vertical-align: 1px;\n}\n\n.hg-rating--high::before {\n  background: var(--ui-green);\n}\n\n.hg-rating--mid::before {\n  background: var(--ui-yellow);\n}\n\n.hg-rating--low::before {\n  background: var(--ui-red);\n}\n\n.hg-pagination {\n  display: flex;\n  flex-shrink: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-pagination__spacer {\n  flex: 1;\n}\n\n.hg-empty {\n  display: grid;\n  place-items: center;\n  gap: 12px;\n  min-height: 240px;\n  padding: 24px;\n  text-align: center;\n}\n\n.hg-skeleton {\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-skeleton--poster {\n  aspect-ratio: 3 / 4;\n  width: 100%;\n}\n\n.hg-skeleton--line {\n  height: 12px;\n  width: 80%;\n  border-radius: 3px;\n}\n\n/* ---- shared card sections ---------------------------------------------- */\n\n.hg-section {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-section__head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 20px;\n}\n\n.hg-section__head .hg-label {\n  flex: 1;\n}\n\n.hg-panel {\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-elevated);\n}\n\n.hg-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n/* ---- game detail -------------------------------------------------------- */\n\n.hg-game {\n  display: grid;\n  gap: 16px;\n  width: 100%;\n  min-width: 0;\n}\n\n.hg-game-page {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n  container-type: inline-size;\n}\n\n.hg-game-page .hg-content {\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\n}\n\n.hg-hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr);\n  align-items: center;\n  gap: 16px;\n  min-width: 0;\n  padding: 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated)\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-hero__cover {\n  width: clamp(88px, 12cqi, 152px);\n  height: auto;\n  aspect-ratio: 3 / 4;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-hero__main {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n  padding-inline-end: 36px;\n}\n\n.hg-hero__note {\n  position: absolute;\n  top: 12px;\n  inset-inline-end: 12px;\n  z-index: 1;\n}\n\n.hg-hero__note--active {\n  border: 1px solid var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-accent);\n}\n\n.hg-personal-dialog {\n  width: min(560px, 92vw);\n  max-width: 560px;\n}\n\n.hg-personal__form {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-personal__row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n}\n\n.hg-personal__spacer {\n  flex: 1 1 auto;\n}\n\n.hg-hero__title {\n  margin: 0;\n  font-size: clamp(20px, 2.4cqi, 30px);\n  font-weight: 600;\n  line-height: 1.2;\n  overflow-wrap: anywhere;\n}\n\n.hg-hero__facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-hero__rating {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-hero__summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px 12px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-bento {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: minmax(0, 1fr);\n  grid-auto-flow: dense;\n}\n\n.hg-section--wide,\n.hg-section--narrow {\n  grid-column: span 1;\n  min-width: 0;\n}\n\n.hg-bento .hg-section {\n  grid-template-rows: auto 1fr;\n}\n\n.hg-bar {\n  display: grid;\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\n  align-items: center;\n  gap: 8px;\n  font-size: 11px;\n}\n\n.hg-bar__label,\n.hg-bar__value {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-bar__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-bar__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n}\n\n.hg-stats {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\n}\n\n.hg-hltb__grid .hg-metric {\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-metric {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-metric__value {\n  font-size: 18px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-metric__label {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-price {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 10px;\n}\n\n.hg-price__native {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-steam__top {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hg-steam__price {\n  display: grid;\n  gap: 4px;\n  justify-items: start;\n}\n\n.hg-steam__reviews .hg-meter {\n  max-width: none;\n}\n\n.hg-steam__facts {\n  display: grid;\n  gap: 4px 12px;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-meta__head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n}\n\n.hg-meta__rating {\n  color: var(--ui-text-primary);\n  font-size: 16px;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-meta__distribution {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-meter {\n  display: grid;\n  gap: 4px;\n  max-width: 280px;\n}\n\n.hg-meter__track {\n  height: 6px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-green);\n}\n\n.hg-shots {\n  display: grid;\n  gap: 8px;\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\n}\n\n.hg-shot {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n  transition: border-color 0.12s;\n}\n\n.hg-shot-button {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.hg-shot-button:hover .hg-shot,\n.hg-shot-button:focus-visible .hg-shot {\n  border-color: var(--ui-stroke-tertiary);\n}\n\n.hg-shot-button:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-choice {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-choice:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-choice:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-choice__cover {\n  width: 40px;\n  height: 53px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-choice__title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  font-weight: 500;\n}\n\n.hg-choice__meta {\n  display: block;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-similar__grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));\n}\n\n.hg-similar__group {\n  gap: 8px;\n}\n\n.hg-similar__group-head {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  padding-inline: 2px;\n}\n\n.hg-similar__count {\n  font-size: 11px;\n  color: var(--ui-text-quaternary);\n}\n\n.hg-similar__card {\n  display: grid;\n  grid-template-columns: 76px minmax(0, 1fr);\n  align-items: start;\n  gap: 14px;\n  width: 100%;\n  min-width: 0;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n  transition:\n    border-color 0.12s,\n    background-color 0.12s,\n    box-shadow 0.12s,\n    transform 0.12s;\n}\n\n.hg-similar__card:hover {\n  border-color: var(--ui-stroke-tertiary);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n  transform: translateY(-1px);\n}\n\n.hg-similar__card:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-similar__cover {\n  width: 76px;\n  height: 101px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-similar__body {\n  display: grid;\n  align-content: start;\n  gap: 7px;\n  min-width: 0;\n}\n\n.hg-similar__head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-similar__title {\n  min-width: 0;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.hg-similar__score {\n  flex: none;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n}\n\n.hg-similar__meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px;\n}\n\n.hg-similar__genres {\n  overflow: hidden;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-similar__chips {\n  gap: 5px;\n}\n\n@media (max-width: 480px) {\n  .hg-similar__grid {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-similar__card {\n    grid-template-columns: 64px minmax(0, 1fr);\n    gap: 10px;\n    padding: 10px;\n  }\n\n  .hg-similar__cover {\n    width: 64px;\n    height: 85px;\n  }\n}\n\n.hg-series-row {\n  display: grid;\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 4px 6px;\n  border: 0;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-series-row__cover {\n  width: 28px;\n  height: 37px;\n  border-radius: 3px;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-series-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-series-row:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: -1px;\n}\n\n.hg-series-row__index {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n}\n\n/* ---- stats -------------------------------------------------------------- */\n\n.hg-stats-page {\n  display: grid;\n  gap: 14px;\n  max-width: 1240px;\n  margin-inline: auto;\n  --hg-good: oklch(from var(--ui-green) l calc(c * 1.35) h);\n  --hg-warn: var(--ui-yellow);\n  --hg-status-completed: var(--hg-good);\n  --hg-status-playing: var(--ui-accent);\n  --hg-status-dropped: var(--ui-red);\n  --hg-status-played-only: oklch(from var(--ui-purple) l calc(c * 1.5) h);\n  --hg-status-backlog: var(--hg-warn);\n  --hg-status-wishlist: oklch(from var(--ui-cyan) l calc(c * 2.2) h);\n}\n\n.hg-stats__overview {\n  display: grid;\n  gap: 16px;\n  padding: 16px 18px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: linear-gradient(\n    135deg,\n    color-mix(in srgb, var(--ui-accent) 9%, var(--ui-bg-elevated)),\n    var(--ui-bg-elevated) 58%\n  );\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-stats__strip {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(0, 1fr));\n}\n\n.hg-stats__rule {\n  height: 1px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-tile {\n  display: grid;\n  align-content: center;\n  gap: 2px;\n  min-width: 0;\n  padding: 2px 14px;\n  border-inline-start: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hg-tile:first-child {\n  padding-inline-start: 0;\n  border-inline-start: 0;\n}\n\n.hg-tile__label {\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile__value {\n  color: var(--ui-text-primary);\n  font-size: 22px;\n  font-weight: 600;\n  line-height: 1.15;\n  letter-spacing: -0.01em;\n  overflow-wrap: anywhere;\n}\n\n.hg-tile__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-tile--lead .hg-tile__value {\n  font-size: 40px;\n  line-height: 1;\n  letter-spacing: -0.03em;\n}\n\n.hg-mix {\n  display: grid;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-mix__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.hg-mix__total {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-mix__bar {\n  display: flex;\n  gap: 2px;\n  height: 8px;\n  min-width: 0;\n}\n\n.hg-mix__seg {\n  min-width: 3px;\n  border-radius: 999px;\n}\n\n.hg-mix__legend {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 7px 18px;\n}\n\n.hg-mix__item {\n  display: grid;\n  grid-template-columns: 8px minmax(0, 1fr) auto 38px;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  font-size: 12px;\n}\n\n.hg-mix__item--zero {\n  opacity: 0.5;\n}\n\n.hg-mix__swatch {\n  flex: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hg-mix__name {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-mix__count {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-mix__pct {\n  color: var(--ui-text-quaternary);\n  text-align: end;\n}\n\n.hg-stats__grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stats__split {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));\n  gap: 12px;\n  align-items: start;\n}\n\n.hg-stat-card {\n  display: grid;\n  align-content: start;\n  gap: 12px;\n  min-width: 0;\n  padding: 14px 16px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-stat-card--wide {\n  grid-column: 1 / -1;\n}\n\n.hg-stat-card__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  min-width: 0;\n}\n\n.hg-stat-card__title {\n  margin: 0;\n  color: var(--ui-text-primary);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n}\n\n.hg-stat-card__foot {\n  margin: 0;\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n  line-height: 1.4;\n}\n\n.hg-chart {\n  display: grid;\n  gap: 7px;\n  align-content: start;\n  min-width: 0;\n}\n\n.hg-chart__row {\n  display: grid;\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 10px;\n  font-size: 12px;\n}\n\n.hg-chart--share .hg-chart__row {\n  grid-template-columns: minmax(64px, 36%) minmax(0, 1fr) auto 36px;\n}\n\n.hg-chart--grid {\n  grid-auto-flow: column;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(0, 1fr));\n  grid-template-rows: repeat(var(--hg-rows, 1), auto);\n  column-gap: 24px;\n}\n\n.hg-chart__label {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-chart__track {\n  height: 8px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-chart__fill {\n  height: 100%;\n  border-radius: 999px;\n  background: var(--ui-accent);\n  transition: width 0.2s ease;\n}\n\n.hg-chart__value {\n  min-width: 18px;\n  color: var(--ui-text-primary);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-chart__share {\n  color: var(--ui-text-quaternary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-columns {\n  margin: 0;\n  min-width: 0;\n}\n\n.hg-columns__plot {\n  display: grid;\n  grid-template-columns: repeat(var(--hg-cols, 1), minmax(20px, 1fr));\n  align-items: end;\n  gap: 4px;\n  padding-top: 18px;\n  overflow-x: auto;\n  scrollbar-width: thin;\n}\n\n.hg-columns__col {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-columns--values .hg-columns__plot {\n  padding-top: 0;\n}\n\n.hg-columns__value {\n  position: absolute;\n  top: -18px;\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 1;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.12s;\n}\n\n.hg-columns__value--static {\n  position: static;\n  opacity: 1;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-columns__col:hover .hg-columns__value {\n  opacity: 1;\n}\n\n.hg-columns__bar-area {\n  display: flex;\n  align-items: flex-end;\n  justify-content: center;\n  width: 100%;\n  height: 112px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-columns__bar {\n  width: min(24px, 100%);\n  border-radius: 4px 4px 0 0;\n  background: var(--ui-accent);\n  transition: opacity 0.12s;\n}\n\n.hg-columns__col:hover .hg-columns__bar {\n  opacity: 0.82;\n}\n\n.hg-columns__tick {\n  color: var(--ui-text-quaternary);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.hg-table {\n  display: grid;\n  gap: 2px;\n  font-size: 12px;\n}\n\n.hg-table__row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\n  align-items: center;\n  gap: 8px;\n  padding: 4px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-table__row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hg-table--series .hg-table__row {\n  grid-template-columns: minmax(0, 1.1fr) 44px minmax(84px, 0.9fr) 54px minmax(0, 1.3fr);\n}\n\n.hg-table--series .hg-table__head {\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  border-radius: 0;\n}\n\n.hg-table--series .hg-table__head:hover {\n  background: transparent;\n}\n\n.hg-table__head {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-table__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-table__num {\n  color: var(--ui-text-tertiary);\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n\n.hg-table__done {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-meter {\n  flex: 1;\n  height: 5px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--ui-bg-tertiary);\n}\n\n.hg-meter__fill {\n  display: block;\n  height: 100%;\n  border-radius: 999px;\n  background: var(--hg-good, var(--ui-green));\n}\n\n.hg-table__best {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-budget {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-budget__cells {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n\n.hg-budget__cell {\n  display: grid;\n  gap: 2px;\n  min-width: 0;\n}\n\n.hg-budget__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-budget__value {\n  color: var(--ui-text-primary);\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.2;\n}\n\n.hg-budget__hint {\n  color: var(--ui-text-quaternary);\n  font-size: 11px;\n}\n\n.hg-history {\n  display: grid;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hg-history__insights {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.hg-insight {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 9px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--ui-accent) 10%, transparent);\n  color: var(--ui-text-secondary);\n  font-size: 11px;\n  line-height: 1.3;\n}\n\n.hg-insight__icon {\n  display: inline-flex;\n  color: var(--ui-accent);\n  font-size: 12px;\n}\n\n.hg-history__diff {\n  display: grid;\n  gap: 6px;\n}\n\n.hg-diff {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  align-items: baseline;\n  gap: 8px;\n  font-size: 12px;\n}\n\n.hg-diff__label {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-diff__names {\n  overflow: hidden;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-diff__count {\n  min-width: 18px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  line-height: 16px;\n  text-align: center;\n}\n\n.hg-diff--added .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\n}\n\n.hg-diff--done .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-good) 16%, transparent);\n}\n\n.hg-diff--dropped .hg-diff__count {\n  background: color-mix(in srgb, var(--ui-red) 14%, transparent);\n}\n\n.hg-diff--rating .hg-diff__count {\n  background: color-mix(in srgb, var(--hg-warn) 16%, transparent);\n}\n\n.hg-history__snaps {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding-top: 10px;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-spark {\n  flex: none;\n  width: 108px;\n}\n\n.hg-spark svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.hg-spark__area {\n  fill: color-mix(in srgb, var(--ui-accent) 12%, transparent);\n}\n\n.hg-spark__line {\n  fill: none;\n  stroke: var(--ui-accent);\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-width: 2;\n}\n\n.hg-spark__dot {\n  fill: var(--ui-accent);\n  stroke: var(--ui-bg-elevated);\n  stroke-width: 2;\n}\n\n.hg-history__snap-list {\n  display: grid;\n  flex: 1;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hg-history__snap {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 11px;\n}\n\n.hg-history__snap-date {\n  color: var(--ui-text-tertiary);\n  white-space: nowrap;\n}\n\n.hg-history__snap-total {\n  color: var(--ui-text-primary);\n  font-weight: 500;\n}\n\n.hg-top {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));\n  gap: 12px;\n}\n\n.hg-top__item {\n  display: grid;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n  border: 0;\n  border-radius: var(--radius-md);\n  background: transparent;\n  color: var(--ui-text-primary);\n  font: inherit;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hg-top__item:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n}\n\n.hg-top__cover-wrap {\n  position: relative;\n  display: block;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  box-shadow: var(--shadow-xs);\n  transition:\n    transform 0.14s,\n    box-shadow 0.14s,\n    border-color 0.14s;\n}\n\n.hg-top__item:hover .hg-top__cover-wrap {\n  border-color: var(--ui-stroke-tertiary);\n  box-shadow: var(--shadow-md);\n  transform: translateY(-2px);\n}\n\n.hg-top__cover {\n  display: block;\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: 0;\n  background: var(--ui-bg-tertiary);\n  object-fit: cover;\n}\n\n.hg-top__rank {\n  position: absolute;\n  top: 6px;\n  inset-inline-start: 6px;\n  display: grid;\n  place-items: center;\n  min-width: 20px;\n  height: 20px;\n  padding: 0 5px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: 999px;\n  background: var(--ui-bg-elevated);\n  color: var(--ui-text-secondary);\n  font-size: 10px;\n  font-weight: 600;\n  line-height: 1;\n  box-shadow: var(--shadow-xs);\n}\n\n.hg-top__item:nth-child(-n + 3) .hg-top__rank {\n  border-color: var(--ui-accent);\n  background: color-mix(in srgb, var(--ui-accent) 16%, var(--ui-bg-elevated));\n  color: var(--ui-accent);\n}\n\n.hg-top__body {\n  display: grid;\n  gap: 3px;\n  min-width: 0;\n  padding-inline: 2px;\n}\n\n.hg-top__title {\n  overflow: hidden;\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-top__meta {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-top__star {\n  color: var(--ui-yellow);\n  font-size: 11px;\n}\n\n.hg-stats__pills {\n  gap: 6px;\n  padding: 0;\n}\n\n.hg-stats__pills .hg-pill {\n  padding: 4px 10px;\n  border-radius: 999px;\n  font-size: 12px;\n}\n\n@container (max-width: 640px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 14px 0;\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-chart--grid {\n    grid-auto-flow: row;\n    grid-template-columns: minmax(0, 1fr);\n    grid-template-rows: none;\n    row-gap: 7px;\n  }\n}\n\n@container (max-width: 420px) {\n  .hg-stats__strip {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-tile:nth-child(3n + 1) {\n    padding-inline-start: 14px;\n    border-inline-start: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hg-tile:nth-child(2n + 1) {\n    padding-inline-start: 0;\n    border-inline-start: 0;\n  }\n\n  .hg-tile--lead .hg-tile__value {\n    font-size: 32px;\n  }\n\n  .hg-mix__legend {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-budget__cells {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}\n\n@container (max-width: 560px) {\n  .hg-table--series .hg-table__row {\n    grid-template-columns: minmax(0, 1.2fr) 40px minmax(76px, 1fr) 48px;\n  }\n\n  .hg-table--series .hg-table__best {\n    display: none;\n  }\n}\n\n/* ---- onboarding --------------------------------------------------------- */\n\n.hg-onboard {\n  display: grid;\n  flex: 1;\n  place-items: center;\n  padding: 32px 16px;\n  overflow-y: auto;\n}\n\n.hg-onboard__card {\n  display: grid;\n  gap: 12px;\n  width: 100%;\n  max-width: 560px;\n  padding: 20px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-lg);\n  background: var(--ui-bg-elevated);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-onboard__icon {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-secondary);\n}\n\n.hg-onboard__title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 600;\n}\n\n.hg-onboard__body {\n  margin: 0;\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-onboard__form {\n  display: flex;\n  gap: 8px;\n  width: 100%;\n}\n\n.hg-onboard__account {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-onboard__avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--radius-sm);\n  object-fit: cover;\n}\n\n.hg-onboard__progress {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  color: var(--ui-text-tertiary);\n  font-size: 12px;\n}\n\n.hg-onboard__spinner {\n  flex: none;\n  width: 24px;\n  height: 24px;\n}\n\n/* ---- dialogs ------------------------------------------------------------ */\n\n.hg-dialog {\n  display: grid;\n  gap: 12px;\n}\n\n.hg-dialog__list {\n  display: grid;\n  gap: 2px;\n  max-height: min(60vh, 420px);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n/* ---- screenshot gallery ------------------------------------------------- */\n\n.hg-viewer {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  width: min(94vw, 1680px);\n  max-width: 94vw;\n  height: min(92vh, 980px);\n  padding: 12px;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n\n.hg-visually-hidden {\n  position: absolute;\n  inset-inline-start: -9999px;\n}\n\n.hg-viewer__bar {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 10px;\n  min-height: 32px;\n}\n\n.hg-viewer__meta {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: baseline;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hg-viewer__counter {\n  flex: none;\n  font-size: 12px;\n  color: var(--ui-text-tertiary);\n}\n\n.hg-viewer__caption {\n  overflow: hidden;\n  font-size: 13px;\n  color: var(--ui-text-secondary);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hg-viewer__tools {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.hg-viewer__zoom {\n  min-width: 40px;\n  font-size: 11px;\n  color: var(--ui-text-tertiary);\n  text-align: center;\n}\n\n.hg-viewer__frame {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-tertiary);\n  touch-action: none;\n}\n\n.hg-viewer__image {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  padding: 8px;\n  box-sizing: border-box;\n}\n\n.hg-viewer__image img {\n  display: block;\n  max-width: 100%;\n  max-height: 100%;\n  border-radius: 2px;\n  object-fit: contain;\n  user-select: none;\n  -webkit-user-drag: none;\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__error {\n  padding: 12px 16px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-tertiary);\n  font-size: 13px;\n}\n\n.hg-viewer__nav {\n  position: absolute;\n  top: 50%;\n  z-index: 2;\n  transform: translateY(-50%);\n  box-shadow: var(--shadow-sm);\n}\n\n.hg-viewer__nav--prev {\n  inset-inline-start: 10px;\n}\n\n.hg-viewer__nav--next {\n  inset-inline-end: 10px;\n}\n\n.hg-viewer__thumbs {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  height: 74px;\n  padding: 4px 2px;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: thin;\n}\n\n.hg-viewer__thumbs-track {\n  display: flex;\n  flex: 0 0 auto;\n  align-items: center;\n  gap: 8px;\n  margin-inline: auto;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar {\n  height: 8px;\n}\n\n.hg-viewer__thumbs::-webkit-scrollbar-thumb {\n  border-radius: 4px;\n  background: var(--ui-stroke-secondary);\n}\n\n.hg-viewer__thumb {\n  flex: 0 0 auto;\n  width: 112px;\n  height: 63px;\n  padding: 0;\n  overflow: hidden;\n  border: 2px solid transparent;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  cursor: pointer;\n  opacity: 0.55;\n  box-sizing: border-box;\n  transition:\n    opacity 120ms ease,\n    border-color 120ms ease;\n}\n\n.hg-viewer__thumb:hover {\n  opacity: 0.9;\n}\n\n.hg-viewer__thumb[aria-current='true'] {\n  border-color: var(--ui-accent);\n  opacity: 1;\n}\n\n.hg-viewer__thumb:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: 2px;\n  opacity: 1;\n}\n\n.hg-viewer__thumb-img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n@media (max-width: 720px) {\n  .hg-viewer {\n    width: 100vw;\n    max-width: 100vw;\n    height: 100vh;\n    padding: 8px;\n  }\n\n  .hg-viewer__thumb {\n    width: 88px;\n    height: 50px;\n  }\n\n  .hg-viewer__thumbs {\n    height: 60px;\n  }\n\n  .hg-viewer__caption {\n    display: none;\n  }\n}\n\n/* ---- settings ----------------------------------------------------------- */\n\n.hg-settings {\n  display: grid;\n  gap: 4px;\n  max-width: 720px;\n  padding: 4px 0 24px;\n}\n\n.hg-settings__status {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 18px;\n  color: var(--ui-text-tertiary);\n  font-size: 11px;\n}\n\n.hg-settings__error {\n  color: var(--dt-destructive);\n}\n\n.hg-settings-section {\n  display: grid;\n  gap: 2px;\n}\n\n.hg-settings-group {\n  display: grid;\n  gap: 2px;\n  margin-top: 12px;\n}\n\n.hg-settings-group__title {\n  margin: 0;\n  padding: 2px 0;\n}\n\n.hg-input--num {\n  width: 90px;\n}\n\n.hg-select-trigger {\n  min-width: 150px;\n}\n\n.hg-pre {\n  max-height: 220px;\n  margin: 0;\n  padding: 8px;\n  overflow: auto;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-tertiary);\n  font-family: var(--font-mono);\n  font-size: 10px;\n}\n\n/* ---- responsive --------------------------------------------------------- */\n\n@container (max-width: 720px) {\n  .hg-library {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .hg-rail {\n    display: none;\n  }\n\n  .hg-library__filters {\n    display: inline-flex;\n  }\n}\n\n@container (min-width: 560px) {\n  .hg-bento {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (min-width: 900px) {\n  .hg-bento {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n\n  .hg-section--wide {\n    grid-column: span 2;\n  }\n}\n\n@container (max-width: 520px) {\n  .hg-page-header__account {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-page *,\n  .hg-dialog *,\n  .hg-viewer * {\n    animation: none !important;\n    transition: none !important;\n  }\n}\n\n/* ---- personal overlay, digests and import ------------------------------ */\n\n.hg-field {\n  display: grid;\n  gap: 4px;\n}\n\n.hg-textarea {\n  width: 100%;\n  min-height: 72px;\n  padding: 6px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n  resize: vertical;\n}\n\n.hg-textarea::placeholder {\n  color: var(--ui-text-quaternary);\n  opacity: 1;\n}\n\n.hg-textarea:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n\n.hg-check-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-digest {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  white-space: pre-line;\n}\n\n/* ---- loading skeletons -------------------------------------------------- */\n\n.hg-skel {\n  flex-shrink: 0;\n}\n\n.hg-skeleton-page {\n  gap: 0;\n}\n\n.hg-skeleton-header {\n  flex: 0 0 auto;\n  height: auto;\n  min-height: 46px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-icon {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n}\n\n.hg-skel-title {\n  width: 132px;\n  height: 15px;\n}\n\n.hg-skel-badge {\n  width: 28px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-tabs {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-tab {\n  width: 58px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.hg-skel-action {\n  width: 76px;\n  height: 26px;\n  border-radius: 7px;\n}\n\n.hg-skel-action--icon {\n  width: 26px;\n}\n\n.hg-skeleton-banner {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 7px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-note {\n  height: 9px;\n}\n\n.hg-skeleton-library {\n  display: grid;\n  flex: 1;\n  grid-template-columns: 200px minmax(0, 1fr);\n  min-height: 0;\n}\n\n.hg-skeleton-rail {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 8px;\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\n  background: var(--ui-sidebar-surface-background);\n}\n\n.hg-skel-rail-group {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-rail-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  height: 18px;\n}\n\n.hg-skel-count {\n  width: 22px;\n  height: 10px;\n  border-radius: 4px;\n}\n\n.hg-skel-pills {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.hg-skel-pill {\n  width: 26px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-main {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n}\n\n.hg-skeleton-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-search {\n  flex: 1 1 220px;\n  max-width: 320px;\n  height: 28px;\n  border-radius: 6px;\n}\n\n.hg-skel-chip {\n  width: 64px;\n  height: 20px;\n  border-radius: 999px;\n}\n\n.hg-skeleton-scroll {\n  flex: 1;\n  min-height: 0;\n  padding: 12px 16px 24px;\n  overflow: hidden;\n}\n\n.hg-skel-card {\n  display: grid;\n  gap: 6px;\n  min-width: 0;\n}\n\n.hg-skel-poster {\n  width: 100%;\n  aspect-ratio: 3 / 4;\n  border-radius: var(--radius-md);\n}\n\n.hg-skel-poster--square {\n  aspect-ratio: 1 / 1;\n}\n\n.hg-skel-poster--wide {\n  aspect-ratio: 16 / 9;\n}\n\n.hg-skel-line {\n  height: 11px;\n  border-radius: 3px;\n}\n\n.hg-skel-line--title {\n  max-width: 88%;\n}\n\n.hg-skel-line--meta {\n  width: 46px;\n  height: 9px;\n}\n\n.hg-skel-line--value {\n  height: 16px;\n}\n\n.hg-skel-badge-row {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hg-skel-list-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 8px 10px;\n}\n\n.hg-skel-row-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-list-main {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skeleton-stats-body {\n  gap: 16px;\n}\n\n.hg-skel-tile {\n  display: grid;\n  gap: 6px;\n  align-content: center;\n  min-height: 64px;\n}\n\n.hg-skel-chart-card {\n  display: grid;\n  gap: 12px;\n  align-content: start;\n  min-height: 160px;\n}\n\n.hg-skel-bar {\n  width: 100%;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hg-skel-heading {\n  height: 11px;\n}\n\n.hg-skel-chart {\n  width: 100%;\n  height: 112px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-history {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-history-line {\n  width: 86%;\n  height: 10px;\n  border-radius: 3px;\n}\n\n.hg-skel-history-line--short {\n  width: 54%;\n}\n\n.hg-skeleton-settings {\n  display: grid;\n  gap: 8px;\n}\n\n.hg-skel-section-head {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 0;\n}\n\n.hg-skel-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-setting-text {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-setting-label {\n  height: 11px;\n}\n\n.hg-skel-setting-hint {\n  max-width: 100%;\n  height: 8px;\n}\n\n.hg-skel-setting-control {\n  flex-shrink: 0;\n  width: 128px;\n  height: 28px;\n  border-radius: 7px;\n}\n\n.hg-skel-setting-control--toggle {\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hg-skel-setting-note {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 2px;\n}\n\n.hg-skeleton-play {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px;\n}\n\n.hg-skel-choice-cover {\n  width: 44px;\n  height: 58px;\n  border-radius: var(--radius-sm);\n}\n\n.hg-skel-choice-body {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hg-skel-choice-title {\n  height: 11px;\n}\n\n.hg-skel-choice-meta {\n  height: 8px;\n}\n\n.hg-skeleton-import {\n  padding: 4px 0;\n}\n\n.hg-skel-import-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px 0;\n  border-top: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-skel-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hg-skel-import-check {\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n}\n\n.hg-skel-import-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hg-skel-import-name {\n  height: 11px;\n}\n\n.hg-skel-import-meta {\n  height: 8px;\n}\n\n.hg-skel-import-action {\n  width: 72px;\n  height: 26px;\n  border-radius: 6px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hg-skel {\n    animation: none;\n  }\n}\n\n/* ---- authenticated writes ---------------------------------------------- */\n\n.hg-connection {\n  padding: 8px 0;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hg-connection__actions {\n  min-width: 0;\n}\n\n.hg-pending {\n  padding: 8px 10px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n}\n\n.hg-pending--compact {\n  margin: 0 16px 8px;\n}\n\n.hg-pending__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.hg-pending__text {\n  font-size: 12px;\n  color: var(--ui-text-secondary);\n}\n\n.hg-pending__actions {\n  flex-shrink: 0;\n}\n\n.hg-game-actions {\n  margin-bottom: 12px;\n}\n\n.hg-game-actions__row {\n  align-items: flex-end;\n}\n\n.hg-game-actions__form {\n  min-width: 0;\n}\n\n.hg-select {\n  min-width: 140px;\n  padding: 4px 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-secondary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 12px;\n}\n\n.hg-select:focus-visible {\n  outline: 1px solid var(--ui-accent);\n  outline-offset: 1px;\n}\n";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -183,7 +184,8 @@ var ar_default = {
     shelved: "\u0645\u0624\u062C\u0644\u0629",
     abandoned: "\u0645\u062A\u0631\u0648\u0643\u0629",
     played_only: "\u0644\u0639\u0628\u062A \u062F\u0648\u0646 \u062D\u0627\u0644\u0629",
-    favorites: "\u0627\u0644\u0645\u0641\u0636\u0644\u0629"
+    favorites: "\u0627\u0644\u0645\u0641\u0636\u0644\u0629",
+    dropped: "\u0645\u062A\u0631\u0648\u0643"
   },
   sort: {
     played: "\u0627\u0644\u0623\u062D\u062F\u062B \u0644\u0639\u0628\u064B\u0627",
@@ -225,7 +227,7 @@ var ar_default = {
   },
   onboarding: {
     title: "\u0627\u0631\u0628\u0637 \u0645\u0644\u0641\u0643 \u0627\u0644\u0634\u062E\u0635\u064A \u0639\u0644\u0649 Backloggd",
-    body: "\u0623\u062F\u062E\u0644 \u0644\u0642\u0628\u0643 \u0623\u0648 \u0631\u0627\u0628\u0637 \u0645\u0644\u0641\u0643 \u0627\u0644\u0634\u062E\u0635\u064A \u0639\u0644\u0649 Backloggd. \u0644\u0627 \u064A\u063A\u0627\u062F\u0631 \u0623\u064A \u0634\u064A\u0621 \u062C\u0647\u0627\u0632\u0643 \u2014 \u064A\u0642\u0631\u0623 \u0627\u0644\u0645\u0644\u062D\u0642 \u0645\u0644\u0641\u0643 \u0627\u0644\u0639\u0627\u0645 \u0645\u0628\u0627\u0634\u0631\u0629.",
+    body: "\u0623\u062F\u062E\u0644 \u0644\u0642\u0628\u0643 \u0623\u0648 \u0631\u0627\u0628\u0637 \u0645\u0644\u0641\u0643 \u0627\u0644\u0634\u062E\u0635\u064A \u0639\u0644\u0649 Backloggd. \u0644\u0627 \u064A\u063A\u0627\u062F\u0631 \u0623\u064A \u0634\u064A\u0621 \u062C\u0647\u0627\u0632\u0643 \u2014 \u064A\u0642\u0631\u0623 \u0627\u0644\u0645\u0644\u062D\u0642 \u0645\u0644\u0641\u0643 \u0627\u0644\u0639\u0627\u0645 \u0645\u0628\u0627\u0634\u0631\u0629. \u0635\u0650\u0644 \u062C\u0644\u0633\u0629 Backloggd \u0645\u0646 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0644\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639.",
     placeholder: "\u0627\u0644\u0644\u0642\u0628 \u0623\u0648 https://backloggd.com/u/\u2026",
     connect: "\u0645\u062A\u0627\u0628\u0639\u0629",
     hint: "\u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0645\u0644\u0641\u0643 \u0627\u0644\u0634\u062E\u0635\u064A \u0639\u0627\u0645\u064B\u0627.",
@@ -282,6 +284,7 @@ var ar_default = {
     total: "\u0627\u0644\u0623\u0644\u0639\u0627\u0628",
     rated: "\u0645\u0642\u064A\u0651\u0645\u0629",
     unrated: "\u063A\u064A\u0631 \u0645\u0642\u064A\u0651\u0645\u0629",
+    unrated_count: "{count} \u063A\u064A\u0631 \u0645\u0642\u064A\u0651\u0645\u0629",
     average: "\u0627\u0644\u0645\u062A\u0648\u0633\u0637",
     favorites: "\u0627\u0644\u0645\u0641\u0636\u0644\u0629",
     completed: "\u0645\u0643\u062A\u0645\u0644\u0629",
@@ -532,7 +535,12 @@ var ar_default = {
     pending_status_done: "\u062A\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
     pending_status_rejected: "\u0645\u0631\u0641\u0648\u0636",
     pending_status_failed: "\u0641\u0634\u0644",
-    pending_status_expired: "\u0645\u0646\u062A\u0647\u064A \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629"
+    pending_status_expired: "\u0645\u0646\u062A\u0647\u064A \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629",
+    connection_last_validated: "\u0622\u062E\u0631 \u062A\u062D\u0642\u0642",
+    backup_restore_body: "\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0647\u0630\u0627 \u0627\u0644\u0646\u0633\u062E \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u061F \u0633\u064A\u062A\u0645 \u0627\u0633\u062A\u0628\u062F\u0627\u0644 \u0627\u0644\u0645\u0643\u062A\u0628\u0629 \u0627\u0644\u062D\u0627\u0644\u064A\u0629.",
+    backup_delete_body: "\u062D\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0646\u0633\u062E \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A \u0646\u0647\u0627\u0626\u064A\u064B\u0627\u061F",
+    trash_restore_body: "\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0647\u0630\u0627 \u0627\u0644\u0639\u0646\u0635\u0631\u061F \u0633\u064A\u0633\u062A\u0628\u062F\u0644 \u0623\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0634\u062E\u0635\u064A\u0629 \u0623\u062D\u062F\u062B.",
+    trash_delete_body: "\u062D\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0639\u0646\u0635\u0631 \u0646\u0647\u0627\u0626\u064A\u064B\u0627\u061F"
   },
   a11y: {
     loading: "\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628",
@@ -630,7 +638,9 @@ var ar_default = {
     close: "\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0639\u0627\u0631\u0636",
     prev: "\u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
     next: "\u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629",
-    go_to: "\u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 {index}"
+    go_to: "\u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 {index}",
+    zoom_in: "\u062A\u0643\u0628\u064A\u0631",
+    zoom_out: "\u062A\u0635\u063A\u064A\u0631"
   },
   play: {
     title: "\u0645\u0627\u0630\u0627 \u062A\u0644\u0639\u0628",
@@ -656,7 +666,9 @@ var ar_default = {
     queue: "\u0641\u064A \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631 \u0644\u0644\u0639\u0628",
     completed: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0647\u0627\u0621",
     save: "\u062D\u0641\u0638",
-    delete: "\u0645\u0633\u062D"
+    delete: "\u0645\u0633\u062D",
+    open: "\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0634\u062E\u0635\u064A\u0629",
+    description: "\u062A\u0628\u0642\u0649 \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0627\u0644\u062E\u0627\u0635\u0629 \u0648\u0627\u0644\u0648\u0633\u0648\u0645 \u0648\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631 \u0648\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0643\u0645\u0627\u0644 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632."
   },
   writes: {
     op_add: "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0643\u062A\u0628\u0629",
@@ -684,11 +696,15 @@ var ar_default = {
     unrated: "\u0628\u0644\u0627 \u062A\u0642\u064A\u064A\u0645",
     value_on: "\u0645\u0641\u0639\u0651\u0644",
     value_off: "\u0645\u0639\u0637\u0651\u0644",
-    fields_count: "{count} \u062D\u0642\u0644"
+    fields_count: "{count} \u062D\u0642\u0644",
+    add_game_placeholder: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0644\u0639\u0628\u0629 \u0623\u0648 slug \u0623\u0648 id"
   },
   tools: {
     pending_created: "\u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629: {operation} \u0644\u0640 {game}",
     write_done: "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B {game} \u0641\u064A Backloggd"
+  },
+  series: {
+    empty: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0644\u0639\u0627\u0628 \u0623\u062E\u0631\u0649 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0633\u0644\u0633\u0644\u0629."
   }
 };
 
@@ -768,7 +784,8 @@ var de_default = {
     shelved: "Auf Eis",
     abandoned: "Abgebrochen",
     played_only: "Gespielt ohne Status",
-    favorites: "Favoriten"
+    favorites: "Favoriten",
+    dropped: "Abgebrochen"
   },
   sort: {
     played: "Zuletzt gespielt",
@@ -810,7 +827,7 @@ var de_default = {
   },
   onboarding: {
     title: "Verbinde dein Backloggd-Profil",
-    body: "Gib deinen Backloggd-Nicknamen oder deinen Profillink ein. Nichts verl\xE4sst deinen Rechner \u2014 das Plugin liest dein \xF6ffentliches Profil direkt.",
+    body: "Gib deinen Backloggd-Nicknamen oder deinen Profillink ein. Nichts verl\xE4sst deinen Rechner \u2014 das Plugin liest dein \xF6ffentliches Profil direkt. Verbinde in den Einstellungen eine Backloggd-Sitzung, um Daten auf der Website zu \xE4ndern.",
     placeholder: "Nickname oder https://backloggd.com/u/\u2026",
     connect: "Weiter",
     hint: "Dein Profil muss \xF6ffentlich sein.",
@@ -867,6 +884,7 @@ var de_default = {
     total: "Spiele",
     rated: "Bewertet",
     unrated: "Unbewertet",
+    unrated_count: "{count} unbewertet",
     average: "Durchschnitt",
     favorites: "Favoriten",
     completed: "Abgeschlossen",
@@ -1117,7 +1135,12 @@ var de_default = {
     pending_status_done: "Angewendet",
     pending_status_rejected: "Abgelehnt",
     pending_status_failed: "Fehlgeschlagen",
-    pending_status_expired: "Abgelaufen"
+    pending_status_expired: "Abgelaufen",
+    connection_last_validated: "Zuletzt gepr\xFCft",
+    backup_restore_body: "Dieses Backup wiederherstellen? Die aktuelle Bibliothek wird ersetzt.",
+    backup_delete_body: "Dieses Backup dauerhaft l\xF6schen?",
+    trash_restore_body: "Diesen Eintrag wiederherstellen? Er ersetzt neuere pers\xF6nliche Daten.",
+    trash_delete_body: "Diesen Eintrag dauerhaft l\xF6schen?"
   },
   a11y: {
     loading: "Spiele werden geladen",
@@ -1215,7 +1238,9 @@ var de_default = {
     close: "Viewer schlie\xDFen",
     prev: "Vorheriger Screenshot",
     next: "N\xE4chster Screenshot",
-    go_to: "Screenshot {index}"
+    go_to: "Screenshot {index}",
+    zoom_in: "Vergr\xF6\xDFern",
+    zoom_out: "Verkleinern"
   },
   play: {
     title: "Was spielen",
@@ -1241,7 +1266,9 @@ var de_default = {
     queue: "In meiner Spielqueue",
     completed: "Abgeschlossen am",
     save: "Speichern",
-    delete: "Leeren"
+    delete: "Leeren",
+    open: "Pers\xF6nliche Notizen",
+    description: "Private Notizen, Tags, Warteschlange und Abschlussdatum bleiben auf diesem Ger\xE4t."
   },
   writes: {
     op_add: "Zur Bibliothek hinzuf\xFCgen",
@@ -1269,11 +1296,15 @@ var de_default = {
     unrated: "Keine Bewertung",
     value_on: "An",
     value_off: "Aus",
-    fields_count: "{count} Feld(er)"
+    fields_count: "{count} Feld(er)",
+    add_game_placeholder: "Spieltitel, Slug oder ID"
   },
   tools: {
     pending_created: "Wartet auf Best\xE4tigung: {operation} f\xFCr {game}",
     write_done: "{game} auf Backloggd aktualisiert"
+  },
+  series: {
+    empty: "Keine weiteren Spiele in dieser Serie."
   }
 };
 
@@ -1353,7 +1384,8 @@ var en_default = {
     shelved: "Shelved",
     abandoned: "Abandoned",
     played_only: "Played without status",
-    favorites: "Favorites"
+    favorites: "Favorites",
+    dropped: "Dropped"
   },
   sort: {
     played: "Recently played",
@@ -1395,7 +1427,7 @@ var en_default = {
   },
   onboarding: {
     title: "Connect your Backloggd profile",
-    body: "Enter your Backloggd nickname or profile link. Nothing leaves your machine \u2014 the plugin reads your public profile directly.",
+    body: "Enter your Backloggd nickname or profile link. Nothing leaves your machine \u2014 the plugin reads your public profile directly. Connect a Backloggd session in Settings to make changes on the site.",
     placeholder: "Nickname or https://backloggd.com/u/\u2026",
     connect: "Continue",
     hint: "Your profile must be public.",
@@ -1452,6 +1484,7 @@ var en_default = {
     total: "Games",
     rated: "Rated",
     unrated: "Unrated",
+    unrated_count: "{count} unrated",
     average: "Average",
     favorites: "Favorites",
     completed: "Completed",
@@ -1702,7 +1735,12 @@ var en_default = {
     pending_status_done: "Applied",
     pending_status_rejected: "Rejected",
     pending_status_failed: "Failed",
-    pending_status_expired: "Expired"
+    pending_status_expired: "Expired",
+    connection_last_validated: "Last checked",
+    backup_restore_body: "Restore this backup? The current library will be replaced.",
+    backup_delete_body: "Delete this backup permanently?",
+    trash_restore_body: "Restore this entry? It will replace any newer personal data for that game.",
+    trash_delete_body: "Delete this entry permanently?"
   },
   a11y: {
     loading: "Loading games",
@@ -1800,7 +1838,9 @@ var en_default = {
     close: "Close viewer",
     prev: "Previous screenshot",
     next: "Next screenshot",
-    go_to: "Screenshot {index}"
+    go_to: "Screenshot {index}",
+    zoom_in: "Zoom in",
+    zoom_out: "Zoom out"
   },
   play: {
     title: "What to play",
@@ -1826,7 +1866,9 @@ var en_default = {
     queue: "In my play queue",
     completed: "Completed on",
     save: "Save",
-    delete: "Clear"
+    delete: "Clear",
+    open: "Personal notes",
+    description: "Private notes, tags, queue and completion date stay on this device."
   },
   writes: {
     op_add: "Add to library",
@@ -1854,11 +1896,15 @@ var en_default = {
     unrated: "No rating",
     value_on: "On",
     value_off: "Off",
-    fields_count: "{count} field(s)"
+    fields_count: "{count} field(s)",
+    add_game_placeholder: "Game title, slug or id"
   },
   tools: {
     pending_created: "Pending approval: {operation} for {game}",
     write_done: "Updated {game} on Backloggd"
+  },
+  series: {
+    empty: "No other games in this series."
   }
 };
 
@@ -1938,7 +1984,8 @@ var es_default = {
     shelved: "Aparcados",
     abandoned: "Abandonados",
     played_only: "Jugados sin estado",
-    favorites: "Favoritos"
+    favorites: "Favoritos",
+    dropped: "Abandonados"
   },
   sort: {
     played: "Jugados recientemente",
@@ -1980,7 +2027,7 @@ var es_default = {
   },
   onboarding: {
     title: "Conecta tu perfil de Backloggd",
-    body: "Introduce tu apodo o enlace de perfil de Backloggd. Nada sale de tu equipo: el plugin lee tu perfil p\xFAblico directamente.",
+    body: "Introduce tu apodo o enlace de perfil de Backloggd. Nada sale de tu equipo: el plugin lee tu perfil p\xFAblico directamente. Conecta una sesi\xF3n de Backloggd en Ajustes para cambiar datos en el sitio.",
     placeholder: "Apodo o https://backloggd.com/u/\u2026",
     connect: "Continuar",
     hint: "Tu perfil debe ser p\xFAblico.",
@@ -2037,6 +2084,7 @@ var es_default = {
     total: "Juegos",
     rated: "Valorados",
     unrated: "Sin valorar",
+    unrated_count: "{count} sin valorar",
     average: "Media",
     favorites: "Favoritos",
     completed: "Completados",
@@ -2287,7 +2335,12 @@ var es_default = {
     pending_status_done: "Aplicado",
     pending_status_rejected: "Rechazado",
     pending_status_failed: "Error",
-    pending_status_expired: "Caducado"
+    pending_status_expired: "Caducado",
+    connection_last_validated: "\xDAltima comprobaci\xF3n",
+    backup_restore_body: "\xBFRestaurar esta copia? La biblioteca actual se reemplazar\xE1.",
+    backup_delete_body: "\xBFEliminar esta copia permanentemente?",
+    trash_restore_body: "\xBFRestaurar esta entrada? Reemplazar\xE1 los datos personales m\xE1s recientes.",
+    trash_delete_body: "\xBFEliminar esta entrada permanentemente?"
   },
   a11y: {
     loading: "Cargando juegos",
@@ -2385,7 +2438,9 @@ var es_default = {
     close: "Cerrar visor",
     prev: "Captura anterior",
     next: "Captura siguiente",
-    go_to: "Captura {index}"
+    go_to: "Captura {index}",
+    zoom_in: "Acercar",
+    zoom_out: "Alejar"
   },
   play: {
     title: "A qu\xE9 jugar",
@@ -2411,7 +2466,9 @@ var es_default = {
     queue: "En mi cola de juegos",
     completed: "Completado el",
     save: "Guardar",
-    delete: "Borrar"
+    delete: "Borrar",
+    open: "Notas personales",
+    description: "Las notas privadas, etiquetas, cola y fecha de finalizaci\xF3n se guardan en este dispositivo."
   },
   writes: {
     op_add: "A\xF1adir a la biblioteca",
@@ -2439,11 +2496,15 @@ var es_default = {
     unrated: "Sin puntuaci\xF3n",
     value_on: "S\xED",
     value_off: "No",
-    fields_count: "{count} campo(s)"
+    fields_count: "{count} campo(s)",
+    add_game_placeholder: "T\xEDtulo, slug o id del juego"
   },
   tools: {
     pending_created: "Pendiente de aprobaci\xF3n: {operation} para {game}",
     write_done: "Actualizado {game} en Backloggd"
+  },
+  series: {
+    empty: "No hay m\xE1s juegos en esta serie."
   }
 };
 
@@ -2523,7 +2584,8 @@ var fr_default = {
     shelved: "Mis de c\xF4t\xE9",
     abandoned: "Abandonn\xE9s",
     played_only: "Jou\xE9s sans statut",
-    favorites: "Favoris"
+    favorites: "Favoris",
+    dropped: "Abandonn\xE9s"
   },
   sort: {
     played: "Jou\xE9s r\xE9cemment",
@@ -2565,7 +2627,7 @@ var fr_default = {
   },
   onboarding: {
     title: "Connectez votre profil Backloggd",
-    body: "Saisissez votre pseudo Backloggd ou le lien de votre profil. Rien ne quitte votre machine \u2014 le plugin lit directement votre profil public.",
+    body: "Saisissez votre pseudo Backloggd ou le lien de votre profil. Rien ne quitte votre machine \u2014 le plugin lit directement votre profil public. Connectez une session Backloggd dans les param\xE8tres pour modifier les donn\xE9es sur le site.",
     placeholder: "Pseudo ou https://backloggd.com/u/\u2026",
     connect: "Continuer",
     hint: "Votre profil doit \xEAtre public.",
@@ -2622,6 +2684,7 @@ var fr_default = {
     total: "Jeux",
     rated: "Not\xE9s",
     unrated: "Non not\xE9s",
+    unrated_count: "{count} non not\xE9s",
     average: "Moyenne",
     favorites: "Favoris",
     completed: "Termin\xE9s",
@@ -2872,7 +2935,12 @@ var fr_default = {
     pending_status_done: "Appliqu\xE9",
     pending_status_rejected: "Rejet\xE9",
     pending_status_failed: "\xC9chec",
-    pending_status_expired: "Expir\xE9"
+    pending_status_expired: "Expir\xE9",
+    connection_last_validated: "Derni\xE8re v\xE9rification",
+    backup_restore_body: "Restaurer cette sauvegarde ? La biblioth\xE8que actuelle sera remplac\xE9e.",
+    backup_delete_body: "Supprimer d\xE9finitivement cette sauvegarde ?",
+    trash_restore_body: "Restaurer cette entr\xE9e ? Elle remplacera les donn\xE9es personnelles plus r\xE9centes.",
+    trash_delete_body: "Supprimer d\xE9finitivement cette entr\xE9e ?"
   },
   a11y: {
     loading: "Chargement des jeux",
@@ -2970,7 +3038,9 @@ var fr_default = {
     close: "Fermer la visionneuse",
     prev: "Capture pr\xE9c\xE9dente",
     next: "Capture suivante",
-    go_to: "Capture {index}"
+    go_to: "Capture {index}",
+    zoom_in: "Zoom avant",
+    zoom_out: "Zoom arri\xE8re"
   },
   play: {
     title: "\xC0 quoi jouer",
@@ -2996,7 +3066,9 @@ var fr_default = {
     queue: "Dans ma file de jeux",
     completed: "Termin\xE9 le",
     save: "Enregistrer",
-    delete: "Effacer"
+    delete: "Effacer",
+    open: "Notes personnelles",
+    description: "Les notes priv\xE9es, tags, file d'attente et date de fin restent sur cet appareil."
   },
   writes: {
     op_add: "Ajouter \xE0 la biblioth\xE8que",
@@ -3024,11 +3096,15 @@ var fr_default = {
     unrated: "Sans note",
     value_on: "Activ\xE9",
     value_off: "D\xE9sactiv\xE9",
-    fields_count: "{count} champ(s)"
+    fields_count: "{count} champ(s)",
+    add_game_placeholder: "Titre, slug ou id du jeu"
   },
   tools: {
     pending_created: "En attente d'approbation : {operation} pour {game}",
     write_done: "{game} mis \xE0 jour sur Backloggd"
+  },
+  series: {
+    empty: "Aucun autre jeu dans cette s\xE9rie."
   }
 };
 
@@ -3108,7 +3184,8 @@ var it_default = {
     shelved: "Messi da parte",
     abandoned: "Abbandonati",
     played_only: "Giocati senza stato",
-    favorites: "Preferiti"
+    favorites: "Preferiti",
+    dropped: "Abbandonati"
   },
   sort: {
     played: "Giocati di recente",
@@ -3150,7 +3227,7 @@ var it_default = {
   },
   onboarding: {
     title: "Collega il tuo profilo Backloggd",
-    body: "Inserisci il tuo nickname o il link al profilo Backloggd. Niente esce dal tuo computer: il plugin legge direttamente il tuo profilo pubblico.",
+    body: "Inserisci il tuo nickname o il link al profilo Backloggd. Niente esce dal tuo computer: il plugin legge direttamente il tuo profilo pubblico. Collega una sessione Backloggd nelle impostazioni per modificare i dati sul sito.",
     placeholder: "Nickname o https://backloggd.com/u/\u2026",
     connect: "Continua",
     hint: "Il tuo profilo deve essere pubblico.",
@@ -3207,6 +3284,7 @@ var it_default = {
     total: "Giochi",
     rated: "Votati",
     unrated: "Non votati",
+    unrated_count: "{count} non votati",
     average: "Media",
     favorites: "Preferiti",
     completed: "Completati",
@@ -3457,7 +3535,12 @@ var it_default = {
     pending_status_done: "Applicata",
     pending_status_rejected: "Rifiutata",
     pending_status_failed: "Errore",
-    pending_status_expired: "Scaduta"
+    pending_status_expired: "Scaduta",
+    connection_last_validated: "Ultimo controllo",
+    backup_restore_body: "Ripristinare questo backup? La libreria attuale verr\xE0 sostituita.",
+    backup_delete_body: "Eliminare definitivamente questo backup?",
+    trash_restore_body: "Ripristinare questa voce? Sostituir\xE0 eventuali dati personali pi\xF9 recenti.",
+    trash_delete_body: "Eliminare definitivamente questa voce?"
   },
   a11y: {
     loading: "Caricamento giochi",
@@ -3555,7 +3638,9 @@ var it_default = {
     close: "Chiudi visualizzatore",
     prev: "Screenshot precedente",
     next: "Screenshot successivo",
-    go_to: "Screenshot {index}"
+    go_to: "Screenshot {index}",
+    zoom_in: "Ingrandisci",
+    zoom_out: "Riduci"
   },
   play: {
     title: "A cosa giocare",
@@ -3581,7 +3666,9 @@ var it_default = {
     queue: "Nella mia coda di gioco",
     completed: "Completato il",
     save: "Salva",
-    delete: "Cancella"
+    delete: "Cancella",
+    open: "Note personali",
+    description: "Note private, tag, coda e data di completamento restano su questo dispositivo."
   },
   writes: {
     op_add: "Aggiungi alla libreria",
@@ -3609,11 +3696,15 @@ var it_default = {
     unrated: "Senza voto",
     value_on: "S\xEC",
     value_off: "No",
-    fields_count: "{count} campo/i"
+    fields_count: "{count} campo/i",
+    add_game_placeholder: "Titolo, slug o id del gioco"
   },
   tools: {
     pending_created: "In attesa di approvazione: {operation} per {game}",
     write_done: "{game} aggiornato su Backloggd"
+  },
+  series: {
+    empty: "Nessun altro gioco in questa serie."
   }
 };
 
@@ -3693,7 +3784,8 @@ var ja_default = {
     shelved: "\u68DA\u4E0A\u3052",
     abandoned: "\u4E2D\u65AD",
     played_only: "\u30B9\u30C6\u30FC\u30BF\u30B9\u306A\u3057\u3067\u30D7\u30EC\u30A4\u6E08\u307F",
-    favorites: "\u304A\u6C17\u306B\u5165\u308A"
+    favorites: "\u304A\u6C17\u306B\u5165\u308A",
+    dropped: "\u4E2D\u65AD"
   },
   sort: {
     played: "\u6700\u8FD1\u30D7\u30EC\u30A4\u3057\u305F\u9806",
@@ -3735,7 +3827,7 @@ var ja_default = {
   },
   onboarding: {
     title: "Backloggd \u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u3092\u9023\u643A",
-    body: "Backloggd \u306E\u30CB\u30C3\u30AF\u30CD\u30FC\u30E0\u307E\u305F\u306F\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u30EA\u30F3\u30AF\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u30C7\u30FC\u30BF\u306F\u7AEF\u672B\u304B\u3089\u51FA\u307E\u305B\u3093 \u2014 \u30D7\u30E9\u30B0\u30A4\u30F3\u304C\u516C\u958B\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u3092\u76F4\u63A5\u8AAD\u307F\u53D6\u308A\u307E\u3059\u3002",
+    body: "Backloggd \u306E\u30CB\u30C3\u30AF\u30CD\u30FC\u30E0\u307E\u305F\u306F\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u30EA\u30F3\u30AF\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u30C7\u30FC\u30BF\u306F\u7AEF\u672B\u304B\u3089\u51FA\u307E\u305B\u3093 \u2014 \u30D7\u30E9\u30B0\u30A4\u30F3\u304C\u516C\u958B\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u3092\u76F4\u63A5\u8AAD\u307F\u53D6\u308A\u307E\u3059\u3002 \u8A2D\u5B9A\u3067 Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u63A5\u7D9A\u3059\u308B\u3068\u3001\u30B5\u30A4\u30C8\u4E0A\u306E\u30C7\u30FC\u30BF\u3092\u5909\u66F4\u3067\u304D\u307E\u3059\u3002",
     placeholder: "\u30CB\u30C3\u30AF\u30CD\u30FC\u30E0\u307E\u305F\u306F https://backloggd.com/u/\u2026",
     connect: "\u7D9A\u884C",
     hint: "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u306F\u516C\u958B\u3055\u308C\u3066\u3044\u308B\u5FC5\u8981\u304C\u3042\u308A\u307E\u3059\u3002",
@@ -3792,6 +3884,7 @@ var ja_default = {
     total: "\u30B2\u30FC\u30E0",
     rated: "\u8A55\u4FA1\u6E08\u307F",
     unrated: "\u672A\u8A55\u4FA1",
+    unrated_count: "{count} \u672C\u672A\u8A55\u4FA1",
     average: "\u5E73\u5747",
     favorites: "\u304A\u6C17\u306B\u5165\u308A",
     completed: "\u5B8C\u4E86",
@@ -4042,7 +4135,12 @@ var ja_default = {
     pending_status_done: "\u9069\u7528\u6E08\u307F",
     pending_status_rejected: "\u62D2\u5426\u6E08\u307F",
     pending_status_failed: "\u5931\u6557",
-    pending_status_expired: "\u671F\u9650\u5207\u308C"
+    pending_status_expired: "\u671F\u9650\u5207\u308C",
+    connection_last_validated: "\u6700\u7D42\u78BA\u8A8D",
+    backup_restore_body: "\u3053\u306E\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u3092\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F\u73FE\u5728\u306E\u30E9\u30A4\u30D6\u30E9\u30EA\u306F\u7F6E\u304D\u63DB\u3048\u3089\u308C\u307E\u3059\u3002",
+    backup_delete_body: "\u3053\u306E\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u3092\u5B8C\u5168\u306B\u524A\u9664\u3057\u307E\u3059\u304B\uFF1F",
+    trash_restore_body: "\u3053\u306E\u9805\u76EE\u3092\u5FA9\u5143\u3057\u307E\u3059\u304B\uFF1F\u3088\u308A\u65B0\u3057\u3044\u500B\u4EBA\u30C7\u30FC\u30BF\u306F\u7F6E\u304D\u63DB\u3048\u3089\u308C\u307E\u3059\u3002",
+    trash_delete_body: "\u3053\u306E\u9805\u76EE\u3092\u5B8C\u5168\u306B\u524A\u9664\u3057\u307E\u3059\u304B\uFF1F"
   },
   a11y: {
     loading: "\u30B2\u30FC\u30E0\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D",
@@ -4140,7 +4238,9 @@ var ja_default = {
     close: "\u30D3\u30E5\u30FC\u30A2\u3092\u9589\u3058\u308B",
     prev: "\u524D\u306E\u30B9\u30AF\u30EA\u30FC\u30F3\u30B7\u30E7\u30C3\u30C8",
     next: "\u6B21\u306E\u30B9\u30AF\u30EA\u30FC\u30F3\u30B7\u30E7\u30C3\u30C8",
-    go_to: "\u30B9\u30AF\u30EA\u30FC\u30F3\u30B7\u30E7\u30C3\u30C8 {index}"
+    go_to: "\u30B9\u30AF\u30EA\u30FC\u30F3\u30B7\u30E7\u30C3\u30C8 {index}",
+    zoom_in: "\u62E1\u5927",
+    zoom_out: "\u7E2E\u5C0F"
   },
   play: {
     title: "\u4F55\u3092\u904A\u3076\u304B",
@@ -4166,7 +4266,9 @@ var ja_default = {
     queue: "\u30D7\u30EC\u30A4\u5F85\u3061\u30EA\u30B9\u30C8\u306B\u5165\u308C\u308B",
     completed: "\u30AF\u30EA\u30A2\u65E5",
     save: "\u4FDD\u5B58",
-    delete: "\u6D88\u53BB"
+    delete: "\u6D88\u53BB",
+    open: "\u500B\u4EBA\u30E1\u30E2",
+    description: "\u30D7\u30E9\u30A4\u30D9\u30FC\u30C8\u306A\u30E1\u30E2\u3001\u30BF\u30B0\u3001\u30AD\u30E5\u30FC\u3001\u5B8C\u4E86\u65E5\u306F\u3053\u306E\u30C7\u30D0\u30A4\u30B9\u306B\u4FDD\u5B58\u3055\u308C\u307E\u3059\u3002"
   },
   writes: {
     op_add: "\u30E9\u30A4\u30D6\u30E9\u30EA\u306B\u8FFD\u52A0",
@@ -4194,11 +4296,15 @@ var ja_default = {
     unrated: "\u8A55\u4FA1\u306A\u3057",
     value_on: "\u30AA\u30F3",
     value_off: "\u30AA\u30D5",
-    fields_count: "{count} \u500B\u306E\u9805\u76EE"
+    fields_count: "{count} \u500B\u306E\u9805\u76EE",
+    add_game_placeholder: "\u30B2\u30FC\u30E0\u540D\u3001slug\u3001id"
   },
   tools: {
     pending_created: "\u627F\u8A8D\u5F85\u3061\uFF1A{game} \u306E {operation}",
     write_done: "Backloggd \u3067 {game} \u3092\u66F4\u65B0\u3057\u307E\u3057\u305F"
+  },
+  series: {
+    empty: "\u3053\u306E\u30B7\u30EA\u30FC\u30BA\u306B\u4ED6\u306E\u30B2\u30FC\u30E0\u306F\u3042\u308A\u307E\u305B\u3093\u3002"
   }
 };
 
@@ -4278,7 +4384,8 @@ var ko_default = {
     shelved: "\uBCF4\uB958",
     abandoned: "\uC911\uB2E8",
     played_only: "\uC0C1\uD0DC \uC5C6\uC774 \uD50C\uB808\uC774\uD568",
-    favorites: "\uC990\uACA8\uCC3E\uAE30"
+    favorites: "\uC990\uACA8\uCC3E\uAE30",
+    dropped: "\uC911\uB2E8"
   },
   sort: {
     played: "\uCD5C\uADFC \uD50C\uB808\uC774\uC21C",
@@ -4320,7 +4427,7 @@ var ko_default = {
   },
   onboarding: {
     title: "Backloggd \uD504\uB85C\uD544 \uC5F0\uACB0",
-    body: "Backloggd \uB2C9\uB124\uC784 \uB610\uB294 \uD504\uB85C\uD544 \uB9C1\uD06C\uB97C \uC785\uB825\uD558\uC138\uC694. \uB370\uC774\uD130\uB294 \uAE30\uAE30\uB97C \uB5A0\uB098\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 \u2014 \uD50C\uB7EC\uADF8\uC778\uC774 \uACF5\uAC1C \uD504\uB85C\uD544\uC744 \uC9C1\uC811 \uC77D\uC2B5\uB2C8\uB2E4.",
+    body: "Backloggd \uB2C9\uB124\uC784 \uB610\uB294 \uD504\uB85C\uD544 \uB9C1\uD06C\uB97C \uC785\uB825\uD558\uC138\uC694. \uB370\uC774\uD130\uB294 \uAE30\uAE30\uB97C \uB5A0\uB098\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 \u2014 \uD50C\uB7EC\uADF8\uC778\uC774 \uACF5\uAC1C \uD504\uB85C\uD544\uC744 \uC9C1\uC811 \uC77D\uC2B5\uB2C8\uB2E4. \uC124\uC815\uC5D0\uC11C Backloggd \uC138\uC158\uC744 \uC5F0\uACB0\uD558\uBA74 \uC0AC\uC774\uD2B8\uC758 \uB370\uC774\uD130\uB97C \uBCC0\uACBD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
     placeholder: "\uB2C9\uB124\uC784 \uB610\uB294 https://backloggd.com/u/\u2026",
     connect: "\uACC4\uC18D",
     hint: "\uD504\uB85C\uD544\uC740 \uACF5\uAC1C \uC0C1\uD0DC\uC5EC\uC57C \uD569\uB2C8\uB2E4.",
@@ -4377,6 +4484,7 @@ var ko_default = {
     total: "\uAC8C\uC784",
     rated: "\uD3C9\uAC00\uD568",
     unrated: "\uBBF8\uD3C9\uAC00",
+    unrated_count: "{count}\uAC1C \uBBF8\uD3C9\uAC00",
     average: "\uD3C9\uADE0",
     favorites: "\uC990\uACA8\uCC3E\uAE30",
     completed: "\uC644\uB8CC",
@@ -4627,7 +4735,12 @@ var ko_default = {
     pending_status_done: "\uC801\uC6A9\uB428",
     pending_status_rejected: "\uAC70\uBD80\uB428",
     pending_status_failed: "\uC2E4\uD328",
-    pending_status_expired: "\uB9CC\uB8CC\uB428"
+    pending_status_expired: "\uB9CC\uB8CC\uB428",
+    connection_last_validated: "\uB9C8\uC9C0\uB9C9 \uD655\uC778",
+    backup_restore_body: "\uC774 \uBC31\uC5C5\uC744 \uBCF5\uC6D0\uD560\uAE4C\uC694? \uD604\uC7AC \uB77C\uC774\uBE0C\uB7EC\uB9AC\uAC00 \uB300\uCCB4\uB429\uB2C8\uB2E4.",
+    backup_delete_body: "\uC774 \uBC31\uC5C5\uC744 \uC601\uAD6C \uC0AD\uC81C\uD560\uAE4C\uC694?",
+    trash_restore_body: "\uC774 \uD56D\uBAA9\uC744 \uBCF5\uC6D0\uD560\uAE4C\uC694? \uB354 \uCD5C\uC2E0 \uAC1C\uC778 \uB370\uC774\uD130\uAC00 \uB300\uCCB4\uB429\uB2C8\uB2E4.",
+    trash_delete_body: "\uC774 \uD56D\uBAA9\uC744 \uC601\uAD6C \uC0AD\uC81C\uD560\uAE4C\uC694?"
   },
   a11y: {
     loading: "\uAC8C\uC784 \uBD88\uB7EC\uC624\uB294 \uC911",
@@ -4725,7 +4838,9 @@ var ko_default = {
     close: "\uBDF0\uC5B4 \uB2EB\uAE30",
     prev: "\uC774\uC804 \uC2A4\uD06C\uB9B0\uC0F7",
     next: "\uB2E4\uC74C \uC2A4\uD06C\uB9B0\uC0F7",
-    go_to: "\uC2A4\uD06C\uB9B0\uC0F7 {index}"
+    go_to: "\uC2A4\uD06C\uB9B0\uC0F7 {index}",
+    zoom_in: "\uD655\uB300",
+    zoom_out: "\uCD95\uC18C"
   },
   play: {
     title: "\uBB34\uC5C7\uC744 \uD50C\uB808\uC774\uD560\uAE4C",
@@ -4751,7 +4866,9 @@ var ko_default = {
     queue: "\uD50C\uB808\uC774 \uB300\uAE30\uC5F4\uC5D0 \uCD94\uAC00",
     completed: "\uC644\uB8CC\uC77C",
     save: "\uC800\uC7A5",
-    delete: "\uC9C0\uC6B0\uAE30"
+    delete: "\uC9C0\uC6B0\uAE30",
+    open: "\uAC1C\uC778 \uBA54\uBAA8",
+    description: "\uAC1C\uC778 \uBA54\uBAA8, \uD0DC\uADF8, \uB300\uAE30\uC5F4, \uC644\uB8CC \uB0A0\uC9DC\uB294 \uC774 \uAE30\uAE30\uC5D0 \uC800\uC7A5\uB429\uB2C8\uB2E4."
   },
   writes: {
     op_add: "\uB77C\uC774\uBE0C\uB7EC\uB9AC\uC5D0 \uCD94\uAC00",
@@ -4779,11 +4896,15 @@ var ko_default = {
     unrated: "\uD3C9\uC810 \uC5C6\uC74C",
     value_on: "\uCF1C\uC9D0",
     value_off: "\uAEBC\uC9D0",
-    fields_count: "\uD544\uB4DC {count}\uAC1C"
+    fields_count: "\uD544\uB4DC {count}\uAC1C",
+    add_game_placeholder: "\uAC8C\uC784 \uC81C\uBAA9, slug \uB610\uB294 id"
   },
   tools: {
     pending_created: "\uC2B9\uC778 \uB300\uAE30: {game}\uC758 {operation}",
     write_done: "Backloggd\uC5D0\uC11C {game} \uC5C5\uB370\uC774\uD2B8\uB428"
+  },
+  series: {
+    empty: "\uC774 \uC2DC\uB9AC\uC988\uC5D0 \uB2E4\uB978 \uAC8C\uC784\uC774 \uC5C6\uC2B5\uB2C8\uB2E4."
   }
 };
 
@@ -4863,7 +4984,8 @@ var pt_default = {
     shelved: "Engavetados",
     abandoned: "Abandonados",
     played_only: "Jogados sem status",
-    favorites: "Favoritos"
+    favorites: "Favoritos",
+    dropped: "Abandonados"
   },
   sort: {
     played: "Jogados recentemente",
@@ -4905,7 +5027,7 @@ var pt_default = {
   },
   onboarding: {
     title: "Conecte seu perfil do Backloggd",
-    body: "Digite seu apelido ou link de perfil do Backloggd. Nada sai do seu computador \u2014 o plugin l\xEA seu perfil p\xFAblico diretamente.",
+    body: "Digite seu apelido ou link de perfil do Backloggd. Nada sai do seu computador \u2014 o plugin l\xEA seu perfil p\xFAblico diretamente. Conecte uma sess\xE3o do Backloggd nas Configura\xE7\xF5es para alterar dados no site.",
     placeholder: "Apelido ou https://backloggd.com/u/\u2026",
     connect: "Continuar",
     hint: "Seu perfil precisa ser p\xFAblico.",
@@ -4962,6 +5084,7 @@ var pt_default = {
     total: "Jogos",
     rated: "Avaliados",
     unrated: "Sem avalia\xE7\xE3o",
+    unrated_count: "{count} sem avalia\xE7\xE3o",
     average: "M\xE9dia",
     favorites: "Favoritos",
     completed: "Conclu\xEDdos",
@@ -5212,7 +5335,12 @@ var pt_default = {
     pending_status_done: "Aplicado",
     pending_status_rejected: "Rejeitado",
     pending_status_failed: "Falhou",
-    pending_status_expired: "Expirado"
+    pending_status_expired: "Expirado",
+    connection_last_validated: "\xDAltima verifica\xE7\xE3o",
+    backup_restore_body: "Restaurar este backup? A biblioteca atual ser\xE1 substitu\xEDda.",
+    backup_delete_body: "Excluir este backup permanentemente?",
+    trash_restore_body: "Restaurar esta entrada? Ela substituir\xE1 dados pessoais mais recentes.",
+    trash_delete_body: "Excluir esta entrada permanentemente?"
   },
   a11y: {
     loading: "Carregando jogos",
@@ -5310,7 +5438,9 @@ var pt_default = {
     close: "Fechar visualizador",
     prev: "Captura anterior",
     next: "Pr\xF3xima captura",
-    go_to: "Captura {index}"
+    go_to: "Captura {index}",
+    zoom_in: "Ampliar",
+    zoom_out: "Reduzir"
   },
   play: {
     title: "O que jogar",
@@ -5336,7 +5466,9 @@ var pt_default = {
     queue: "Na minha fila de jogos",
     completed: "Conclu\xEDdo em",
     save: "Salvar",
-    delete: "Limpar"
+    delete: "Limpar",
+    open: "Notas pessoais",
+    description: "Notas privadas, tags, fila e data de conclus\xE3o ficam neste dispositivo."
   },
   writes: {
     op_add: "Adicionar \xE0 biblioteca",
@@ -5364,11 +5496,15 @@ var pt_default = {
     unrated: "Sem nota",
     value_on: "Ligado",
     value_off: "Desligado",
-    fields_count: "{count} campo(s)"
+    fields_count: "{count} campo(s)",
+    add_game_placeholder: "T\xEDtulo, slug ou id do jogo"
   },
   tools: {
     pending_created: "Aguardando aprova\xE7\xE3o: {operation} para {game}",
     write_done: "{game} atualizado no Backloggd"
+  },
+  series: {
+    empty: "N\xE3o h\xE1 outros jogos nesta s\xE9rie."
   }
 };
 
@@ -5448,7 +5584,8 @@ var ru_default = {
     shelved: "\u041D\u0430 \u043F\u043E\u043B\u043A\u0435",
     abandoned: "\u0411\u0440\u043E\u0448\u0435\u043D\u043E",
     played_only: "\u0418\u0433\u0440\u0430\u043B \u0431\u0435\u0437 \u0441\u0442\u0430\u0442\u0443\u0441\u0430",
-    favorites: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435"
+    favorites: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435",
+    dropped: "\u0411\u0440\u043E\u0448\u0435\u043D\u043E"
   },
   sort: {
     played: "\u041D\u0435\u0434\u0430\u0432\u043D\u043E \u0438\u0433\u0440\u0430\u043B",
@@ -5490,7 +5627,7 @@ var ru_default = {
   },
   onboarding: {
     title: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u043F\u0440\u043E\u0444\u0438\u043B\u044C Backloggd",
-    body: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u0432\u043E\u0439 \u043D\u0438\u043A \u0432 Backloggd \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u043F\u0440\u043E\u0444\u0438\u043B\u044C. \u0414\u0430\u043D\u043D\u044B\u0435 \u043D\u0435 \u043F\u043E\u043A\u0438\u0434\u0430\u044E\u0442 \u0432\u0430\u0448 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440 \u2014 \u043F\u043B\u0430\u0433\u0438\u043D \u0447\u0438\u0442\u0430\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E.",
+    body: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u0432\u043E\u0439 \u043D\u0438\u043A \u0432 Backloggd \u0438\u043B\u0438 \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u043F\u0440\u043E\u0444\u0438\u043B\u044C. \u0414\u0430\u043D\u043D\u044B\u0435 \u043D\u0435 \u043F\u043E\u043A\u0438\u0434\u0430\u044E\u0442 \u0432\u0430\u0448 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440 \u2014 \u043F\u043B\u0430\u0433\u0438\u043D \u0447\u0438\u0442\u0430\u0435\u0442 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E. \u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0441\u0435\u0441\u0441\u0438\u044E Backloggd \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445, \u0447\u0442\u043E\u0431\u044B \u0438\u0437\u043C\u0435\u043D\u044F\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435 \u043D\u0430 \u0441\u0430\u0439\u0442\u0435.",
     placeholder: "\u041D\u0438\u043A \u0438\u043B\u0438 https://backloggd.com/u/\u2026",
     connect: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C",
     hint: "\u0412\u0430\u0448 \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u0434\u043E\u043B\u0436\u0435\u043D \u0431\u044B\u0442\u044C \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C.",
@@ -5547,6 +5684,7 @@ var ru_default = {
     total: "\u0418\u0433\u0440\u044B",
     rated: "\u0421 \u043E\u0446\u0435\u043D\u043A\u043E\u0439",
     unrated: "\u0411\u0435\u0437 \u043E\u0446\u0435\u043D\u043A\u0438",
+    unrated_count: "{count} \u0431\u0435\u0437 \u043E\u0446\u0435\u043D\u043A\u0438",
     average: "\u0421\u0440\u0435\u0434\u043D\u044F\u044F",
     favorites: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435",
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -5797,7 +5935,12 @@ var ru_default = {
     pending_status_done: "\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u043E",
     pending_status_rejected: "\u041E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u043E",
     pending_status_failed: "\u041E\u0448\u0438\u0431\u043A\u0430",
-    pending_status_expired: "\u0418\u0441\u0442\u0435\u043A\u043B\u043E"
+    pending_status_expired: "\u0418\u0441\u0442\u0435\u043A\u043B\u043E",
+    connection_last_validated: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430",
+    backup_restore_body: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u044D\u0442\u0443 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E? \u0422\u0435\u043A\u0443\u0449\u0430\u044F \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430 \u0431\u0443\u0434\u0435\u0442 \u0437\u0430\u043C\u0435\u043D\u0435\u043D\u0430.",
+    backup_delete_body: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u044D\u0442\u0443 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E \u043D\u0430\u0432\u0441\u0435\u0433\u0434\u0430?",
+    trash_restore_body: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C? \u041E\u043D\u0430 \u0437\u0430\u043C\u0435\u043D\u0438\u0442 \u0431\u043E\u043B\u0435\u0435 \u043D\u043E\u0432\u044B\u0435 \u043B\u0438\u0447\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u044D\u0442\u043E\u0439 \u0438\u0433\u0440\u044B.",
+    trash_delete_body: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u044D\u0442\u0443 \u0437\u0430\u043F\u0438\u0441\u044C \u043D\u0430\u0432\u0441\u0435\u0433\u0434\u0430?"
   },
   a11y: {
     loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0438\u0433\u0440",
@@ -5895,7 +6038,9 @@ var ru_default = {
     close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
     prev: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u0441\u043A\u0440\u0438\u043D\u0448\u043E\u0442",
     next: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0441\u043A\u0440\u0438\u043D\u0448\u043E\u0442",
-    go_to: "\u0421\u043A\u0440\u0438\u043D\u0448\u043E\u0442 {index}"
+    go_to: "\u0421\u043A\u0440\u0438\u043D\u0448\u043E\u0442 {index}",
+    zoom_in: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442\u044C",
+    zoom_out: "\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C"
   },
   play: {
     title: "\u0412\u043E \u0447\u0442\u043E \u043F\u043E\u0438\u0433\u0440\u0430\u0442\u044C",
@@ -5921,7 +6066,9 @@ var ru_default = {
     queue: "\u0412 \u043E\u0447\u0435\u0440\u0435\u0434\u0438 \u043D\u0430 \u0438\u0433\u0440\u0443",
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
     save: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C",
-    delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C"
+    delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C",
+    open: "\u041B\u0438\u0447\u043D\u044B\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+    description: "\u041B\u0438\u0447\u043D\u044B\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438, \u0442\u0435\u0433\u0438, \u043E\u0447\u0435\u0440\u0435\u0434\u044C \u0438 \u0434\u0430\u0442\u0430 \u043F\u0440\u043E\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u044F \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435."
   },
   writes: {
     op_add: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0443",
@@ -5949,11 +6096,15 @@ var ru_default = {
     unrated: "\u0411\u0435\u0437 \u043E\u0446\u0435\u043D\u043A\u0438",
     value_on: "\u0412\u043A\u043B.",
     value_off: "\u0412\u044B\u043A\u043B.",
-    fields_count: "\u041F\u043E\u043B\u0435\u0439: {count}"
+    fields_count: "\u041F\u043E\u043B\u0435\u0439: {count}",
+    add_game_placeholder: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438\u0433\u0440\u044B, slug \u0438\u043B\u0438 id"
   },
   tools: {
     pending_created: "\u0416\u0434\u0451\u0442 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F: {operation} \u0434\u043B\u044F {game}",
     write_done: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u043D\u0430 Backloggd: {game}"
+  },
+  series: {
+    empty: "\u0414\u0440\u0443\u0433\u0438\u0445 \u0438\u0433\u0440 \u0432 \u044D\u0442\u043E\u0439 \u0441\u0435\u0440\u0438\u0438 \u043D\u0435\u0442."
   }
 };
 
@@ -6033,7 +6184,8 @@ var tr_default = {
     shelved: "Rafa kald\u0131r\u0131lanlar",
     abandoned: "B\u0131rak\u0131lanlar",
     played_only: "Durumsuz oynananlar",
-    favorites: "Favoriler"
+    favorites: "Favoriler",
+    dropped: "B\u0131rak\u0131lan"
   },
   sort: {
     played: "Son oynananlar",
@@ -6075,7 +6227,7 @@ var tr_default = {
   },
   onboarding: {
     title: "Backloggd profilinizi ba\u011Flay\u0131n",
-    body: "Backloggd takma ad\u0131n\u0131z\u0131 veya profil ba\u011Flant\u0131n\u0131z\u0131 girin. Hi\xE7bir \u015Fey makinenizden \xE7\u0131kmaz \u2014 eklenti herkese a\xE7\u0131k profilinizi do\u011Frudan okur.",
+    body: "Backloggd takma ad\u0131n\u0131z\u0131 veya profil ba\u011Flant\u0131n\u0131z\u0131 girin. Hi\xE7bir \u015Fey makinenizden \xE7\u0131kmaz \u2014 eklenti herkese a\xE7\u0131k profilinizi do\u011Frudan okur. Sitede de\u011Fi\u015Fiklik yapmak i\xE7in Ayarlar'dan bir Backloggd oturumu ba\u011Flay\u0131n.",
     placeholder: "Takma ad veya https://backloggd.com/u/\u2026",
     connect: "Devam et",
     hint: "Profiliniz herkese a\xE7\u0131k olmal\u0131.",
@@ -6132,6 +6284,7 @@ var tr_default = {
     total: "Oyunlar",
     rated: "Puanlanan",
     unrated: "Puanlanmayan",
+    unrated_count: "{count} puanlanmayan",
     average: "Ortalama",
     favorites: "Favoriler",
     completed: "Tamamlanan",
@@ -6382,7 +6535,12 @@ var tr_default = {
     pending_status_done: "Uyguland\u0131",
     pending_status_rejected: "Reddedildi",
     pending_status_failed: "Ba\u015Far\u0131s\u0131z",
-    pending_status_expired: "S\xFCresi doldu"
+    pending_status_expired: "S\xFCresi doldu",
+    connection_last_validated: "Son kontrol",
+    backup_restore_body: "Bu yedek geri y\xFCklensin mi? Mevcut kitapl\u0131k de\u011Fi\u015Ftirilecek.",
+    backup_delete_body: "Bu yedek kal\u0131c\u0131 olarak silinsin mi?",
+    trash_restore_body: "Bu kay\u0131t geri y\xFCklensin mi? Daha yeni ki\u015Fisel verilerin yerine ge\xE7er.",
+    trash_delete_body: "Bu kay\u0131t kal\u0131c\u0131 olarak silinsin mi?"
   },
   a11y: {
     loading: "Oyunlar y\xFCkleniyor",
@@ -6480,7 +6638,9 @@ var tr_default = {
     close: "G\xF6r\xFCnt\xFCleyiciyi kapat",
     prev: "\xD6nceki ekran g\xF6r\xFCnt\xFCs\xFC",
     next: "Sonraki ekran g\xF6r\xFCnt\xFCs\xFC",
-    go_to: "Ekran g\xF6r\xFCnt\xFCs\xFC {index}"
+    go_to: "Ekran g\xF6r\xFCnt\xFCs\xFC {index}",
+    zoom_in: "Yak\u0131nla\u015Ft\u0131r",
+    zoom_out: "Uzakla\u015Ft\u0131r"
   },
   play: {
     title: "Ne oynasam",
@@ -6506,7 +6666,9 @@ var tr_default = {
     queue: "Oyun s\u0131ramda",
     completed: "Tamamlanma tarihi",
     save: "Kaydet",
-    delete: "Temizle"
+    delete: "Temizle",
+    open: "Ki\u015Fisel notlar",
+    description: "\xD6zel notlar, etiketler, kuyruk ve tamamlanma tarihi bu cihazda kal\u0131r."
   },
   writes: {
     op_add: "Kitapl\u0131\u011Fa ekle",
@@ -6534,11 +6696,15 @@ var tr_default = {
     unrated: "Puan yok",
     value_on: "A\xE7\u0131k",
     value_off: "Kapal\u0131",
-    fields_count: "{count} alan"
+    fields_count: "{count} alan",
+    add_game_placeholder: "Oyun ad\u0131, slug veya id"
   },
   tools: {
     pending_created: "Onay bekliyor: {game} i\xE7in {operation}",
     write_done: "{game} Backloggd'de g\xFCncellendi"
+  },
+  series: {
+    empty: "Bu seride ba\u015Fka oyun yok."
   }
 };
 
@@ -6618,7 +6784,8 @@ var uk_default = {
     shelved: "\u041D\u0430 \u043F\u043E\u043B\u0438\u0446\u0456",
     abandoned: "\u041F\u043E\u043A\u0438\u043D\u0443\u0442\u043E",
     played_only: "\u0413\u0440\u0430\u0432 \u0431\u0435\u0437 \u0441\u0442\u0430\u0442\u0443\u0441\u0443",
-    favorites: "\u041E\u0431\u0440\u0430\u043D\u0435"
+    favorites: "\u041E\u0431\u0440\u0430\u043D\u0435",
+    dropped: "\u041F\u043E\u043A\u0438\u043D\u0443\u0442\u043E"
   },
   sort: {
     played: "\u041D\u0435\u0449\u043E\u0434\u0430\u0432\u043D\u043E \u0433\u0440\u0430\u0432",
@@ -6660,7 +6827,7 @@ var uk_default = {
   },
   onboarding: {
     title: "\u041F\u0456\u0434'\u0454\u0434\u043D\u0430\u0439\u0442\u0435 \u0441\u0432\u0456\u0439 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Backloggd",
-    body: "\u0412\u0432\u0435\u0434\u0456\u0442\u044C \u0441\u0432\u0456\u0439 \u043D\u0456\u043A \u0443 Backloggd \u0430\u0431\u043E \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u043D\u0430 \u043F\u0440\u043E\u0444\u0456\u043B\u044C. \u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u0430\u043B\u0438\u0448\u0430\u0454 \u0432\u0430\u0448 \u043A\u043E\u043C\u043F'\u044E\u0442\u0435\u0440 \u2014 \u043F\u043B\u0430\u0433\u0456\u043D \u0447\u0438\u0442\u0430\u0454 \u0432\u0430\u0448 \u043F\u0443\u0431\u043B\u0456\u0447\u043D\u0438\u0439 \u043F\u0440\u043E\u0444\u0456\u043B\u044C \u043D\u0430\u043F\u0440\u044F\u043C\u0443.",
+    body: "\u0412\u0432\u0435\u0434\u0456\u0442\u044C \u0441\u0432\u0456\u0439 \u043D\u0456\u043A \u0443 Backloggd \u0430\u0431\u043E \u043F\u043E\u0441\u0438\u043B\u0430\u043D\u043D\u044F \u043D\u0430 \u043F\u0440\u043E\u0444\u0456\u043B\u044C. \u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u0430\u043B\u0438\u0448\u0430\u0454 \u0432\u0430\u0448 \u043A\u043E\u043C\u043F'\u044E\u0442\u0435\u0440 \u2014 \u043F\u043B\u0430\u0433\u0456\u043D \u0447\u0438\u0442\u0430\u0454 \u0432\u0430\u0448 \u043F\u0443\u0431\u043B\u0456\u0447\u043D\u0438\u0439 \u043F\u0440\u043E\u0444\u0456\u043B\u044C \u043D\u0430\u043F\u0440\u044F\u043C\u0443. \u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0456\u0442\u044C \u0441\u0435\u0441\u0456\u044E Backloggd \u0443 \u043D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u043D\u043D\u044F\u0445, \u0449\u043E\u0431 \u0437\u043C\u0456\u043D\u044E\u0432\u0430\u0442\u0438 \u0434\u0430\u043D\u0456 \u043D\u0430 \u0441\u0430\u0439\u0442\u0456.",
     placeholder: "\u041D\u0456\u043A \u0430\u0431\u043E https://backloggd.com/u/\u2026",
     connect: "\u041F\u0440\u043E\u0434\u043E\u0432\u0436\u0438\u0442\u0438",
     hint: "\u0412\u0430\u0448 \u043F\u0440\u043E\u0444\u0456\u043B\u044C \u043C\u0430\u0454 \u0431\u0443\u0442\u0438 \u043F\u0443\u0431\u043B\u0456\u0447\u043D\u0438\u043C.",
@@ -6717,6 +6884,7 @@ var uk_default = {
     total: "\u0406\u0433\u0440\u0438",
     rated: "\u0417 \u043E\u0446\u0456\u043D\u043A\u043E\u044E",
     unrated: "\u0411\u0435\u0437 \u043E\u0446\u0456\u043D\u043A\u0438",
+    unrated_count: "{count} \u0431\u0435\u0437 \u043E\u0446\u0456\u043D\u043A\u0438",
     average: "\u0421\u0435\u0440\u0435\u0434\u043D\u044F",
     favorites: "\u041E\u0431\u0440\u0430\u043D\u0435",
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -6967,7 +7135,12 @@ var uk_default = {
     pending_status_done: "\u0417\u0430\u0441\u0442\u043E\u0441\u043E\u0432\u0430\u043D\u043E",
     pending_status_rejected: "\u0412\u0456\u0434\u0445\u0438\u043B\u0435\u043D\u043E",
     pending_status_failed: "\u041F\u043E\u043C\u0438\u043B\u043A\u0430",
-    pending_status_expired: "\u0422\u0435\u0440\u043C\u0456\u043D \u043C\u0438\u043D\u0443\u0432"
+    pending_status_expired: "\u0422\u0435\u0440\u043C\u0456\u043D \u043C\u0438\u043D\u0443\u0432",
+    connection_last_validated: "\u041E\u0441\u0442\u0430\u043D\u043D\u044F \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u043A\u0430",
+    backup_restore_body: "\u0412\u0456\u0434\u043D\u043E\u0432\u0438\u0442\u0438 \u0446\u044E \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443 \u043A\u043E\u043F\u0456\u044E? \u041F\u043E\u0442\u043E\u0447\u043D\u0430 \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0430 \u0431\u0443\u0434\u0435 \u0437\u0430\u043C\u0456\u043D\u0435\u043D\u0430.",
+    backup_delete_body: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0446\u044E \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443 \u043A\u043E\u043F\u0456\u044E \u043D\u0430\u0437\u0430\u0432\u0436\u0434\u0438?",
+    trash_restore_body: "\u0412\u0456\u0434\u043D\u043E\u0432\u0438\u0442\u0438 \u0437\u0430\u043F\u0438\u0441? \u0412\u0456\u043D \u0437\u0430\u043C\u0456\u043D\u0438\u0442\u044C \u043D\u043E\u0432\u0456\u0448\u0456 \u043E\u0441\u043E\u0431\u0438\u0441\u0442\u0456 \u0434\u0430\u043D\u0456 \u0446\u0456\u0454\u0457 \u0433\u0440\u0438.",
+    trash_delete_body: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0446\u0435\u0439 \u0437\u0430\u043F\u0438\u0441 \u043D\u0430\u0437\u0430\u0432\u0436\u0434\u0438?"
   },
   a11y: {
     loading: "\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0456\u0433\u043E\u0440",
@@ -7065,7 +7238,9 @@ var uk_default = {
     close: "\u0417\u0430\u043A\u0440\u0438\u0442\u0438 \u043F\u0435\u0440\u0435\u0433\u043B\u044F\u0434",
     prev: "\u041F\u043E\u043F\u0435\u0440\u0435\u0434\u043D\u0456\u0439 \u0441\u043A\u0440\u0438\u043D\u0448\u043E\u0442",
     next: "\u041D\u0430\u0441\u0442\u0443\u043F\u043D\u0438\u0439 \u0441\u043A\u0440\u0438\u043D\u0448\u043E\u0442",
-    go_to: "\u0421\u043A\u0440\u0438\u043D\u0448\u043E\u0442 {index}"
+    go_to: "\u0421\u043A\u0440\u0438\u043D\u0448\u043E\u0442 {index}",
+    zoom_in: "\u0417\u0431\u0456\u043B\u044C\u0448\u0438\u0442\u0438",
+    zoom_out: "\u0417\u043C\u0435\u043D\u0448\u0438\u0442\u0438"
   },
   play: {
     title: "\u0423 \u0449\u043E \u043F\u043E\u0433\u0440\u0430\u0442\u0438",
@@ -7091,7 +7266,9 @@ var uk_default = {
     queue: "\u0423 \u0447\u0435\u0440\u0437\u0456 \u043D\u0430 \u0433\u0440\u0443",
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
     save: "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438",
-    delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u0438"
+    delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u0438",
+    open: "\u041E\u0441\u043E\u0431\u0438\u0441\u0442\u0456 \u043D\u043E\u0442\u0430\u0442\u043A\u0438",
+    description: "\u041E\u0441\u043E\u0431\u0438\u0441\u0442\u0456 \u043D\u043E\u0442\u0430\u0442\u043A\u0438, \u0442\u0435\u0433\u0438, \u0447\u0435\u0440\u0433\u0430 \u0442\u0430 \u0434\u0430\u0442\u0430 \u043F\u0440\u043E\u0445\u043E\u0434\u0436\u0435\u043D\u043D\u044F \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u044E\u0442\u044C\u0441\u044F \u043B\u0438\u0448\u0435 \u043D\u0430 \u0446\u044C\u043E\u043C\u0443 \u043F\u0440\u0438\u0441\u0442\u0440\u043E\u0457."
   },
   writes: {
     op_add: "\u0414\u043E\u0434\u0430\u0442\u0438 \u0434\u043E \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0438",
@@ -7119,11 +7296,15 @@ var uk_default = {
     unrated: "\u0411\u0435\u0437 \u043E\u0446\u0456\u043D\u043A\u0438",
     value_on: "\u0423\u0432\u0456\u043C\u043A.",
     value_off: "\u0412\u0438\u043C\u043A.",
-    fields_count: "\u041F\u043E\u043B\u0456\u0432: {count}"
+    fields_count: "\u041F\u043E\u043B\u0456\u0432: {count}",
+    add_game_placeholder: "\u041D\u0430\u0437\u0432\u0430 \u0433\u0440\u0438, slug \u0430\u0431\u043E id"
   },
   tools: {
     pending_created: "\u041E\u0447\u0456\u043A\u0443\u0454 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F: {operation} \u0434\u043B\u044F {game}",
     write_done: "\u041E\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u043D\u0430 Backloggd: {game}"
+  },
+  series: {
+    empty: "\u0406\u043D\u0448\u0438\u0445 \u0456\u0433\u043E\u0440 \u0443 \u0446\u0456\u0439 \u0441\u0435\u0440\u0456\u0457 \u043D\u0435\u043C\u0430\u0454."
   }
 };
 
@@ -7203,7 +7384,8 @@ var zh_default = {
     shelved: "\u5DF2\u6401\u7F6E",
     abandoned: "\u5DF2\u5F03\u73A9",
     played_only: "\u65E0\u72B6\u6001\u4F46\u73A9\u8FC7",
-    favorites: "\u6536\u85CF"
+    favorites: "\u6536\u85CF",
+    dropped: "\u5DF2\u5F03\u5751"
   },
   sort: {
     played: "\u6700\u8FD1\u73A9\u8FC7",
@@ -7245,7 +7427,7 @@ var zh_default = {
   },
   onboarding: {
     title: "\u8FDE\u63A5\u4F60\u7684 Backloggd \u4E2A\u4EBA\u8D44\u6599",
-    body: "\u8F93\u5165\u4F60\u7684 Backloggd \u6635\u79F0\u6216\u4E2A\u4EBA\u8D44\u6599\u94FE\u63A5\u3002\u6570\u636E\u4E0D\u4F1A\u79BB\u5F00\u4F60\u7684\u8BBE\u5907 \u2014 \u63D2\u4EF6\u76F4\u63A5\u8BFB\u53D6\u4F60\u7684\u516C\u5F00\u8D44\u6599\u3002",
+    body: "\u8F93\u5165\u4F60\u7684 Backloggd \u6635\u79F0\u6216\u4E2A\u4EBA\u8D44\u6599\u94FE\u63A5\u3002\u6570\u636E\u4E0D\u4F1A\u79BB\u5F00\u4F60\u7684\u8BBE\u5907 \u2014 \u63D2\u4EF6\u76F4\u63A5\u8BFB\u53D6\u4F60\u7684\u516C\u5F00\u8D44\u6599\u3002 \u5728\u8BBE\u7F6E\u4E2D\u8FDE\u63A5 Backloggd \u4F1A\u8BDD\u5373\u53EF\u5728\u7F51\u7AD9\u4E0A\u4FEE\u6539\u6570\u636E\u3002",
     placeholder: "\u6635\u79F0\u6216 https://backloggd.com/u/\u2026",
     connect: "\u7EE7\u7EED",
     hint: "\u4F60\u7684\u4E2A\u4EBA\u8D44\u6599\u5FC5\u987B\u662F\u516C\u5F00\u7684\u3002",
@@ -7302,6 +7484,7 @@ var zh_default = {
     total: "\u6E38\u620F",
     rated: "\u5DF2\u8BC4\u5206",
     unrated: "\u672A\u8BC4\u5206",
+    unrated_count: "{count} \u6B3E\u672A\u8BC4\u5206",
     average: "\u5E73\u5747\u5206",
     favorites: "\u6536\u85CF",
     completed: "\u5DF2\u5B8C\u6210",
@@ -7552,7 +7735,12 @@ var zh_default = {
     pending_status_done: "\u5DF2\u5E94\u7528",
     pending_status_rejected: "\u5DF2\u62D2\u7EDD",
     pending_status_failed: "\u5931\u8D25",
-    pending_status_expired: "\u5DF2\u8FC7\u671F"
+    pending_status_expired: "\u5DF2\u8FC7\u671F",
+    connection_last_validated: "\u6700\u540E\u68C0\u67E5",
+    backup_restore_body: "\u6062\u590D\u6B64\u5907\u4EFD\uFF1F\u5F53\u524D\u5E93\u5C06\u88AB\u66FF\u6362\u3002",
+    backup_delete_body: "\u6C38\u4E45\u5220\u9664\u6B64\u5907\u4EFD\uFF1F",
+    trash_restore_body: "\u6062\u590D\u6B64\u6761\u76EE\uFF1F\u5B83\u5C06\u66FF\u6362\u8BE5\u6E38\u620F\u66F4\u65B0\u7684\u4E2A\u4EBA\u6570\u636E\u3002",
+    trash_delete_body: "\u6C38\u4E45\u5220\u9664\u6B64\u6761\u76EE\uFF1F"
   },
   a11y: {
     loading: "\u6B63\u5728\u52A0\u8F7D\u6E38\u620F",
@@ -7650,7 +7838,9 @@ var zh_default = {
     close: "\u5173\u95ED\u67E5\u770B\u5668",
     prev: "\u4E0A\u4E00\u5F20\u622A\u56FE",
     next: "\u4E0B\u4E00\u5F20\u622A\u56FE",
-    go_to: "\u622A\u56FE {index}"
+    go_to: "\u622A\u56FE {index}",
+    zoom_in: "\u653E\u5927",
+    zoom_out: "\u7F29\u5C0F"
   },
   play: {
     title: "\u73A9\u4EC0\u4E48",
@@ -7676,7 +7866,9 @@ var zh_default = {
     queue: "\u5728\u6211\u7684\u6E38\u73A9\u961F\u5217\u4E2D",
     completed: "\u5B8C\u6210\u65E5\u671F",
     save: "\u4FDD\u5B58",
-    delete: "\u6E05\u9664"
+    delete: "\u6E05\u9664",
+    open: "\u4E2A\u4EBA\u7B14\u8BB0",
+    description: "\u79C1\u4EBA\u7B14\u8BB0\u3001\u6807\u7B7E\u3001\u961F\u5217\u548C\u5B8C\u6210\u65E5\u671F\u4EC5\u4FDD\u5B58\u5728\u6B64\u8BBE\u5907\u4E0A\u3002"
   },
   writes: {
     op_add: "\u6DFB\u52A0\u5230\u5E93",
@@ -7704,11 +7896,15 @@ var zh_default = {
     unrated: "\u65E0\u8BC4\u5206",
     value_on: "\u5F00",
     value_off: "\u5173",
-    fields_count: "{count} \u4E2A\u5B57\u6BB5"
+    fields_count: "{count} \u4E2A\u5B57\u6BB5",
+    add_game_placeholder: "\u6E38\u620F\u540D\u79F0\u3001slug \u6216 id"
   },
   tools: {
     pending_created: "\u7B49\u5F85\u6279\u51C6\uFF1A{operation}\uFF08{game}\uFF09",
     write_done: "\u5DF2\u5728 Backloggd \u66F4\u65B0 {game}"
+  },
+  series: {
+    empty: "\u6B64\u7CFB\u5217\u6CA1\u6709\u5176\u4ED6\u6E38\u620F\u3002"
   }
 };
 
@@ -7788,7 +7984,8 @@ var zh_hant_default = {
     shelved: "\u5DF2\u64F1\u7F6E",
     abandoned: "\u5DF2\u68C4\u73A9",
     played_only: "\u7121\u72C0\u614B\u4F46\u73A9\u904E",
-    favorites: "\u6536\u85CF"
+    favorites: "\u6536\u85CF",
+    dropped: "\u5DF2\u68C4\u5751"
   },
   sort: {
     played: "\u6700\u8FD1\u73A9\u904E",
@@ -7830,7 +8027,7 @@ var zh_hant_default = {
   },
   onboarding: {
     title: "\u9023\u7D50\u4F60\u7684 Backloggd \u500B\u4EBA\u6A94\u6848",
-    body: "\u8F38\u5165\u4F60\u7684 Backloggd \u66B1\u7A31\u6216\u500B\u4EBA\u6A94\u6848\u9023\u7D50\u3002\u8CC7\u6599\u4E0D\u6703\u96E2\u958B\u4F60\u7684\u88DD\u7F6E \u2014 \u5916\u639B\u6703\u76F4\u63A5\u8B80\u53D6\u4F60\u7684\u516C\u958B\u500B\u4EBA\u6A94\u6848\u3002",
+    body: "\u8F38\u5165\u4F60\u7684 Backloggd \u66B1\u7A31\u6216\u500B\u4EBA\u6A94\u6848\u9023\u7D50\u3002\u8CC7\u6599\u4E0D\u6703\u96E2\u958B\u4F60\u7684\u88DD\u7F6E \u2014 \u5916\u639B\u6703\u76F4\u63A5\u8B80\u53D6\u4F60\u7684\u516C\u958B\u500B\u4EBA\u6A94\u6848\u3002 \u5728\u8A2D\u5B9A\u4E2D\u9023\u63A5 Backloggd \u5DE5\u4F5C\u968E\u6BB5\u5373\u53EF\u5728\u7DB2\u7AD9\u4E0A\u4FEE\u6539\u8CC7\u6599\u3002",
     placeholder: "\u66B1\u7A31\u6216 https://backloggd.com/u/\u2026",
     connect: "\u7E7C\u7E8C",
     hint: "\u4F60\u7684\u500B\u4EBA\u6A94\u6848\u5FC5\u9808\u662F\u516C\u958B\u7684\u3002",
@@ -7887,6 +8084,7 @@ var zh_hant_default = {
     total: "\u904A\u6232",
     rated: "\u5DF2\u8A55\u5206",
     unrated: "\u672A\u8A55\u5206",
+    unrated_count: "{count} \u6B3E\u672A\u8A55\u5206",
     average: "\u5E73\u5747",
     favorites: "\u6536\u85CF",
     completed: "\u5DF2\u5B8C\u6210",
@@ -8137,7 +8335,12 @@ var zh_hant_default = {
     pending_status_done: "\u5DF2\u5957\u7528",
     pending_status_rejected: "\u5DF2\u62D2\u7D55",
     pending_status_failed: "\u5931\u6557",
-    pending_status_expired: "\u5DF2\u904E\u671F"
+    pending_status_expired: "\u5DF2\u904E\u671F",
+    connection_last_validated: "\u6700\u5F8C\u6AA2\u67E5",
+    backup_restore_body: "\u9084\u539F\u6B64\u5099\u4EFD\uFF1F\u76EE\u524D\u7684\u5A92\u9AD4\u5EAB\u5C07\u88AB\u53D6\u4EE3\u3002",
+    backup_delete_body: "\u6C38\u4E45\u522A\u9664\u6B64\u5099\u4EFD\uFF1F",
+    trash_restore_body: "\u9084\u539F\u6B64\u9805\u76EE\uFF1F\u5B83\u5C07\u53D6\u4EE3\u8A72\u904A\u6232\u8F03\u65B0\u7684\u500B\u4EBA\u8CC7\u6599\u3002",
+    trash_delete_body: "\u6C38\u4E45\u522A\u9664\u6B64\u9805\u76EE\uFF1F"
   },
   a11y: {
     loading: "\u6B63\u5728\u8F09\u5165\u904A\u6232",
@@ -8235,7 +8438,9 @@ var zh_hant_default = {
     close: "\u95DC\u9589\u6AA2\u8996\u5668",
     prev: "\u4E0A\u4E00\u5F35\u622A\u5716",
     next: "\u4E0B\u4E00\u5F35\u622A\u5716",
-    go_to: "\u622A\u5716 {index}"
+    go_to: "\u622A\u5716 {index}",
+    zoom_in: "\u653E\u5927",
+    zoom_out: "\u7E2E\u5C0F"
   },
   play: {
     title: "\u73A9\u4EC0\u9EBC",
@@ -8261,7 +8466,9 @@ var zh_hant_default = {
     queue: "\u5728\u6211\u7684\u904A\u73A9\u4F47\u5217\u4E2D",
     completed: "\u5B8C\u6210\u65E5\u671F",
     save: "\u5132\u5B58",
-    delete: "\u6E05\u9664"
+    delete: "\u6E05\u9664",
+    open: "\u500B\u4EBA\u7B46\u8A18",
+    description: "\u79C1\u4EBA\u7B46\u8A18\u3001\u6A19\u7C64\u3001\u4F47\u5217\u548C\u5B8C\u6210\u65E5\u671F\u50C5\u5132\u5B58\u5728\u6B64\u88DD\u7F6E\u4E0A\u3002"
   },
   writes: {
     op_add: "\u52A0\u5165\u5A92\u9AD4\u5EAB",
@@ -8289,11 +8496,15 @@ var zh_hant_default = {
     unrated: "\u7121\u8A55\u5206",
     value_on: "\u958B",
     value_off: "\u95DC",
-    fields_count: "{count} \u500B\u6B04\u4F4D"
+    fields_count: "{count} \u500B\u6B04\u4F4D",
+    add_game_placeholder: "\u904A\u6232\u540D\u7A31\u3001slug \u6216 id"
   },
   tools: {
     pending_created: "\u7B49\u5F85\u6838\u51C6\uFF1A{operation}\uFF08{game}\uFF09",
     write_done: "\u5DF2\u5728 Backloggd \u66F4\u65B0 {game}"
+  },
+  series: {
+    empty: "\u6B64\u7CFB\u5217\u6C92\u6709\u5176\u4ED6\u904A\u6232\u3002"
   }
 };
 
@@ -8336,7 +8547,7 @@ function injectStyles(doc, css, id = STYLE_ID) {
 import {
   Badge as Badge10,
   Button as Button15,
-  Codicon as Codicon8,
+  Codicon as Codicon9,
   DropdownMenu as DropdownMenu2,
   DropdownMenuContent as DropdownMenuContent2,
   DropdownMenuItem as DropdownMenuItem2,
@@ -8347,13 +8558,13 @@ import {
   Tip as Tip2,
   host as host5,
   pluginSettingsHref,
-  queryClient as queryClient5,
-  useI18n,
+  queryClient as queryClient4,
+  useI18n as useI18n2,
   usePluginI18n as usePluginI18n4,
   useQuery as useQuery6
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback5, useEffect as useEffect8, useRef as useRef5, useState as useState9 } from "react";
-import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
+import { useCallback as useCallback5, useEffect as useEffect10, useRef as useRef5, useState as useState9 } from "react";
+import { jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
 
 // desktop/assets/plugin-icon.png
 var plugin_icon_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAXFklEQVR42uWbe5Rdd3XfP/v3O+feOy/N6GnJEpaNLWzJVvGLKClkyYvwMNhNgulENMElz5WXU0pX00KaoMoNTkqa0mDCCrQ1SYHQoNTURbYpULAANzg4sWNkSRgjJMt6WNI878zcxznnt/vH75x7f+fMHdnualdWV2etWXPn3nPP+e3924/v/u79g//Pf+TlXb7XwCPmb3XFu1/k84O3ONjn/g8/ddL+v7exL23N8hI+F8BrdNNtNxmVXSp6Fc4N+0uMgIoCggEBzb+kCIJBTflBioiI8df5P0BoWMbf1t9e/f0NEt7E2NLliF1Q5DuIeZSj9x3qW+w+heIZL0sBe03PlC5560+IyD8BdiH2Il/P/++tVPLXUr60917xfvV6gs+C63vfURDjf3tfzz9zSYrI1xX9fY7+yYPLZHlpCsi/sPHW9aLyMSR6GyhomqFkvUWp38/eAjV/LZUwEQpVEpblihAD6nLrsGXFyAAFFvcRb04YImwtX0D2J6oLd3F4/8JKSpCVhX/rVlF9GIm245Kuv7szIN6yqRhWKHQgqCL5v4OUUBUmtJ7CCqTyumI1PcXkfuav85sUN2Ky5DF1yW0c/eTUICWYgQoZ/7EJcfogYrbjuh0g8sIHW+d3X5HKoi+q4YoFlC7KXVW1bwkigZbz69Xl1wTP1fB2CqgFLGm7g4l2iTGfY8dkjcnDUl1SRQGTBvY5aXQ+iomuxaUdIC5vtfYXULWCcCdLu1MOgb2/JcWFQg94zrL/A6VV79O3kpis08E2flh0+HfYvz9jctKssEGTFvZnbHjLG8XYL+KSLkrkH/BiAU9QVUSqCjADFgcYU961kvt4L1sWGCWIO6FbGFO5vfgM0n+2gjqMtZrpzRy574merGUL2K/+6+79qIL2olxgfhXti/cCVPNnDdgJpWyyUgTLQf6Sm7xSCZQs33mh4iIEyim5lyCi2NiI4Tf8Xi9zgb0GcKx/4/UgfxeXZt6PwoheXUzwoJL/hQsIFyrLTdgY/2vzXaua/KDXoUWpVhRcvNbq96y4xInIbVz7069g//4sl7lQgIe3RuRHkdgAWUkOpCycDlLEoOgdmipgBYkMEnnz1NShi110poUudHJAM2j3ZXBaZRBOMMvTMIiiKVE8ZIQ3ekj9SKiAW5xXqPxgLp2UN0CXm3LxvgSalsAirCCRIDZPh4lDFxLcdAs33ULbXexoROOGSxj7+9sZfu0WtJNBpjkK1N5SevfXQdmkqgRdMWiqoGrM68L3Iv+tfQ4wqG71aQbBI9ABCG6F3bd5HnaKdjPoOjRz/rPhGLt+mNrlE9SuXsPQDZto7NxAtG0N8cgoBouizP23Q5z+R1/wKV0MqiZXvlRMekB6DLOB5u4VZlxVQZ3g9Mp+0XSQqCfLlsk6nfnR0o2qKY3CODQPuIXwgi52IXEwWiPeNEL8yjU0rl1P/dUbaey8hNqVq7G1EQQho0VyYo7Fr50gOXSe9lNnGL39Gtbs2UXzy8eYv/cv0fWjYAxSiyA2iOmnN9W8OlkRf+gg1xFvsWbM/+sBUV8BWUt6cEr6KXZ5MBKf7grztII2uwz/8GWs/pkbqV+/kforJzBmyN82bdE9Nkvzwe/SfuoF2ofOkhyfIT235JWmDrqO1pNnGHvL1ay56zVE64boHpslOT5HcnoB1+x690AgslC3yFCcx6PAHXpQvFiqLleSliNYVAnLeZpy0s//oSZN2c8jg861GXv7drb+8R4cSuup08z82dO0nzxN58gFkhOzpBcWoZX4RUUGahZTj5CJhg+GzqGJIz0/T+NV6xl6/xuwWFJS0vlFkufm6DwzTXJ0is6zM3SemSL53hwyUu/Hi2U1RRUu9zKSrKyAMLi9WL0kgiYZZqLOhnveQPvkLM/t+TTd71yANIerNQu1CIktTMQ+OOfryLoppmbRHJm7uRbaTOiemOHUu/6c+rY11K/ZQO1V66i9ai1jt15FfMdOICKlw8zHHufCPd+EugzICpTBU6gUcRdRgOrgtDdIGSLQTYmumCC6dDVTH36U7rdOYl4x0QuePkkIBshchjpRMSJZkrF+/RjnzzextQgVQbuO5NQ8w9vW0j05Q+ep0zmiU6KROnZ8mGjTKGbjKkYnr2XdL76WztFp5j9zBFkzDG6A3/dcooQc9WLFUL8ykUrkraIuFKyQzbVx3S524yiM1Hz2yRyaaZ6JlHSxgyBEkRE33+JNu6/hO//jbtlz+41ks4tEtQico3tiBjMyRLx53N9rJIKGJV3q0Dl+jsWvP0vzz5/k7LsP0JmfZeTNVw6AzIOKrAJ02WUWvdwFZCWz1wq2FySGbLpNeqpJ/ep1UItKoAzncMbwA7uu5C+f+D7aSVi3aZx//9t7ZPVYzMfveYc8/cwZPXT0FBIZkudmfDm/dhg5co4HPvUrXPPKDRz97lmOn57l2Atz3P/5x3l+YQlbs7j5brBBFTjd4wcKNKsDU3nfAlxHgoQry03fLA+K1kArpXtshnjrBGas4f1fBGsNrtnig//0rTz2+d+QD/3mHUirw0f2TXLZ5RtYmm+yaqzBZ+/9aVaNNdBuhjuziCDUtkxA5njsqec4O7XAzqs3yy/ueS0f+hd38uYfuAa3tkHcGKV16HyetatI1AQWURRXg9Nm3wJMXUlzRwqLlRBmhu8XYCNxdJ+ZYuRHrsKsHyb9/gxxIyY5N8ddv/pmfv2uN0l7fpZ//HO3yK7rL9Mbt2+R9twi1hoW5xbZvmOz3Pdv7tQ9d36U5MwCSkb0igk0Uz7wh/+dD/zbA5A5pR4xsnqE9tkmYz91PRmQPjvjM5EGe5b7vRIas+kDJXOxLFCqrbUSIrTMO4ggCGqE5LtTGGrEW1bhjk2TTDd5y9+7gXvvfrukix0asQVVfugHtwukvWRdR6Gb6Ntv38U/eMdTfOqLf40lI1k/zHXXXMq3v7GX+bklOXFqRk+cneOb3z7BB3/389SvvYSMhO7xWahFPgCWeEbxwKlQiCnBZH2RGJCbu/Z5gLLoUsIdRJbOsRkUpbFtHa0DR7jhlqt56BO/DIi2Wok0l7o6PbvE2QtNOT+9wLmpBT1zYYEzLzQ5c36Os9OLnDo5haRC+3yTkStW8/y5eX7z3z3M1Zet062bJrhxxxau2LKGP7j3S8RXbyA7u0B6vpXXbheh0UoxYDl9FZVjQCw9ZsoX0qUIW/q/qApjS/p8k4wO8bZ1YAyznZQf+9X7OHlymumZJZ1ptmi2ErSdKZ20n7LE+Dhixe9kktF9YYGhHRs500n5wN33e+AUGxhqQOYgFjZsX0f78DQspbCqERRNYVUYFFOyQpZYFgOcarWU1D61mfMNFRIzjkinWmQXFomvXAOjdb7/xEm+/43vwZoGDNUgUVjKkFpMtHaszHLlf50RXDul8zfnyTa3sEM1zHgD7WRkzY4vsCJDtHEc1o3QPvI9SPM45IKdDxliGcQe6UXSYMCnFbstBNVxVXgFiQw61yE7s0i0bS0ojP74dibuuJZ422p0KCZb6NA5dI75//Rt2o+e8kqpWmOWQZKx8NVnGbttG5c+sAdGGtBs037qBRY/d4Slh75LbfflGBp0j0wFvh2wwiUrYGWMMFgBveCn4ER99YSIqRAEIQPls0P7W2fIFlps/MTbGLt9e+5JGZo5xELtuk2Mvn07cx/5KxYeeAaXZN6k8QFLhixjP3Udq/7hq5EowuEQB2ImiP/OpYy+89XM3vsYydMXcDi6x+cgtsGGalCumbLgxoSbNpDOUTbdPiyO7yBmC+oyldwO5CJICwEL2kqoXTXBho/dRmPnJpKFVs6J+OszdagqJrbYeh3XbePyWCA5iSmNCI1jXCuBzCHG0MIRK0QqpALRyAgLBw6THp1h8cAJkueaSD0uBzxTgJ8cpxgpLMVhbYTLntBvfuTGwVBYRHMhtS+8DCY7CxNzPlus/Z3XU9+5me78Iliha5UpkzAjqe8oWINzSnexTeYEV4vRRg1txGS1mDRV0oWO3yJrWBLHNolYawxL1mGNkDYXGLl9B8SG5OiFvCQO/d/0/xpTXq/pWcLF+gIixU3CYKclf3X9h1rv/+O/dBNDu6+i21xAYqtdnG5Qwzt1FW/TIWqquNz21IBTxWX5r1NfDue1hQBLZLzHreKRbDNfcJu5gRpLZNjIkrVajP3KzdRu2oguJLmggQLCqG9spaO0PA2awX2cHBKXyE0pQ2IRtJNir5hg4q6bSbsdMIYYaON4j5vg3mwj/8Ft5haGaaPERWgtaPQSvypYIFFlDOHndQxRlY0ulp90Y7RwqqiKQ4ktY3fdCGlWIT0qbJbq8vRYSQOmKr8PXqaHeYuSttQEJc/dC13G3nktZv0qtJvRNcoFMmZyUjkjE4dKCpwnZYaUDIdKn3AqVuPU0cQRo7ygXb5gWhixmonTAyx6KkadLJhMtN3VxusvI75+nWeVRCseapZ3j/rF3sWgsKiP6rnpB8C/eC15sNFEMRuGGZvcgWYJXaNsxfJONy5dlOtp9Boze3SUG2jQJOM+maetGhBL/kUq8Ftugtt1lAPS5L3mPF+WJU7QZUocX3abWaOWf2WmeSBbklWjowzfcTVzTzwKYwUWMMubpkVcKDKBsStAYTukZGmf7Sl5S4gCc0tY7NB40zaiy1ejix0WjfLjbphfc2s8o4yS5pq/VUe41fk28aO2rY9Jh1GEnDPWJo7XuZq8202IQ3k3a/Xr2uF+WSQR0U+4dfIa1xBEdJ+u5YumTZKlWn/DZWI+/Ne4JEOsrXRJpdK70QJ0reACWUu0x4NLD/xo2P0pBRNl+K1XkWFwRdugl0EGsCwBY60CLr+/yxcxK0oqYDA4lBdIcSKkqJwkAzEKIqc1owO4dordOq61my6BpcSnvBKt50oNV0UGttqi8irLzcyQ+u4RTgUXeMkotV2XkqZdMDCC4XMsMSxTJKjeqsNc6wk7DsiiPqMdaQp6hIS6GrKecpUGhm+T8DPmnN6mozwgTWZwfMit5ZgkfNjMgArrNdJ7ZdZTaE5wGIlfu4X2l54rtwqqtX+REsW8GCm6ArsuQeSwAosJtV0bMZtXkbYTRAwxynFJeT/TNMnYwCXs0DqC8J+lyadlTsekxojYUv/TKeJEdFisPqCLcr9ZQBC+mm3iNQyDCpmBfyYXGBVLrEJMpCqI4ohu2uCpM+fARP02nLEBY7wy27W8FhCDkoksA79BcEkd8Q0b/QNdglrIgBqGMSwiKaKCJVLy9yekrquI8DFbe64oPmKLA8aIUNA6yGVEoJkgkV7hYoZtpGuI6eAkA1EB6aQaXTEu9tIRsjNtZCgKdrq67gGt+GoQVHUeAatoAYXDUlJRH98iQ7xzQw/cFKpyCB2BBoYPmXm+pV2WcHxFWtRU6GjYtRVVdaLB5qT5aMcUjr1mjve5CX2eJf7INGlg6AqoiPbYqFRFxutEV0yQPXcKRiqUfo8P8JlNSpltUAzIg5uExGJv1kf9bqnzvb7LJ3A4nBRN3X5Qs1hOkvEfZQEjoqMpYmuRuJoNI6IUZXavn4qII2O4leins6Y8aBZpoWTGaB1Lpioqon4jNNd7hFwxAV99fsDwlJTAnKqA6AppMGsJ0VBAfw/oBeIpbzNWR9YNQ1oIIAGw8d+PMaxR8ZlhtIZOL5GdnCabbaOtBO061HmlisV3i0ZrRGuHkMvHZHyopt2FLpE1WIUM7U+hFK0ebwxiN46UJ0RCJKjh1EjeKV/JAjRgWHUQTygKmSLDFjMUoU61AM2IoEXqQcicw8UGjJGl3/sLWn96BDfdRhPNy2B6gAty3i7yVWH0ynHG/vkuqb1+K+lCC6zJm5KmZ+EuX6RFMavqfaATUvdhwHdacKPmRVwgp79UeySIb1UHHWHtsznqL0C1zxyK86UvTpj95Yfp7H8GJoaQyCI1U0lPIWb3Pf3k0BTT73qQVb93C0Pv2EHWbItEFhHBOdf3oKLAyrJyR7g0U1jhDA0r9AXskPZAgxZkh/G+nZueIhBHuJkO2YUWREYQz5sUOEKcIrFF1DD78w/Ruf9ZZNO4b3OLQV3uixhwOewO2hEqBlk1hAzVmX/PV2h98mmisRHIXLEhWsWn2enFYD7IBd2gANcZGTjXFiDB1QEf5lXYLyMKnt2PuOhMl+43nicyNSTVPqp36tvXKsz8wkN0HjqGrB+FVPMAZMocQ3V4MmefcAI2QlYNM//er7H0p4eQ0SFc4lDV3qSml9eRPn4OGnGZHA0Doa4wVVI2iNO5AeaN9TCChkNiTmE4ZvHjT5LNLGLGakjq/G8jxhjD3C89TOdAIbzLLdHkbi+9WkPz3mFhqhqasBZKGGL+fV+n/WeHicby+ezMxxEzMkz3iydInjjnW+UMGNNdNvCxEh/gJvLuuRSjZcu5kjxwyVCN9Pg8s7/wIHJqiWhsmGhsGLnQYe7nHqbz+WPI+hE0pU9KAJorQQqeUcTPA4vJSRdPYWmPwTVeCSMN5t/3NVqfeJKoHmNH69jROp2Dx2ne/RdIIy67krAsBQbKWIETZHckl206jIm2oZqCml5YK8poqXCBzQ72khHqr3sFaoXuo6fInl9Axhu+Oyzidz4cf61A7MIqBMmTQtniep0t59ClLvHNG4m2rcGdWaD7+DmwfgbBg6OCBSKgwArFmgwbxbjka/qV391dzA1H/jl7DexLVX7yOTF2m2aJhrBRBsFhBzLWwM2nLO1/xgs5HCPjDf+ZBP4XjrVXJ8wlGD2mPOlVqluiCJmISJ6aInn8HMQWGa37KlCDmcNe7a/VTpFirOLS7+UnTwwHcVEwJ+jA/E8wPyIiqqqVokjKQ54iHshEBlk91M+1WpnfXzYaH0LrQEipeJ1UprwKODtSh1VBYCt2PpwIYcBgRP6pih4cEANuySMV/8XPtomVChcoOXAtzQeIAazPPM6nNsWnSw36jMqAQUaxiNjlQTbfQS3Sbm/wMSA9s5xdDd8L5wRLgCg/0CJiyTrzmORhPyb3L8NZ4X0O9hqOf+pvQL+stmZBMsl9WIxBxQSZ1/SBTLUrKwYxuXDYoFPrc3xxTZgRRGyeJYpr+r+aC6NVylsCsw87RKErkAdS0Yx4yCj6Sb70++eY/KwtfCTIGYclJ1LeK6qZDyYFOSp9n5YKBR342bIdQwNBbO97mtPuBbgqagivuKpCpaTE3v1NWVF936+M3AsOiSxJa5q0/tugwv6n+0PEgQIUJi1znznNxM5MoqE3qqZJ0eDpK8FW+noBfDamMp2R1xXSJ1R7Zp6jzL6QgXUUlifBDlcbHxK0vUwofDjUYRQjjrgea9L+WQ7e800mD1sOf9QNUECghNnPHGT8uq0SD90s6pJciF6rTIOCtnpuoHzExQT1hJQaLj6m5a+N6VlEmdGVftFsAtMP2V6pzAH06wuHtUqtUdPOwt0c/OBHmPysZf++LJR4wNm6w358fvYP/ivjO9eJjX8IESOQSBHQxB97C13CH2sb0EfMrUYKnwyVUCDEIGBp4FolpVXBTWjq/QMSiogDdUS1GGOspu3f4pF/fbcX/ieyl3psTmCvH6K+/F13Shzdg61vQR3qUh+He4jqImPyvZMhZVL1xQ9GaeUkWDBhSVDchAowxkdTG4GJwSVH1KW/ziP3PMjkpPVnBF72wcn8aMk1d64lq/+sIHcA12HMKMGOlgYrTaWhKhc5IUbpuNvyUrY/2FRmdw2BUoKzhOrmMPKkKp+hef6T/NXHly4m/Es8O9w/XwPAVb+2BZItGIbRzBBFxYCDYnukpPp54/y1SF4OFnKZ/mfWCURlZqKwLslnaawRMqPY/Hslx3VCZBSpNRFzkoP7zvaXfnHhX95Z3N27o5d/2Ppv40eF3Xtf8lr/NwTaawrMUD2A9H//ZxLYHzy08nr/Dn25J8f/FzPGxCCGZuEuAAAAAElFTkSuQmCC";
@@ -8548,13 +8759,7 @@ function PageSkeleton({ dir, t }) {
     ]
   });
 }
-function LibrarySkeleton({
-  t,
-  count = 12,
-  view = "grid",
-  style,
-  ratio = "poster"
-}) {
+function LibrarySkeleton({ t, count = 12, view = "grid", style, ratio = "poster" }) {
   const items = Array.from({ length: view === "list" ? 8 : count }, (_, index) => index);
   if (view === "list") {
     return jsx3("div", {
@@ -8598,48 +8803,80 @@ function StatsSkeleton({ t }) {
   return jsx3("div", {
     ...statusProps(t, "hg-scroll hg-skeleton-stats"),
     children: jsxs2("div", {
-      className: "hg-content hg-stack hg-skeleton-stats-body",
+      className: "hg-content hg-skeleton-stats-body hg-stats-page",
       children: [
-        jsx3("div", {
-          className: "hg-tiles",
-          children: [0, 1, 2, 3, 4, 5].map(
-            (index) => jsxs2(
-              "div",
-              {
-                className: "hg-tile hg-skel-tile",
-                children: [
-                  jsx3(Skeleton, { className: "hg-skel hg-skel-line hg-skel-line--meta" }),
-                  jsx3(Skeleton, {
-                    className: "hg-skel hg-skel-line hg-skel-line--value",
-                    style: { width: `${48 + index % 3 * 12}%` }
-                  }),
-                  jsx3(Skeleton, {
-                    className: "hg-skel hg-skel-note",
-                    style: { width: `${58 + index % 2 * 14}%` }
-                  })
-                ]
-              },
-              `tile-${index}`
-            )
-          )
+        jsxs2("div", {
+          className: "hg-stats__overview",
+          children: [
+            jsx3("div", {
+              className: "hg-stats__strip",
+              children: [0, 1, 2, 3, 4, 5].map(
+                (index) => jsxs2(
+                  "div",
+                  {
+                    className: "hg-tile hg-skel-tile",
+                    children: [
+                      jsx3(Skeleton, { className: "hg-skel hg-skel-line hg-skel-line--meta" }),
+                      jsx3(Skeleton, {
+                        className: "hg-skel hg-skel-line hg-skel-line--value",
+                        style: { width: `${48 + index % 3 * 12}%` }
+                      }),
+                      jsx3(Skeleton, {
+                        className: "hg-skel hg-skel-note",
+                        style: { width: `${58 + index % 2 * 14}%` }
+                      })
+                    ]
+                  },
+                  `tile-${index}`
+                )
+              )
+            }),
+            jsx3("div", { className: "hg-stats__rule" }),
+            jsxs2("div", {
+              className: "hg-mix",
+              children: [
+                jsxs2("div", {
+                  className: "hg-mix__head",
+                  children: [
+                    jsx3(Skeleton, {
+                      className: "hg-skel hg-skel-heading",
+                      style: { width: 96 }
+                    }),
+                    jsx3(Skeleton, { className: "hg-skel hg-skel-note", style: { width: 56 } })
+                  ]
+                }),
+                jsx3(Skeleton, { className: "hg-skel hg-skel-bar" }),
+                jsx3("div", {
+                  className: "hg-mix__legend",
+                  children: [0, 1, 2, 3, 4, 5].map(
+                    (index) => jsx3(
+                      Skeleton,
+                      {
+                        className: "hg-skel hg-skel-line hg-skel-line--meta",
+                        style: { width: `${64 + index % 3 * 10}%` }
+                      },
+                      `legend-${index}`
+                    )
+                  )
+                })
+              ]
+            })
+          ]
         }),
         jsx3("div", {
-          className: "hg-charts",
+          className: "hg-stats__grid",
           children: [0, 1, 2, 3].map(
             (index) => jsxs2(
               "div",
               {
-                className: "hg-panel hg-skel-chart-card",
+                className: "hg-stat-card hg-skel-chart-card",
                 children: [
-                  jsxs2("div", {
-                    className: "hg-section__head",
-                    children: [
-                      jsx3(Skeleton, {
-                        className: "hg-skel hg-skel-heading",
-                        style: { width: 108 + index % 2 * 24 }
-                      }),
-                      jsx3(Skeleton, { className: "hg-skel hg-skel-note", style: { width: 42 } })
-                    ]
+                  jsx3("div", {
+                    className: "hg-stat-card__head",
+                    children: jsx3(Skeleton, {
+                      className: "hg-skel hg-skel-heading",
+                      style: { width: 108 + index % 2 * 24 }
+                    })
                   }),
                   jsx3(Skeleton, { className: "hg-skel hg-skel-chart" })
                 ]
@@ -8649,14 +8886,14 @@ function StatsSkeleton({ t }) {
           )
         }),
         jsxs2("div", {
-          className: "hg-panel hg-skel-history",
+          className: "hg-stat-card hg-skel-history",
           children: [
-            jsxs2("div", {
-              className: "hg-section__head",
-              children: [
-                jsx3(Skeleton, { className: "hg-skel hg-skel-heading", style: { width: 92 } }),
-                jsx3(Skeleton, { className: "hg-skel hg-skel-note", style: { width: 56 } })
-              ]
+            jsx3("div", {
+              className: "hg-stat-card__head",
+              children: jsx3(Skeleton, {
+                className: "hg-skel hg-skel-heading",
+                style: { width: 92 }
+              })
             }),
             jsx3(Skeleton, { className: "hg-skel hg-skel-history-line" }),
             jsx3(Skeleton, {
@@ -8782,7 +9019,7 @@ function ImportPreviewSkeleton({ t }) {
 
 // desktop/src/components/PendingWrites.js
 import { Button as Button2, queryClient, useQuery } from "@hermes/plugin-sdk";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 
 // desktop/src/lib/onboarding.js
@@ -8815,9 +9052,10 @@ function errorText(t, error) {
   let code = typeof error === "string" ? error : error?.code || error?.body?.error;
   if (code && typeof code === "object") code = code.code;
   if (typeof code !== "string" || !code) code = "unknown";
+  const params = error?.params || error?.body?.params || error?.body?.error?.params || {};
   const key = `errors.${code}`;
-  const text = t(key);
-  return !text || text === key ? t("errors.unknown") : text;
+  const text = t(key, params);
+  return !text || text === key ? t("errors.unknown", params) : text;
 }
 
 // desktop/src/lib/writes.js
@@ -8836,7 +9074,7 @@ var PENDING_STATUSES = ["pending", "done", "rejected", "failed", "expired"];
 function optionalNumber(value) {
   if (value === "" || value === null || value === void 0) return null;
   const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return Number.isFinite(number) ? number : void 0;
 }
 function writeFields(operation, form = {}) {
   if (operation === "add" || operation === "status") return { status: form.status };
@@ -8850,9 +9088,12 @@ function writeFields(operation, form = {}) {
     if ("review" in form) out.review = form.review == null ? "" : String(form.review);
     if ("reviewSpoilers" in form) out.reviewSpoilers = Boolean(form.reviewSpoilers);
     if ("startDate" in form) out.startDate = form.startDate == null ? "" : String(form.startDate);
-    if ("finishDate" in form) out.finishDate = form.finishDate == null ? "" : String(form.finishDate);
+    if ("finishDate" in form)
+      out.finishDate = form.finishDate == null ? "" : String(form.finishDate);
     for (const key of NUMERIC_FIELDS) {
-      if (key in form) out[key] = optionalNumber(form[key]);
+      if (!(key in form)) continue;
+      const parsed = optionalNumber(form[key]);
+      if (parsed !== void 0) out[key] = parsed;
     }
     return out;
   }
@@ -8892,6 +9133,12 @@ function PendingWrites({ api, t, compact = false, onChanged }) {
   const [error, setError] = useState("");
   const items = pending.data?.items ?? [];
   const open = items.filter((item) => item.status === "pending");
+  const refetch = pending.refetch;
+  useEffect(() => {
+    if (!refetch) return void 0;
+    const id = window.setInterval(() => refetch(), 5e3);
+    return () => window.clearInterval(id);
+  }, [refetch]);
   const act = async (id, action) => {
     setBusy(id);
     setError("");
@@ -8920,6 +9167,9 @@ function PendingWrites({ api, t, compact = false, onChanged }) {
             item.status !== "pending" ? jsx4("span", {
               className: "hg-note",
               children: t(pendingStatusKey(item.status))
+            }) : item.expires_at ? jsx4("span", {
+              className: "hg-note",
+              children: t("settings.pending_expires", { when: item.expires_at })
             }) : null
           ]
         }),
@@ -8958,7 +9208,7 @@ function PendingWrites({ api, t, compact = false, onChanged }) {
           children: t("writes.pending_banner", { count: open.length })
         }),
         itemRow(open[0]),
-        error ? jsx4("p", { className: "hg-error", children: error }) : null
+        error ? jsx4("p", { className: "hg-error", role: "alert", children: error }) : null
       ]
     });
   }
@@ -8966,7 +9216,7 @@ function PendingWrites({ api, t, compact = false, onChanged }) {
     className: "hg-pending hg-stack hg-stack--sm",
     children: [
       jsx4("h3", { className: "hg-label", children: t("settings.pending_title") }),
-      error ? jsx4("p", { className: "hg-error", children: error }) : null,
+      error ? jsx4("p", { className: "hg-error", role: "alert", children: error }) : null,
       items.length ? jsx4("div", {
         className: "hg-stack hg-stack--xs",
         children: items.map(itemRow)
@@ -8989,15 +9239,15 @@ import {
 import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
 
 // desktop/src/components/Cover.js
-import { useEffect, useRef, useState as useState2 } from "react";
+import { useEffect as useEffect2, useRef, useState as useState2 } from "react";
 import { jsx as jsx5 } from "react/jsx-runtime";
 function Cover({ alt = "", className, fallback, fallbackClassName, priority = false, src }) {
   const [status, setStatus] = useState2(src ? "loading" : "error");
   const imgRef = useRef(null);
-  useEffect(() => {
+  useEffect2(() => {
     setStatus(src ? "loading" : "error");
   }, [src]);
-  useEffect(() => {
+  useEffect2(() => {
     const settled = imageStatus(imgRef.current);
     if (settled) setStatus(settled);
   });
@@ -9138,6 +9388,16 @@ function ageText(iso, now = Date.now(), locale = "en") {
     -value,
     unit
   );
+}
+function shortDate(iso, locale = "en") {
+  if (!iso) return "";
+  const then = Date.parse(iso);
+  if (Number.isNaN(then)) return String(iso).slice(0, 10);
+  return new Intl.DateTimeFormat(locale || "en", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).format(then);
 }
 
 // desktop/src/components/SyncBanner.js
@@ -9321,6 +9581,14 @@ function syncKey(status) {
 
 // desktop/src/lib/ui.js
 var FALLBACK = {
+  "sections.dropped": "Dropped",
+  "series.empty": "No other games in this series.",
+  "settings.connection_last_validated": "Last checked",
+  "settings.backup_restore_body": "Restore this backup? The current library will be replaced.",
+  "settings.backup_delete_body": "Delete this backup permanently?",
+  "settings.trash_restore_body": "Restore this entry? It will replace any newer personal data for that game.",
+  "settings.trash_delete_body": "Delete this entry permanently?",
+  "writes.add_game_placeholder": "Game title, slug or id",
   // Writes / connection
   "errors.auth_required": "Connect a Backloggd session first.",
   "errors.auth_expired": "Your Backloggd session has expired. Reconnect it.",
@@ -9519,11 +9787,14 @@ var FALLBACK = {
   "viewer.prev": "Previous screenshot",
   "viewer.next": "Next screenshot",
   "viewer.go_to": "Screenshot {index}",
+  "viewer.zoom_in": "Zoom in",
+  "viewer.zoom_out": "Zoom out",
   "stats.placeholder_title": "Stats are on their way",
   "stats.placeholder_body": "Charts and highlights land in a later step.",
   "stats.total": "Games",
   "stats.rated": "Rated",
   "stats.unrated": "Unrated",
+  "stats.unrated_count": "{count} unrated",
   "stats.average": "Average",
   "stats.favorites": "Favorites",
   "stats.completed": "Completed",
@@ -9682,6 +9953,8 @@ var FALLBACK = {
   "personal.completed": "Completed on",
   "personal.save": "Save",
   "personal.delete": "Clear",
+  "personal.open": "Personal notes",
+  "personal.description": "Private notes, tags, queue and completion date stay on this device.",
   "stats.history": "History",
   "stats.budget": "Time budget",
   "stats.budget_backlog": "Backlog",
@@ -9785,13 +10058,13 @@ var $selectedGame = atom(null);
 var $filters = atom(null);
 
 // desktop/src/pages/GamePage.js
-import { Badge as Badge6, Button as Button10, Codicon as Codicon2, Tip, host as host2, queryClient as queryClient4, usePluginI18n, useQuery as useQuery3 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useState as useState6 } from "react";
+import { Badge as Badge6, Button as Button10, Codicon as Codicon2, Tip, host as host2, usePluginI18n, useQuery as useQuery3 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback2, useEffect as useEffect6, useState as useState6 } from "react";
 import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 
 // desktop/src/components/GameActions.js
 import { Button as Button5, ConfirmDialog, Input, queryClient as queryClient2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect2, useState as useState3 } from "react";
+import { useEffect as useEffect3, useState as useState3 } from "react";
 import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 var EMPTY_FORM = {
   status: "",
@@ -9823,9 +10096,10 @@ function GameActions({ game, t, onChanged }) {
     staleTime: 15e3
   });
   const connected = Boolean(auth.data?.connected);
+  const gameKey = game.id ?? game.slug;
   const logQuery = useQuery2({
-    queryKey: [ID, "game-log", game.id],
-    queryFn: () => api.gameLog(game.id),
+    queryKey: [ID, "game-log", gameKey],
+    queryFn: () => api.gameLog(gameKey),
     enabled: connected,
     staleTime: 5e3
   });
@@ -9835,11 +10109,11 @@ function GameActions({ game, t, onChanged }) {
   const [error, setError] = useState3("");
   const [saved, setSaved] = useState3(false);
   const [confirmRemove, setConfirmRemove] = useState3(false);
-  useEffect2(() => {
+  useEffect3(() => {
     setForm(EMPTY_FORM);
     setDirty(false);
-  }, [game.id]);
-  useEffect2(() => {
+  }, [gameKey]);
+  useEffect3(() => {
     const log = logQuery.data?.log;
     if (!log || dirty) return;
     const pt = log.playthrough ?? {};
@@ -9855,7 +10129,7 @@ function GameActions({ game, t, onChanged }) {
       hours: pt.hours_played == null ? "" : String(pt.hours_played),
       minutes: pt.mins_played == null ? "" : String(pt.mins_played)
     });
-  }, [game.id, logQuery.data, dirty]);
+  }, [gameKey, logQuery.data, dirty]);
   if (!connected) return null;
   const ready = Boolean(logQuery.data?.log);
   const update = (patch) => {
@@ -9863,20 +10137,27 @@ function GameActions({ game, t, onChanged }) {
     setDirty(true);
     setForm((current) => ({ ...current, ...patch }));
   };
-  const submit = async (operation, fields) => {
+  const submit = async (operation, fields, { resetOnFailure = false } = {}) => {
     if (!ready) return;
+    const preserveDirty = dirty;
     setBusy(true);
     setError("");
     setSaved(false);
     try {
       await api.write({ operation, game: game.slug, fields });
       setSaved(true);
-      if (operation === "fields" || !dirty) setDirty(false);
-      await queryClient2.invalidateQueries?.({ queryKey: [ID] });
+      if (operation === "fields" || !preserveDirty) setDirty(false);
+      await Promise.all([
+        queryClient2.invalidateQueries?.({ queryKey: [ID, "games"] }),
+        queryClient2.invalidateQueries?.({ queryKey: [ID, "overview"] }),
+        queryClient2.invalidateQueries?.({ queryKey: [ID, "stats"] }),
+        queryClient2.invalidateQueries?.({ queryKey: [ID, "game"] })
+      ]);
       await logQuery.refetch?.();
       onChanged?.();
     } catch (err) {
       setError(errorText(t, err));
+      if (resetOnFailure && !preserveDirty) setDirty(false);
       await logQuery.refetch?.();
     } finally {
       setBusy(false);
@@ -9884,11 +10165,11 @@ function GameActions({ game, t, onChanged }) {
   };
   const changeStatus = (value) => {
     update({ status: value });
-    if (value) void submit("status", { status: value });
+    if (value) void submit("status", { status: value }, { resetOnFailure: true });
   };
   const changeFavorite = (checked) => {
     update({ favorite: checked });
-    void submit("favorite", { favorite: checked });
+    void submit("favorite", { favorite: checked }, { resetOnFailure: true });
   };
   return jsxs6("section", {
     className: "hg-game-actions hg-panel hg-stack hg-stack--sm",
@@ -9896,7 +10177,7 @@ function GameActions({ game, t, onChanged }) {
       jsx8("h3", { className: "hg-label", children: t("game.actions_title") }),
       logQuery.isPending ? jsx8("p", { className: "hg-note", children: t("app.loading") }) : null,
       logQuery.error ? jsx8("p", { className: "hg-error", children: errorText(t, logQuery.error) }) : null,
-      error ? jsx8("p", { className: "hg-error", children: error }) : null,
+      error ? jsx8("p", { className: "hg-error", role: "alert", children: error }) : null,
       saved ? jsx8("p", { className: "hg-note", children: t("writes.saved") }) : null,
       jsxs6("div", {
         className: "hg-game-actions__row hg-row hg-row--wrap",
@@ -9974,6 +10255,7 @@ function GameActions({ game, t, onChanged }) {
                 className: "hg-textarea",
                 rows: 3,
                 value: form.review,
+                disabled: busy || !ready,
                 onChange: (event) => update({ review: event.target.value })
               })
             ]
@@ -9984,6 +10266,7 @@ function GameActions({ game, t, onChanged }) {
               jsx8("input", {
                 type: "checkbox",
                 checked: form.reviewSpoilers,
+                disabled: busy || !ready,
                 onChange: (event) => update({ reviewSpoilers: event.target.checked })
               }),
               jsx8("span", { children: t("writes.label_spoilers") })
@@ -9998,6 +10281,7 @@ function GameActions({ game, t, onChanged }) {
                   jsx8("span", { className: "hg-label", children: t("writes.label_start_date") }),
                   jsx8(Input, {
                     type: "date",
+                    disabled: busy || !ready,
                     value: form.startDate,
                     onChange: (event) => update({ startDate: event.target.value })
                   })
@@ -10009,6 +10293,7 @@ function GameActions({ game, t, onChanged }) {
                   jsx8("span", { className: "hg-label", children: t("writes.label_finish_date") }),
                   jsx8(Input, {
                     type: "date",
+                    disabled: busy || !ready,
                     value: form.finishDate,
                     onChange: (event) => update({ finishDate: event.target.value })
                   })
@@ -10020,6 +10305,7 @@ function GameActions({ game, t, onChanged }) {
                   jsx8("span", { className: "hg-label", children: t("writes.label_platform") }),
                   jsx8(Input, {
                     type: "number",
+                    disabled: busy || !ready,
                     value: form.platform,
                     className: "hg-input--num",
                     onChange: (event) => update({ platform: event.target.value })
@@ -10032,6 +10318,7 @@ function GameActions({ game, t, onChanged }) {
                   jsx8("span", { className: "hg-label", children: t("writes.label_hours") }),
                   jsx8(Input, {
                     type: "number",
+                    disabled: busy || !ready,
                     value: form.hours,
                     className: "hg-input--num",
                     onChange: (event) => update({ hours: event.target.value })
@@ -10044,6 +10331,7 @@ function GameActions({ game, t, onChanged }) {
                   jsx8("span", { className: "hg-label", children: t("writes.label_minutes") }),
                   jsx8(Input, {
                     type: "number",
+                    disabled: busy || !ready,
                     value: form.minutes,
                     className: "hg-input--num",
                     onChange: (event) => update({ minutes: event.target.value })
@@ -10092,38 +10380,236 @@ function GameActions({ game, t, onChanged }) {
   });
 }
 
+// desktop/src/components/PersonalDialog.js
+import {
+  Button as Button6,
+  Dialog as Dialog2,
+  DialogContent as DialogContent2,
+  DialogDescription as DialogDescription2,
+  DialogFooter as DialogFooter2,
+  DialogHeader as DialogHeader2,
+  DialogTitle as DialogTitle2,
+  Input as Input2,
+  queryClient as queryClient3
+} from "@hermes/plugin-sdk";
+import { useEffect as useEffect4, useState as useState4 } from "react";
+import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+function PersonalDialog({ game, open, onClose, t }) {
+  const api = getApi();
+  const personal = game?.personal ?? {};
+  const [note, setNote] = useState4(personal.note ?? "");
+  const [tags, setTags] = useState4((personal.tags ?? []).join(", "));
+  const [queue, setQueue] = useState4(Boolean(personal.queue));
+  const [completedAt, setCompletedAt] = useState4(personal.completed_at ?? "");
+  const [busy, setBusy] = useState4(false);
+  const [error, setError] = useState4("");
+  const [saved, setSaved] = useState4(false);
+  useEffect4(() => {
+    if (!open) return;
+    const next = game?.personal ?? {};
+    setNote(next.note ?? "");
+    setTags((next.tags ?? []).join(", "));
+    setQueue(Boolean(next.queue));
+    setCompletedAt(next.completed_at ?? "");
+    setError("");
+    setSaved(false);
+  }, [open, game?.slug, personal.updated_at]);
+  const refresh = async () => {
+    await queryClient3.invalidateQueries?.({ queryKey: [ID] });
+  };
+  const save = async () => {
+    setBusy(true);
+    setError("");
+    setSaved(false);
+    try {
+      const list = tags.split(",").map((tag) => tag.trim()).filter(Boolean);
+      await api.saveOverlay(game.slug, {
+        note,
+        tags: list,
+        queue,
+        completed_at: completedAt || null
+      });
+      setSaved(true);
+      await refresh();
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const clear = async () => {
+    setBusy(true);
+    setError("");
+    setSaved(false);
+    try {
+      await api.deleteOverlay(game.slug);
+      await refresh();
+      onClose?.();
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!game) return null;
+  return jsx9(Dialog2, {
+    open: Boolean(open),
+    onOpenChange: (next) => {
+      if (!next) onClose?.();
+    },
+    children: jsxs7(DialogContent2, {
+      className: "hg-personal-dialog",
+      children: [
+        jsxs7(DialogHeader2, {
+          children: [
+            jsx9(DialogTitle2, { children: t("blocks.personal") }),
+            jsx9(DialogDescription2, {
+              children: game.title ? `${game.title} \xB7 ${t("personal.description")}` : t("personal.description")
+            })
+          ]
+        }),
+        jsxs7("div", {
+          className: "hg-personal__form",
+          children: [
+            jsxs7("label", {
+              className: "hg-field",
+              children: [
+                jsx9("span", { className: "hg-label", children: t("personal.note") }),
+                jsx9("textarea", {
+                  className: "hg-textarea",
+                  rows: 5,
+                  autoFocus: true,
+                  value: note,
+                  placeholder: t("personal.note_placeholder"),
+                  onChange: (event) => {
+                    setSaved(false);
+                    setNote(event.target.value);
+                  }
+                })
+              ]
+            }),
+            jsxs7("label", {
+              className: "hg-field",
+              children: [
+                jsx9("span", { className: "hg-label", children: t("personal.tags") }),
+                jsx9(Input2, {
+                  value: tags,
+                  placeholder: t("personal.tags_placeholder"),
+                  onChange: (event) => {
+                    setSaved(false);
+                    setTags(event.target.value);
+                  }
+                })
+              ]
+            }),
+            jsxs7("div", {
+              className: "hg-personal__row",
+              children: [
+                jsxs7("label", {
+                  className: "hg-check-row",
+                  children: [
+                    jsx9("input", {
+                      type: "checkbox",
+                      checked: queue,
+                      onChange: (event) => {
+                        setSaved(false);
+                        setQueue(event.target.checked);
+                      }
+                    }),
+                    jsx9("span", { children: t("personal.queue") })
+                  ]
+                }),
+                jsxs7("label", {
+                  className: "hg-check-row",
+                  children: [
+                    jsx9("span", { children: t("personal.completed") }),
+                    jsx9(Input2, {
+                      type: "date",
+                      value: completedAt,
+                      onChange: (event) => {
+                        setSaved(false);
+                        setCompletedAt(event.target.value);
+                      }
+                    })
+                  ]
+                })
+              ]
+            }),
+            error ? jsx9("p", { role: "alert", className: "hg-error", children: error }) : null
+          ]
+        }),
+        jsxs7(DialogFooter2, {
+          children: [
+            jsx9(Button6, {
+              variant: "ghost",
+              size: "xs",
+              onClick: () => void clear(),
+              disabled: busy,
+              children: t("personal.delete")
+            }),
+            jsx9("span", { className: "hg-personal__spacer" }),
+            saved ? jsx9("span", {
+              role: "status",
+              "aria-live": "polite",
+              className: "hg-note",
+              children: t("settings.saved")
+            }) : null,
+            jsx9(Button6, {
+              variant: "secondary",
+              size: "xs",
+              onClick: onClose,
+              disabled: busy,
+              children: t("play.close")
+            }),
+            jsx9(Button6, {
+              size: "xs",
+              onClick: () => void save(),
+              disabled: busy,
+              children: t("personal.save")
+            })
+          ]
+        })
+      ]
+    })
+  });
+}
+
 // desktop/src/components/ErrorView.js
-import { Button as Button6, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
-import { jsx as jsx9 } from "react/jsx-runtime";
+import { Button as Button7, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
+import { jsx as jsx10 } from "react/jsx-runtime";
 function ErrorView({ error, onRetry, t, titleKey = "library.error_title" }) {
-  return jsx9("div", {
+  return jsx10("div", {
     className: "hg-empty",
-    children: jsx9(ErrorState2, {
+    children: jsx10(ErrorState2, {
       title: t(titleKey),
       description: errorText(t, error),
-      children: onRetry ? jsx9(Button6, { onClick: onRetry, children: t("app.retry") }) : null
+      children: onRetry ? jsx10(Button7, { onClick: onRetry, children: t("app.retry") }) : null
     })
   });
 }
 
 // desktop/src/components/ScreenshotViewer.js
 import {
-  Button as Button7,
+  Button as Button8,
   Codicon,
-  Dialog as Dialog2,
-  DialogContent as DialogContent2,
-  DialogDescription as DialogDescription2,
-  DialogTitle as DialogTitle2
+  Dialog as Dialog3,
+  DialogContent as DialogContent3,
+  DialogDescription as DialogDescription3,
+  DialogTitle as DialogTitle3
 } from "@hermes/plugin-sdk";
-import { useCallback, useEffect as useEffect3, useRef as useRef2, useState as useState4 } from "react";
-import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
+import { useCallback, useEffect as useEffect5, useRef as useRef2, useState as useState5 } from "react";
+import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
 
 // desktop/src/lib/viewer.js
 var KEYS = {
   ArrowRight: "next",
   ArrowLeft: "prev",
   Escape: "close",
-  0: "reset"
+  0: "reset",
+  "+": "zoom_in",
+  "=": "zoom_in",
+  "-": "zoom_out",
+  _: "zoom_out"
 };
 function keyToAction(key) {
   return KEYS[key] ?? null;
@@ -10149,13 +10635,25 @@ function panBounds(scale, width, height, offset) {
 // desktop/src/components/ScreenshotViewer.js
 function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
   const shot = shots[index];
-  const [zoom, setZoom] = useState4(1);
-  const [offset, setOffset] = useState4({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState5(1);
+  const [offset, setOffset] = useState5({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState5(false);
+  const [failedSrc, setFailedSrc] = useState5(null);
   const drag = useRef2(null);
   const frame = useRef2(null);
+  const thumbs = useRef2([]);
   const reset = useCallback(() => {
     setZoom(1);
     setOffset({ x: 0, y: 0 });
+    setDragging(false);
+    drag.current = null;
+  }, []);
+  const changeZoom = useCallback((nextZoom) => {
+    const next = clampZoom(nextZoom);
+    const width = frame.current?.clientWidth ?? 800;
+    const height = frame.current?.clientHeight ?? 600;
+    setOffset((current) => panBounds(next, width, height, current));
+    setZoom(next);
   }, []);
   const go = useCallback(
     (delta) => {
@@ -10164,80 +10662,98 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
     },
     [index, onIndex, reset, shots.length]
   );
-  useEffect3(() => {
+  useEffect5(() => {
+    const node = thumbs.current[index];
+    node?.scrollIntoView?.({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [index, shots.length]);
+  useEffect5(() => {
     const onKey = (event) => {
       const action = keyToAction(event.key);
       if (!action) return;
       event.preventDefault();
       if (action === "next") go(1);
       if (action === "prev") go(-1);
+      if (action === "zoom_in") changeZoom(zoom * 1.25);
+      if (action === "zoom_out") changeZoom(zoom / 1.25);
       if (action === "reset") reset();
       if (action === "close") onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, onClose, reset]);
+  }, [changeZoom, go, onClose, reset, zoom]);
   if (!shot) return null;
-  const width = frame.current?.clientWidth ?? 800;
-  const height = frame.current?.clientHeight ?? 600;
   const transformed = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
-  return jsx10(Dialog2, {
+  const failed = failedSrc === shot.full;
+  const count = shots.length;
+  const canNavigate = count > 1;
+  const zoomPercent = Math.round(zoom * 100);
+  const cursor = zoom > 1 ? dragging ? "grabbing" : "grab" : "zoom-in";
+  return jsx11(Dialog3, {
     open: true,
     onOpenChange: (open) => {
       if (!open) onClose();
     },
-    children: jsxs7(DialogContent2, {
+    children: jsxs8(DialogContent3, {
       className: "hg-viewer",
+      showCloseButton: false,
       children: [
-        jsx10(DialogTitle2, {
+        jsx11(DialogTitle3, {
           className: "hg-visually-hidden",
           children: shot.alt ?? t("blocks.screenshots")
         }),
-        jsx10(DialogDescription2, {
+        jsx11(DialogDescription3, {
           className: "hg-visually-hidden",
           children: t("viewer.hint")
         }),
-        jsxs7("div", {
-          ref: frame,
-          className: "hg-viewer__frame",
-          onWheel: (event) => {
-            event.preventDefault();
-            const next = clampZoom(zoom * (event.deltaY < 0 ? 1.15 : 0.87));
-            setOffset((current) => panBounds(next, width, height, current));
-            setZoom(next);
-          },
-          onDoubleClick: () => zoom > 1 ? reset() : setZoom(2),
-          onPointerDown: (event) => {
-            if (zoom <= 1) return;
-            drag.current = { x: event.clientX - offset.x, y: event.clientY - offset.y };
-            event.currentTarget.setPointerCapture?.(event.pointerId);
-          },
-          onPointerMove: (event) => {
-            if (!drag.current) return;
-            const next = { x: event.clientX - drag.current.x, y: event.clientY - drag.current.y };
-            setOffset(panBounds(zoom, width, height, next));
-          },
-          onPointerUp: () => {
-            drag.current = null;
-          },
-          style: { cursor: zoom > 1 ? "grab" : "zoom-in" },
+        jsxs8("div", {
+          className: "hg-viewer__bar",
           children: [
-            jsx10("div", {
-              className: "hg-viewer__image",
-              children: jsx10("img", {
-                src: shot.full,
-                alt: shot.alt ?? "",
-                draggable: false,
-                style: {
-                  transform: transformed,
-                  transition: drag.current ? "none" : "transform 90ms ease-out"
-                }
-              })
+            jsxs8("div", {
+              className: "hg-viewer__meta",
+              children: [
+                jsx11("span", {
+                  className: "hg-viewer__counter hg-num",
+                  children: `${index + 1} / ${count}`
+                }),
+                jsx11("span", {
+                  className: "hg-viewer__caption",
+                  children: shot.alt || t("blocks.screenshots")
+                })
+              ]
             }),
-            jsxs7("div", {
+            jsxs8("div", {
               className: "hg-viewer__tools",
               children: [
-                jsx10(Button7, {
+                jsx11(Button8, {
+                  variant: "secondary",
+                  size: "icon-xs",
+                  "aria-label": t("viewer.zoom_out"),
+                  disabled: zoom <= 1,
+                  onClick: () => changeZoom(zoom / 1.25),
+                  children: jsx11(Codicon, { name: "zoom-out" })
+                }),
+                jsx11("span", {
+                  className: "hg-viewer__zoom hg-num",
+                  "aria-hidden": "true",
+                  children: `${zoomPercent}%`
+                }),
+                jsx11(Button8, {
+                  variant: "secondary",
+                  size: "icon-xs",
+                  "aria-label": t("viewer.zoom_in"),
+                  disabled: zoom >= 4,
+                  onClick: () => changeZoom(zoom * 1.25),
+                  children: jsx11(Codicon, { name: "zoom-in" })
+                }),
+                jsx11(Button8, {
+                  variant: "secondary",
+                  size: "icon-xs",
+                  "aria-label": t("viewer.reset"),
+                  disabled: zoom <= 1 && offset.x === 0 && offset.y === 0,
+                  onClick: reset,
+                  children: jsx11(Codicon, { name: "screen-normal" })
+                }),
+                jsx11(Button8, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.open_original"),
@@ -10246,69 +10762,120 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                     if (opened === void 0)
                       window.open(shot.full, "_blank", "noopener,noreferrer");
                   },
-                  children: jsx10(Codicon, { name: "link-external" })
+                  children: jsx11(Codicon, { name: "link-external" })
                 }),
-                jsx10(Button7, {
-                  variant: "secondary",
-                  size: "icon-xs",
-                  "aria-label": t("viewer.reset"),
-                  onClick: reset,
-                  children: jsx10(Codicon, { name: "screen-normal" })
-                }),
-                jsx10(Button7, {
+                jsx11(Button8, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.close"),
                   onClick: onClose,
-                  children: jsx10(Codicon, { name: "close" })
+                  children: jsx11(Codicon, { name: "close" })
                 })
               ]
+            })
+          ]
+        }),
+        jsxs8("div", {
+          ref: frame,
+          className: "hg-viewer__frame",
+          style: { cursor },
+          onWheel: (event) => {
+            event.preventDefault();
+            changeZoom(zoom * (event.deltaY < 0 ? 1.15 : 0.87));
+          },
+          onDoubleClick: () => zoom > 1 ? reset() : changeZoom(2),
+          onPointerDown: (event) => {
+            if (zoom <= 1) return;
+            drag.current = { x: event.clientX - offset.x, y: event.clientY - offset.y };
+            setDragging(true);
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+          },
+          onPointerMove: (event) => {
+            if (!drag.current) return;
+            const next = { x: event.clientX - drag.current.x, y: event.clientY - drag.current.y };
+            const width = frame.current?.clientWidth ?? 800;
+            const height = frame.current?.clientHeight ?? 600;
+            setOffset(panBounds(zoom, width, height, next));
+          },
+          onPointerUp: (event) => {
+            drag.current = null;
+            setDragging(false);
+            event.currentTarget.releasePointerCapture?.(event.pointerId);
+          },
+          onPointerCancel: () => {
+            drag.current = null;
+            setDragging(false);
+          },
+          children: [
+            jsx11("div", {
+              className: "hg-viewer__image",
+              children: failed ? jsx11("div", {
+                className: "hg-viewer__error",
+                role: "alert",
+                children: t("errors.unknown")
+              }) : jsx11("img", {
+                src: shot.full,
+                alt: shot.alt ?? "",
+                draggable: false,
+                onError: () => setFailedSrc(shot.full),
+                style: {
+                  transform: transformed,
+                  transition: drag.current ? "none" : "transform 90ms ease-out"
+                }
+              })
             }),
-            jsx10(Button7, {
+            canNavigate ? jsx11(Button8, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.prev"),
               onClick: () => go(-1),
+              onPointerDown: (event) => event.stopPropagation(),
               className: "hg-viewer__nav hg-viewer__nav--prev",
-              children: jsx10(Codicon, { name: "chevron-left" })
-            }),
-            jsx10(Button7, {
+              children: jsx11(Codicon, { name: "chevron-left" })
+            }) : null,
+            canNavigate ? jsx11(Button8, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.next"),
               onClick: () => go(1),
+              onPointerDown: (event) => event.stopPropagation(),
               className: "hg-viewer__nav hg-viewer__nav--next",
-              children: jsx10(Codicon, { name: "chevron-right" })
-            })
+              children: jsx11(Codicon, { name: "chevron-right" })
+            }) : null
           ]
         }),
-        jsx10("div", {
+        jsx11("div", {
           role: "list",
           "aria-label": t("blocks.screenshots"),
           className: "hg-viewer__thumbs",
-          children: shots.map(
-            (item, i) => jsx10(
-              "button",
-              {
-                type: "button",
-                role: "listitem",
-                "aria-current": i === index,
-                "aria-label": t("viewer.go_to", { index: i + 1 }),
-                className: "hg-viewer__thumb",
-                onClick: () => {
-                  onIndex(i);
-                  reset();
+          children: jsx11("div", {
+            className: "hg-viewer__thumbs-track",
+            children: shots.map(
+              (item, i) => jsx11(
+                "button",
+                {
+                  type: "button",
+                  ref: (node) => {
+                    thumbs.current[i] = node;
+                  },
+                  "aria-current": i === index,
+                  "aria-label": t("viewer.go_to", { index: i + 1 }),
+                  className: "hg-viewer__thumb",
+                  onClick: () => {
+                    onIndex(i);
+                    reset();
+                  },
+                  children: jsx11("img", {
+                    src: item.thumbnail,
+                    alt: "",
+                    loading: "lazy",
+                    className: "hg-viewer__thumb-img"
+                  })
                 },
-                children: jsx10("img", {
-                  src: item.thumbnail,
-                  alt: "",
-                  loading: "lazy",
-                  className: "hg-viewer__thumb-img"
-                })
-              },
-              item.full ?? i
+                item.full ?? i
+              )
             )
-          )
+          })
         })
       ]
     })
@@ -10317,7 +10884,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
 
 // desktop/src/components/blocks/HltbBlock.js
 import { Skeleton as Skeleton3 } from "@hermes/plugin-sdk";
-import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
 
 // desktop/src/lib/hltb.js
 var HLTB_ROWS = [
@@ -10336,7 +10903,7 @@ function hltbCells(data) {
 
 // desktop/src/components/blocks/MetaBlock.js
 import { Badge as Badge2, Skeleton as Skeleton2 } from "@hermes/plugin-sdk";
-import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 
 // desktop/src/lib/options.js
 var PAGE_SIZES = [12, 24, 36, 48, 72, 96, 120];
@@ -10546,38 +11113,38 @@ function priceParts(steam, locale = "en-US") {
 
 // desktop/src/components/blocks/MetaBlock.js
 function MetaBlock({ error, loading, meta, showDistribution = true, showGenres = true, t }) {
-  if (loading) return jsx11(Skeleton2, { style: { height: "64px" } });
-  if (error) return jsx11(Note, { text: t("errors.meta_unavailable") });
-  if (!meta) return jsx11(Note, { text: t("game.no_meta") });
+  if (loading) return jsx12(Skeleton2, { style: { height: "64px" } });
+  if (error) return jsx12(Note, { text: t("errors.meta_unavailable") });
+  if (!meta) return jsx12(Note, { text: t("game.no_meta") });
   const distribution = distributionBars(meta);
-  const head = meta.community_rating || meta.year || meta.plays ? jsxs8("div", {
+  const head = meta.community_rating || meta.year || meta.plays ? jsxs9("div", {
     className: "hg-meta__head",
     children: [
-      meta.community_rating ? jsx11("span", {
+      meta.community_rating ? jsx12("span", {
         className: "hg-meta__rating",
         children: t("game.community", {
           value: meta.community_rating,
           count: meta.rating_count ?? 0
         })
       }) : null,
-      meta.year ? jsx11("span", { className: "hg-note", children: t("game.year", { year: meta.year }) }) : null,
-      meta.plays ? jsx11("span", {
+      meta.year ? jsx12("span", { className: "hg-note", children: t("game.year", { year: meta.year }) }) : null,
+      meta.plays ? jsx12("span", {
         className: "hg-note",
         children: t("game.plays", { count: meta.plays })
       }) : null
     ]
   }) : null;
-  return jsxs8("div", {
+  return jsxs9("div", {
     className: "hg-stack hg-stack--sm",
     children: [
       head,
-      showGenres && meta.genres?.length ? jsx11("div", {
+      showGenres && meta.genres?.length ? jsx12("div", {
         className: "hg-chips",
         children: meta.genres.map(
-          (genre) => jsx11(Badge2, { variant: "outline", children: genre }, genre)
+          (genre) => jsx12(Badge2, { variant: "outline", children: genre }, genre)
         )
       }) : null,
-      showDistribution && distribution.length ? jsx11("div", {
+      showDistribution && distribution.length ? jsx12("div", {
         className: "hg-meta__distribution",
         children: distribution.map(bar)
       }) : null
@@ -10586,209 +11153,58 @@ function MetaBlock({ error, loading, meta, showDistribution = true, showGenres =
 }
 function bar(item, index) {
   const width = `${Math.max(0, Math.min(100, item.share))}%`;
-  return jsxs8(
+  return jsxs9(
     "div",
     {
       className: "hg-bar",
       children: [
-        jsx11("span", { className: "hg-bar__label", children: item.label }),
-        jsx11("div", {
+        jsx12("span", { className: "hg-bar__label", children: item.label }),
+        jsx12("div", {
           className: "hg-bar__track",
-          children: jsx11("div", { className: "hg-bar__fill", style: { width } })
+          children: jsx12("div", { className: "hg-bar__fill", style: { width } })
         }),
-        jsx11("span", { className: "hg-bar__value", children: item.count })
+        jsx12("span", { className: "hg-bar__value", children: item.count })
       ]
     },
     index
   );
 }
 function Note({ text }) {
-  return jsx11("p", { className: "hg-note", children: text });
+  return jsx12("p", { className: "hg-note", children: text });
 }
 
 // desktop/src/components/blocks/HltbBlock.js
 function HltbBlock({ data, error, loading, t }) {
-  if (loading) return jsx12(Skeleton3, { style: { height: "64px" } });
-  if (error) return jsx12(Note, { text: t("errors.hltb_unavailable") });
+  if (loading) return jsx13(Skeleton3, { style: { height: "64px" } });
+  if (error) return jsx13(Note, { text: t("errors.hltb_unavailable") });
   const cells = hltbCells(data);
-  if (!cells.length) return jsx12(Note, { text: t("hltb.empty") });
-  return jsxs9("div", {
+  if (!cells.length) return jsx13(Note, { text: t("hltb.empty") });
+  return jsxs10("div", {
     className: "hg-stack hg-stack--sm",
     children: [
-      jsx12("div", {
+      jsx13("div", {
         className: "hg-hltb__grid",
         children: cells.map(
-          (cell) => jsxs9(
+          (cell) => jsxs10(
             "div",
             {
               className: "hg-metric",
               children: [
-                jsx12("span", {
+                jsx13("span", {
                   className: "hg-metric__value",
                   children: t("hltb.hours", { hours: cell.hours })
                 }),
-                jsx12("span", { className: "hg-metric__label", children: t(cell.labelKey) })
+                jsx13("span", { className: "hg-metric__label", children: t(cell.labelKey) })
               ]
             },
             cell.key
           )
         )
       }),
-      data.matched ? jsx12("div", {
+      data.matched ? jsx13("div", {
         className: "hg-note",
         children: `${data.matched} \xB7 ${Math.round((data.match ?? 0) * 100)}%`
       }) : null
-    ]
-  });
-}
-
-// desktop/src/components/blocks/PersonalBlock.js
-import { Button as Button8, Input as Input2, queryClient as queryClient3 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect4, useState as useState5 } from "react";
-import { jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
-function PersonalBlock({ game, t }) {
-  const api = getApi();
-  const personal = game?.personal ?? {};
-  const [note, setNote] = useState5(personal.note ?? "");
-  const [tags, setTags] = useState5((personal.tags ?? []).join(", "));
-  const [queue, setQueue] = useState5(Boolean(personal.queue));
-  const [completedAt, setCompletedAt] = useState5(personal.completed_at ?? "");
-  const [busy, setBusy] = useState5(false);
-  const [error, setError] = useState5("");
-  const [saved, setSaved] = useState5(false);
-  useEffect4(() => {
-    const next = game?.personal ?? {};
-    setNote(next.note ?? "");
-    setTags((next.tags ?? []).join(", "));
-    setQueue(Boolean(next.queue));
-    setCompletedAt(next.completed_at ?? "");
-    setSaved(false);
-  }, [game?.slug, personal.updated_at]);
-  const refresh = async () => {
-    await queryClient3.invalidateQueries?.({ queryKey: [ID] });
-  };
-  const save = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const list = tags.split(",").map((tag) => tag.trim()).filter(Boolean);
-      await api.saveOverlay(game.slug, {
-        note,
-        tags: list,
-        queue,
-        completed_at: completedAt || null
-      });
-      setSaved(true);
-      await refresh();
-    } catch (err) {
-      setError(errorText(t, err));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const clear = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      await api.deleteOverlay(game.slug);
-      await refresh();
-    } catch (err) {
-      setError(errorText(t, err));
-    } finally {
-      setBusy(false);
-    }
-  };
-  return jsxs10("div", {
-    className: "hg-stack hg-stack--sm",
-    children: [
-      jsxs10("label", {
-        className: "hg-field",
-        children: [
-          jsx13("span", { className: "hg-label", children: t("personal.note") }),
-          jsx13("textarea", {
-            className: "hg-textarea",
-            rows: 4,
-            value: note,
-            placeholder: t("personal.note_placeholder"),
-            onChange: (event) => {
-              setSaved(false);
-              setNote(event.target.value);
-            }
-          })
-        ]
-      }),
-      jsxs10("label", {
-        className: "hg-field",
-        children: [
-          jsx13("span", { className: "hg-label", children: t("personal.tags") }),
-          jsx13(Input2, {
-            value: tags,
-            placeholder: t("personal.tags_placeholder"),
-            onChange: (event) => {
-              setSaved(false);
-              setTags(event.target.value);
-            }
-          })
-        ]
-      }),
-      jsxs10("div", {
-        className: "hg-row hg-row--wrap",
-        children: [
-          jsxs10("label", {
-            className: "hg-check-row",
-            children: [
-              jsx13("input", {
-                type: "checkbox",
-                checked: queue,
-                onChange: (event) => {
-                  setSaved(false);
-                  setQueue(event.target.checked);
-                }
-              }),
-              jsx13("span", { children: t("personal.queue") })
-            ]
-          }),
-          jsxs10("label", {
-            className: "hg-check-row",
-            children: [
-              jsx13("span", { children: t("personal.completed") }),
-              jsx13(Input2, {
-                type: "date",
-                value: completedAt,
-                onChange: (event) => {
-                  setSaved(false);
-                  setCompletedAt(event.target.value);
-                }
-              })
-            ]
-          })
-        ]
-      }),
-      jsxs10("div", {
-        className: "hg-row",
-        children: [
-          jsx13(Button8, {
-            size: "xs",
-            onClick: () => void save(),
-            disabled: busy,
-            children: t("personal.save")
-          }),
-          jsx13(Button8, {
-            variant: "ghost",
-            size: "xs",
-            onClick: () => void clear(),
-            disabled: busy,
-            children: t("personal.delete")
-          }),
-          saved ? jsx13("span", {
-            role: "status",
-            "aria-live": "polite",
-            className: "hg-note",
-            children: t("settings.saved")
-          }) : null
-        ]
-      }),
-      error ? jsx13("p", { role: "alert", className: "hg-error", children: error }) : null
     ]
   });
 }
@@ -10859,7 +11275,7 @@ function SeriesBlock({ items, limit = 0, onOpen, t }) {
 import { Badge as Badge4, Skeleton as Skeleton5 } from "@hermes/plugin-sdk";
 import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
-  if (loading) return jsx16(Skeleton5, { style: { height: "96px" } });
+  if (loading) return jsx16(Skeleton5, { style: { height: "120px" } });
   if (error) return jsx16(Note, { text: t("errors.unknown") });
   if (!items?.length) return jsx16(Note, { text: t("similar.empty") });
   const groups = similarGroups(items);
@@ -10874,34 +11290,44 @@ function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
     return jsxs12("div", {
       className: "hg-stack hg-stack--xs hg-similar__group",
       children: [
-        jsx16("div", { className: "hg-label", children: label }),
+        jsx16("div", {
+          className: "hg-similar__group-head",
+          children: [
+            jsx16("span", { className: "hg-label", children: label }),
+            jsx16("span", { className: "hg-similar__count hg-num", children: String(list.length) })
+          ]
+        }),
         jsx16("div", {
           className: "hg-similar__grid",
-          children: list.map(
-            (item) => jsxs12(
-              "button",
-              {
-                type: "button",
-                className: "hg-similar__card",
-                onClick: () => onOpen?.(item),
+          children: list.map((item) => card(item))
+        })
+      ]
+    });
+  }
+  function card(item) {
+    const chips = signalChips(item.signals, t);
+    const genres = (item.genres ?? []).filter(Boolean).slice(0, 3);
+    const topics = genres.length ? genres : (item.tags ?? []).filter(Boolean).slice(0, 3);
+    const statuses = (item.statuses ?? []).filter(Boolean);
+    return jsxs12(
+      "button",
+      {
+        type: "button",
+        className: "hg-similar__card",
+        onClick: () => onOpen?.(item),
+        children: [
+          jsx16(Cover, {
+            className: "hg-similar__cover",
+            fallbackClassName: "hg-similar__cover",
+            src: item.cover
+          }),
+          jsxs12("span", {
+            className: "hg-similar__body",
+            children: [
+              jsxs12("span", {
+                className: "hg-similar__head",
                 children: [
-                  jsx16(Cover, {
-                    className: "hg-similar__cover",
-                    fallbackClassName: "hg-similar__cover",
-                    src: item.cover
-                  }),
-                  jsxs12("span", {
-                    className: "hg-grow hg-stack hg-stack--xs",
-                    children: [
-                      jsx16("span", { className: "hg-choice__title", children: item.title }),
-                      jsxs12("span", {
-                        className: "hg-chips",
-                        children: signalChips(item.signals, t).map(
-                          (chip) => jsx16(Badge4, { variant: "outline", children: chip }, chip)
-                        )
-                      })
-                    ]
-                  }),
+                  jsx16("span", { className: "hg-similar__title", children: item.title }),
                   jsx16("span", {
                     className: "hg-similar__score",
                     children: jsx16(Badge4, {
@@ -10910,13 +11336,41 @@ function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
                     })
                   })
                 ]
-              },
-              item.slug
-            )
-          )
-        })
-      ]
-    });
+              }),
+              jsxs12("span", {
+                className: "hg-similar__meta",
+                children: [
+                  item.rating !== null && item.rating !== void 0 ? jsx16(Badge4, {
+                    variant: "outline",
+                    children: t("library.card_rating", { value: item.rating })
+                  }) : null,
+                  item.year ? jsx16(Badge4, {
+                    variant: "outline",
+                    children: t("game.year", { year: item.year })
+                  }) : null,
+                  item.favorite ? jsx16(Badge4, { variant: "secondary", children: t("library.favorite") }) : null,
+                  ...statuses.slice(0, 2).map(
+                    (status) => jsx16(Badge4, { variant: "outline", children: t(`status.${status}`) }, status)
+                  )
+                ]
+              }),
+              topics.length ? jsx16("span", {
+                className: "hg-similar__genres",
+                title: topics.join(" \xB7 "),
+                children: topics.join(" \xB7 ")
+              }) : null,
+              chips.length ? jsxs12("span", {
+                className: "hg-chips hg-similar__chips",
+                children: chips.map(
+                  (chip) => jsx16(Badge4, { variant: "outline", children: chip }, chip)
+                )
+              }) : null
+            ]
+          })
+        ]
+      },
+      item.slug
+    );
   }
 }
 
@@ -11051,7 +11505,6 @@ var SECTION_LAYOUT = [
   ["hltb", "narrow"],
   ["steam", "wide"],
   ["backloggd", "narrow"],
-  ["personal", "wide"],
   ["similar", "wide"],
   ["series", "narrow"]
 ];
@@ -11101,9 +11554,16 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const queries = queryBlocks(blocks);
   const seriesLimit = Number(config?.series?.limit ?? 0);
   const [shotIndex, setShotIndex] = useState6(null);
+  const [steamRefresh, setSteamRefresh] = useState6(0);
+  const [personalOpen, setPersonalOpen] = useState6(false);
+  const gameKey = game.id ?? game.slug;
+  useEffect6(() => {
+    setSteamRefresh(0);
+    setPersonalOpen(false);
+  }, [gameKey]);
   const detail = useQuery3({
-    queryKey: [ID, "game", game.id],
-    queryFn: () => api.game(game.id),
+    queryKey: [ID, "game", gameKey],
+    queryFn: () => api.game(gameKey),
     staleTime: 6e4
   });
   const row = detail.data?.game ?? game;
@@ -11121,14 +11581,14 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     staleTime: 10 * 6e4
   });
   const steam = useQuery3({
-    queryKey: [ID, "game-steam", row.title],
-    queryFn: () => api.steamGame(row.title),
+    queryKey: [ID, "game-steam", row.title, steamRefresh],
+    queryFn: () => api.steamGame(row.title, steamRefresh > 0 ? { refresh: true } : {}),
     enabled: queries.steam,
     staleTime: 10 * 6e4
   });
   const similar = useQuery3({
-    queryKey: [ID, "game-similar", row.id],
-    queryFn: () => api.similar(row.id),
+    queryKey: [ID, "game-similar", row.id ?? gameKey],
+    queryFn: () => api.similar(row.id ?? gameKey),
     enabled: queries.similar,
     staleTime: 6e4
   });
@@ -11136,10 +11596,10 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const sections = gameSections(blocks, { hasScreenshots });
   const refine = useCallback2(async () => {
     const titles = (similar.data?.items ?? []).map((item) => item.title);
-    if (!titles.length) return;
     try {
-      await api.steamPrefetch(titles, 8);
+      if (titles.length) await api.steamPrefetch(titles, 8);
     } finally {
+      setSteamRefresh((value) => value + 1);
       similar.refetch?.();
     }
   }, [api, similar]);
@@ -11166,6 +11626,12 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         onClose: () => setShotIndex(null),
         onIndex: setShotIndex,
         shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
+        t
+      }) : null,
+      blocks.includes("personal") ? jsx18(PersonalDialog, {
+        game: row,
+        open: personalOpen,
+        onClose: () => setPersonalOpen(false),
         t
       }) : null
     ]
@@ -11220,7 +11686,6 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               t,
               onChanged: () => {
                 detail.refetch?.();
-                queryClient4.invalidateQueries?.({ queryKey: [ID] });
               }
             }),
             jsx18("div", {
@@ -11259,6 +11724,10 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       hltb: hltb.data?.[row.title],
       t
     });
+    const personal = row.personal ?? {};
+    const hasPersonal = Boolean(
+      personal.note || (personal.tags ?? []).length || personal.queue || personal.completed_at
+    );
     return jsxs14("section", {
       className: "hg-hero",
       children: [
@@ -11295,7 +11764,19 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               children: summary.map((item) => jsx18("span", { children: item.text }, item.id))
             }) : null
           ]
-        })
+        }),
+        blocks.includes("personal") ? jsx18(Tip, {
+          label: t("personal.open"),
+          children: jsx18(Button10, {
+            variant: "ghost",
+            size: "icon-sm",
+            "aria-label": t("personal.open"),
+            "aria-haspopup": "dialog",
+            className: `hg-hero__note${hasPersonal ? " hg-hero__note--active" : ""}`,
+            onClick: () => setPersonalOpen(true),
+            children: jsx18(Codicon2, { name: "note" })
+          })
+        }) : null
       ]
     });
   }
@@ -11334,9 +11815,6 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         t
       });
     }
-    if (id === "personal") {
-      return jsx18(PersonalBlock, { game: row, t });
-    }
     if (id === "hltb") {
       return jsx18(HltbBlock, {
         data: hltb.data?.[row.title],
@@ -11369,7 +11847,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 
 // desktop/src/pages/LibraryPage.js
 import { usePluginI18n as usePluginI18n2, useQuery as useQuery4 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback3, useEffect as useEffect6, useLayoutEffect, useMemo, useRef as useRef4, useState as useState7 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect8, useLayoutEffect, useMemo, useRef as useRef4, useState as useState7 } from "react";
 import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
@@ -11677,7 +12155,7 @@ function Pagination({ limit, offset, onChange, t, total }) {
       next < total ? jsx23(Button12, {
         variant: "ghost",
         size: "xs",
-        onClick: () => onChange({ limit: limit + PAGE_SIZES[1], offset: 0 }),
+        onClick: () => onChange({ limit: Math.min(200, limit + PAGE_SIZES[1]), offset: 0 }),
         children: t("library.load_more")
       }) : null
     ]
@@ -11698,7 +12176,7 @@ import {
   SearchField,
   SegmentedControl
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect5, useRef as useRef3 } from "react";
+import { useEffect as useEffect7, useRef as useRef3 } from "react";
 import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 
 // desktop/src/lib/keys.js
@@ -11709,6 +12187,10 @@ function shouldFocusSearch(event) {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return false;
   const target = event.target;
   if (target?.isContentEditable) return false;
+  if (target?.closest?.('[role="dialog"], [aria-modal="true"]')) return false;
+  if (typeof document !== "undefined" && document.querySelector('[role="dialog"], [aria-modal="true"]')) {
+    return false;
+  }
   return !EDITABLE.has(target?.tagName);
 }
 
@@ -11726,7 +12208,7 @@ function Toolbar({
 }) {
   const searchRef = useRef3(null);
   const chips = filterChips(filters, t);
-  useEffect5(() => {
+  useEffect7(() => {
     const onKey = (event) => {
       if (!shouldFocusSearch(event)) return;
       event.preventDefault();
@@ -11851,24 +12333,31 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const scrollRef = useRef4(null);
   const [filters, setFilters] = useState7(() => ({
     ...defaultFilters(config),
-    ...loadPrefs(storage)
+    ...loadPrefs(storage),
+    q: query ?? ""
   }));
-  useEffect6(() => {
+  useEffect8(() => {
     setFilters((current) => {
       if (current.q === query) return current;
       scrollMemory = 0;
       return { ...current, q: query ?? "", offset: 0 };
     });
   }, [query]);
-  const update = useCallback3((patch) => {
-    scrollMemory = 0;
-    setFilters((current) => {
-      const next = { ...current, ...patch };
-      if (!("offset" in patch)) next.offset = 0;
-      return next;
-    });
-  }, []);
-  useEffect6(() => {
+  const update = useCallback3(
+    (patch) => {
+      const keys = Object.keys(patch);
+      const viewOnly = keys.length === 1 && keys[0] === "view";
+      if (!viewOnly) scrollMemory = 0;
+      if ("q" in patch) onSearch?.(patch.q);
+      setFilters((current) => {
+        const next = { ...current, ...patch };
+        if (!("offset" in patch) && !viewOnly) next.offset = 0;
+        return next;
+      });
+    },
+    [onSearch]
+  );
+  useEffect8(() => {
     savePrefs(storage, filters);
   }, [filters, storage]);
   const overview = useQuery4({
@@ -11876,7 +12365,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     queryFn: () => api.overview(),
     staleTime: 3e4
   });
-  useEffect6(() => {
+  useEffect8(() => {
     const sections = overview.data?.sections;
     if (!sections) return;
     const counts = new Map(sections.map((item) => [item.id, item.count]));
@@ -11884,17 +12373,22 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       update({ section: "all" });
     }
   }, [config, filters.section, overview.data, update]);
+  const apiFilters = useMemo(() => {
+    const rest = { ...filters };
+    delete rest.view;
+    return rest;
+  }, [filters]);
   const games = useQuery4({
-    queryKey: [ID, "games", filters],
+    queryKey: [ID, "games", apiFilters],
     queryFn: () => api.games({
-      section: filters.section,
-      rating: filters.rating,
-      favorites: filters.favorites || void 0,
-      q: filters.q || void 0,
-      sort: filters.sort,
-      offset: filters.offset,
-      limit: filters.limit,
-      seed: filters.seed
+      section: apiFilters.section,
+      rating: apiFilters.rating,
+      favorites: apiFilters.favorites || void 0,
+      q: apiFilters.q || void 0,
+      sort: apiFilters.sort,
+      offset: apiFilters.offset,
+      limit: apiFilters.limit,
+      seed: apiFilters.seed
     }),
     staleTime: 3e4
   });
@@ -11902,7 +12396,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   useLayoutEffect(() => {
     const node = scrollRef.current;
     if (node) node.scrollTop = scrollMemory;
-  }, [items.length]);
+  }, [items.length, filters.offset, filters.section, filters.q, filters.sort, filters.limit]);
   const slugs = useMemo(() => items.map((game) => game.slug), [items]);
   const flags = cardFlags(config);
   const meta = useQuery4({
@@ -11911,7 +12405,10 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     enabled: flags.community && slugs.length > 0,
     staleTime: 10 * 6e4
   });
-  const clear = () => update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
+  const clear = () => {
+    onSearch?.("");
+    update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
+  };
   if (games.error) {
     return jsx25("div", {
       className: "hg-scroll hg-content",
@@ -11979,7 +12476,13 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   });
   function body() {
     if (loading) {
-      return jsx25(LibrarySkeleton, { t, count: 12, view: filters.view, style: gridStyle, ratio: coverRatio });
+      return jsx25(LibrarySkeleton, {
+        t,
+        count: 12,
+        view: filters.view,
+        style: gridStyle,
+        ratio: coverRatio
+      });
     }
     if (!items.length) {
       return jsx25(EmptyLibrary, {
@@ -12011,206 +12514,155 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
 }
 
 // desktop/src/pages/StatsPage.js
-import { EmptyState as EmptyState2, Skeleton as Skeleton8, usePluginI18n as usePluginI18n3, useQuery as useQuery5 } from "@hermes/plugin-sdk";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Codicon as Codicon7, EmptyState as EmptyState2, Skeleton as Skeleton8, useI18n, usePluginI18n as usePluginI18n3, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { jsx as jsx30, jsxs as jsxs25 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/BarChart.js
 import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/lib/charts.js
-function donutSegments(partition) {
-  const items = (partition ?? []).filter((item) => Number(item.count) > 0);
-  const total = items.reduce((sum, item) => sum + Number(item.count), 0);
-  if (!total) return [];
-  let offset = 0;
-  return items.map((item) => {
-    const pct = round(Number(item.count) / total * 100);
-    const segment = { id: item.id, count: Number(item.count), pct, offset };
-    offset = round(offset + pct);
-    return segment;
-  });
-}
 function barScale(values) {
   const numbers = (values ?? []).map((value) => Number(value) || 0);
   const max = Math.max(1, ...numbers);
   return { max, bars: numbers.map((value) => value / max) };
 }
-function round(value) {
-  return Math.round(value * 10) / 10;
+function sharePercent(value, total) {
+  const part = Number(value) || 0;
+  const whole = Number(total) || 0;
+  if (whole <= 0) return 0;
+  return Math.round(part / whole * 100);
+}
+function sparklinePoints(values, width = 120, height = 32, pad = 3) {
+  const numbers = (values ?? []).map((value) => Number(value) || 0);
+  if (numbers.length < 2) return null;
+  const min = Math.min(...numbers);
+  const max = Math.max(...numbers);
+  const span = max - min || 1;
+  const step = (width - pad * 2) / (numbers.length - 1);
+  const points = numbers.map((value, index) => [
+    round2(pad + index * step),
+    round2(height - pad - (value - min) / span * (height - pad * 2))
+  ]);
+  const line = points.map(([x, y]) => `${x},${y}`).join(" ");
+  const area = `${pad},${height - pad} ${line} ${width - pad},${height - pad}`;
+  return { line, area, points, last: points[points.length - 1] };
+}
+function round2(value) {
+  return Math.round(value * 100) / 100;
 }
 
 // desktop/src/components/charts/BarChart.js
-function BarChart({ items }) {
-  const { bars } = barScale(items.map((item) => item.value));
+function BarChart({ columns = 1, items, showShare = false }) {
+  const rows = items ?? [];
+  const values = rows.map((item) => Number(item.value) || 0);
+  const { bars } = barScale(values);
+  const total = values.reduce((sum, value) => sum + value, 0);
+  const grid = columns > 1;
+  const className = ["hg-chart", showShare ? "hg-chart--share" : "", grid ? "hg-chart--grid" : ""].filter(Boolean).join(" ");
   return jsx26("div", {
-    className: "hg-chart",
-    children: items.map(
-      (item, index) => jsxs22(
+    className,
+    role: "list",
+    style: grid ? {
+      "--hg-cols": String(columns),
+      "--hg-rows": String(Math.max(1, Math.ceil(rows.length / columns)))
+    } : void 0,
+    children: rows.map((item, index) => {
+      const share = sharePercent(values[index], total);
+      const title = showShare ? `${item.label}: ${item.value} (${share}%)` : `${item.label}: ${item.value}`;
+      return jsxs22(
         "div",
         {
           className: "hg-chart__row",
+          role: "listitem",
+          title,
           children: [
-            jsx26("span", {
-              className: "hg-chart__label",
-              title: item.label,
-              children: item.label
-            }),
+            jsx26("span", { className: "hg-chart__label", children: item.label }),
             jsx26("div", {
               className: "hg-chart__track",
               children: jsx26("div", {
                 className: "hg-chart__fill",
-                style: { width: `${Math.round(bars[index] * 100)}%`, background: item.color }
+                style: {
+                  width: `${Math.round(bars[index] * 100)}%`,
+                  minWidth: values[index] ? "2px" : 0,
+                  background: item.color
+                }
               })
             }),
-            jsx26("span", { className: "hg-chart__value", children: item.value })
+            jsx26("span", { className: "hg-chart__value hg-num", children: item.value }),
+            showShare ? jsx26("span", { className: "hg-chart__share hg-num", children: `${share}%` }) : null
           ]
         },
         item.key ?? item.label
-      )
-    )
+      );
+    })
   });
 }
 
-// desktop/src/components/charts/Donut.js
+// desktop/src/components/charts/ColumnChart.js
 import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
-var PALETTE = [
-  "var(--ui-accent)",
-  "var(--ui-blue)",
-  "var(--ui-green)",
-  "var(--ui-purple)",
-  "var(--ui-orange)",
-  "var(--ui-cyan)",
-  "var(--ui-yellow)",
-  "var(--ui-red)"
-];
-function Donut({ labels, segments, size = 148 }) {
-  const radius = 46;
-  const circumference = 2 * Math.PI * radius;
-  const total = segments.reduce((sum, item) => sum + item.count, 0);
-  return jsxs23("figure", {
-    className: "hg-donut",
-    children: [
-      jsxs23("svg", {
-        width: size,
-        height: size,
-        viewBox: "0 0 120 120",
-        role: "img",
-        "aria-label": labels.aria,
-        children: [
-          jsx27("circle", {
-            cx: 60,
-            cy: 60,
-            r: radius,
-            fill: "none",
-            stroke: "var(--ui-bg-tertiary)",
-            strokeWidth: 14
-          }),
-          ...segments.map(
-            (segment, index) => jsx27(
-              "circle",
-              {
-                cx: 60,
-                cy: 60,
-                r: radius,
-                fill: "none",
-                stroke: PALETTE[index % PALETTE.length],
-                strokeWidth: 14,
-                strokeDasharray: `${segment.pct / 100 * circumference} ${circumference}`,
-                strokeDashoffset: `${-(segment.offset / 100) * circumference}`,
-                transform: "rotate(-90 60 60)"
-              },
-              segment.id
-            )
-          ),
-          jsx27("text", {
-            x: 60,
-            y: 58,
-            textAnchor: "middle",
-            fontSize: "16",
-            fontWeight: "600",
-            fill: "var(--ui-text-primary)",
-            children: total
-          }),
-          jsx27("text", {
-            x: 60,
-            y: 72,
-            textAnchor: "middle",
-            fontSize: "8",
-            fill: "var(--ui-text-tertiary)",
-            children: labels.total
-          })
-        ]
-      }),
-      jsx27("figcaption", {
-        className: "hg-donut__legend",
-        children: segments.map(
-          (segment, index) => jsxs23(
-            "div",
-            {
-              className: "hg-donut__item",
-              children: [
-                jsx27("span", {
-                  className: "hg-donut__swatch",
-                  style: { background: PALETTE[index % PALETTE.length] }
-                }),
-                jsx27("span", {
-                  className: "hg-donut__name",
-                  children: labels.byId[segment.id] ?? segment.id
-                }),
-                jsx27("span", {
-                  className: "hg-donut__count",
-                  children: `${segment.count} \xB7 ${segment.pct}%`
+function ColumnChart({ items, label, showValues = false }) {
+  const rows = items ?? [];
+  const { max } = barScale(rows.map((item) => item.value));
+  const summary = rows.map((item) => `${item.label}: ${item.value}`).join(", ");
+  return jsx27("figure", {
+    className: `hg-columns${showValues ? " hg-columns--values" : ""}`,
+    role: "img",
+    "aria-label": label ? `${label}: ${summary}` : summary,
+    children: jsx27("div", {
+      className: "hg-columns__plot",
+      style: { "--hg-cols": String(Math.max(1, rows.length)) },
+      children: rows.map((item) => {
+        const value = Number(item.value) || 0;
+        return jsxs23(
+          "div",
+          {
+            className: "hg-columns__col",
+            title: `${item.label}: ${value}`,
+            children: [
+              jsx27("span", {
+                className: `hg-columns__value hg-num${showValues ? " hg-columns__value--static" : ""}`,
+                "aria-hidden": "true",
+                children: value
+              }),
+              jsx27("div", {
+                className: "hg-columns__bar-area",
+                children: jsx27("div", {
+                  className: "hg-columns__bar",
+                  style: {
+                    height: `${Math.round(value / max * 100)}%`,
+                    minHeight: value ? "2px" : "0",
+                    background: item.color
+                  }
                 })
-              ]
-            },
-            segment.id
-          )
-        )
+              }),
+              jsx27("span", { className: "hg-columns__tick", children: item.label })
+            ]
+          },
+          item.key ?? item.label
+        );
       })
-    ]
+    })
   });
 }
 
 // desktop/src/components/charts/Histogram.js
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
-var HEIGHT = 72;
+import { jsx as jsx28 } from "react/jsx-runtime";
 function Histogram({ items, label }) {
-  const { max } = barScale(items.map((item) => item.count));
-  return jsx28("figure", {
-    className: "hg-hist",
-    role: "img",
-    "aria-label": label,
-    children: items.map(
-      (item) => jsxs24(
-        "div",
-        {
-          className: "hg-hist__col",
-          title: `${item.rating}: ${item.count}`,
-          children: [
-            jsx28("div", {
-              className: "hg-hist__bar",
-              style: {
-                height: `${Math.round(item.count / max * HEIGHT)}px`,
-                minHeight: item.count ? "2px" : "0"
-              }
-            }),
-            jsx28("span", {
-              className: "hg-hist__tick",
-              children: item.rating === "unrated" ? "\u2014" : item.rating
-            })
-          ]
-        },
-        item.rating
-      )
-    )
+  return jsx28(ColumnChart, {
+    label,
+    items: (items ?? []).map((item) => ({
+      key: String(item.rating),
+      label: item.rating === "unrated" ? "\u2014" : String(item.rating),
+      value: item.count
+    }))
   });
 }
 
 // desktop/src/components/charts/StatTile.js
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
-function StatTile({ hint, label, value }) {
-  return jsxs25("div", {
-    className: "hg-tile",
+import { jsx as jsx29, jsxs as jsxs24 } from "react/jsx-runtime";
+function StatTile({ hint, label, lead = false, value }) {
+  return jsxs24("div", {
+    className: `hg-tile${lead ? " hg-tile--lead" : ""}`,
     children: [
       jsx29("span", { className: "hg-tile__label", children: label }),
       jsx29("span", { className: "hg-tile__value", children: value }),
@@ -12240,13 +12692,27 @@ function statLimits(config) {
 }
 
 // desktop/src/pages/StatsPage.js
+var STATUS_COLORS = {
+  completed: "var(--hg-status-completed)",
+  playing: "var(--hg-status-playing)",
+  dropped: "var(--hg-status-dropped)",
+  played_only: "var(--hg-status-played-only)",
+  backlog: "var(--hg-status-backlog)",
+  wishlist: "var(--hg-status-wishlist)"
+};
 var BANDS = [
-  { key: "high", labelKey: "stats.high", color: "var(--ui-green)" },
-  { key: "mid", labelKey: "stats.mid", color: "var(--ui-yellow)" },
+  { key: "high", labelKey: "stats.high", color: "var(--hg-good)" },
+  { key: "mid", labelKey: "stats.mid", color: "var(--hg-warn)" },
   { key: "low", labelKey: "stats.low", color: "var(--ui-red)" }
+];
+var BUDGET_ROWS = [
+  { key: "backlog", labelKey: "stats.budget_backlog", color: STATUS_COLORS.backlog },
+  { key: "wishlist", labelKey: "stats.budget_wishlist", color: STATUS_COLORS.wishlist },
+  { key: "completed", labelKey: "stats.budget_completed", color: STATUS_COLORS.completed }
 ];
 function StatsPage({ config, onOpenGame }) {
   const t = makeT(usePluginI18n3(ID));
+  const { locale } = useI18n();
   const api = getApi();
   const stats = useQuery5({
     queryKey: [ID, "stats"],
@@ -12307,30 +12773,17 @@ function StatsPage({ config, onOpenGame }) {
     });
   }
   const dropped = (data.status_partition ?? []).find((item) => item.id === "dropped")?.count ?? 0;
-  const segments = donutSegments(data.status_partition);
+  const partition = data.status_partition ?? [];
+  const showTiles = visible.has("tiles");
+  const showMix = visible.has("partition");
   const charts = [];
-  if (visible.has("partition")) {
-    charts.push(
-      card(
-        "stats.partition",
-        jsx30(Donut, {
-          segments,
-          labels: {
-            aria: t("stats.partition"),
-            total: t("stats.partition_total"),
-            byId: Object.fromEntries(
-              (data.status_partition ?? []).map((item) => [item.id, t(`sections.${item.id}`)])
-            )
-          }
-        })
-      )
-    );
-  }
   if (visible.has("bands")) {
     charts.push(
       card(
         "stats.bands",
-        jsx30(BarChart, {
+        jsx30(ColumnChart, {
+          label: t("stats.bands"),
+          showValues: true,
           items: BANDS.map((band) => ({
             key: band.key,
             label: t(band.labelKey),
@@ -12350,145 +12803,315 @@ function StatsPage({ config, onOpenGame }) {
     );
   }
   if (visible.has("genres")) {
+    const genres = (data.genres ?? []).slice(0, limits.genres);
     charts.push(
       card(
         "stats.genres",
-        jsxs26("div", {
+        jsxs25("div", {
           className: "hg-stack hg-stack--sm",
           children: [
-            jsx30(BarChart, {
-              items: (data.genres ?? []).slice(0, limits.genres).map((item) => ({
+            genres.length ? jsx30(BarChart, {
+              columns: 2,
+              showShare: true,
+              items: genres.map((item) => ({
                 key: item.name,
                 label: item.name,
                 value: item.count
               }))
-            }),
+            }) : jsx30("p", { className: "hg-note", children: "\u2014" }),
             jsx30("p", {
-              className: "hg-note",
+              className: "hg-stat-card__foot",
               children: t("stats.coverage", {
                 count: data.coverage?.meta ?? 0,
                 total: data.coverage?.total ?? totals.total
               })
             })
           ]
-        })
+        }),
+        { wide: true }
       )
     );
   }
   if (visible.has("lengths")) {
+    const lengths = data.lengths ?? [];
     charts.push(
       card(
         "stats.lengths",
-        jsx30(BarChart, {
-          items: (data.lengths ?? []).map((item) => ({
+        lengths.length ? jsx30(ColumnChart, {
+          label: t("stats.lengths"),
+          showValues: true,
+          items: lengths.map((item) => ({
             key: item.id,
             label: t(`stats.${item.id}`),
             value: item.count
           }))
-        })
+        }) : jsx30("p", { className: "hg-note", children: "\u2014" })
       )
     );
   }
   if (visible.has("years")) {
+    const years = (data.years ?? []).slice(0, limits.years);
     charts.push(
       card(
         "stats.years",
-        jsx30(BarChart, {
-          items: (data.years ?? []).slice(0, limits.years).map((item) => ({
+        years.length ? jsx30(ColumnChart, {
+          label: t("stats.years"),
+          items: years.map((item) => ({
             key: String(item.year),
             label: String(item.year),
             value: item.count
           }))
+        }) : jsx30("p", { className: "hg-note", children: "\u2014" })
+      )
+    );
+  }
+  const split = [];
+  if (visible.has("budget") && data.budget) {
+    split.push(card("stats.budget", budgetView(data.budget)));
+  }
+  if (visible.has("history")) {
+    split.push(card("stats.history", historyView()));
+  }
+  const recentGames = data.recent ?? [];
+  const droppedGames = data.dropped ?? [];
+  const tail = [];
+  if (recentGames.length || visible.has("recent")) {
+    tail.push(
+      card(
+        "stats.recent",
+        recentGames.length ? jsx30("div", {
+          className: "hg-pills hg-stats__pills",
+          children: recentGames.map(
+            (game) => jsx30(
+              "button",
+              {
+                type: "button",
+                className: "hg-pill",
+                onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
+                children: game.title
+              },
+              game.slug
+            )
+          )
+        }) : jsx30("p", { className: "hg-note", children: "\u2014" })
+      )
+    );
+  }
+  if (visible.has("dropped") && droppedGames.length) {
+    tail.push(
+      card(
+        "stats.dropped_title",
+        jsx30("div", {
+          className: "hg-pills hg-stats__pills",
+          children: droppedGames.map(
+            (game) => jsx30(
+              "button",
+              {
+                type: "button",
+                className: "hg-pill",
+                onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
+                children: game.title
+              },
+              game.slug
+            )
+          )
         })
       )
     );
   }
   return jsx30("div", {
     className: "hg-scroll",
-    children: jsxs26("div", {
-      className: "hg-content hg-stack",
+    children: jsxs25("div", {
+      className: "hg-content hg-stats-page",
       children: [
-        visible.has("tiles") ? jsxs26("div", {
-          className: "hg-tiles",
+        showTiles || showMix ? jsxs25("section", {
+          className: "hg-stats__overview",
           children: [
-            tile("stats.total", totals.total),
-            tile("stats.rated", totals.rated, t("stats.unrated", { count: totals.unrated })),
-            tile("stats.average", t("stats.avg_rating", { value: totals.average_rating ?? 0 })),
-            tile("stats.favorites", totals.favorites),
-            tile("stats.completed", totals.completed),
-            tile("stats.dropped", dropped)
+            showTiles ? jsxs25("div", {
+              className: "hg-stats__strip",
+              children: [
+                jsx30(
+                  StatTile,
+                  { lead: true, label: t("stats.total"), value: totals.total },
+                  "total"
+                ),
+                jsx30(
+                  StatTile,
+                  {
+                    label: t("stats.rated"),
+                    value: totals.rated,
+                    hint: totals.unrated ? t("stats.unrated_count", { count: totals.unrated }) : null
+                  },
+                  "rated"
+                ),
+                jsx30(
+                  StatTile,
+                  {
+                    label: t("stats.average"),
+                    value: t("stats.avg_rating", { value: totals.average_rating ?? 0 })
+                  },
+                  "average"
+                ),
+                jsx30(
+                  StatTile,
+                  { label: t("stats.favorites"), value: totals.favorites },
+                  "favorites"
+                ),
+                jsx30(
+                  StatTile,
+                  { label: t("stats.completed"), value: totals.completed },
+                  "completed"
+                ),
+                jsx30(StatTile, { label: t("stats.dropped"), value: dropped }, "dropped")
+              ]
+            }) : null,
+            showTiles && showMix ? jsx30("div", { className: "hg-stats__rule" }) : null,
+            showMix ? statusMix(partition, totals.total) : null
           ]
         }) : null,
-        charts.length ? jsx30("div", { className: "hg-charts", children: charts }) : null,
-        visible.has("budget") && data.budget ? section("stats.budget", budgetView(data.budget)) : null,
-        visible.has("history") ? section("stats.history", historyView()) : null,
-        visible.has("series") ? section("stats.series", seriesTable(data.series ?? [], limits.series)) : null,
-        visible.has("top") ? section("stats.top", topPodium(data.top_games ?? [], limits.top)) : null,
-        visible.has("recent") ? section(
-          "stats.recent",
-          jsx30("div", {
-            className: "hg-chips",
-            children: (data.recent ?? []).map(
-              (game) => jsx30(
-                "button",
-                {
-                  type: "button",
-                  className: "hg-pill",
-                  onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
-                  children: game.title
-                },
-                game.slug
-              )
-            )
-          })
-        ) : null,
-        visible.has("dropped") && data.dropped?.length ? section(
-          "stats.dropped_title",
-          jsx30("div", {
-            className: "hg-chips",
-            children: data.dropped.map(
-              (game) => jsx30(
-                "button",
-                {
-                  type: "button",
-                  className: "hg-pill",
-                  onClick: () => onOpenGame?.({ slug: game.slug, title: game.title, id: game.slug }),
-                  children: game.title
-                },
-                game.slug
-              )
-            )
-          })
-        ) : null
+        charts.length ? jsx30("div", { className: "hg-stats__grid", children: charts }) : null,
+        split.length ? jsx30("div", { className: "hg-stats__split", children: split }) : null,
+        visible.has("series") ? card("stats.series", seriesTable(data.series ?? [], limits.series), { wide: true }) : null,
+        visible.has("top") ? card("stats.top", topPodium(data.top_games ?? [], limits.top), { wide: true }) : null,
+        tail.length ? jsx30("div", { className: "hg-stats__split", children: tail }) : null
       ]
     })
   });
-  function budgetView(budget) {
-    const rows = [
-      ["backlog", "stats.budget_backlog"],
-      ["wishlist", "stats.budget_wishlist"],
-      ["completed", "stats.budget_completed"]
-    ];
-    return jsxs26("div", {
-      className: "hg-stack hg-stack--sm",
+  function statusMix(items, total) {
+    const segments = items.filter((item) => Number(item.count) > 0);
+    const legend = items.map((item) => {
+      const count = Number(item.count) || 0;
+      return {
+        id: item.id,
+        count,
+        pct: sharePercent(count, total)
+      };
+    });
+    const summary = legend.map((item) => `${t(`sections.${item.id}`)}: ${item.count} (${item.pct}%)`).join(", ");
+    return jsxs25("div", {
+      className: "hg-mix",
       children: [
+        jsxs25("div", {
+          className: "hg-mix__head",
+          children: [
+            jsx30("h3", { className: "hg-stat-card__title", children: t("stats.partition") }),
+            jsx30("span", {
+              className: "hg-mix__total hg-num",
+              children: `${total} ${t("stats.partition_total")}`
+            })
+          ]
+        }),
         jsx30("div", {
-          className: "hg-tiles",
-          children: rows.map(([key, labelKey]) => {
-            const bucket = budget?.[key] ?? {};
-            return jsx30(
-              StatTile,
+          className: "hg-mix__bar",
+          role: "img",
+          "aria-label": `${t("stats.partition")}: ${summary}`,
+          children: segments.map(
+            (item) => jsx30(
+              "span",
               {
-                label: t(labelKey),
-                value: t("stats.budget_hours", { hours: bucket.hours ?? 0 }),
-                hint: t("stats.budget_games", { count: bucket.games ?? 0 })
+                className: "hg-mix__seg",
+                title: `${t(`sections.${item.id}`)}: ${item.count} (${sharePercent(item.count, total)}%)`,
+                style: {
+                  flexGrow: Number(item.count),
+                  background: STATUS_COLORS[item.id] ?? "var(--ui-accent)"
+                }
               },
-              key
-            );
-          })
+              item.id
+            )
+          )
+        }),
+        jsx30("div", {
+          className: "hg-mix__legend",
+          children: legend.map(
+            (item) => jsxs25(
+              "div",
+              {
+                className: `hg-mix__item${item.count ? "" : " hg-mix__item--zero"}`,
+                children: [
+                  jsx30("span", {
+                    className: "hg-mix__swatch",
+                    style: { background: STATUS_COLORS[item.id] ?? "var(--ui-accent)" }
+                  }),
+                  jsx30("span", {
+                    className: "hg-mix__name",
+                    title: t(`sections.${item.id}`),
+                    children: t(`sections.${item.id}`)
+                  }),
+                  jsx30("span", { className: "hg-mix__count hg-num", children: item.count }),
+                  jsx30("span", { className: "hg-mix__pct hg-num", children: `${item.pct}%` })
+                ]
+              },
+              item.id
+            )
+          )
+        })
+      ]
+    });
+  }
+  function budgetView(budget) {
+    const items = BUDGET_ROWS.map((row) => {
+      const bucket = budget?.[row.key] ?? {};
+      return {
+        ...row,
+        hours: Number(bucket.hours) || 0,
+        games: Number(bucket.games) || 0
+      };
+    });
+    const totalHours = items.reduce((sum, item) => sum + item.hours, 0);
+    const barLabel = items.map((item) => `${t(item.labelKey)}: ${t("stats.budget_hours", { hours: item.hours })}`).join(", ");
+    return jsxs25("div", {
+      className: "hg-budget",
+      children: [
+        totalHours > 0 ? jsx30("div", {
+          className: "hg-mix__bar hg-budget__bar",
+          role: "img",
+          "aria-label": `${t("stats.budget")}: ${barLabel}`,
+          children: items.filter((item) => item.hours > 0).map(
+            (item) => jsx30(
+              "span",
+              {
+                className: "hg-mix__seg",
+                title: `${t(item.labelKey)}: ${t("stats.budget_hours", { hours: item.hours })}`,
+                style: { flexGrow: item.hours, background: item.color }
+              },
+              item.key
+            )
+          )
+        }) : null,
+        jsx30("div", {
+          className: "hg-budget__cells",
+          children: items.map(
+            (item) => jsxs25(
+              "div",
+              {
+                className: "hg-budget__cell",
+                children: [
+                  jsxs25("span", {
+                    className: "hg-budget__label",
+                    children: [
+                      jsx30("span", {
+                        className: "hg-mix__swatch",
+                        style: { background: item.color }
+                      }),
+                      t(item.labelKey)
+                    ]
+                  }),
+                  jsx30("span", {
+                    className: "hg-budget__value",
+                    children: t("stats.budget_hours", { hours: item.hours })
+                  }),
+                  jsx30("span", {
+                    className: "hg-budget__hint",
+                    children: t("stats.budget_games", { count: item.games })
+                  })
+                ]
+              },
+              item.key
+            )
+          )
         }),
         jsx30("p", {
-          className: "hg-note",
+          className: "hg-stat-card__foot",
           children: t("stats.budget_coverage", {
             covered: budget?.coverage?.with_hltb ?? 0,
             total: budget?.coverage?.total ?? 0
@@ -12505,7 +13128,7 @@ function StatsPage({ config, onOpenGame }) {
         children: errorText(t, historyQuery.error)
       });
     }
-    if (historyQuery.isPending) return jsx30(Skeleton8, { style: { height: "80px" } });
+    if (historyQuery.isPending) return jsx30(Skeleton8, { style: { height: "96px" } });
     const history = historyQuery.data ?? {};
     const snapshots = history.snapshots ?? [];
     if (!snapshots.length) {
@@ -12513,85 +13136,139 @@ function StatsPage({ config, onOpenGame }) {
     }
     const diff = history.latest_diff;
     const insights = history.insights ?? [];
-    return jsxs26("div", {
-      className: "hg-stack hg-stack--sm",
+    const spark = sparklinePoints(
+      snapshots.map((item) => Number(item.total ?? item.totals?.total ?? 0) || 0)
+    );
+    const rows = diff ? [
+      diffRow("stats.history_added", diff.added, "added"),
+      diffRow("stats.history_completed", diff.completed, "done"),
+      diffRow("stats.history_dropped", diff.dropped, "dropped"),
+      ratingRow(diff.rating_changed)
+    ].filter(Boolean) : [];
+    return jsxs25("div", {
+      className: "hg-history",
       children: [
         insights.length ? jsx30("div", {
-          className: "hg-chips",
+          className: "hg-history__insights",
           children: insights.map(
-            (item, index) => jsx30(
+            (item, index) => jsxs25(
               "span",
-              { className: "hg-note", children: t(`stats.insight_${item.code}`, item.params) },
+              {
+                className: "hg-insight",
+                children: [
+                  jsx30("span", {
+                    className: "hg-insight__icon",
+                    children: jsx30(Codicon7, { name: insightIcon(item.code) })
+                  }),
+                  jsx30("span", {
+                    children: t(`stats.insight_${item.code}`, item.params)
+                  })
+                ]
+              },
               `${item.code}-${index}`
             )
           )
         }) : null,
-        diff ? jsxs26("div", {
-          className: "hg-stack hg-stack--xs",
+        rows.length ? jsx30("div", { className: "hg-history__diff", children: rows }) : null,
+        jsxs25("div", {
+          className: "hg-history__snaps",
           children: [
-            diffRow("stats.history_added", diff.added),
-            diffRow("stats.history_completed", diff.completed),
-            diffRow("stats.history_dropped", diff.dropped),
-            ratingRow(diff.rating_changed)
-          ].filter(Boolean)
-        }) : null,
-        jsxs26("div", {
-          className: "hg-stack hg-stack--xs",
-          children: [
-            jsx30("span", { className: "hg-label", children: t("stats.history_snapshots") }),
-            ...snapshots.slice(-5).reverse().map(
-              (item) => jsx30(
-                "p",
-                {
-                  className: "hg-note",
-                  children: `${String(item.synced_at || "").slice(0, 10)} \xB7 ${item.total ?? 0}`
-                },
-                item.synced_at
-              )
-            )
+            spark ? jsxs25("div", {
+              className: "hg-spark",
+              children: jsxs25("svg", {
+                viewBox: "0 0 120 32",
+                role: "img",
+                "aria-label": t("stats.history_snapshots"),
+                children: [
+                  jsx30("polygon", { className: "hg-spark__area", points: spark.area }),
+                  jsx30("polyline", { className: "hg-spark__line", points: spark.line }),
+                  jsx30("circle", {
+                    className: "hg-spark__dot",
+                    cx: spark.last[0],
+                    cy: spark.last[1],
+                    r: 2.5
+                  })
+                ]
+              })
+            }) : null,
+            jsxs25("div", {
+              className: "hg-history__snap-list",
+              children: [
+                jsx30("span", {
+                  className: "hg-label",
+                  children: t("stats.history_snapshots")
+                }),
+                ...snapshots.slice(-5).reverse().map(
+                  (item) => jsxs25(
+                    "div",
+                    {
+                      className: "hg-history__snap",
+                      children: [
+                        jsx30("span", {
+                          className: "hg-history__snap-date",
+                          children: shortDate(item.synced_at, locale)
+                        }),
+                        jsx30("span", {
+                          className: "hg-history__snap-total hg-num",
+                          children: item.total ?? 0
+                        })
+                      ]
+                    },
+                    item.synced_at
+                  )
+                )
+              ]
+            })
           ]
         })
       ]
     });
   }
-  function diffRow(labelKey, items) {
+  function diffRow(labelKey, items, tone) {
     if (!items?.length) return null;
-    const names = items.slice(0, 6).map((item) => item.title).join(", ");
-    const more = items.length > 6 ? ` +${items.length - 6}` : "";
-    return jsxs26("p", {
-      className: "hg-note",
-      children: [jsx30("strong", { children: `${t(labelKey)}: ` }), `${names}${more}`]
+    const names = items.slice(0, 4).map((item) => item.title).join(", ");
+    const more = items.length > 4 ? ` +${items.length - 4}` : "";
+    return jsxs25("div", {
+      className: `hg-diff hg-diff--${tone}`,
+      children: [
+        jsx30("span", { className: "hg-diff__label", children: t(labelKey) }),
+        jsx30("span", {
+          className: "hg-diff__names",
+          title: items.map((item) => item.title).join(", "),
+          children: `${names}${more}`
+        }),
+        jsx30("span", { className: "hg-diff__count hg-num", children: items.length })
+      ]
     });
   }
   function ratingRow(items) {
     if (!items?.length) return null;
-    const text = items.slice(0, 6).map((item) => `${item.title} ${item.from ?? "\u2014"} \u2192 ${item.to ?? "\u2014"}`).join(", ");
-    return jsxs26("p", {
-      className: "hg-note",
-      children: [jsx30("strong", { children: `${t("stats.history_rating")}: ` }), text]
+    const text = items.slice(0, 4).map((item) => `${item.title} ${item.from ?? "\u2014"} \u2192 ${item.to ?? "\u2014"}`).join(", ");
+    const more = items.length > 4 ? ` +${items.length - 4}` : "";
+    return jsxs25("div", {
+      className: "hg-diff hg-diff--rating",
+      children: [
+        jsx30("span", { className: "hg-diff__label", children: t("stats.history_rating") }),
+        jsx30("span", {
+          className: "hg-diff__names",
+          title: items.map((item) => item.title).join(", "),
+          children: `${text}${more}`
+        }),
+        jsx30("span", { className: "hg-diff__count hg-num", children: items.length })
+      ]
     });
   }
-  function tile(labelKey, value, hint) {
-    return jsx30(StatTile, { label: t(labelKey), value, hint }, labelKey);
-  }
-  function card(labelKey, children) {
-    return jsxs26(
+  function card(labelKey, children, options = {}) {
+    return jsxs25(
       "section",
       {
-        className: "hg-section hg-chart-card",
-        children: [jsx30("h3", { className: "hg-label", children: t(labelKey) }), children]
-      },
-      labelKey
-    );
-  }
-  function section(labelKey, children) {
-    return jsxs26(
-      "section",
-      {
-        className: "hg-section",
+        className: `hg-stat-card${options.wide ? " hg-stat-card--wide" : ""}`,
         children: [
-          jsx30("h3", { className: "hg-label", children: t(labelKey) }),
-          jsx30("div", { className: "hg-panel", children })
+          jsx30("header", {
+            className: "hg-stat-card__head",
+            children: jsx30("h3", { className: "hg-stat-card__title", children: t(labelKey) })
+          }),
+          children
         ]
       },
       labelKey
@@ -12599,42 +13276,56 @@ function StatsPage({ config, onOpenGame }) {
   }
   function seriesTable(rows, limit) {
     if (!rows.length) return jsx30("p", { className: "hg-note", children: "\u2014" });
-    return jsxs26("div", {
+    return jsxs25("div", {
       className: "hg-table hg-table--series",
       children: [
-        jsxs26("div", {
+        jsxs25("div", {
           className: "hg-table__row hg-table__head",
           children: [
             jsx30("span", {}),
             jsx30("span", { className: "hg-table__num", children: t("stats.series_count") }),
             jsx30("span", { className: "hg-table__num", children: t("stats.series_completed") }),
             jsx30("span", { className: "hg-table__num", children: t("stats.series_avg") }),
-            jsx30("span", { children: t("stats.series_best") })
+            jsx30("span", { className: "hg-table__best", children: t("stats.series_best") })
           ]
         }),
-        ...rows.slice(0, limit).map(
-          (row) => jsxs26(
+        ...rows.slice(0, limit).map((row) => {
+          const share = sharePercent(row.completed, row.count);
+          return jsxs25(
             "div",
             {
               className: "hg-table__row",
               children: [
                 jsx30("span", { className: "hg-table__name", title: row.name, children: row.name }),
                 jsx30("span", { className: "hg-table__num", children: row.count }),
-                jsx30("span", { className: "hg-table__num", children: row.completed }),
+                jsxs25("span", {
+                  className: "hg-table__done",
+                  title: `${row.completed}/${row.count}`,
+                  children: [
+                    jsx30("span", {
+                      className: "hg-meter",
+                      children: jsx30("span", {
+                        className: "hg-meter__fill",
+                        style: { width: `${share}%` }
+                      })
+                    }),
+                    jsx30("span", { className: "hg-table__num", children: row.completed })
+                  ]
+                }),
                 jsx30("span", {
                   className: "hg-table__num",
                   children: row.avg ? `${row.avg}/10` : "\u2014"
                 }),
                 jsx30("span", {
-                  className: "hg-table__name",
+                  className: "hg-table__best",
                   title: row.best || "",
                   children: row.best || "\u2014"
                 })
               ]
             },
             row.name
-          )
-        )
+          );
+        })
       ]
     });
   }
@@ -12642,7 +13333,7 @@ function StatsPage({ config, onOpenGame }) {
     return jsx30("div", {
       className: "hg-top",
       children: games.slice(0, limit).map(
-        (game) => jsxs26(
+        (game, index) => jsxs25(
           "button",
           {
             type: "button",
@@ -12650,15 +13341,37 @@ function StatsPage({ config, onOpenGame }) {
             "data-focus-id": game.slug,
             onClick: () => onOpenGame?.(game),
             children: [
-              jsx30(Cover, {
-                className: "hg-top__cover",
-                fallbackClassName: "hg-top__cover",
-                src: game.cover
+              jsxs25("span", {
+                className: "hg-top__cover-wrap",
+                children: [
+                  jsx30(Cover, {
+                    className: "hg-top__cover",
+                    fallbackClassName: "hg-top__cover",
+                    alt: game.title,
+                    src: game.cover
+                  }),
+                  jsx30("span", {
+                    className: "hg-top__rank hg-num",
+                    children: index + 1
+                  })
+                ]
               }),
-              jsx30("span", { className: "hg-top__title", title: game.title, children: game.title }),
-              jsx30("span", {
-                className: "hg-top__meta",
-                children: t("library.card_rating", { value: game.rating })
+              jsxs25("span", {
+                className: "hg-top__body",
+                children: [
+                  jsx30("span", {
+                    className: "hg-top__title",
+                    title: game.title,
+                    children: game.title
+                  }),
+                  jsxs25("span", {
+                    className: "hg-top__meta",
+                    children: [
+                      jsx30(Codicon7, { name: "star-full", className: "hg-top__star" }),
+                      t("library.card_rating", { value: game.rating })
+                    ]
+                  })
+                ]
               })
             ]
           },
@@ -12668,11 +13381,17 @@ function StatsPage({ config, onOpenGame }) {
     });
   }
 }
+function insightIcon(code) {
+  if (code === "completed_more") return "check";
+  if (code === "rating_up" || code === "backlog_grew") return "arrow-up";
+  if (code === "rating_down" || code === "backlog_shrank") return "arrow-down";
+  return "info";
+}
 
 // desktop/src/pages/Onboarding.js
-import { Badge as Badge9, Button as Button14, Codicon as Codicon7, Input as Input3, Loader as Loader2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback4, useEffect as useEffect7, useState as useState8 } from "react";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Badge as Badge9, Button as Button14, Codicon as Codicon8, Input as Input3, Loader as Loader2 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback4, useEffect as useEffect9, useState as useState8 } from "react";
+import { jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
 function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   const api = getApi();
   const [step, setStep] = useState8(initialStep ?? "connect");
@@ -12705,12 +13424,13 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
       if (profile) await api.setAccount(name);
       await api.sync();
       setSyncing(true);
+      setBusy(false);
     } catch (exc) {
       setError(errorText(t, exc));
       setBusy(false);
     }
   }, [api, profile, t, username]);
-  useEffect7(() => {
+  useEffect9(() => {
     if (!syncing || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -12744,17 +13464,17 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
     return jsx31("div", {
       className: "hg-onboard",
       dir,
-      children: jsxs27("div", {
+      children: jsxs26("div", {
         className: "hg-onboard__card",
         children: [
           icon(),
           jsx31("h2", { className: "hg-onboard__title", children: t("onboarding.sync_title") }),
           jsx31("p", { className: "hg-onboard__body", children: t("onboarding.sync_body") }),
-          jsxs27("div", {
+          jsxs26("div", {
             className: "hg-onboard__account",
             children: [
               profile?.avatar ? jsx31("img", { src: profile.avatar, alt: "", className: "hg-onboard__avatar" }) : null,
-              jsxs27("div", {
+              jsxs26("div", {
                 className: "hg-grow",
                 children: [
                   jsx31("div", { children: profile?.display_name || name }),
@@ -12765,13 +13485,13 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
             ]
           }),
           error ? jsx31("p", { role: "alert", className: "hg-error", children: error }) : null,
-          syncing ? jsxs27("div", {
+          syncing ? jsxs26("div", {
             role: "status",
             "aria-live": "polite",
             className: "hg-onboard__progress",
             children: [
               jsx31(Loader2, { className: "hg-onboard__spinner", "aria-hidden": "true" }),
-              jsxs27("div", {
+              jsxs26("div", {
                 children: [
                   jsx31("div", {
                     children: progress?.phase ? format(t("library.sync_progress"), { phase: progress.phase }) : t("library.sync_running")
@@ -12785,7 +13505,7 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
               })
             ]
           }) : null,
-          jsxs27("div", {
+          jsxs26("div", {
             className: "hg-row hg-row--wrap",
             children: [
               jsx31(Button14, {
@@ -12818,13 +13538,13 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   return jsx31("div", {
     className: "hg-onboard",
     dir,
-    children: jsxs27("div", {
+    children: jsxs26("div", {
       className: "hg-onboard__card",
       children: [
         icon(),
         jsx31("h2", { className: "hg-onboard__title", children: t("onboarding.title") }),
         jsx31("p", { className: "hg-onboard__body", children: t("onboarding.body") }),
-        jsxs27("form", {
+        jsxs26("form", {
           className: "hg-onboard__form",
           onSubmit: (event) => {
             event.preventDefault();
@@ -12853,7 +13573,7 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   function icon() {
     return jsx31("div", {
       className: "hg-onboard__icon",
-      children: jsx31(Codicon7, { name: "game" })
+      children: jsx31(Codicon8, { name: "game" })
     });
   }
 }
@@ -12865,7 +13585,7 @@ var TABS2 = [
 ];
 function App({ ctx, initialTab, initialPlaying = false }) {
   const t = makeT(usePluginI18n4(ID));
-  const { locale } = useI18n();
+  const { locale } = useI18n2();
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
   const api = getApi();
   const [tab, setTab] = useState9(() => initialTab ?? loadTab(ctx?.storage));
@@ -12874,6 +13594,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
   const [forceConnect, setForceConnect] = useState9(false);
   const [openGame, setOpenGame] = useState9(null);
   const [playing, setPlaying] = useState9(Boolean(initialPlaying));
+  const [playExcluded, setPlayExcluded] = useState9([]);
   const [sync, setSync] = useState9(null);
   const pendingFocus = useRef5("");
   const cancelFocus = useRef5(null);
@@ -12885,20 +13606,20 @@ function App({ ctx, initialTab, initialPlaying = false }) {
     staleTime: 15e3
   });
   const config = useQuery6({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  useEffect8(() => {
+  useEffect10(() => {
     if (health.data) $health.set(health.data);
   }, [health.data]);
-  useEffect8(() => {
+  useEffect10(() => {
     if (config.data) $config.set(config.data);
   }, [config.data]);
-  useEffect8(() => {
+  useEffect10(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
-  useEffect8(() => {
+  useEffect10(() => {
     saveTab(ctx?.storage, tab);
   }, [ctx, tab]);
-  useEffect8(() => {
+  useEffect10(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250);
     return () => clearTimeout(id);
   }, [search]);
@@ -12912,19 +13633,21 @@ function App({ ctx, initialTab, initialPlaying = false }) {
     cancelFocus.current?.();
     cancelFocus.current = restoreFocus(document, pendingFocus.current);
   }, []);
-  useEffect8(() => () => cancelFocus.current?.(), []);
+  useEffect10(() => () => cancelFocus.current?.(), []);
   const refresh = useCallback5(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()]);
-    await queryClient5.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient4.invalidateQueries?.({ queryKey: [ID] });
   }, [health, config]);
+  const suggestLimit = Number(config.data?.suggest?.limit ?? 5);
   const suggestions = useQuery6({
-    queryKey: [ID, "play"],
-    queryFn: () => api.suggest({ limit: 8 }),
+    queryKey: [ID, "play", playExcluded, suggestLimit],
+    queryFn: () => api.suggest({ limit: suggestLimit, exclude: playExcluded.join(",") }),
     enabled: playing,
     staleTime: 0
   });
   const hasLibrary = Boolean(health.data?.has_library);
-  useEffect8(() => {
+  const syncRunning = Boolean(sync?.running);
+  useEffect10(() => {
     if (!hasLibrary || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -12935,19 +13658,19 @@ function App({ ctx, initialTab, initialPlaying = false }) {
       }
     };
     tick();
-    const stop = ctx.setInterval(tick, 3e3);
+    const stop = ctx.setInterval(tick, syncRunning ? 3e3 : 15e3);
     return () => {
       alive = false;
       stop?.();
     };
-  }, [api, ctx, hasLibrary]);
-  useEffect8(() => {
+  }, [api, ctx, hasLibrary, syncRunning]);
+  useEffect10(() => {
     const key = syncKey(sync);
     if (!key || key === finishedSync.current) return;
     finishedSync.current = key;
     refresh();
   }, [sync, refresh]);
-  useEffect8(() => {
+  useEffect10(() => {
     if (autoTried.current || !health.data || !config.data) return;
     if (!autoSyncDue(config.data, health.data)) return;
     autoTried.current = true;
@@ -12992,11 +13715,13 @@ function App({ ctx, initialTab, initialPlaying = false }) {
   const syncNow = async () => {
     try {
       await api.sync();
+    } catch (err) {
+      host5.notify?.({ kind: "error", message: String(err?.message ?? err) });
     } finally {
       refresh();
     }
   };
-  return jsxs28("div", {
+  return jsxs27("div", {
     className: "hg-page",
     dir,
     children: [
@@ -13025,9 +13750,16 @@ function App({ ctx, initialTab, initialPlaying = false }) {
       playing ? jsx32(PlayDialog, {
         error: suggestions.error,
         items: suggestions.data?.items,
-        loading: suggestions.isPending,
-        onAnother: () => suggestions.refetch?.(),
-        onClose: () => setPlaying(false),
+        loading: suggestions.isPending || suggestions.isFetching,
+        onAnother: () => {
+          const slugs = (suggestions.data?.items ?? []).map((item) => item.slug).filter(Boolean);
+          if (slugs.length) setPlayExcluded((current) => [.../* @__PURE__ */ new Set([...current, ...slugs])]);
+          else suggestions.refetch?.();
+        },
+        onClose: () => {
+          setPlaying(false);
+          setPlayExcluded([]);
+        },
         onOpen: (item) => {
           setPlaying(false);
           openGameFrom(item);
@@ -13064,11 +13796,14 @@ function App({ ctx, initialTab, initialPlaying = false }) {
             variant: "secondary",
             size: "icon-xs",
             "aria-label": t("app.what_to_play"),
-            onClick: () => setPlaying(true),
-            children: jsx32(Codicon8, { name: "play" })
+            onClick: () => {
+              setPlayExcluded([]);
+              setPlaying(true);
+            },
+            children: jsx32(Codicon9, { name: "play" })
           })
         }),
-        jsxs28(DropdownMenu2, {
+        jsxs27(DropdownMenu2, {
           children: [
             jsx32(DropdownMenuTrigger2, {
               asChild: true,
@@ -13076,10 +13811,10 @@ function App({ ctx, initialTab, initialPlaying = false }) {
                 variant: "ghost",
                 size: "icon-xs",
                 "aria-label": t("app.more"),
-                children: jsx32(Codicon8, { name: "ellipsis" })
+                children: jsx32(Codicon9, { name: "ellipsis" })
               })
             }),
-            jsxs28(DropdownMenuContent2, {
+            jsxs27(DropdownMenuContent2, {
               align: "end",
               children: [
                 jsx32(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
@@ -13126,9 +13861,9 @@ function App({ ctx, initialTab, initialPlaying = false }) {
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n5, useI18n as useI18n3, useQuery as useQuery12, queryClient as queryClient10 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback6, useEffect as useEffect10, useRef as useRef6, useState as useState15 } from "react";
-import { jsx as jsx45, jsxs as jsxs41 } from "react/jsx-runtime";
+import { usePluginI18n as usePluginI18n5, useI18n as useI18n4, useQuery as useQuery12, queryClient as queryClient10 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback6, useEffect as useEffect12, useRef as useRef8, useState as useState15 } from "react";
+import { jsx as jsx45, jsxs as jsxs40 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
@@ -13151,14 +13886,14 @@ function mergeDeep(base, patch) {
 }
 
 // desktop/src/pages/settings/AccountSection.js
-import { Button as Button17, ConfirmDialog as ConfirmDialog3, Input as Input5, ListRow as ListRow2, host as host6 } from "@hermes/plugin-sdk";
+import { Button as Button17, ConfirmDialog as ConfirmDialog3, Input as Input5, ListRow as ListRow2, host as host6, queryClient as queryClient6 } from "@hermes/plugin-sdk";
 import { useState as useState11 } from "react";
-import { jsx as jsx34, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
 
 // desktop/src/components/ConnectionCard.js
-import { Button as Button16, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow, queryClient as queryClient6, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Button as Button16, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow, queryClient as queryClient5, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState10 } from "react";
-import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
 function ConnectionCard({ api, config, save, t }) {
   const auth = useQuery7({
     queryKey: [ID, "auth"],
@@ -13166,6 +13901,10 @@ function ConnectionCard({ api, config, save, t }) {
     staleTime: 15e3
   });
   const [cookie, setCookie] = useState10("");
+  const [addTitle, setAddTitle] = useState10("");
+  const [addStatus, setAddStatus] = useState10("completed");
+  const [addBusy, setAddBusy] = useState10(false);
+  const [addError, setAddError] = useState10("");
   const [busy, setBusy] = useState10("");
   const [error, setError] = useState10("");
   const [confirmOpen, setConfirmOpen] = useState10(false);
@@ -13173,7 +13912,7 @@ function ConnectionCard({ api, config, save, t }) {
   const connected = Boolean(data?.connected);
   const confirmBots = Boolean(config?.writes?.confirmBots);
   const refresh = async () => {
-    await queryClient6.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient5.invalidateQueries?.({ queryKey: [ID] });
   };
   const run = async (kind, action) => {
     setBusy(kind);
@@ -13198,13 +13937,34 @@ function ConnectionCard({ api, config, save, t }) {
   const toggleConfirm = (checked) => {
     save?.({ writes: { confirmBots: Boolean(checked) } });
   };
-  return jsxs29("div", {
+  const addGame = async () => {
+    const query = addTitle.trim();
+    if (!query) return;
+    setAddBusy(true);
+    setAddError("");
+    try {
+      await api.write({ operation: "add", game: query, fields: { status: addStatus } });
+      setAddTitle("");
+      await refresh();
+    } catch (err) {
+      setAddError(errorText(t, err));
+    } finally {
+      setAddBusy(false);
+    }
+  };
+  return jsxs28("div", {
     className: "hg-connection hg-stack hg-stack--sm",
     children: [
       jsx33(ListRow, {
         title: t("settings.connection_title"),
         description: connected ? `${t("settings.connection_connected")} ${data.username || ""} \xB7 ${data.source === "browser" ? t("settings.connection_source_browser") : t("settings.connection_source_manual")}` : t("settings.connection_disconnected"),
-        action: jsxs29("div", {
+        ...connected && data?.last_validated_at ? [
+          jsx33("span", {
+            className: "hg-note",
+            children: `${t("settings.connection_last_validated")}: ${data.last_validated_at}`
+          })
+        ] : [],
+        action: jsxs28("div", {
           className: "hg-connection__actions hg-row hg-row--wrap",
           children: [
             jsx33(Button16, {
@@ -13226,16 +13986,17 @@ function ConnectionCard({ api, config, save, t }) {
           ]
         })
       }),
-      jsxs29("div", {
+      jsxs28("div", {
         className: "hg-field",
         children: [
           jsx33("span", { className: "hg-label", children: t("settings.connection_manual_label") }),
-          jsxs29("div", {
+          jsxs28("div", {
             className: "hg-connection__actions hg-row",
             children: [
               jsx33(Input4, {
                 type: "password",
                 autoComplete: "off",
+                "aria-label": t("settings.connection_manual_label"),
                 value: cookie,
                 placeholder: t("settings.connection_manual_placeholder"),
                 onChange: (event) => setCookie(event.target.value)
@@ -13252,10 +14013,10 @@ function ConnectionCard({ api, config, save, t }) {
           })
         ]
       }),
-      jsxs29("label", {
+      jsxs28("label", {
         className: "hg-field",
         children: [
-          jsxs29("span", {
+          jsxs28("span", {
             className: "hg-check-row",
             children: [
               jsx33("input", {
@@ -13272,7 +14033,44 @@ function ConnectionCard({ api, config, save, t }) {
           })
         ]
       }),
-      error ? jsx33("p", { className: "hg-error", children: error }) : null,
+      connected ? jsxs28("div", {
+        className: "hg-field",
+        children: [
+          jsx33("span", { className: "hg-label", children: t("writes.op_add") }),
+          jsxs28("div", {
+            className: "hg-connection__actions hg-row hg-row--wrap",
+            children: [
+              jsx33(Input4, {
+                value: addTitle,
+                disabled: addBusy,
+                placeholder: t("writes.add_game_placeholder"),
+                "aria-label": t("writes.add_game_placeholder"),
+                onChange: (event) => setAddTitle(event.target.value)
+              }),
+              jsx33("select", {
+                className: "hg-select",
+                value: addStatus,
+                disabled: addBusy,
+                "aria-label": t("writes.label_status"),
+                onChange: (event) => setAddStatus(event.target.value),
+                children: WRITE_STATUSES.map(
+                  (status) => jsx33("option", { value: status, children: t(`status.${status}`) }, status)
+                )
+              }),
+              jsx33(Button16, {
+                type: "button",
+                variant: "secondary",
+                size: "xs",
+                disabled: addBusy || !addTitle.trim(),
+                onClick: addGame,
+                children: t("writes.op_add")
+              })
+            ]
+          }),
+          addError ? jsx33("p", { className: "hg-error", role: "alert", children: addError }) : null
+        ]
+      }) : null,
+      error ? jsx33("p", { className: "hg-error", role: "alert", children: error }) : null,
       jsx33(ConfirmDialog2, {
         open: confirmOpen,
         onClose: () => setConfirmOpen(false),
@@ -13302,15 +14100,16 @@ function AccountSection({ api, config, save, t }) {
     setError(null);
     try {
       await api.setAccount(next);
-      await api.clearCache("library");
+      await queryClient6.invalidateQueries?.({ queryKey: [ID] });
       await api.sync();
+      await queryClient6.invalidateQueries?.({ queryKey: [ID] });
       setOpen(false);
       setValue("");
     } catch (exc) {
-      setError(String(exc?.message ?? exc));
+      setError(errorText(t, exc));
     }
   };
-  return jsxs30("div", {
+  return jsxs29("div", {
     className: "hg-stack",
     children: [
       jsx34(ConnectionCard, { api, config, save, t }),
@@ -13318,7 +14117,7 @@ function AccountSection({ api, config, save, t }) {
       jsx34(ListRow2, {
         title: account.username || "\u2014",
         description: account.display_name || t("onboarding.title"),
-        action: jsxs30("div", {
+        action: jsxs29("div", {
           className: "hg-row hg-row--wrap",
           children: [
             account.profile_url ? jsx34(Button17, {
@@ -13352,7 +14151,7 @@ function AccountSection({ api, config, save, t }) {
         confirmLabel: t("settings.change_account"),
         busyLabel: t("settings.saving"),
         destructive: true,
-        children: jsxs30("div", {
+        children: jsxs29("div", {
           className: "hg-stack hg-stack--xs",
           children: [
             jsx34(Input5, {
@@ -13374,7 +14173,7 @@ function AccountSection({ api, config, save, t }) {
 
 // desktop/src/pages/settings/AboutSection.js
 import { Button as Button18, ListRow as ListRow3, host as host7, useQuery as useQuery8 } from "@hermes/plugin-sdk";
-import { jsx as jsx35, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
   const diagnostics = useQuery8({
@@ -13383,7 +14182,7 @@ function AboutSection({ api, t }) {
     staleTime: 3e4
   });
   const data = diagnostics.data;
-  return jsxs31("div", {
+  return jsxs30("div", {
     className: "hg-settings-section",
     children: [
       jsx35(ListRow3, {
@@ -13412,8 +14211,8 @@ function AboutSection({ api, t }) {
 
 // desktop/src/pages/settings/DataSection.js
 import { Button as Button19, ConfirmDialog as ConfirmDialog4, Input as Input7, ListRow as ListRow4, queryClient as queryClient7, useQuery as useQuery9 } from "@hermes/plugin-sdk";
-import { useState as useState12 } from "react";
-import { jsx as jsx37, jsxs as jsxs33 } from "react/jsx-runtime";
+import { useRef as useRef6, useState as useState12 } from "react";
+import { jsx as jsx37, jsxs as jsxs32 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
 import {
@@ -13424,9 +14223,9 @@ import {
   SelectTrigger,
   SelectValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx36, jsxs as jsxs32 } from "react/jsx-runtime";
+import { jsx as jsx36, jsxs as jsxs31 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs32(Select, {
+  return jsxs31(Select, {
     value,
     onValueChange: onChange,
     children: [
@@ -13454,7 +14253,7 @@ function numberInput({ value, min, max, onChange }) {
   });
 }
 function Group({ title, children }) {
-  return jsxs32("section", {
+  return jsxs31("section", {
     className: "hg-settings-group",
     children: [
       jsx36("h3", { className: "hg-label hg-settings-group__title", children: title }),
@@ -13481,6 +14280,8 @@ function DataSection({ api, config, save, t }) {
   const [importError, setImportError] = useState12("");
   const [busy, setBusy] = useState12("");
   const [actionError, setActionError] = useState12("");
+  const [destructive, setDestructive] = useState12(null);
+  const previewSeq = useRef6(0);
   const apiClient = api ?? getApi();
   const diagnostics = useQuery9({
     queryKey: [ID, "diagnostics"],
@@ -13507,6 +14308,7 @@ function DataSection({ api, config, save, t }) {
     await queryClient7.invalidateQueries?.({ queryKey: [ID] });
   };
   const runPreview = async (text, nextMode, format2) => {
+    const seq = ++previewSeq.current;
     setBusy("preview");
     setImportError("");
     setPreview(null);
@@ -13517,11 +14319,11 @@ function DataSection({ api, config, save, t }) {
         preview: true,
         format: format2
       });
-      setPreview(result);
+      if (seq === previewSeq.current) setPreview(result);
     } catch (err) {
-      setImportError(errorText(t, err));
+      if (seq === previewSeq.current) setImportError(errorText(t, err));
     } finally {
-      setBusy("");
+      if (seq === previewSeq.current) setBusy("");
     }
   };
   const onFile = async (event) => {
@@ -13580,7 +14382,7 @@ function DataSection({ api, config, save, t }) {
   const backupItems = backups.data?.items ?? [];
   const trashItems = trash.data?.items ?? [];
   const importErrors = preview?.errors ?? [];
-  return jsxs33("div", {
+  return jsxs32("div", {
     className: "hg-settings-section",
     children: [
       jsx37(ListRow4, {
@@ -13631,9 +14433,9 @@ function DataSection({ api, config, save, t }) {
           onChange: (value) => patch({ maxPages: value })
         })
       }),
-      jsxs33(ListRow4, {
+      jsxs32(ListRow4, {
         title: t("settings.cache"),
-        action: jsxs33("div", {
+        action: jsxs32("div", {
           className: "hg-row hg-row--wrap",
           children: CACHE_KINDS.map(
             ([kind, labelKey]) => jsx37(
@@ -13651,7 +14453,7 @@ function DataSection({ api, config, save, t }) {
       }),
       jsx37(ListRow4, {
         title: t("settings.export_json"),
-        action: jsxs33("div", {
+        action: jsxs32("div", {
           className: "hg-row hg-row--wrap",
           children: [
             jsx37(Button19, {
@@ -13675,7 +14477,7 @@ function DataSection({ api, config, save, t }) {
           ]
         })
       }),
-      jsxs33("div", {
+      jsxs32("div", {
         className: "hg-stack hg-stack--sm",
         children: [
           jsx37("span", { className: "hg-label", children: t("settings.import_title") }),
@@ -13692,7 +14494,7 @@ function DataSection({ api, config, save, t }) {
               setPreview(null);
             }
           }),
-          jsxs33("div", {
+          jsxs32("div", {
             className: "hg-row hg-row--wrap",
             children: [
               jsx37("input", {
@@ -13734,7 +14536,7 @@ function DataSection({ api, config, save, t }) {
               })
             ]
           }),
-          busy === "preview" ? jsx37(ImportPreviewSkeleton, { t }) : preview ? jsxs33("div", {
+          busy === "preview" ? jsx37(ImportPreviewSkeleton, { t }) : preview ? jsxs32("div", {
             className: "hg-stack hg-stack--xs",
             children: [
               jsx37("p", {
@@ -13746,7 +14548,7 @@ function DataSection({ api, config, save, t }) {
                   skipped: preview.skipped ?? 0
                 })
               }),
-              importErrors.length ? jsxs33("div", {
+              importErrors.length ? jsxs32("div", {
                 className: "hg-stack hg-stack--xs",
                 children: [
                   jsx37("span", {
@@ -13770,7 +14572,7 @@ function DataSection({ api, config, save, t }) {
           importError ? jsx37("p", { role: "alert", className: "hg-error", children: importError }) : null
         ]
       }),
-      jsxs33("div", {
+      jsxs32("div", {
         className: "hg-stack hg-stack--xs",
         children: [
           jsx37("span", { className: "hg-label", children: t("settings.backups") }),
@@ -13780,21 +14582,29 @@ function DataSection({ api, config, save, t }) {
               {
                 title: item.name,
                 description: new Date(item.modified_at).toLocaleString(),
-                action: jsxs33("div", {
+                action: jsxs32("div", {
                   className: "hg-row",
                   children: [
                     jsx37(Button19, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
-                      onClick: () => void runAction("restore", () => apiClient.restoreBackup(item.name)),
+                      onClick: () => setDestructive({
+                        title: t("settings.backup_restore"),
+                        body: t("settings.backup_restore_body"),
+                        run: () => runAction("restore", () => apiClient.restoreBackup(item.name))
+                      }),
                       children: t("settings.backup_restore")
                     }),
                     jsx37(Button19, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
-                      onClick: () => void runAction("delete", () => apiClient.deleteBackup(item.name)),
+                      onClick: () => setDestructive({
+                        title: t("settings.backup_delete"),
+                        body: t("settings.backup_delete_body"),
+                        run: () => runAction("delete", () => apiClient.deleteBackup(item.name))
+                      }),
                       children: t("settings.backup_delete")
                     })
                   ]
@@ -13805,7 +14615,7 @@ function DataSection({ api, config, save, t }) {
           ) : jsx37("p", { className: "hg-note", children: t("settings.backups_empty") })
         ]
       }),
-      jsxs33("div", {
+      jsxs32("div", {
         className: "hg-stack hg-stack--xs",
         children: [
           jsx37("span", { className: "hg-label", children: t("settings.trash") }),
@@ -13815,21 +14625,29 @@ function DataSection({ api, config, save, t }) {
               {
                 title: item.title || item.slug,
                 description: item.deleted_at,
-                action: jsxs33("div", {
+                action: jsxs32("div", {
                   className: "hg-row",
                   children: [
                     jsx37(Button19, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
-                      onClick: () => void runAction("restore", () => apiClient.restoreTrash(item.id)),
+                      onClick: () => setDestructive({
+                        title: t("settings.trash_restore"),
+                        body: t("settings.trash_restore_body"),
+                        run: () => runAction("restore", () => apiClient.restoreTrash(item.id))
+                      }),
                       children: t("settings.trash_restore")
                     }),
                     jsx37(Button19, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
-                      onClick: () => void runAction("delete", () => apiClient.deleteTrash(item.id)),
+                      onClick: () => setDestructive({
+                        title: t("settings.trash_delete"),
+                        body: t("settings.trash_delete_body"),
+                        run: () => runAction("delete", () => apiClient.deleteTrash(item.id))
+                      }),
                       children: t("settings.trash_delete")
                     })
                   ]
@@ -13840,7 +14658,7 @@ function DataSection({ api, config, save, t }) {
           ) : jsx37("p", { className: "hg-note", children: t("settings.trash_empty") })
         ]
       }),
-      jsxs33("div", {
+      jsxs32("div", {
         className: "hg-stack hg-stack--xs",
         children: [
           jsx37("span", { className: "hg-label", children: t("settings.corrupt_files") }),
@@ -13859,12 +14677,31 @@ function DataSection({ api, config, save, t }) {
         children: t("settings.legacy", { path: legacy.path })
       }) : null,
       jsx37(ConfirmDialog4, {
+        open: destructive !== null,
+        onClose: () => setDestructive(null),
+        onConfirm: async () => {
+          const action = destructive;
+          setDestructive(null);
+          if (action) await action.run();
+        },
+        title: destructive?.title ?? "",
+        description: destructive?.body ?? "",
+        confirmLabel: destructive?.title ?? "",
+        busyLabel: t("settings.saving"),
+        destructive: true
+      }),
+      jsx37(ConfirmDialog4, {
         open: confirm !== null,
         onClose: () => setConfirm(null),
         onConfirm: async () => {
-          await apiClient.clearCache(confirm);
-          setConfirm(null);
-          await refresh();
+          try {
+            await apiClient.clearCache(confirm);
+          } catch (err) {
+            setActionError(errorText(t, err));
+          } finally {
+            setConfirm(null);
+            await refresh();
+          }
         },
         title: t("settings.confirm_clear", { kind: confirm ?? "" }),
         description: t("settings.confirm_clear_body"),
@@ -13877,7 +14714,7 @@ function DataSection({ api, config, save, t }) {
 
 // desktop/src/pages/settings/GamePageSection.js
 import { Input as Input8, ListRow as ListRow5, ToggleRow } from "@hermes/plugin-sdk";
-import { jsx as jsx38, jsxs as jsxs34 } from "react/jsx-runtime";
+import { jsx as jsx38, jsxs as jsxs33 } from "react/jsx-runtime";
 var BLOCK_LABELS = {
   backloggd: "blocks.backloggd",
   hltb: "blocks.hltb",
@@ -13910,10 +14747,10 @@ function GamePageSection({ config, save, t }) {
   });
   const setSeriesLimit = (limit) => save({ series: { ...series, limit } });
   const setSuggest = (values) => save({ suggest: { ...suggest, ...values } });
-  return jsxs34("div", {
+  return jsxs33("div", {
     className: "hg-settings-section",
     children: [
-      jsxs34(Group, {
+      jsxs33(Group, {
         title: t("settings.blocks"),
         children: BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
           (key) => jsx38(
@@ -13927,7 +14764,7 @@ function GamePageSection({ config, save, t }) {
           )
         )
       }),
-      jsxs34(Group, {
+      jsxs33(Group, {
         title: t("settings.group_block_details"),
         children: BLOCK_DETAIL_KEYS.map(
           (key) => jsx38(
@@ -13941,7 +14778,7 @@ function GamePageSection({ config, save, t }) {
           )
         )
       }),
-      jsxs34(Group, {
+      jsxs33(Group, {
         title: t("blocks.similar"),
         children: [
           jsx38(ListRow5, {
@@ -13968,7 +14805,7 @@ function GamePageSection({ config, save, t }) {
           })
         ]
       }),
-      jsxs34(Group, {
+      jsxs33(Group, {
         title: t("blocks.series"),
         children: jsx38(ListRow5, {
           title: t("settings.series_limit"),
@@ -13980,7 +14817,7 @@ function GamePageSection({ config, save, t }) {
           })
         })
       }),
-      jsxs34(Group, {
+      jsxs33(Group, {
         title: t("app.what_to_play"),
         children: [
           jsx38(ListRow5, {
@@ -14010,18 +14847,18 @@ function GamePageSection({ config, save, t }) {
 
 // desktop/src/pages/settings/LibrarySection.js
 import { ListRow as ListRow7, SegmentedControl as SegmentedControl3, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx40, jsxs as jsxs36 } from "react/jsx-runtime";
+import { jsx as jsx40, jsxs as jsxs35 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/OrderList.js
-import { Button as Button20, Codicon as Codicon9, ListRow as ListRow6 } from "@hermes/plugin-sdk";
-import { jsx as jsx39, jsxs as jsxs35 } from "react/jsx-runtime";
+import { Button as Button20, Codicon as Codicon10, ListRow as ListRow6 } from "@hermes/plugin-sdk";
+import { jsx as jsx39, jsxs as jsxs34 } from "react/jsx-runtime";
 function OrderList({ items, onMove, onToggle, t }) {
   const last = items.length - 1;
-  return jsxs35("div", {
+  return jsxs34("div", {
     className: "hg-stack hg-stack--xs",
     children: items.map((item, index) => {
       const pinned = index === 0;
-      const action = pinned ? null : jsxs35("div", {
+      const action = pinned ? null : jsxs34("div", {
         className: "hg-row",
         children: [
           jsx39(Button20, {
@@ -14031,7 +14868,7 @@ function OrderList({ items, onMove, onToggle, t }) {
             "aria-label": t(item.visible ? "settings.hide_section" : "settings.show_section"),
             title: t(item.visible ? "settings.hide_section" : "settings.show_section"),
             onClick: () => onToggle(item.id),
-            children: jsx39(Codicon9, { name: item.visible ? "eye" : "eye-closed" })
+            children: jsx39(Codicon10, { name: item.visible ? "eye" : "eye-closed" })
           }),
           jsx39(Button20, {
             type: "button",
@@ -14041,7 +14878,7 @@ function OrderList({ items, onMove, onToggle, t }) {
             title: t("settings.move_up"),
             disabled: index === 1,
             onClick: () => onMove(item.id, -1),
-            children: jsx39(Codicon9, { name: "arrow-up" })
+            children: jsx39(Codicon10, { name: "arrow-up" })
           }),
           jsx39(Button20, {
             type: "button",
@@ -14051,7 +14888,7 @@ function OrderList({ items, onMove, onToggle, t }) {
             title: t("settings.move_down"),
             disabled: index === last,
             onClick: () => onMove(item.id, 1),
-            children: jsx39(Codicon9, { name: "arrow-down" })
+            children: jsx39(Codicon10, { name: "arrow-down" })
           })
         ]
       });
@@ -14105,10 +14942,10 @@ function LibrarySection({ config, save, t, ctx }) {
   const defaultSectionOptions = SECTIONS.filter((id) => id === "all" || !hidden.has(id)).map(
     (id) => [id, t(`sections.${id}`)]
   );
-  return jsxs36("div", {
+  return jsxs35("div", {
     className: "hg-settings-section",
     children: [
-      jsxs36(Group, {
+      jsxs35(Group, {
         title: t("settings.group_layout"),
         children: [
           jsx40(ListRow7, {
@@ -14165,7 +15002,7 @@ function LibrarySection({ config, save, t, ctx }) {
           })
         ]
       }),
-      jsxs36(Group, {
+      jsxs35(Group, {
         title: t("settings.group_cards"),
         children: CARD_KEYS.map(
           (key) => jsx40(
@@ -14179,7 +15016,7 @@ function LibrarySection({ config, save, t, ctx }) {
           )
         )
       }),
-      jsxs36(Group, {
+      jsxs35(Group, {
         title: t("settings.group_sidebar"),
         children: [
           jsx40(ToggleRow2, {
@@ -14196,7 +15033,7 @@ function LibrarySection({ config, save, t, ctx }) {
           jsx40(OrderList, { items: orderItems, onMove: moveSection, onToggle: toggleSection, t })
         ]
       }),
-      jsxs36(Group, {
+      jsxs35(Group, {
         title: t("settings.group_defaults"),
         children: [
           jsx40(ListRow7, {
@@ -14260,11 +15097,11 @@ import {
   ToggleRow as ToggleRow3,
   host as host8,
   queryClient as queryClient8,
-  useI18n as useI18n2,
+  useI18n as useI18n3,
   useQuery as useQuery10
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect9, useState as useState13 } from "react";
-import { jsx as jsx41, jsxs as jsxs37 } from "react/jsx-runtime";
+import { useEffect as useEffect11, useRef as useRef7, useState as useState13 } from "react";
+import { jsx as jsx41, jsxs as jsxs36 } from "react/jsx-runtime";
 var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 function weekdayName(locale, index) {
   try {
@@ -14275,7 +15112,7 @@ function weekdayName(locale, index) {
 }
 function NotificationsSection({ t }) {
   const api = getApi();
-  const { locale } = useI18n2();
+  const { locale } = useI18n3();
   const status = useQuery10({
     queryKey: [ID, "notifications"],
     queryFn: () => api.notificationsStatus(),
@@ -14286,20 +15123,26 @@ function NotificationsSection({ t }) {
   const [testing, setTesting] = useState13(false);
   const [error, setError] = useState13("");
   const [notice, setNotice] = useState13("");
-  useEffect9(() => {
+  const queue = useRef7(Promise.resolve());
+  useEffect11(() => {
     if (data?.time) setTimeDraft(data.time);
   }, [data?.time]);
-  const save = async (patch) => {
+  const save = (patch) => {
     setError("");
     setNotice("");
-    try {
+    queryClient8.setQueryData?.([ID, "notifications"], (current) => ({
+      ...current ?? {},
+      ...patch
+    }));
+    queue.current = queue.current.then(async () => {
       const updated = await api.saveNotifications(patch);
       queryClient8.setQueryData?.([ID, "notifications"], updated);
       await queryClient8.invalidateQueries?.({ queryKey: [ID, "config"] });
-    } catch (err) {
+    }).catch(async (err) => {
       setError(errorText(t, err));
       await queryClient8.invalidateQueries?.({ queryKey: [ID, "notifications"] });
-    }
+    });
+    return queue.current;
   };
   const commitTime = () => {
     const next = String(timeDraft || "").trim();
@@ -14338,7 +15181,7 @@ function NotificationsSection({ t }) {
   }
   const job = data?.job;
   const active = Boolean(data?.enabled && job && job.enabled !== false);
-  return jsxs37("div", {
+  return jsxs36("div", {
     className: "hg-settings-section",
     children: [
       data?.available === false ? jsx41("p", {
@@ -14347,7 +15190,7 @@ function NotificationsSection({ t }) {
         children: data?.error ? errorText(t, data.error) : t("errors.notifications_unavailable")
       }) : null,
       status.error ? jsx41("p", { role: "alert", className: "hg-error", children: errorText(t, status.error) }) : null,
-      jsxs37(ListRow8, {
+      jsxs36(ListRow8, {
         title: t("settings.notifications"),
         action: jsx41(Badge11, {
           variant: active ? "secondary" : "outline",
@@ -14402,7 +15245,7 @@ function NotificationsSection({ t }) {
         checked: data?.includeStale !== false,
         onChange: (value) => void save({ includeStale: Boolean(value) })
       }),
-      jsxs37("div", {
+      jsxs36("div", {
         className: "hg-stack hg-stack--xs",
         children: [
           jsx41("span", { className: "hg-label", children: t("settings.notify_preview") }),
@@ -14435,12 +15278,12 @@ function NotificationsSection({ t }) {
 
 // desktop/src/pages/settings/PricesSection.js
 import { ListRow as ListRow9, ToggleRow as ToggleRow4 } from "@hermes/plugin-sdk";
-import { jsx as jsx42, jsxs as jsxs38 } from "react/jsx-runtime";
+import { jsx as jsx42, jsxs as jsxs37 } from "react/jsx-runtime";
 var LANGUAGES = ["en", "ru", "es", "pt", "de", "fr", "it", "uk", "tr", "zh", "ja", "ko", "ar"];
 function PricesSection({ config, save, t }) {
   const prices = config?.prices ?? {};
   const patch = (values) => save({ prices: { ...prices, ...values } });
-  return jsxs38("div", {
+  return jsxs37("div", {
     className: "hg-settings-section",
     children: [
       jsx42(ToggleRow4, {
@@ -14496,7 +15339,7 @@ import {
   useQuery as useQuery11
 } from "@hermes/plugin-sdk";
 import { useState as useState14 } from "react";
-import { jsx as jsx43, jsxs as jsxs39 } from "react/jsx-runtime";
+import { jsx as jsx43, jsxs as jsxs38 } from "react/jsx-runtime";
 function ProfileSection({ t }) {
   const api = getApi();
   const query = useQuery11({
@@ -14594,7 +15437,7 @@ function ProfileSection({ t }) {
     });
   }
   const linkedName = linked?.title || linkedId;
-  const linkedBody = jsxs39("div", {
+  const linkedBody = jsxs38("div", {
     className: "hg-stack hg-stack--xs",
     children: [
       jsx43(ListRow10, {
@@ -14613,7 +15456,7 @@ function ProfileSection({ t }) {
         })
       }),
       linked && !linked.pluginInstalled ? jsx43("p", { className: "hg-note", children: t("settings.profile_plugin_missing") }) : null,
-      jsxs39("div", {
+      jsxs38("div", {
         className: "hg-row hg-row--wrap",
         children: [
           jsx43(Button22, {
@@ -14634,7 +15477,7 @@ function ProfileSection({ t }) {
       })
     ]
   });
-  const unlinkedBody = jsxs39("div", {
+  const unlinkedBody = jsxs38("div", {
     className: "hg-stack hg-stack--xs",
     children: [
       jsx43(ListRow10, {
@@ -14676,7 +15519,7 @@ function ProfileSection({ t }) {
       })
     ]
   });
-  return jsxs39("div", {
+  return jsxs38("div", {
     className: "hg-settings-section",
     children: [
       linkedId ? linkedBody : unlinkedBody,
@@ -14709,7 +15552,7 @@ function ProfileSection({ t }) {
 
 // desktop/src/pages/settings/StatsSection.js
 import { ListRow as ListRow11, ToggleRow as ToggleRow6 } from "@hermes/plugin-sdk";
-import { jsx as jsx44, jsxs as jsxs40 } from "react/jsx-runtime";
+import { jsx as jsx44, jsxs as jsxs39 } from "react/jsx-runtime";
 var LIMITS = [
   { key: "topCount", label: "settings.stats_top_count", min: 1, max: 10, fallback: 6 },
   { key: "genreCount", label: "settings.stats_genre_count", min: 1, max: 24, fallback: 12 },
@@ -14725,10 +15568,10 @@ function StatsSection({ config, save, t }) {
     save({ stats: { ...stats, hidden: next } });
   };
   const setLimit = (key, value) => save({ stats: { ...stats, [key]: value } });
-  return jsxs40("div", {
+  return jsxs39("div", {
     className: "hg-settings-section",
     children: [
-      jsxs40(Group, {
+      jsxs39(Group, {
         title: t("settings.group_cards"),
         children: STATS_CARD_IDS.map(
           (id) => jsx44(
@@ -14742,7 +15585,7 @@ function StatsSection({ config, save, t }) {
           )
         )
       }),
-      jsxs40(Group, {
+      jsxs39(Group, {
         title: t("settings.group_limits"),
         children: LIMITS.map(
           (limit) => jsx44(
@@ -14778,11 +15621,11 @@ var TITLES = {
 };
 function SettingsPage({ section = "account", ctx }) {
   const t = makeT(usePluginI18n5(ID));
-  const { locale } = useI18n3();
+  const { locale } = useI18n4();
   const api = getApi();
   const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  const pending = useRef6({});
-  const timer = useRef6(null);
+  const pending = useRef8({});
+  const timer = useRef8(null);
   const [status, setStatus] = useState15("idle");
   const flush = useCallback6(async () => {
     const patch = pending.current;
@@ -14809,7 +15652,10 @@ function SettingsPage({ section = "account", ctx }) {
     },
     [flush]
   );
-  useEffect10(() => {
+  useEffect12(() => {
+    if (config.data) $config.set(config.data);
+  }, [config.data]);
+  useEffect12(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) flush();
@@ -14818,7 +15664,7 @@ function SettingsPage({ section = "account", ctx }) {
   if (config.error) {
     return jsx45(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
-  return jsxs41("div", {
+  return jsxs40("div", {
     className: "hg-settings",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
@@ -14872,7 +15718,7 @@ function ComposerButton({ label }) {
     "aria-label": label,
     title: label,
     onClick: () => host10.navigate(PAGE_PATH),
-    children: jsx46(Codicon10, { name: "game" })
+    children: jsx46(Codicon11, { name: "game" })
   });
 }
 function translate(ctx) {
@@ -14933,7 +15779,7 @@ function contributions(ctx) {
         id: "hermes-backloggd.settings",
         label: pick("palette.settings", "Games: settings"),
         keywords: ["settings"],
-        run: () => host10.navigate("/settings?tab=plugins&plugin=hermes-backloggd")
+        run: () => host10.navigate(pluginSettingsHref2("hermes-backloggd"))
       }
     },
     {
@@ -14951,9 +15797,9 @@ var index_default = {
     setRest(ctx.rest);
     ctx.i18n?.register?.(BUNDLES);
     const disposeStyles = injectStyles(typeof document === "undefined" ? null : document, styles_default);
-    ctx.onDispose?.(disposeStyles);
     let disposeContributions = null;
     let disposeSettings = null;
+    let disposeLocale = null;
     const contribute = () => {
       disposeContributions?.();
       disposeSettings?.();
@@ -14961,7 +15807,17 @@ var index_default = {
       disposeSettings = ctx.registerSettingsPage?.(settingsPage(ctx, translate(ctx)));
     };
     contribute();
-    ctx.i18n?.onLocaleChange?.(contribute);
+    disposeLocale = ctx.i18n?.onLocaleChange?.(contribute);
+    ctx.onDispose?.(() => {
+      disposeLocale?.();
+      disposeContributions?.();
+      disposeSettings?.();
+      disposeStyles?.();
+    });
+    Promise.resolve(ctx.rest?.("/config")).then((config) => {
+      if (config && typeof config === "object") $config.set(config);
+    }).catch(() => {
+    });
   }
 };
 export {

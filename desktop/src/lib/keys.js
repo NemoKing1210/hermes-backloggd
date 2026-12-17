@@ -7,5 +7,12 @@ export function shouldFocusSearch(event) {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return false
   const target = event.target
   if (target?.isContentEditable) return false
+  if (target?.closest?.('[role="dialog"], [aria-modal="true"]')) return false
+  if (
+    typeof document !== 'undefined' &&
+    document.querySelector('[role="dialog"], [aria-modal="true"]')
+  ) {
+    return false
+  }
   return !EDITABLE.has(target?.tagName)
 }

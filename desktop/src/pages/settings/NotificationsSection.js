@@ -10,7 +10,7 @@ import {
   useI18n,
   useQuery,
 } from '@hermes/plugin-sdk'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
@@ -40,22 +40,30 @@ export function NotificationsSection({ t }) {
   const [testing, setTesting] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const queue = useRef(Promise.resolve())
 
   useEffect(() => {
     if (data?.time) setTimeDraft(data.time)
   }, [data?.time])
 
-  const save = async (patch) => {
+  const save = (patch) => {
     setError('')
     setNotice('')
-    try {
-      const updated = await api.saveNotifications(patch)
-      queryClient.setQueryData?.([ID, 'notifications'], updated)
-      await queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
-    } catch (err) {
-      setError(errorText(t, err))
-      await queryClient.invalidateQueries?.({ queryKey: [ID, 'notifications'] })
-    }
+    queryClient.setQueryData?.([ID, 'notifications'], (current) => ({
+      ...(current ?? {}),
+      ...patch,
+    }))
+    queue.current = queue.current
+      .then(async () => {
+        const updated = await api.saveNotifications(patch)
+        queryClient.setQueryData?.([ID, 'notifications'], updated)
+        await queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
+      })
+      .catch(async (err) => {
+        setError(errorText(t, err))
+        await queryClient.invalidateQueries?.({ queryKey: [ID, 'notifications'] })
+      })
+    return queue.current
   }
 
   const commitTime = () => {

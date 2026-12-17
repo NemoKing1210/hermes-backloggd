@@ -17,8 +17,9 @@ from typing import ClassVar
 from . import actions, budget, history, i18n, ical, importer, librarian, notifications, paths
 from . import config as config_module
 from . import overlay as overlay_module
-from .auto_sync import auto_sync_due
+from . import writes as writes_module
 from .auth import AuthManager
+from .auto_sync import auto_sync_due
 from .constants import SECTION_IDS
 from .enrich.hltb import HltbEnricher
 from .enrich.meta import MetaEnricher
@@ -36,7 +37,6 @@ from .similar import similar_games
 from .stats import compute_stats
 from .storage import JsonStore, read_json, write_json_atomic
 from .suggest import suggest as build_suggestions
-from . import writes as writes_module
 from .sync import SyncEngine
 from .writes import BackloggdWriter, patch_local_game
 
@@ -138,6 +138,7 @@ class Service:
             self.data_dir,
             browser_loader=self._load_browser_cookies,
             delay_getter=self._auth_request_delay,
+            browser_available_getter=self._browser_available,
         )
         self.pending = PendingStore(self.data_dir)
         self._gateway_bridge = gateway_bridge
@@ -147,6 +148,7 @@ class Service:
         self._hltb: HltbEnricher | None = None
         self._steam_key: tuple | None = None
         self._sync: SyncEngine | None = None
+        self._reconcile_timer: threading.Timer | None = None
         self._index_cache: tuple[float, LibraryIndex] | None = None
         self._lock = threading.Lock()
         self._auto_stop = threading.Event()
@@ -161,7 +163,7 @@ class Service:
         if self._client_factory is not None:
             return self._client_factory()
         if self._client is None:
-            self._client = HttpClient(self.cookie_path)
+            self._client = HttpClient(self.cookie_path, delay_getter=self._auth_request_delay)
         return self._client
 
     def _resolve_browser_loader(self):
@@ -175,6 +177,15 @@ class Service:
 
     def _load_browser_cookies(self) -> str:
         return self._resolve_browser_loader()()
+
+    def _browser_available(self) -> bool:
+        if self._browser_loader_override is not None:
+            return True
+        try:
+            import host_browser
+        except ImportError:
+            return False
+        return bool(host_browser.available())
 
     def _auth_request_delay(self) -> float:
         config = self.get_config()
@@ -205,18 +216,38 @@ class Service:
             self._writer = BackloggdWriter(self.auth)
         return self._writer
 
+    def _update_state(self, mutator):
+        return self.state_store.update(
+            {}, lambda current: mutator(dict(current) if isinstance(current, dict) else {})
+        )
+
     def _write_seq(self) -> int:
         state = self.state_store.read({})
         value = state.get("write_seq") if isinstance(state, dict) else 0
         return value if isinstance(value, int) and not isinstance(value, bool) else 0
 
-    def _bump_write_seq(self) -> int:
-        state = self.state_store.read({})
-        state = state if isinstance(state, dict) else {}
-        next_value = self._write_seq() + 1
+    def _next_write_seq_state(self, state: dict) -> tuple[dict, int]:
+        current = state.get("write_seq") if isinstance(state, dict) else 0
+        number = current if isinstance(current, int) and not isinstance(current, bool) else 0
+        next_value = number + 1
+        state = dict(state) if isinstance(state, dict) else {}
         state["write_seq"] = next_value
-        self.state_store.write(state)
-        return next_value
+        return state, next_value
+
+    def _bump_write_seq(self) -> int:
+        result = {}
+
+        def mutate(state):
+            updated, number = self._next_write_seq_state(state)
+            result["value"] = number
+            return updated
+
+        self._update_state(mutate)
+        return int(result.get("value") or 0)
+
+    def _cancel_sync_if_running(self) -> None:
+        if self._sync is not None and self.sync_status().get("running"):
+            self._sync.request_cancel()
 
     def _save_library_from_sync(self, library, start_seq) -> bool:
         with self._mutation_lock:
@@ -228,11 +259,18 @@ class Service:
     def _queue_reconcile_sync(self) -> None:
         if self._reconcile_delay is None:
             return
-        timer = threading.Timer(float(self._reconcile_delay), self._run_reconcile_sync)
-        timer.daemon = True
-        timer.start()
+        with self._mutation_lock:
+            existing = self._reconcile_timer
+            if existing is not None and existing.is_alive():
+                return
+            timer = threading.Timer(float(self._reconcile_delay), self._run_reconcile_sync)
+            timer.daemon = True
+            self._reconcile_timer = timer
+            timer.start()
 
     def _run_reconcile_sync(self) -> None:
+        with self._mutation_lock:
+            self._reconcile_timer = None
         try:
             self.start_sync()
         except Exception:  # noqa: BLE001 - background reconcile must not crash a timer thread
@@ -244,6 +282,8 @@ class Service:
         library = self._library()
         if game_id is not None and str(game_id).strip():
             ident = str(game_id).strip()
+            if not ident.isdigit():
+                raise error("validation_error", status=400, field="gameId")
             if library is not None:
                 for candidate_slug, candidate in library.games.items():
                     if str(candidate.id) == ident:
@@ -254,6 +294,8 @@ class Service:
                 "title": wanted or slug_value or ident,
             }
         if slug_value:
+            if not re.fullmatch(r"[A-Za-z0-9._-]+", slug_value) or ".." in slug_value:
+                raise error("validation_error", status=400, field="slug")
             if library is not None:
                 for candidate_slug, candidate in library.games.items():
                     if candidate_slug.lower() == slug_value.lower():
@@ -267,17 +309,28 @@ class Service:
                 if candidate_slug.lower() in (token, wanted.lower()) or str(candidate.id) == wanted:
                     return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
             folded = wanted.casefold()
-            for candidate_slug, candidate in library.games.items():
-                if (candidate.title or "").strip().casefold() == folded:
-                    return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            exact = [
+                (candidate_slug, candidate)
+                for candidate_slug, candidate in library.games.items()
+                if (candidate.title or "").strip().casefold() == folded
+            ]
+            if len(exact) == 1:
+                candidate_slug, candidate = exact[0]
+                return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            if len(exact) > 1:
+                candidates = [
+                    {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+                    for candidate_slug, candidate in exact[:10]
+                ]
+                names = ", ".join(item["title"] for item in candidates[:5])
+                raise error("game_ambiguous", status=400, query=wanted, names=names, candidates=candidates)
             items, _total = LibraryIndex(library).query(q=wanted, limit=50)
             if len(items) == 1:
                 item = items[0]
                 return {"id": str(item.id), "slug": item.slug, "title": item.title}
             if len(items) > 1:
                 candidates = [
-                    {"id": str(item.id), "slug": item.slug, "title": item.title}
-                    for item in items[:10]
+                    {"id": str(item.id), "slug": item.slug, "title": item.title} for item in items[:10]
                 ]
                 names = ", ".join(item.title for item in items[:5])
                 if len(items) > 5:
@@ -312,17 +365,30 @@ class Service:
         result = self._get_writer().apply(operation, params, game)
         library = self._library()
         updated = None
+        local_failed = False
         if library is not None and str(game.get("slug") or "").strip():
-            updated = patch_local_game(library, game, operation, params)
-            self.library_store.write(library.to_dict())
-            self._index_cache = None
-            self.record_snapshot(library)
+            try:
+                updated = patch_local_game(library, game, operation, params)
+                self.library_store.write(library.to_dict())
+                self._index_cache = None
+            except Exception:
+                logger.exception("Local library patch after Backloggd write failed")
+                local_failed = True
+                updated = None
+            if not local_failed:
+                try:
+                    self.record_snapshot(library)
+                except Exception:
+                    logger.exception("History snapshot after Backloggd write failed")
         self._bump_write_seq()
         self._queue_reconcile_sync()
         if operation == "remove":
             return {"ok": True, "game": dict(game), "removed": True}
         row = _row(updated) if updated is not None else dict(game)
-        return {"ok": True, "game": row, "log": result.get("log")}
+        payload = {"ok": True, "game": row, "log": result.get("log")}
+        if local_failed:
+            payload["local_error"] = True
+        return payload
 
     def write(self, operation: str, game=None, fields=None, *, slug=None, game_id=None) -> dict:
         with self._mutation_lock:
@@ -376,7 +442,12 @@ class Service:
                 if exc.code in ("auth_required", "auth_expired", "auth_mismatch"):
                     raise
                 return self.pending.mark_failed(
-                    pending_id, {"code": exc.code, "params": dict(exc.params)}
+                    pending_id,
+                    {
+                        "code": exc.code,
+                        "params": dict(exc.params),
+                        "unconfirmed": exc.code == "write_unconfirmed",
+                    },
                 )
             return self.pending.mark_done(pending_id, result)
 
@@ -388,6 +459,9 @@ class Service:
                 raise error("pending_expired", status=409)
             if item.get("status") != "pending":
                 raise error("pending_conflict", status=409)
+            session = self.auth.require_session()
+            if session.get("user_id") != item.get("user_id"):
+                raise error("auth_mismatch", status=409)
             return self.pending.mark_rejected(pending_id)
 
     def get_config(self) -> dict:
@@ -397,6 +471,9 @@ class Service:
         updated = config_module.save_config(patch, self.config_path)
         self._steam = None
         self._steam_key = None
+        data_patch = patch.get("data") if isinstance(patch, dict) else None
+        if isinstance(data_patch, dict) and (self._sync is None or not self.sync_status().get("running")):
+            self._sync = None
         return updated
 
     def _client_locale(self) -> str:
@@ -406,10 +483,7 @@ class Service:
 
     def set_client_locale(self, locale: str) -> dict:
         resolved = i18n.resolve(locale)
-        state = self.state_store.read({})
-        state = state if isinstance(state, dict) else {}
-        state["client_locale"] = resolved
-        self.state_store.write(state)
+        self._update_state(lambda state: {**state, "client_locale": resolved})
         return {"locale": resolved}
 
     # -- account ------------------------------------------------------------
@@ -426,25 +500,36 @@ class Service:
         }
 
     def set_account(self, value: str) -> dict:
-        info = self.preview_account(value)
-        self.update_config(
-            {
-                "account": {
-                    "username": info["username"],
-                    "display_name": info.get("display_name") or "",
-                    "avatar": info.get("avatar") or "",
-                    "profile_url": info.get("profile_url") or profile_url(info["username"]),
+        with self._mutation_lock:
+            info = self.preview_account(value)
+            self._cancel_sync_if_running()
+            if self.library_store.path.exists() and self.library_store.path.stat().st_size > 0:
+                try:
+                    self.create_backup()
+                except Exception:
+                    logger.exception("Backup before account change failed")
+            self.update_config(
+                {
+                    "account": {
+                        "username": info["username"],
+                        "display_name": info.get("display_name") or "",
+                        "avatar": info.get("avatar") or "",
+                        "profile_url": info.get("profile_url") or profile_url(info["username"]),
+                    }
                 }
-            }
-        )
-        self.clear_cache("all")
-        state = self.state_store.read({})
-        state = state if isinstance(state, dict) else {}
-        state["account_changed_at"] = _now_iso()
-        state["username"] = info["username"]
-        self.state_store.write(state)
-        migrate_legacy(paths.legacy_dir(), self.library_store, self.state_store, info["username"])
-        return info
+            )
+            self.clear_cache("all")
+
+            def mutate(state):
+                state["account_changed_at"] = _now_iso()
+                state["username"] = info["username"]
+                updated, _number = self._next_write_seq_state(state)
+                return updated
+
+            updated = self._update_state(mutate)
+            if not updated.get("migrated_from_legacy"):
+                migrate_legacy(paths.legacy_dir(), self.library_store, self.state_store, info["username"])
+            return info
 
     def health(self) -> dict:
         config = self.get_config()
@@ -545,7 +630,7 @@ class Service:
         section = params.get("section") or "all"
         rating = params.get("rating")
         offset = int(params.get("offset") or 0)
-        limit = int(params.get("limit") or config["appearance"]["pageSize"])
+        limit = max(1, min(200, int(params.get("limit") or config["appearance"]["pageSize"])))
         sort = params.get("sort") or config["appearance"]["defaultSort"]
         query = str(params.get("q") or "")
         favorites = bool(params.get("favorites"))
@@ -624,28 +709,39 @@ class Service:
             limit=int(limit or config["similar"]["limit"]),
             min_score=int(min_score if min_score is not None else config["similar"]["minScore"]),
         )
-        return {
-            "items": [
+        rows = []
+        for item in items:
+            game = item["game"]
+            enrich = enrichments.get(game.slug) or {}
+            rows.append(
                 {
-                    "slug": item["game"].slug,
-                    "title": item["game"].title,
-                    "rating": item["game"].rating,
-                    "cover": item["game"].cover,
+                    "slug": game.slug,
+                    "id": str(game.id),
+                    "title": game.title,
+                    "rating": game.rating,
+                    "cover": game.cover,
                     "score": item["score"],
                     "signals": item["signals"],
                     "played": item["played"],
+                    "year": enrich.get("year"),
+                    "genres": list(enrich.get("genres") or [])[:4],
+                    "tags": list(enrich.get("tags") or [])[:4],
+                    "statuses": list(game.statuses),
+                    "lists": list(game.lists),
+                    "favorite": bool(game.favorite),
+                    "franchise": game.franchise,
                 }
-                for item in items
-            ]
-        }
+            )
+        return {"items": rows}
 
-    def suggest(self, source: str | None = None, limit: int | None = None) -> dict:
+    def suggest(self, source: str | None = None, limit: int | None = None, exclude=None) -> dict:
         library = self._require_library()
         config = self.get_config()
         items = build_suggestions(
             library,
             source=source or config["suggest"]["source"],
             limit=int(limit or config["suggest"]["limit"]),
+            exclude=exclude or [],
         )
         return {
             "items": [
@@ -687,14 +783,18 @@ class Service:
     def meta(self, slugs: list[str]) -> dict:
         return self._meta_enricher().get(slugs)
 
-    def steam_game(self, title: str, appid: int | None = None, region: str | None = None) -> dict | None:
+    def steam_game(
+        self, title: str, appid: int | None = None, region: str | None = None, refresh: bool = False
+    ) -> dict | None:
         config = self.get_config()
         locale = self._client_locale()
         store_region = region or resolve_store_region(config, locale)
         language = config["prices"]["storeLanguage"]
         if not language or language == "auto":
             language = locale
-        return self._steam_enricher().game(title, region=store_region, language=language, appid=appid)
+        return self._steam_enricher().game(
+            title, region=store_region, language=language, appid=appid, refresh=refresh
+        )
 
     def steam_prefetch(self, titles: list[str], limit: int = 8) -> dict:
         config = self.get_config()
@@ -706,7 +806,18 @@ class Service:
         return self._steam_enricher().prefetch(titles, store_region, language, limit=limit)
 
     def hltb(self, titles: list[str]) -> dict:
-        return self._hltb_enricher().get(titles)
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for title in titles or []:
+            text = str(title or "").strip()
+            key = text.casefold()
+            if not text or key in seen:
+                continue
+            seen.add(key)
+            cleaned.append(text)
+            if len(cleaned) >= 48:
+                break
+        return self._hltb_enricher().get(cleaned)
 
     def steam_status(self) -> dict:
         config = self.get_config()
@@ -823,10 +934,13 @@ class Service:
         if lib is None:
             return None
         snapshot = history.snapshot_from_library(lib)
-        raw = self.history_store.read({})
-        existing = raw.get("snapshots") if isinstance(raw, dict) else []
-        snapshots = history.add_snapshot(existing if isinstance(existing, list) else [], snapshot)
-        self.history_store.write({"version": 1, "snapshots": snapshots})
+
+        def mutate(raw):
+            existing = raw.get("snapshots") if isinstance(raw, dict) else []
+            snapshots = history.add_snapshot(existing if isinstance(existing, list) else [], snapshot)
+            return {"version": 1, "snapshots": snapshots}
+
+        self.history_store.update({}, mutate)
         return snapshot
 
     def history(self) -> dict:
@@ -843,17 +957,31 @@ class Service:
     # -- local overlay ------------------------------------------------------
 
     def save_overlay(self, game_id: str, payload: dict) -> dict | None:
-        game = self._find(game_id)
-        normalized = overlay_module.normalize_payload(payload)
-        games = self._overlay_games()
-        if overlay_module.is_empty(normalized):
-            games.pop(game.slug, None)
-            self.overlay_store.write({"version": 1, "games": games})
-            return None
-        entry = {**normalized, "updated_at": _now_iso()}
-        games[game.slug] = entry
-        self.overlay_store.write({"version": 1, "games": games})
-        return dict(entry)
+        with self._mutation_lock:
+            game = self._find(game_id)
+            normalized = overlay_module.normalize_payload(payload)
+            entry = (
+                None
+                if overlay_module.is_empty(normalized)
+                else {
+                    **normalized,
+                    "updated_at": _now_iso(),
+                }
+            )
+
+            def mutate(raw):
+                games = (
+                    raw.get("games") if isinstance(raw, dict) and isinstance(raw.get("games"), dict) else {}
+                )
+                games = dict(games)
+                if entry is None:
+                    games.pop(game.slug, None)
+                else:
+                    games[game.slug] = entry
+                return {"version": 1, "games": games}
+
+            self.overlay_store.update({"version": 1, "games": {}}, mutate)
+            return dict(entry) if entry is not None else None
 
     def _trash_items(self) -> list[dict]:
         raw = self.trash_store.read({})
@@ -861,55 +989,96 @@ class Service:
         return [item for item in items if isinstance(item, dict)] if isinstance(items, list) else []
 
     def delete_overlay(self, game_id: str) -> dict:
-        try:
-            game = self._find(game_id)
-            slug, title = game.slug, game.title
-        except PluginError:
-            slug = str(game_id)
-            title = slug
-        games = self._overlay_games()
-        personal = games.pop(slug, None)
-        self.overlay_store.write({"version": 1, "games": games})
-        if personal:
-            items = self._trash_items()
-            items.insert(
-                0,
-                {
+        with self._mutation_lock:
+            try:
+                game = self._find(game_id)
+                slug, title = game.slug, game.title
+            except PluginError:
+                slug = str(game_id)
+                title = slug
+            personal = self._overlay_games().get(slug)
+            if personal:
+                entry = {
                     "id": uuid.uuid4().hex,
                     "slug": slug,
                     "title": title,
                     "personal": personal,
                     "deleted_at": _now_iso(),
-                },
-            )
-            self.trash_store.write({"version": 1, "items": items[: overlay_module.MAX_TRASH]})
-        return {"deleted": slug, "moved_to_trash": bool(personal)}
+                }
+
+                def add_trash(raw):
+                    items = raw.get("items") if isinstance(raw, dict) else []
+                    items = (
+                        [item for item in items if isinstance(item, dict)] if isinstance(items, list) else []
+                    )
+                    items.insert(0, entry)
+                    return {"version": 1, "items": items[: overlay_module.MAX_TRASH]}
+
+                self.trash_store.update({"version": 1, "items": []}, add_trash)
+
+            def remove_overlay(raw):
+                games = (
+                    raw.get("games") if isinstance(raw, dict) and isinstance(raw.get("games"), dict) else {}
+                )
+                games = dict(games)
+                games.pop(slug, None)
+                return {"version": 1, "games": games}
+
+            self.overlay_store.update({"version": 1, "games": {}}, remove_overlay)
+            return {"deleted": slug, "moved_to_trash": bool(personal)}
 
     def trash(self) -> dict:
         return {"items": self._trash_items()}
 
     def restore_trash(self, trash_id: str) -> dict:
-        items = self._trash_items()
-        match = next((item for item in items if item.get("id") == trash_id), None)
-        if match is None:
-            raise error("trash_not_found", status=404)
-        remaining = [item for item in items if item.get("id") != trash_id]
-        self.trash_store.write({"version": 1, "items": remaining})
-        slug = str(match.get("slug") or "")
-        personal = match.get("personal") if isinstance(match.get("personal"), dict) else {}
-        if slug and personal:
-            games = self._overlay_games()
-            games[slug] = personal
-            self.overlay_store.write({"version": 1, "games": games})
-        return {"slug": slug, "personal": personal}
+        with self._mutation_lock:
+            items = self._trash_items()
+            match = next((item for item in items if item.get("id") == trash_id), None)
+            if match is None:
+                raise error("trash_not_found", status=404)
+            slug = str(match.get("slug") or "")
+            personal = match.get("personal") if isinstance(match.get("personal"), dict) else {}
+            if slug and personal:
+
+                def put_overlay(raw):
+                    games = (
+                        raw.get("games")
+                        if isinstance(raw, dict) and isinstance(raw.get("games"), dict)
+                        else {}
+                    )
+                    games = dict(games)
+                    games[slug] = personal
+                    return {"version": 1, "games": games}
+
+                self.overlay_store.update({"version": 1, "games": {}}, put_overlay)
+
+            def remove_trash(raw):
+                current_items = raw.get("items") if isinstance(raw, dict) else []
+                current_items = (
+                    [item for item in current_items if isinstance(item, dict)]
+                    if isinstance(current_items, list)
+                    else []
+                )
+                return {"version": 1, "items": [item for item in current_items if item.get("id") != trash_id]}
+
+            self.trash_store.update({"version": 1, "items": []}, remove_trash)
+            return {"slug": slug, "personal": personal}
 
     def delete_trash(self, trash_id: str) -> dict:
-        items = self._trash_items()
-        if not any(item.get("id") == trash_id for item in items):
-            raise error("trash_not_found", status=404)
-        remaining = [item for item in items if item.get("id") != trash_id]
-        self.trash_store.write({"version": 1, "items": remaining})
-        return {"deleted": trash_id}
+        with self._mutation_lock:
+            removed = {"found": False}
+
+            def mutate(raw):
+                items = raw.get("items") if isinstance(raw, dict) else []
+                items = [item for item in items if isinstance(item, dict)] if isinstance(items, list) else []
+                if any(item.get("id") == trash_id for item in items):
+                    removed["found"] = True
+                return {"version": 1, "items": [item for item in items if item.get("id") != trash_id]}
+
+            self.trash_store.update({"version": 1, "items": []}, mutate)
+            if not removed["found"]:
+                raise error("trash_not_found", status=404)
+            return {"deleted": trash_id}
 
     # -- backups and import -------------------------------------------------
 
@@ -966,9 +1135,12 @@ class Service:
         raw = read_json(path, None)
         if not isinstance(raw, dict) or not isinstance(raw.get("games"), dict):
             raise error("backup_not_found", status=404)
-        self.library_store.write(raw)
-        self._index_cache = None
-        self._after_sync_saved(self._require_library())
+        with self._mutation_lock:
+            self._cancel_sync_if_running()
+            self.library_store.write(raw)
+            self._index_cache = None
+            self._bump_write_seq()
+            self._after_sync_saved(self._require_library())
         return {"restored": name}
 
     def delete_backup(self, name: str) -> dict:
@@ -997,13 +1169,19 @@ class Service:
         }
         if preview:
             return result
-        backup = self.create_backup() if isinstance(existing.get("games"), dict) else None
-        self.library_store.write(plan["library"])
-        self._index_cache = None
-        self.record_snapshot()
-        result["applied"] = True
-        result["backup"] = backup
-        return result
+        with self._mutation_lock:
+            games_count = len(plan["library"].get("games") or {})
+            if mode == "replace" and games_count == 0 and plan.get("errors"):
+                raise error("validation_error", status=400, field="entries")
+            self._cancel_sync_if_running()
+            backup = self.create_backup() if isinstance(existing.get("games"), dict) else None
+            self.library_store.write(plan["library"])
+            self._index_cache = None
+            self._bump_write_seq()
+            self.record_snapshot()
+            result["applied"] = True
+            result["backup"] = backup
+            return result
 
     def wishlist_ics(self) -> str:
         library = self._require_library()

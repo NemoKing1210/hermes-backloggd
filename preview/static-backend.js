@@ -774,6 +774,64 @@ function writeStatusInfo(status) {
   return null
 }
 
+function validWriteDate(value) {
+  if (typeof value !== 'string') return null
+  const text = value.trim()
+  if (!text) return ''
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null
+  const parsed = new Date(`${text}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== text) return null
+  return text
+}
+
+function normalizeWriteFields(raw) {
+  const allowed = [
+    'review',
+    'reviewSpoilers',
+    'startDate',
+    'finishDate',
+    'platform',
+    'hours',
+    'minutes',
+  ]
+  const keys = Object.keys(raw)
+  if (!keys.length) throw apiError('validation_error', 400, { field: 'fields' })
+  const params = {}
+  for (const key of keys) {
+    if (!allowed.includes(key)) throw apiError('validation_error', 400, { field: key })
+    const value = raw[key]
+    if (key === 'review') {
+      if (typeof value !== 'string' || value.length > 10000)
+        throw apiError('validation_error', 400, { field: 'review' })
+      params.review = value
+    } else if (key === 'reviewSpoilers') {
+      if (typeof value !== 'boolean')
+        throw apiError('validation_error', 400, { field: 'reviewSpoilers' })
+      params.reviewSpoilers = value
+    } else if (key === 'startDate' || key === 'finishDate') {
+      const parsed = validWriteDate(value)
+      if (parsed === null) throw apiError('validation_error', 400, { field: key })
+      params[key] = parsed
+    } else if (key === 'platform') {
+      if (value === null || value === '') params[key] = null
+      else if (typeof value === 'boolean' || !Number.isInteger(Number(value)) || Number(value) <= 0)
+        throw apiError('validation_error', 400, { field: 'platform' })
+      else params[key] = Number(value)
+    } else if (key === 'hours') {
+      if (value === null || value === '') params[key] = null
+      else if (!Number.isInteger(value) || value < 0 || value > 100000)
+        throw apiError('validation_error', 400, { field: 'hours' })
+      else params[key] = value
+    } else if (key === 'minutes') {
+      if (value === null || value === '') params[key] = null
+      else if (!Number.isInteger(value) || value < 0 || value > 59)
+        throw apiError('validation_error', 400, { field: 'minutes' })
+      else params[key] = value
+    }
+  }
+  return params
+}
+
 function normalizeWriteOperation(operation, fields) {
   const raw = fields && typeof fields === 'object' && !Array.isArray(fields) ? fields : {}
   if (!['add', 'status', 'rate', 'favorite', 'fields', 'remove'].includes(operation)) {
@@ -790,7 +848,8 @@ function normalizeWriteOperation(operation, fields) {
       throw apiError('validation_error', 400, { field: 'rating' })
     }
     if (raw.rating === null || raw.rating === '') return { operation, params: { rating: null } }
-    if (typeof raw.rating === 'boolean') throw apiError('validation_error', 400, { field: 'rating' })
+    if (typeof raw.rating === 'boolean')
+      throw apiError('validation_error', 400, { field: 'rating' })
     const rating = Number(raw.rating)
     if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
       throw apiError('validation_error', 400, { field: 'rating' })
@@ -804,13 +863,7 @@ function normalizeWriteOperation(operation, fields) {
     return { operation, params: { favorite: raw.favorite } }
   }
   if (operation === 'fields') {
-    const allowed = ['review', 'reviewSpoilers', 'startDate', 'finishDate', 'platform', 'hours', 'minutes']
-    const keys = Object.keys(raw)
-    if (!keys.length) throw apiError('validation_error', 400, { field: 'fields' })
-    for (const key of keys) {
-      if (!allowed.includes(key)) throw apiError('validation_error', 400, { field: key })
-    }
-    return { operation, params: { ...raw } }
+    return { operation, params: normalizeWriteFields(raw) }
   }
   return { operation: 'remove', params: {} }
 }
@@ -894,7 +947,9 @@ function previewFindGame(state, body) {
       item.slug.toLowerCase() === folded ||
       item.slug.toLowerCase() === token ||
       String(item.id) === wanted ||
-      String(item.title || '').trim().toLowerCase() === folded,
+      String(item.title || '')
+        .trim()
+        .toLowerCase() === folded,
   )
   if (!target) throw apiError('game_not_found', 404, { query: wanted })
   return { id: String(target.id), slug: target.slug, title: target.title }
@@ -903,7 +958,9 @@ function previewFindGame(state, body) {
 function previewApplyWrite(state, operation, params, game) {
   const library = requireLibrary(state)
   const gamesList = libraryGames(library)
-  const target = gamesList.find((item) => item.slug === game.slug || String(item.id) === String(game.id))
+  const target = gamesList.find(
+    (item) => item.slug === game.slug || String(item.id) === String(game.id),
+  )
   if (!target) throw apiError('game_not_found', 404, { query: game.slug || game.id })
   if (operation === 'remove') {
     delete library.games[target.slug]
@@ -911,7 +968,11 @@ function previewApplyWrite(state, operation, params, game) {
     library.counts = countsFor(libraryGames(library), [
       ...new Set([...LIST_NAMES, ...libraryGames(library).flatMap((item) => item.lists)]),
     ])
-    return { ok: true, game: { id: String(target.id), slug: target.slug, title: target.title }, removed: true }
+    return {
+      ok: true,
+      game: { id: String(target.id), slug: target.slug, title: target.title },
+      removed: true,
+    }
   }
   const stored = library.games[target.slug]
   if (operation === 'add' || operation === 'status') {
@@ -931,6 +992,8 @@ function previewApplyWrite(state, operation, params, game) {
     ...new Set([...LIST_NAMES, ...libraryGames(library).flatMap((item) => item.lists)]),
   ])
   const updated = withSlug(target.slug, stored)
+  if (!Array.isArray(state.history)) state.history = []
+  state.history.push(snapshotFromLibrary(library, Date.now()))
   return { ok: true, game: row(updated), log: previewLog(updated) }
 }
 
@@ -1394,18 +1457,38 @@ function similarGames(dataset, state, library, target, limit = 8, minScore = 10)
       (b.game.rating || 0) - (a.game.rating || 0) ||
       a.game.title.toLowerCase().localeCompare(b.game.title.toLowerCase()),
   )
-  return results.slice(0, Math.max(1, Math.min(24, Number(limit) || 8))).map((item) => ({
-    slug: item.game.slug,
-    title: item.game.title,
-    rating: item.game.rating,
-    cover: item.game.cover,
-    score: item.score,
-    signals: item.signals,
-    played: item.played,
-  }))
+  return results.slice(0, Math.max(1, Math.min(24, Number(limit) || 8))).map((item) => {
+    const meta = metaMap(dataset, state)[item.game.slug] || {}
+    return {
+      slug: item.game.slug,
+      id: String(item.game.id),
+      title: item.game.title,
+      rating: item.game.rating,
+      cover: item.game.cover,
+      score: item.score,
+      signals: item.signals,
+      played: item.played,
+      year: meta.year ?? null,
+      genres: Array.isArray(meta.genres) ? meta.genres.slice(0, 4) : [],
+      tags: Array.isArray(item.game.tags) ? item.game.tags.slice(0, 4) : [],
+      statuses: [...(item.game.statuses || [])],
+      lists: [...(item.game.lists || [])],
+      favorite: Boolean(item.game.favorite),
+      franchise: item.game.franchise || '',
+    }
+  })
 }
 
-function suggestGames(library, source = 'both', limit = 5) {
+function suggestGames(library, source = 'both', limit = 5, exclude = []) {
+  const excluded = new Set(
+    (exclude || [])
+      .map((item) =>
+        String(item || '')
+          .trim()
+          .toLowerCase(),
+      )
+      .filter(Boolean),
+  )
   const games = libraryGames(library)
   const byFranchise = {}
   for (const game of games) {
@@ -1413,9 +1496,11 @@ function suggestGames(library, source = 'both', limit = 5) {
     if (!byFranchise[game.franchise]) byFranchise[game.franchise] = []
     byFranchise[game.franchise].push(game)
   }
-  const pending = (game) => !game.statuses.length
-  const dropped = (game) => game.statuses.some((status) => DROP_STATUSES.includes(status))
-  const playedFamily = (game) => game.statuses.some((status) => !DROP_STATUSES.includes(status))
+  const droppedStatuses = [...DROP_STATUSES, 'retired']
+  const pending = (game) =>
+    !game.statuses.length && (game.lists.includes('backlog') || game.lists.includes('wishlist'))
+  const dropped = (game) => game.statuses.some((status) => droppedStatuses.includes(status))
+  const playedFamily = (game) => game.statuses.some((status) => !droppedStatuses.includes(status))
   const candidate = (game) => {
     const inBacklog = game.lists.includes('backlog')
     const inWishlist = game.lists.includes('wishlist')
@@ -1433,6 +1518,7 @@ function suggestGames(library, source = 'both', limit = 5) {
   }
   const results = []
   for (const game of games) {
+    if (excluded.has(String(game.slug || '').toLowerCase())) continue
     if (!candidate(game)) continue
     let score = 0
     const reasons = []
@@ -1578,7 +1664,8 @@ function isStale(nowMs, syncedAt, hours) {
 }
 
 function csvCell(value) {
-  const text = value === null || value === undefined ? '' : String(value)
+  let text = value === null || value === undefined ? '' : String(value)
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`
   if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`
   return text
 }
@@ -1785,7 +1872,7 @@ function suggest(state, params = {}) {
   const library = requireLibrary(state)
   const source = params.source || state.config.suggest.source
   const limit = Number(params.limit || state.config.suggest.limit)
-  return { items: suggestGames(library, source, limit) }
+  return { items: suggestGames(library, source, limit, params.exclude || []) }
 }
 
 function meta(dataset, state, slugs) {
@@ -1914,6 +2001,7 @@ function finalizeSync(dataset, state, ctx, nowMs) {
     avatar: account.avatar || avatarFor(account.username),
   }
   const library = buildLibrary(gamesList, profile, isoNow(nowMs))
+  if (state.library) createBackup(state, nowMs)
   state.library = library
   if (!Array.isArray(state.history)) state.history = []
   state.history.push(snapshotFromLibrary(library, nowMs))
@@ -2108,6 +2196,71 @@ function snapshotFromLibrary(library, nowMs = Date.now()) {
   }
 }
 
+function historyDiff(previous, current) {
+  if (!previous?.games || !current?.games) return null
+  const before = previous.games
+  const after = current.games
+  const rowOf = (slug, game) => ({
+    slug,
+    title: String(game?.title || slug),
+    rating: game?.rating ?? null,
+  })
+  const diff = {
+    added: [],
+    removed: [],
+    completed: [],
+    started: [],
+    dropped: [],
+    rating_changed: [],
+    favorite_added: [],
+    favorite_removed: [],
+  }
+  const droppedStatuses = ['shelved', 'abandoned', 'retired']
+  for (const [slug, game] of Object.entries(after)) {
+    if (!(slug in before)) diff.added.push(rowOf(slug, game))
+  }
+  for (const [slug, game] of Object.entries(before)) {
+    if (!(slug in after)) diff.removed.push(rowOf(slug, game))
+  }
+  for (const [slug, oldGame] of Object.entries(before)) {
+    const newGame = after[slug]
+    if (!newGame) continue
+    const oldStatuses = new Set(oldGame.statuses || [])
+    const newStatuses = new Set(newGame.statuses || [])
+    if (!oldStatuses.has('completed') && newStatuses.has('completed'))
+      diff.completed.push(rowOf(slug, newGame))
+    if (!oldStatuses.has('playing') && newStatuses.has('playing'))
+      diff.started.push(rowOf(slug, newGame))
+    if (
+      ![...oldStatuses].some((s) => droppedStatuses.includes(s)) &&
+      [...newStatuses].some((s) => droppedStatuses.includes(s))
+    )
+      diff.dropped.push(rowOf(slug, newGame))
+    if ((oldGame.rating ?? null) !== (newGame.rating ?? null))
+      diff.rating_changed.push({
+        ...rowOf(slug, newGame),
+        from: oldGame.rating ?? null,
+        to: newGame.rating ?? null,
+      })
+    if (!oldGame.favorite && newGame.favorite) diff.favorite_added.push(rowOf(slug, newGame))
+    if (oldGame.favorite && !newGame.favorite) diff.favorite_removed.push(rowOf(slug, newGame))
+  }
+  return diff
+}
+
+function historyInsights(previous, current) {
+  if (!previous?.totals || !current?.totals) return []
+  const out = []
+  const backlogDelta = Number(current.totals.backlog || 0) - Number(previous.totals.backlog || 0)
+  if (backlogDelta > 0) out.push({ code: 'backlog_grew', params: { count: backlogDelta } })
+  else if (backlogDelta < 0)
+    out.push({ code: 'backlog_shrank', params: { count: Math.abs(backlogDelta) } })
+  const completedDelta =
+    Number(current.totals.completed || 0) - Number(previous.totals.completed || 0)
+  if (completedDelta > 0) out.push({ code: 'completed_more', params: { count: completedDelta } })
+  return out
+}
+
 function historyView(state) {
   const snapshots = Array.isArray(state.history) ? state.history : []
   const publicList = snapshots.map((item) => ({
@@ -2116,11 +2269,13 @@ function historyView(state) {
     total: item.total,
     totals: item.totals,
   }))
+  const previous = snapshots.length >= 2 ? snapshots[snapshots.length - 2] : null
+  const current = snapshots.at(-1) || null
   return {
     snapshots: publicList,
     summary: publicList.at(-1) || null,
-    latest_diff: null,
-    insights: [],
+    latest_diff: previous ? historyDiff(previous, current) : null,
+    insights: previous ? historyInsights(previous, current) : [],
   }
 }
 
@@ -2235,6 +2390,91 @@ function createBackup(state, nowMs) {
   return name
 }
 
+function parseCsvRows(text) {
+  const rows = []
+  let row = []
+  let cell = ''
+  let quoted = false
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]
+    if (quoted) {
+      if (char === '"' && text[index + 1] === '"') {
+        cell += '"'
+        index += 1
+      } else if (char === '"') quoted = false
+      else cell += char
+      continue
+    }
+    if (char === '"') quoted = true
+    else if (char === ',') {
+      row.push(cell)
+      cell = ''
+    } else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[index + 1] === '\n') index += 1
+      row.push(cell)
+      if (row.some((value) => value.trim() !== '')) rows.push(row)
+      row = []
+      cell = ''
+    } else cell += char
+  }
+  if (quoted) throw apiError('import_invalid')
+  row.push(cell)
+  if (row.some((value) => value.trim() !== '')) rows.push(row)
+  return rows
+}
+
+function parseCsvImport(text) {
+  if (text.length > 5_000_000) throw apiError('import_too_large')
+  const rows = parseCsvRows(text.replace(/^\ufeff/, ''))
+  if (rows.length < 2) throw apiError('import_invalid')
+  const headers = rows[0].map((value) => value.trim().toLowerCase())
+  if (!headers.includes('title') && !headers.includes('name')) throw apiError('import_invalid')
+  if (rows.length - 1 > 10000) throw apiError('import_too_many')
+  const unprotect = (value) => {
+    const textValue = String(value ?? '')
+    if (textValue.length > 1 && textValue[0] === "'" && /[=+\-@\t\r]/.test(textValue[1]))
+      return textValue.slice(1)
+    return textValue
+  }
+  return rows.slice(1).map((row) => {
+    const item = {}
+    headers.forEach((header, index) => {
+      if (header) item[header] = unprotect(row[index] ?? '')
+    })
+    const title = String(item.title || item.name || '').trim()
+    const entry = { title }
+    if (item.rating !== undefined && item.rating !== '') {
+      const rating = Number(item.rating)
+      entry.rating = Number.isFinite(rating) ? rating : item.rating
+    }
+    for (const key of ['statuses', 'lists']) {
+      if (item[key])
+        entry[key] = String(item[key])
+          .split(/[;|]/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+    }
+    if (item.favorite !== undefined && item.favorite !== '')
+      entry.favorite = ['true', '1', 'yes', 'y'].includes(String(item.favorite).toLowerCase())
+    const rawUrl = String(item.url || '').trim()
+    const match = rawUrl.match(/\/games\/([^/?#]+)/)
+    const slug =
+      String(item.slug || '')
+        .trim()
+        .toLowerCase() ||
+      (match
+        ? match[1].toLowerCase()
+        : title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')) ||
+      'game'
+    entry.slug = slug
+    entry.url = `https://backloggd.com/games/${slug}/`
+    return entry
+  })
+}
+
 function importLibrary(state, body, nowMs) {
   if (!body || typeof body !== 'object') throw apiError('bad_request')
   const preview = body.preview === true
@@ -2243,10 +2483,15 @@ function importLibrary(state, body, nowMs) {
     throw apiError('validation_error', 400, { field: 'mode' })
   let raw = body.data
   if (typeof raw === 'string') {
-    try {
-      raw = JSON.parse(raw)
-    } catch {
-      throw apiError('import_invalid')
+    const trimmed = raw.replace(/^\ufeff/, '').trim()
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        raw = JSON.parse(trimmed)
+      } catch {
+        throw apiError('import_invalid')
+      }
+    } else {
+      raw = parseCsvImport(raw)
     }
   }
   let items
@@ -2266,6 +2511,7 @@ function importLibrary(state, body, nowMs) {
   } else {
     throw apiError('import_invalid')
   }
+  if (items.length > 10000) throw apiError('import_too_many')
   const existing = state.library || {
     version: 1,
     account: {},
@@ -2349,6 +2595,14 @@ function importLibrary(state, body, nowMs) {
   return result
 }
 
+function scheduleExpression(timeValue, schedule = 'weekly', weekday = 0) {
+  const [hourText, minuteText] = String(timeValue || '09:00').split(':')
+  const hour = Number(hourText)
+  const minute = Number(minuteText)
+  if (schedule === 'daily') return `${minute} ${hour} * * *`
+  return `${minute} ${hour} * * ${(Number(weekday) + 1) % 7}`
+}
+
 function notificationsStatus(state, nowMs) {
   const cfg = state.config.notifications
   const library = state.library
@@ -2359,7 +2613,7 @@ function notificationsStatus(state, nowMs) {
       lines.push(`Library last synced ${String(library.synced_at || '').slice(0, 10)}.`)
   }
   if (library && cfg.includeSuggestions) {
-    const picks = suggestGames(library, state.config.suggest.source, 3).items || []
+    const picks = suggestGames(library, state.config.suggest.source, 3)
     if (picks.length) {
       lines.push('What to play')
       for (const item of picks) lines.push(`• ${item.title}`)
@@ -2395,17 +2649,27 @@ function wishlistIcs(dataset, state) {
     'X-WR-CALNAME:Backloggd wishlist',
   ]
   for (const game of libraryGames(library)) {
+    if (!state.caches?.steam) continue
     if (!game.lists.includes('wishlist') || game.statuses.includes('completed')) continue
     const release = source[game.slug]?.release
     if (!release) continue
     const parsed = new Date(release)
     if (Number.isNaN(parsed.getTime())) continue
     const day = parsed.toISOString().slice(0, 10).replace(/-/g, '')
+    const next = new Date(parsed.getTime() + 86_400_000)
+      .toISOString()
+      .slice(0, 10)
+      .replace(/-/g, '')
+    const summary = String(game.title).replace(/[\\,;\n]/g, (ch) =>
+      ch === '\n' ? '\\n' : `\\${ch}`,
+    )
     lines.push(
       'BEGIN:VEVENT',
       `UID:${game.slug}@hermes-backloggd`,
+      `DTSTAMP:${day}T000000Z`,
       `DTSTART;VALUE=DATE:${day}`,
-      `SUMMARY:${game.title}`,
+      `DTEND;VALUE=DATE:${next}`,
+      `SUMMARY:${summary}`,
       'END:VEVENT',
     )
   }
@@ -2430,7 +2694,8 @@ function handleRequest(ctx) {
 
   if (method === 'GET' && path === '/auth') return previewAuthStatus(state, nowMs)
   if (method === 'POST' && path === '/auth/manual') {
-    if (typeof body?.cookie !== 'string' || !body.cookie.trim()) throw apiError('auth_invalid', 401)
+    if (typeof body?.cookie !== 'string') throw apiError('bad_request', 400)
+    if (!body.cookie.trim()) throw apiError('auth_invalid', 401)
     state.previewAuth = { source: 'manual', connected_at: isoNow(nowMs) }
     return previewAuthStatus(state, nowMs)
   }
@@ -2458,9 +2723,16 @@ function handleRequest(ctx) {
   if (method === 'POST' && path === '/writes') {
     requirePreviewAuth(state)
     if (!body || typeof body !== 'object') throw apiError('bad_request')
+    if (
+      'fields' in body &&
+      body.fields !== null &&
+      (typeof body.fields !== 'object' || Array.isArray(body.fields))
+    ) {
+      throw apiError('bad_request', 400)
+    }
     const normalized = normalizeWriteOperation(body.operation, body.fields)
     const game = previewFindGame(state, body)
-    if (body.pending === true || body.source === 'tool') {
+    if (body.source === 'tool' && state.config.writes?.confirmBots) {
       const item = {
         id: `pending-${Date.now()}-${(state.pending || []).length}`,
         created_at: isoNow(nowMs),
@@ -2491,13 +2763,29 @@ function handleRequest(ctx) {
       (entry) => entry.id === decodeURIComponent(pendingMatch[1]),
     )
     if (!item) throw apiError('pending_not_found', 404)
+    if (item.status === 'pending' && item.expires_at && Date.parse(item.expires_at) <= nowMs) {
+      item.status = 'expired'
+      item.decided_at = isoNow(nowMs)
+      throw apiError('pending_expired', 409)
+    }
+    if (item.status === 'expired') throw apiError('pending_expired', 409)
     if (item.status !== 'pending') throw apiError('pending_conflict', 409)
     if (pendingMatch[2] === 'reject') {
       item.status = 'rejected'
       item.decided_at = isoNow(nowMs)
       return clone(item)
     }
-    item.result = previewApplyWrite(state, item.operation, item.params, item.game)
+    try {
+      item.result = previewApplyWrite(state, item.operation, item.params, item.game)
+    } catch (err) {
+      if (err instanceof PreviewApiError) {
+        item.status = 'failed'
+        item.error = { code: err.code, params: clone(err.params || {}) }
+        item.decided_at = isoNow(nowMs)
+        return clone(item)
+      }
+      throw err
+    }
     item.status = 'done'
     item.decided_at = isoNow(nowMs)
     return clone(item)
@@ -2552,6 +2840,10 @@ function handleRequest(ctx) {
     return suggest(state, {
       source: query.get('source') || null,
       limit: query.has('limit') ? Number(query.get('limit')) : null,
+      exclude: (query.get('exclude') || '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
     })
   }
   if (method === 'GET' && path === '/meta') {
@@ -2650,13 +2942,21 @@ function handleRequest(ctx) {
       throw apiError('validation_error', 400, { field: 'schedule' })
     if (!Number.isInteger(next.weekday) || next.weekday < 0 || next.weekday > 6)
       throw apiError('validation_error', 400, { field: 'weekday' })
+    if (typeof next.includeSuggestions !== 'boolean')
+      throw apiError('validation_error', 400, { field: 'includeSuggestions' })
+    if (typeof next.includeStale !== 'boolean')
+      throw apiError('validation_error', 400, { field: 'includeStale' })
     state.config = normalizeConfig({ ...state.config, notifications: next })
     state.notificationJob = state.config.notifications.enabled
       ? {
           name: 'hermes-backloggd-notifications',
           enabled: true,
           deliver: state.config.notifications.target,
-          schedule: `${state.config.notifications.time} * * *`,
+          schedule: scheduleExpression(
+            state.config.notifications.time,
+            state.config.notifications.schedule,
+            state.config.notifications.weekday,
+          ),
         }
       : null
     return notificationsStatus(state, nowMs)

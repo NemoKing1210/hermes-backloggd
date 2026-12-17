@@ -146,9 +146,7 @@ def test_create_profile_conflict_and_failures(tmp_path, monkeypatch):
     shutil.rmtree(root / "profiles" / "backloggd")
     failing = make_bridge(
         tmp_path,
-        cli_runner=lambda args, timeout: SimpleNamespace(
-            returncode=1, stdout="", stderr="boom " + "x" * 400
-        ),
+        cli_runner=lambda args, timeout: SimpleNamespace(returncode=1, stdout="", stderr="boom " + "x" * 400),
     )
     with pytest.raises(PluginError) as failed:
         failing.create_profile("backloggd")
@@ -428,9 +426,7 @@ def test_apply_preflights_yaml_helpers_before_writes(tmp_path, monkeypatch):
     (target / "memories").mkdir()
     (target / "memories" / "MEMORY.md").write_text("old memory", encoding="utf-8")
     monkeypatch.setitem(sys.modules, "hermes_yaml", None)
-    bridge = HermesProfilesBridge(
-        yaml_io=profiles_module._HermesYamlIO(), data_dir=tmp_path / "plugin-data"
-    )
+    bridge = HermesProfilesBridge(yaml_io=profiles_module._HermesYamlIO(), data_dir=tmp_path / "plugin-data")
     with pytest.raises(PluginError) as exc:
         bridge.apply_persona("other", backup=True)
     assert exc.value.code == "profiles_unavailable" and exc.value.status == 503

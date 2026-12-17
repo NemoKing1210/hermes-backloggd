@@ -47,7 +47,8 @@ jobs:
           zip -r "hermes-backloggd-${TAG}.zip" . \
             -x "tests/*" "scripts/*" "node_modules/*" ".git/*" \
                "docs/superpowers/*" ".superpowers/*" ".github/*" \
-               "*.egg-info/*" "__pycache__/*" ".pytest_cache/*" ".ruff_cache/*"
+               "*.egg-info/*" "__pycache__/*" ".pytest_cache/*" ".ruff_cache/*" \
+               "dist/*" ".preview-data/*" "preview/.build/*" ".coverage"
           sha256sum "hermes-backloggd-${TAG}.zip" > SHA256SUMS
 
       - name: Create the GitHub release

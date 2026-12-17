@@ -98,3 +98,20 @@ def test_429_raises_rate_limited(tmp_path):
     with pytest.raises(PluginError) as caught:
         e.get(["Hades"])
     assert caught.value.code == "rate_limited"
+
+
+def test_transient_failure_is_not_cached(tmp_path):
+    class Client:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, url, headers=None):
+            self.calls += 1
+            return Response(500, url, "", {})
+
+    client = Client()
+    e = HltbEnricher(tmp_path, client_factory=lambda: client)
+    assert e.get(["Hades"])["Hades"] is None
+    assert e.store.read({}) == {}
+    e.get(["Hades"])
+    assert client.calls == 2

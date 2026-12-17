@@ -103,9 +103,10 @@ def migrate_legacy(
     )
     library_store.write(library.to_dict())
 
-    state = state_store.read({})
-    state = state if isinstance(state, dict) else {}
-    state["migrated_from_legacy"] = True
-    state["migrated_at"] = datetime.now(UTC).isoformat()
-    state_store.write(state)
+    def mark(state):
+        state["migrated_from_legacy"] = True
+        state["migrated_at"] = datetime.now(UTC).isoformat()
+        return state
+
+    state_store.update({}, mark)
     return True

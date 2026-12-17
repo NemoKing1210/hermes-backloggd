@@ -31,7 +31,8 @@ export function errorText(t, error) {
   let code = typeof error === 'string' ? error : error?.code || error?.body?.error
   if (code && typeof code === 'object') code = code.code
   if (typeof code !== 'string' || !code) code = 'unknown'
+  const params = error?.params || error?.body?.params || error?.body?.error?.params || {}
   const key = `errors.${code}`
-  const text = t(key)
-  return !text || text === key ? t('errors.unknown') : text
+  const text = t(key, params)
+  return !text || text === key ? t('errors.unknown', params) : text
 }

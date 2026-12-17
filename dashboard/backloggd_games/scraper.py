@@ -126,7 +126,7 @@ def _cards_in(html: str) -> list[RawCard]:
                 id=game_id,
                 slug=slug_match.group(1),
                 title=html_lib.unescape(title).strip(),
-                rating=int(rating_match.group(1)) if rating_match else None,
+                rating=max(1, min(10, int(rating_match.group(1)))) if rating_match else None,
                 cover=cover_match.group(1) if cover_match else None,
             )
         )

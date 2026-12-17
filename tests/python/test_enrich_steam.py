@@ -208,3 +208,45 @@ def test_fx_conversion_marks_rate_and_date(tmp_path):
         "date": "Mon, 08 Dec 2026 00:00:00 +0000",
         "source": "open.er-api.com",
     }
+
+
+def test_game_keeps_child_cache_entries_and_fx_uses_current_price(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            if "storesearch" in url:
+                return Response(200, url, '{"items":[{"id":1145360,"name":"Hades"}]}', {})
+            if "steamspy" in url:
+                return Response(200, url, '{"tags":{"Action":10},"positive":9,"negative":1}', {})
+            if "appdetails" in url:
+                return Response(
+                    200,
+                    url,
+                    '{"1145360":{"success":true,"data":{"name":"Hades","price_overview":{"final":1000,"currency":"USD"},'
+                    '"genres":[],"screenshots":[]}}}',
+                    {},
+                )
+            if "appreviews" in url:
+                return Response(200, url, '{"query_summary":{"total_positive":9,"total_reviews":10}}', {})
+            if "open.er-api" in url:
+                return Response(200, url, '{"rates":{"EUR":0.5},"time_last_update_utc":"today"}', {})
+            return Response(404, url, "{}", {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client(), convert=True, currency="EUR")
+    first = e.game("Hades", region="us", language="en")
+    assert first["fx"]["amount"] == 5.0
+    assert e.cached_tags("Hades") == ["Action"]
+    e.store.write({**e.store.read({}), "appdetails:1145360:us:en": None})
+    second = e.game("Hades", region="us", language="en", refresh=True)
+    assert second["fx"]["amount"] == 5.0
+    fx = e._fx(20.0, "USD")
+    assert fx["amount"] == 10.0
+
+
+def test_transient_steam_failure_is_not_cached(tmp_path):
+    class Client:
+        def get(self, url, headers=None):
+            return Response(500, url, "{}", {})
+
+    e = SteamEnricher(tmp_path, client_factory=lambda: Client())
+    assert e.resolve_appid("Hades") is None
+    assert e.store.read({}) == {}

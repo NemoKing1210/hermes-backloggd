@@ -73,7 +73,8 @@
     "shelved": "Shelved",
     "abandoned": "Abandoned",
     "played_only": "Played without status",
-    "favorites": "Favorites"
+    "favorites": "Favorites",
+    "dropped": "Dropped"
   },
   "sort": {
     "played": "Recently played",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "Connect your Backloggd profile",
-    "body": "Enter your Backloggd nickname or profile link. Nothing leaves your machine — the plugin reads your public profile directly.",
+    "body": "Enter your Backloggd nickname or profile link. Nothing leaves your machine — the plugin reads your public profile directly. Connect a Backloggd session in Settings to make changes on the site.",
     "placeholder": "Nickname or https://backloggd.com/u/…",
     "connect": "Continue",
     "hint": "Your profile must be public.",
@@ -172,6 +173,7 @@
     "total": "Games",
     "rated": "Rated",
     "unrated": "Unrated",
+    "unrated_count": "{count} unrated",
     "average": "Average",
     "favorites": "Favorites",
     "completed": "Completed",
@@ -422,7 +424,12 @@
     "pending_status_done": "Applied",
     "pending_status_rejected": "Rejected",
     "pending_status_failed": "Failed",
-    "pending_status_expired": "Expired"
+    "pending_status_expired": "Expired",
+    "connection_last_validated": "Last checked",
+    "backup_restore_body": "Restore this backup? The current library will be replaced.",
+    "backup_delete_body": "Delete this backup permanently?",
+    "trash_restore_body": "Restore this entry? It will replace any newer personal data for that game.",
+    "trash_delete_body": "Delete this entry permanently?"
   },
   "a11y": {
     "loading": "Loading games",
@@ -520,7 +527,9 @@
     "close": "Close viewer",
     "prev": "Previous screenshot",
     "next": "Next screenshot",
-    "go_to": "Screenshot {index}"
+    "go_to": "Screenshot {index}",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out"
   },
   "play": {
     "title": "What to play",
@@ -546,7 +555,9 @@
     "queue": "In my play queue",
     "completed": "Completed on",
     "save": "Save",
-    "delete": "Clear"
+    "delete": "Clear",
+    "open": "Personal notes",
+    "description": "Private notes, tags, queue and completion date stay on this device."
   },
   "writes": {
     "op_add": "Add to library",
@@ -574,10 +585,14 @@
     "unrated": "No rating",
     "value_on": "On",
     "value_off": "Off",
-    "fields_count": "{count} field(s)"
+    "fields_count": "{count} field(s)",
+    "add_game_placeholder": "Game title, slug or id"
   },
   "tools": {
     "pending_created": "Pending approval: {operation} for {game}",
     "write_done": "Updated {game} on Backloggd"
+  },
+  "series": {
+    "empty": "No other games in this series."
   }
 }

@@ -7,6 +7,27 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Added
+
+- Authenticated Backloggd session connection from the Hermes internal browser via CDP or a pasted
+  Cookie header, with local session metadata and a `0600` cookie jar excluded from exports/backups.
+- Real Backloggd log writes and removals (`/writes`, `/pending`, `backloggd_log`, `backloggd_pending`)
+  with optional `writes.confirmBots` confirmation, CSRF refresh, read-back reconciliation and sync
+  write-sequence protection.
+- Desktop connection/pending/game-action controls, add-game form, preview backend parity and
+  localization of all new strings.
+- Skeleton loading states and preview presets (since 1.4.0).
+
+### Fixed
+
+- Hardened auth session swap, mutation retries, sync/write serialization, ambiguous game
+  resolution, post-write read-back handling, history snapshots, Steam/HLTB cache keys and
+  non-Latin title normalization.
+- Documentation/security policy now reflects authenticated writes, stored session secrets and
+  local private overlay data.
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

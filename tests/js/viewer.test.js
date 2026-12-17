@@ -7,6 +7,9 @@ test('keys map to viewer actions', () => {
   assert.equal(keyToAction('ArrowLeft'), 'prev')
   assert.equal(keyToAction('Escape'), 'close')
   assert.equal(keyToAction('0'), 'reset')
+  assert.equal(keyToAction('+'), 'zoom_in')
+  assert.equal(keyToAction('='), 'zoom_in')
+  assert.equal(keyToAction('-'), 'zoom_out')
   assert.equal(keyToAction('x'), null)
 })
 

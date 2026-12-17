@@ -62,3 +62,15 @@ def test_genres_series_years_lengths_from_enrichment():
     assert [g["name"] for g in s["genres"]] == ["Platformer", "Roguelike"]
     assert {b["id"]: b["count"] for b in s["lengths"]} == {"short": 1, "medium": 0, "long": 1}
     assert s["years"] == [{"year": 2020, "count": 1}, {"year": 2018, "count": 1}]
+
+
+def test_hltb_lengths_use_normalized_title_keys():
+    p = Profile("u", "U", None, {}, [])
+    lib = build_library(
+        p,
+        {"wishlist": [RawCard("1", "hollow-knight", "Hollow Knight", None, None)]},
+        [],
+        "t",
+    )
+    s = compute_stats(lib, {}, {"hollow knight": {"main": 12.0}})
+    assert {b["id"]: b["count"] for b in s["lengths"]} == {"short": 0, "medium": 1, "long": 0}

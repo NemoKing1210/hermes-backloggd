@@ -3,7 +3,7 @@ version: 1.4.0
 manifest_version: 2
 api_version: 1
 kind: standalone
-description: "Backloggd library in Hermes: sections, search, ratings, stats, Steam/HLTB/Metacritic enrichment, similar games, what-to-play, a /games chat command, Hermes agent tools, history, time budget, personal overlay, backups/import, wishlist .ics and gateway notifications. Self-contained, any public profile, 14 languages."
+description: "Backloggd library in Hermes: sections, search, ratings, stats, Steam/HLTB/Metacritic enrichment, similar games, what-to-play, a /games chat command, Hermes agent tools, history, time budget, personal overlay, backups/import, wishlist .ics, gateway notifications and optional authenticated Backloggd session/log writes (Hermes browser CDP or manual cookie, bot confirmation queue). Self-contained, any public profile, 14 languages."
 author: NemoKing1210
 license: MIT
 homepage: https://github.com/NemoKing1210/hermes-backloggd

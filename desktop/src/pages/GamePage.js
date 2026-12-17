@@ -1,15 +1,15 @@
-import { Badge, Button, Codicon, Tip, host, queryClient, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
-import { useCallback, useState } from 'react'
+import { Badge, Button, Codicon, Tip, host, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { useCallback, useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from '../components/Cover.js'
 import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { GameActions } from '../components/GameActions.js'
+import { PersonalDialog } from '../components/PersonalDialog.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
 import { HltbBlock } from '../components/blocks/HltbBlock.js'
-import { PersonalBlock } from '../components/blocks/PersonalBlock.js'
 import { MetaBlock } from '../components/blocks/MetaBlock.js'
 import { ScreenshotsBlock } from '../components/blocks/ScreenshotsBlock.js'
 import { SeriesBlock } from '../components/blocks/SeriesBlock.js'
@@ -28,10 +28,18 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const queries = queryBlocks(blocks)
   const seriesLimit = Number(config?.series?.limit ?? 0)
   const [shotIndex, setShotIndex] = useState(null)
+  const [steamRefresh, setSteamRefresh] = useState(0)
+  const [personalOpen, setPersonalOpen] = useState(false)
+  const gameKey = game.id ?? game.slug
+
+  useEffect(() => {
+    setSteamRefresh(0)
+    setPersonalOpen(false)
+  }, [gameKey])
 
   const detail = useQuery({
-    queryKey: [ID, 'game', game.id],
-    queryFn: () => api.game(game.id),
+    queryKey: [ID, 'game', gameKey],
+    queryFn: () => api.game(gameKey),
     staleTime: 60_000,
   })
   const row = detail.data?.game ?? game
@@ -50,14 +58,14 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     staleTime: 10 * 60_000,
   })
   const steam = useQuery({
-    queryKey: [ID, 'game-steam', row.title],
-    queryFn: () => api.steamGame(row.title),
+    queryKey: [ID, 'game-steam', row.title, steamRefresh],
+    queryFn: () => api.steamGame(row.title, steamRefresh > 0 ? { refresh: true } : {}),
     enabled: queries.steam,
     staleTime: 10 * 60_000,
   })
   const similar = useQuery({
-    queryKey: [ID, 'game-similar', row.id],
-    queryFn: () => api.similar(row.id),
+    queryKey: [ID, 'game-similar', row.id ?? gameKey],
+    queryFn: () => api.similar(row.id ?? gameKey),
     enabled: queries.similar,
     staleTime: 60_000,
   })
@@ -67,10 +75,10 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 
   const refine = useCallback(async () => {
     const titles = (similar.data?.items ?? []).map((item) => item.title)
-    if (!titles.length) return
     try {
-      await api.steamPrefetch(titles, 8)
+      if (titles.length) await api.steamPrefetch(titles, 8)
     } finally {
+      setSteamRefresh((value) => value + 1)
       similar.refetch?.()
     }
   }, [api, similar])
@@ -102,6 +110,14 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
             onClose: () => setShotIndex(null),
             onIndex: setShotIndex,
             shots: steam.data.screenshots.map((shot) => ({ ...shot, alt: row.title })),
+            t,
+          })
+        : null,
+      blocks.includes('personal')
+        ? jsx(PersonalDialog, {
+            game: row,
+            open: personalOpen,
+            onClose: () => setPersonalOpen(false),
             t,
           })
         : null,
@@ -161,7 +177,6 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               t,
               onChanged: () => {
                 detail.refetch?.()
-                queryClient.invalidateQueries?.({ queryKey: [ID] })
               },
             }),
             jsx('div', {
@@ -201,6 +216,10 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       hltb: hltb.data?.[row.title],
       t,
     })
+    const personal = row.personal ?? {}
+    const hasPersonal = Boolean(
+      personal.note || (personal.tags ?? []).length || personal.queue || personal.completed_at,
+    )
     return jsxs('section', {
       className: 'hg-hero',
       children: [
@@ -246,6 +265,20 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
               : null,
           ],
         }),
+        blocks.includes('personal')
+          ? jsx(Tip, {
+              label: t('personal.open'),
+              children: jsx(Button, {
+                variant: 'ghost',
+                size: 'icon-sm',
+                'aria-label': t('personal.open'),
+                'aria-haspopup': 'dialog',
+                className: `hg-hero__note${hasPersonal ? ' hg-hero__note--active' : ''}`,
+                onClick: () => setPersonalOpen(true),
+                children: jsx(Codicon, { name: 'note' }),
+              }),
+            })
+          : null,
       ],
     })
   }
@@ -284,9 +317,6 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
         showGenres: details.metaGenres,
         t,
       })
-    }
-    if (id === 'personal') {
-      return jsx(PersonalBlock, { game: row, t })
     }
     if (id === 'hltb') {
       return jsx(HltbBlock, {

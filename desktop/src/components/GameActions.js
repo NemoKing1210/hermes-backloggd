@@ -38,9 +38,10 @@ export function GameActions({ game, t, onChanged }) {
     staleTime: 15_000,
   })
   const connected = Boolean(auth.data?.connected)
+  const gameKey = game.id ?? game.slug
   const logQuery = useQuery({
-    queryKey: [ID, 'game-log', game.id],
-    queryFn: () => api.gameLog(game.id),
+    queryKey: [ID, 'game-log', gameKey],
+    queryFn: () => api.gameLog(gameKey),
     enabled: connected,
     staleTime: 5_000,
   })
@@ -54,7 +55,7 @@ export function GameActions({ game, t, onChanged }) {
   useEffect(() => {
     setForm(EMPTY_FORM)
     setDirty(false)
-  }, [game.id])
+  }, [gameKey])
 
   useEffect(() => {
     const log = logQuery.data?.log
@@ -72,7 +73,7 @@ export function GameActions({ game, t, onChanged }) {
       hours: pt.hours_played == null ? '' : String(pt.hours_played),
       minutes: pt.mins_played == null ? '' : String(pt.mins_played),
     })
-  }, [game.id, logQuery.data, dirty])
+  }, [gameKey, logQuery.data, dirty])
 
   if (!connected) return null
   const ready = Boolean(logQuery.data?.log)
@@ -83,20 +84,27 @@ export function GameActions({ game, t, onChanged }) {
     setForm((current) => ({ ...current, ...patch }))
   }
 
-  const submit = async (operation, fields) => {
+  const submit = async (operation, fields, { resetOnFailure = false } = {}) => {
     if (!ready) return
+    const preserveDirty = dirty
     setBusy(true)
     setError('')
     setSaved(false)
     try {
       await api.write({ operation, game: game.slug, fields })
       setSaved(true)
-      if (operation === 'fields' || !dirty) setDirty(false)
-      await queryClient.invalidateQueries?.({ queryKey: [ID] })
+      if (operation === 'fields' || !preserveDirty) setDirty(false)
+      await Promise.all([
+        queryClient.invalidateQueries?.({ queryKey: [ID, 'games'] }),
+        queryClient.invalidateQueries?.({ queryKey: [ID, 'overview'] }),
+        queryClient.invalidateQueries?.({ queryKey: [ID, 'stats'] }),
+        queryClient.invalidateQueries?.({ queryKey: [ID, 'game'] }),
+      ])
       await logQuery.refetch?.()
       onChanged?.()
     } catch (err) {
       setError(errorText(t, err))
+      if (resetOnFailure && !preserveDirty) setDirty(false)
       await logQuery.refetch?.()
     } finally {
       setBusy(false)
@@ -105,25 +113,23 @@ export function GameActions({ game, t, onChanged }) {
 
   const changeStatus = (value) => {
     update({ status: value })
-    if (value) void submit('status', { status: value })
+    if (value) void submit('status', { status: value }, { resetOnFailure: true })
   }
 
   const changeFavorite = (checked) => {
     update({ favorite: checked })
-    void submit('favorite', { favorite: checked })
+    void submit('favorite', { favorite: checked }, { resetOnFailure: true })
   }
 
   return jsxs('section', {
     className: 'hg-game-actions hg-panel hg-stack hg-stack--sm',
     children: [
       jsx('h3', { className: 'hg-label', children: t('game.actions_title') }),
-      logQuery.isPending
-        ? jsx('p', { className: 'hg-note', children: t('app.loading') })
-        : null,
+      logQuery.isPending ? jsx('p', { className: 'hg-note', children: t('app.loading') }) : null,
       logQuery.error
         ? jsx('p', { className: 'hg-error', children: errorText(t, logQuery.error) })
         : null,
-      error ? jsx('p', { className: 'hg-error', children: error }) : null,
+      error ? jsx('p', { className: 'hg-error', role: 'alert', children: error }) : null,
       saved ? jsx('p', { className: 'hg-note', children: t('writes.saved') }) : null,
       jsxs('div', {
         className: 'hg-game-actions__row hg-row hg-row--wrap',
@@ -201,6 +207,7 @@ export function GameActions({ game, t, onChanged }) {
                 className: 'hg-textarea',
                 rows: 3,
                 value: form.review,
+                disabled: busy || !ready,
                 onChange: (event) => update({ review: event.target.value }),
               }),
             ],
@@ -211,6 +218,7 @@ export function GameActions({ game, t, onChanged }) {
               jsx('input', {
                 type: 'checkbox',
                 checked: form.reviewSpoilers,
+                disabled: busy || !ready,
                 onChange: (event) => update({ reviewSpoilers: event.target.checked }),
               }),
               jsx('span', { children: t('writes.label_spoilers') }),
@@ -225,6 +233,7 @@ export function GameActions({ game, t, onChanged }) {
                   jsx('span', { className: 'hg-label', children: t('writes.label_start_date') }),
                   jsx(Input, {
                     type: 'date',
+                    disabled: busy || !ready,
                     value: form.startDate,
                     onChange: (event) => update({ startDate: event.target.value }),
                   }),
@@ -236,6 +245,7 @@ export function GameActions({ game, t, onChanged }) {
                   jsx('span', { className: 'hg-label', children: t('writes.label_finish_date') }),
                   jsx(Input, {
                     type: 'date',
+                    disabled: busy || !ready,
                     value: form.finishDate,
                     onChange: (event) => update({ finishDate: event.target.value }),
                   }),
@@ -247,6 +257,7 @@ export function GameActions({ game, t, onChanged }) {
                   jsx('span', { className: 'hg-label', children: t('writes.label_platform') }),
                   jsx(Input, {
                     type: 'number',
+                    disabled: busy || !ready,
                     value: form.platform,
                     className: 'hg-input--num',
                     onChange: (event) => update({ platform: event.target.value }),
@@ -259,6 +270,7 @@ export function GameActions({ game, t, onChanged }) {
                   jsx('span', { className: 'hg-label', children: t('writes.label_hours') }),
                   jsx(Input, {
                     type: 'number',
+                    disabled: busy || !ready,
                     value: form.hours,
                     className: 'hg-input--num',
                     onChange: (event) => update({ hours: event.target.value }),
@@ -271,6 +283,7 @@ export function GameActions({ game, t, onChanged }) {
                   jsx('span', { className: 'hg-label', children: t('writes.label_minutes') }),
                   jsx(Input, {
                     type: 'number',
+                    disabled: busy || !ready,
                     value: form.minutes,
                     className: 'hg-input--num',
                     onChange: (event) => update({ minutes: event.target.value }),

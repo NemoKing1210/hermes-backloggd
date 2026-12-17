@@ -76,6 +76,8 @@ test('similar games render as a card grid with covers', () => {
   assert.match(source, /Cover/)
   assert.match(source, /type: 'button'/)
   assert.match(source, /showPlayed/)
+  assert.match(source, /hg-similar__title/)
+  assert.match(source, /hg-similar__meta/)
 })
 
 test('series rows show covers and keep the configured limit', () => {
@@ -137,7 +139,7 @@ test('similar cards read as elevated options with a larger cover', () => {
   const cover = css.match(/\.hg-similar__cover\s*\{[^}]*\}/)?.[0] ?? ''
   assert.match(card, /background:\s*var\(--ui-bg-secondary\)/)
   assert.match(hover, /box-shadow:\s*var\(--shadow-sm\)/)
-  assert.match(cover, /width:\s*56px/)
-  assert.match(cover, /height:\s*75px/)
+  assert.match(cover, /width:\s*76px/)
+  assert.match(cover, /height:\s*101px/)
   assert.match(read('components/blocks/SimilarBlock.js'), /hg-similar__score/)
 })

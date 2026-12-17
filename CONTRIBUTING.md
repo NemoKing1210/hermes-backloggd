@@ -19,10 +19,10 @@ Requirements: Python 3.11+, Node 20+. `just` is optional; every recipe maps to t
 
 ## The two halves
 
-| Half | Where | Rules |
-| --- | --- | --- |
-| Agent + HTTP API (Python) | `__init__.py`, `dashboard/` | Standard library only at runtime. No `requests`, `httpx`, `bs4`, `pydantic`, `yaml`, `dateutil`. FastAPI is provided by Hermes. |
-| Desktop UI (JavaScript) | `desktop/src/` → `desktop/plugin.js` | Imports only `@hermes/plugin-sdk`, `react` and `react/jsx-runtime`. No JSX on disk — the sources use the SDK's `jsx()` helpers. |
+| Half                      | Where                                | Rules                                                                                                                           |
+| ------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Agent + HTTP API (Python) | `__init__.py`, `dashboard/`          | Standard library only at runtime. No `requests`, `httpx`, `bs4`, `pydantic`, `yaml`, `dateutil`. FastAPI is provided by Hermes. |
+| Desktop UI (JavaScript)   | `desktop/src/` → `desktop/plugin.js` | Imports only `@hermes/plugin-sdk`, `react` and `react/jsx-runtime`. No JSX on disk — the sources use the SDK's `jsx()` helpers. |
 
 The desktop bundle is **built and committed**. Edit `desktop/src/`, run `just build`, and commit
 `desktop/plugin.js` in the same commit. CI runs `npm run build:check` and fails if the bundle does
@@ -67,7 +67,7 @@ Backloggd markup changes without notice. When a page stops parsing:
 3. Fix the parser so the test passes, keeping the tolerant fallbacks for optional fields.
 
 Never let a parse failure crash a sync: an unreadable page must degrade to a structured
-`parse_error` and leave the previous library untouched. See [docs/SCRAPING.md](docs/SCRAPING.md).
+a structured error (for example `parse_error` or `write_failed`) and leave the previous library untouched. See [docs/SCRAPING.md](docs/SCRAPING.md).
 
 ## Adding a locale
 
@@ -89,7 +89,8 @@ subject, so write it as one.
 
 ## Versioning and releases
 
-Semantic versioning. The maintainer bumps `version` in `plugin.yaml` and `pyproject.toml`, adds a
+Semantic versioning. The maintainer bumps `version` in `plugin.yaml`, `package.json`,
+`package-lock.json`, `pyproject.toml` and `service.VERSION`, adds a
 [CHANGELOG.md](CHANGELOG.md) entry, tags `vX.Y.Z`, and the release workflow builds a zip plus a
 SHA-256 checksum.
 

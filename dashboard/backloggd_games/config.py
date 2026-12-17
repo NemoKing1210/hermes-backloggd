@@ -7,7 +7,7 @@ import re
 
 from . import librarian, paths
 from .constants import SECTION_IDS, SORT_MODES
-from .storage import JsonStore, write_json_atomic
+from .storage import JsonStore
 
 CONFIG_VERSION = 4
 
@@ -399,10 +399,13 @@ def load_config(path=None) -> dict:
 
 def save_config(patch: dict, path=None) -> dict:
     target = path or paths.config_path()
-    merged = _merge_known(load_config(target), patch)
-    normalized = normalize_config(merged)
-    write_json_atomic(target, normalized)
-    return normalized
+
+    def apply(current):
+        base = normalize_config(current if isinstance(current, dict) else {})
+        return normalize_config(_merge_known(base, patch))
+
+    updated = JsonStore(target).update(None, apply)
+    return updated
 
 
 def preset_values(preset: str) -> dict | None:

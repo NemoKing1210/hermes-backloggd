@@ -181,6 +181,17 @@ class JsonStore:
         self.last_error = None
         write_json_atomic(self.path, value)
 
+    def update(self, default, mutator):
+        """Locked read-modify-write so concurrent writers cannot lose updates."""
+        with _lock_for(self.path), file_lock(self.path):
+            current = self.read(default)
+            result = mutator(current)
+            if result is None:
+                result = current
+            self.last_error = None
+            write_json_atomic(self.path, result)
+            return result
+
     def clear(self) -> None:
         try:
             self.path.unlink()

@@ -190,9 +190,7 @@ def test_refresh_csrf_rejects_account_switch(tmp_path):
     logged_in = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
     manager, client, _calls = make_auth(tmp_path, logged_in)
     manager.connect_manual("_backloggd_session=abc123")
-    switched = logged_in.replace('user_id="4242"', 'user_id="999"').replace(
-        "csrf-test-token", "csrf-other"
-    )
+    switched = logged_in.replace('user_id="4242"', 'user_id="999"').replace("csrf-test-token", "csrf-other")
     client.get = lambda url, headers=None: http_response(200, switched)
     with pytest.raises(PluginError) as exc:
         manager.refresh_csrf()

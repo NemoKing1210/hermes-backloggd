@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import re
-
 from .constants import DROP_STATUSES
+from .library import search_key
 
-_WORDS_RE = re.compile(r"[a-z0-9]+")
 BUCKETS = (("short", 0.0, 10.0), ("medium", 10.0, 20.0), ("long", 20.0, float("inf")))
 
 
 def _normalized(title: str) -> str:
-    return " ".join(_WORDS_RE.findall((title or "").lower()))
+    return search_key(title)
 
 
 def _bucket_of(game) -> str | None:

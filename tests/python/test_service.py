@@ -151,10 +151,10 @@ def test_set_account_imports_matching_legacy_cache(tmp_path, monkeypatch):
 
 from pathlib import Path as _Path
 
+from backloggd_games import librarian as _librarian
 from backloggd_games.auth import AuthManager
 from backloggd_games.errors import error as _error
 from backloggd_games.http import Response as _Response
-from backloggd_games import librarian as _librarian
 
 FIXTURES = _Path(__file__).parent / "fixtures"
 
@@ -439,6 +439,7 @@ def test_service_pending_expiry_and_reconcile_timer(tmp_path, monkeypatch):
     with pytest.raises(PluginError) as exc:
         s.approve_pending(item["id"])
     assert exc.value.code == "pending_expired"
+
 
 import backloggd_games.service as service_module
 

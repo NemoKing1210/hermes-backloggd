@@ -38,7 +38,7 @@ function cardSkeleton(index, ratio = 'poster') {
         }),
       ],
     },
-    `card-${index}`
+    `card-${index}`,
   )
 }
 
@@ -92,8 +92,8 @@ export function PageSkeleton({ dir, t }) {
                         jsx(Skeleton, { className: 'hg-skel hg-skel-count' }),
                       ],
                     },
-                    `rail-${index}`
-                  )
+                    `rail-${index}`,
+                  ),
                 ),
               }),
               jsxs('div', {
@@ -103,7 +103,7 @@ export function PageSkeleton({ dir, t }) {
                   jsx('div', {
                     className: 'hg-skel-pills',
                     children: [0, 1, 2, 3, 4, 5, 6, 7].map((index) =>
-                      jsx(Skeleton, { className: 'hg-skel hg-skel-pill' }, `pill-${index}`)
+                      jsx(Skeleton, { className: 'hg-skel hg-skel-pill' }, `pill-${index}`),
                     ),
                   }),
                 ],
@@ -139,13 +139,7 @@ export function PageSkeleton({ dir, t }) {
   })
 }
 
-export function LibrarySkeleton({
-  t,
-  count = 12,
-  view = 'grid',
-  style,
-  ratio = 'poster',
-}) {
+export function LibrarySkeleton({ t, count = 12, view = 'grid', style, ratio = 'poster' }) {
   const items = Array.from({ length: view === 'list' ? 8 : count }, (_, index) => index)
   if (view === 'list') {
     return jsx('div', {
@@ -174,8 +168,8 @@ export function LibrarySkeleton({
               jsx(Skeleton, { className: 'hg-skel hg-skel-badge' }),
             ],
           },
-          `row-${index}`
-        )
+          `row-${index}`,
+        ),
       ),
     })
   }
@@ -190,65 +184,97 @@ export function StatsSkeleton({ t }) {
   return jsx('div', {
     ...statusProps(t, 'hg-scroll hg-skeleton-stats'),
     children: jsxs('div', {
-      className: 'hg-content hg-stack hg-skeleton-stats-body',
+      className: 'hg-content hg-skeleton-stats-body hg-stats-page',
       children: [
-        jsx('div', {
-          className: 'hg-tiles',
-          children: [0, 1, 2, 3, 4, 5].map((index) =>
-            jsxs(
-              'div',
-              {
-                className: 'hg-tile hg-skel-tile',
-                children: [
-                  jsx(Skeleton, { className: 'hg-skel hg-skel-line hg-skel-line--meta' }),
-                  jsx(Skeleton, {
-                    className: 'hg-skel hg-skel-line hg-skel-line--value',
-                    style: { width: `${48 + (index % 3) * 12}%` },
-                  }),
-                  jsx(Skeleton, {
-                    className: 'hg-skel hg-skel-note',
-                    style: { width: `${58 + (index % 2) * 14}%` },
-                  }),
-                ],
-              },
-              `tile-${index}`
-            )
-          ),
+        jsxs('div', {
+          className: 'hg-stats__overview',
+          children: [
+            jsx('div', {
+              className: 'hg-stats__strip',
+              children: [0, 1, 2, 3, 4, 5].map((index) =>
+                jsxs(
+                  'div',
+                  {
+                    className: 'hg-tile hg-skel-tile',
+                    children: [
+                      jsx(Skeleton, { className: 'hg-skel hg-skel-line hg-skel-line--meta' }),
+                      jsx(Skeleton, {
+                        className: 'hg-skel hg-skel-line hg-skel-line--value',
+                        style: { width: `${48 + (index % 3) * 12}%` },
+                      }),
+                      jsx(Skeleton, {
+                        className: 'hg-skel hg-skel-note',
+                        style: { width: `${58 + (index % 2) * 14}%` },
+                      }),
+                    ],
+                  },
+                  `tile-${index}`,
+                ),
+              ),
+            }),
+            jsx('div', { className: 'hg-stats__rule' }),
+            jsxs('div', {
+              className: 'hg-mix',
+              children: [
+                jsxs('div', {
+                  className: 'hg-mix__head',
+                  children: [
+                    jsx(Skeleton, {
+                      className: 'hg-skel hg-skel-heading',
+                      style: { width: 96 },
+                    }),
+                    jsx(Skeleton, { className: 'hg-skel hg-skel-note', style: { width: 56 } }),
+                  ],
+                }),
+                jsx(Skeleton, { className: 'hg-skel hg-skel-bar' }),
+                jsx('div', {
+                  className: 'hg-mix__legend',
+                  children: [0, 1, 2, 3, 4, 5].map((index) =>
+                    jsx(
+                      Skeleton,
+                      {
+                        className: 'hg-skel hg-skel-line hg-skel-line--meta',
+                        style: { width: `${64 + (index % 3) * 10}%` },
+                      },
+                      `legend-${index}`,
+                    ),
+                  ),
+                }),
+              ],
+            }),
+          ],
         }),
         jsx('div', {
-          className: 'hg-charts',
+          className: 'hg-stats__grid',
           children: [0, 1, 2, 3].map((index) =>
             jsxs(
               'div',
               {
-                className: 'hg-panel hg-skel-chart-card',
+                className: 'hg-stat-card hg-skel-chart-card',
                 children: [
-                  jsxs('div', {
-                    className: 'hg-section__head',
-                    children: [
-                      jsx(Skeleton, {
-                        className: 'hg-skel hg-skel-heading',
-                        style: { width: 108 + (index % 2) * 24 },
-                      }),
-                      jsx(Skeleton, { className: 'hg-skel hg-skel-note', style: { width: 42 } }),
-                    ],
+                  jsx('div', {
+                    className: 'hg-stat-card__head',
+                    children: jsx(Skeleton, {
+                      className: 'hg-skel hg-skel-heading',
+                      style: { width: 108 + (index % 2) * 24 },
+                    }),
                   }),
                   jsx(Skeleton, { className: 'hg-skel hg-skel-chart' }),
                 ],
               },
-              `chart-${index}`
-            )
+              `chart-${index}`,
+            ),
           ),
         }),
         jsxs('div', {
-          className: 'hg-panel hg-skel-history',
+          className: 'hg-stat-card hg-skel-history',
           children: [
-            jsxs('div', {
-              className: 'hg-section__head',
-              children: [
-                jsx(Skeleton, { className: 'hg-skel hg-skel-heading', style: { width: 92 } }),
-                jsx(Skeleton, { className: 'hg-skel hg-skel-note', style: { width: 56 } }),
-              ],
+            jsx('div', {
+              className: 'hg-stat-card__head',
+              children: jsx(Skeleton, {
+                className: 'hg-skel hg-skel-heading',
+                style: { width: 92 },
+              }),
             }),
             jsx(Skeleton, { className: 'hg-skel hg-skel-history-line' }),
             jsx(Skeleton, {
@@ -298,8 +324,8 @@ export function SettingsSkeleton({ t }) {
               }),
             ],
           },
-          `setting-${index}`
-        )
+          `setting-${index}`,
+        ),
       ),
       jsxs('div', {
         className: 'hg-skel-setting-note',
@@ -338,8 +364,8 @@ export function PlayDialogSkeleton({ t }) {
             jsx(Skeleton, { className: 'hg-skel hg-skel-badge' }),
           ],
         },
-        `choice-${index}`
-      )
+        `choice-${index}`,
+      ),
     ),
   })
 }
@@ -371,8 +397,8 @@ export function ImportPreviewSkeleton({ t }) {
             jsx(Skeleton, { className: 'hg-skel hg-skel-import-action' }),
           ],
         },
-        `import-${index}`
-      )
+        `import-${index}`,
+      ),
     ),
   })
 }

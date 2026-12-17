@@ -97,9 +97,7 @@ class SyncEngine:
             self._running = True
             self._cancel = False
             self._restart = False
-            self._start_write_seq = (
-                self._write_seq_getter() if self._write_seq_getter is not None else None
-            )
+            self._start_write_seq = self._write_seq_getter() if self._write_seq_getter is not None else None
             self._status.update(
                 {
                     "running": True,
@@ -196,7 +194,7 @@ class SyncEngine:
             except PluginError as exc:
                 if exc.code == "sync_cancelled":
                     raise
-                return cards
+                raise
             for card in page_cards:
                 if card.id not in seen:
                     seen.add(card.id)
@@ -232,6 +230,10 @@ class SyncEngine:
 
             self._set(phase="save")
             library = build_library(profile, lists, order, _now_iso())
+            if not library.games:
+                previous = self.library_store.read(None)
+                if isinstance(previous, dict) and previous.get("games"):
+                    raise error("parse_error", status=502, reason="empty library result")
             if self._backup_fn is not None:
                 try:
                     self._backup_fn()
@@ -239,16 +241,13 @@ class SyncEngine:
                     logger.exception("library backup before sync failed")
             if self._save_library is not None:
                 saved = bool(self._save_library(library, self._start_write_seq))
-            elif (
-                self._write_seq_getter is not None
-                and self._write_seq_getter() != self._start_write_seq
-            ):
+            elif self._write_seq_getter is not None and self._write_seq_getter() != self._start_write_seq:
                 saved = False
             else:
                 self.library_store.write(library.to_dict())
                 saved = True
             if not saved:
-                self._restart = True
+                self._restart = not self._cancel
                 self._emit({"event": "sync.stale", "phase": "stale"})
                 self._set(phase="done", running=False, finished_at=_now_iso())
                 return
@@ -257,15 +256,17 @@ class SyncEngine:
                     self._on_saved(library)
                 except Exception:  # history must not block a sync
                     logger.exception("post-sync snapshot failed")
-            state = self.state_store.read({})
-            state = state if isinstance(state, dict) else {}
-            state["last_sync"] = {
-                "at": library.synced_at,
-                "username": username,
-                "games": len(library.games),
-            }
-            state.pop("last_sync_error", None)
-            self.state_store.write(state)
+
+            def update_sync_state(state):
+                state["last_sync"] = {
+                    "at": library.synced_at,
+                    "username": username,
+                    "games": len(library.games),
+                }
+                state.pop("last_sync_error", None)
+                return state
+
+            self.state_store.update({}, update_sync_state)
 
             self._set(phase="done", running=False, finished_at=_now_iso())
             self._emit(
@@ -295,8 +296,10 @@ class SyncEngine:
     def _fail(self, exc: PluginError) -> None:
         payload = exc.to_payload()
         self._set(phase="error", running=False, error=payload, finished_at=_now_iso())
-        state = self.state_store.read({})
-        if isinstance(state, dict):
+
+        def update_fail_state(state):
             state["last_sync_error"] = payload
-            self.state_store.write(state)
+            return state
+
+        self.state_store.update({}, update_fail_state)
         self._emit({"event": "sync.error", "phase": "error", "error": payload})

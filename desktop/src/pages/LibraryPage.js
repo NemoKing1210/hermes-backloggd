@@ -28,6 +28,7 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const [filters, setFilters] = useState(() => ({
     ...defaultFilters(config),
     ...loadPrefs(storage),
+    q: query ?? '',
   }))
 
   useEffect(() => {
@@ -38,14 +39,20 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     })
   }, [query])
 
-  const update = useCallback((patch) => {
-    scrollMemory = 0
-    setFilters((current) => {
-      const next = { ...current, ...patch }
-      if (!('offset' in patch)) next.offset = 0
-      return next
-    })
-  }, [])
+  const update = useCallback(
+    (patch) => {
+      const keys = Object.keys(patch)
+      const viewOnly = keys.length === 1 && keys[0] === 'view'
+      if (!viewOnly) scrollMemory = 0
+      if ('q' in patch) onSearch?.(patch.q)
+      setFilters((current) => {
+        const next = { ...current, ...patch }
+        if (!('offset' in patch) && !viewOnly) next.offset = 0
+        return next
+      })
+    },
+    [onSearch],
+  )
 
   useEffect(() => {
     savePrefs(storage, filters)
@@ -68,18 +75,24 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     }
   }, [config, filters.section, overview.data, update])
 
+  const apiFilters = useMemo(() => {
+    const rest = { ...filters }
+    delete rest.view
+    return rest
+  }, [filters])
+
   const games = useQuery({
-    queryKey: [ID, 'games', filters],
+    queryKey: [ID, 'games', apiFilters],
     queryFn: () =>
       api.games({
-        section: filters.section,
-        rating: filters.rating,
-        favorites: filters.favorites || undefined,
-        q: filters.q || undefined,
-        sort: filters.sort,
-        offset: filters.offset,
-        limit: filters.limit,
-        seed: filters.seed,
+        section: apiFilters.section,
+        rating: apiFilters.rating,
+        favorites: apiFilters.favorites || undefined,
+        q: apiFilters.q || undefined,
+        sort: apiFilters.sort,
+        offset: apiFilters.offset,
+        limit: apiFilters.limit,
+        seed: apiFilters.seed,
       }),
     staleTime: 30_000,
   })
@@ -91,7 +104,7 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   useLayoutEffect(() => {
     const node = scrollRef.current
     if (node) node.scrollTop = scrollMemory
-  }, [items.length])
+  }, [items.length, filters.offset, filters.section, filters.q, filters.sort, filters.limit])
   const slugs = useMemo(() => items.map((game) => game.slug), [items])
   const flags = cardFlags(config)
   const meta = useQuery({
@@ -101,7 +114,10 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     staleTime: 10 * 60_000,
   })
 
-  const clear = () => update({ section: 'all', rating: null, favorites: false, q: '', offset: 0 })
+  const clear = () => {
+    onSearch?.('')
+    update({ section: 'all', rating: null, favorites: false, q: '', offset: 0 })
+  }
 
   if (games.error) {
     return jsx('div', {
@@ -176,7 +192,13 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
 
   function body() {
     if (loading) {
-      return jsx(LibrarySkeleton, { t, count: 12, view: filters.view, style: gridStyle, ratio: coverRatio })
+      return jsx(LibrarySkeleton, {
+        t,
+        count: 12,
+        view: filters.view,
+        style: gridStyle,
+        ratio: coverRatio,
+      })
     }
     if (!items.length) {
       return jsx(EmptyLibrary, {
@@ -205,5 +227,4 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       ),
     })
   }
-
 }

@@ -41,7 +41,10 @@ def test_version_matches_every_source():
     manifest = yaml.safe_load((ROOT / "plugin.yaml").read_text(encoding="utf-8"))
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
     assert manifest["version"] == "1.4.0"
+    assert lock["version"] == manifest["version"]
+    assert lock["packages"][""]["version"] == manifest["version"]
     assert manifest["version"] == pyproject["project"]["version"]
     assert manifest["version"] == package["version"]
     assert manifest["version"] == SERVICE_VERSION

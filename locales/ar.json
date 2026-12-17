@@ -73,7 +73,8 @@
     "shelved": "مؤجلة",
     "abandoned": "متروكة",
     "played_only": "لعبت دون حالة",
-    "favorites": "المفضلة"
+    "favorites": "المفضلة",
+    "dropped": "متروك"
   },
   "sort": {
     "played": "الأحدث لعبًا",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "اربط ملفك الشخصي على Backloggd",
-    "body": "أدخل لقبك أو رابط ملفك الشخصي على Backloggd. لا يغادر أي شيء جهازك — يقرأ الملحق ملفك العام مباشرة.",
+    "body": "أدخل لقبك أو رابط ملفك الشخصي على Backloggd. لا يغادر أي شيء جهازك — يقرأ الملحق ملفك العام مباشرة. صِل جلسة Backloggd من الإعدادات لتغيير البيانات على الموقع.",
     "placeholder": "اللقب أو https://backloggd.com/u/…",
     "connect": "متابعة",
     "hint": "يجب أن يكون ملفك الشخصي عامًا.",
@@ -172,6 +173,7 @@
     "total": "الألعاب",
     "rated": "مقيّمة",
     "unrated": "غير مقيّمة",
+    "unrated_count": "{count} غير مقيّمة",
     "average": "المتوسط",
     "favorites": "المفضلة",
     "completed": "مكتملة",
@@ -422,7 +424,12 @@
     "pending_status_done": "تم التطبيق",
     "pending_status_rejected": "مرفوض",
     "pending_status_failed": "فشل",
-    "pending_status_expired": "منتهي الصلاحية"
+    "pending_status_expired": "منتهي الصلاحية",
+    "connection_last_validated": "آخر تحقق",
+    "backup_restore_body": "استعادة هذا النسخ الاحتياطي؟ سيتم استبدال المكتبة الحالية.",
+    "backup_delete_body": "حذف هذا النسخ الاحتياطي نهائيًا؟",
+    "trash_restore_body": "استعادة هذا العنصر؟ سيستبدل أي بيانات شخصية أحدث.",
+    "trash_delete_body": "حذف هذا العنصر نهائيًا؟"
   },
   "a11y": {
     "loading": "جارٍ تحميل الألعاب",
@@ -520,7 +527,9 @@
     "close": "إغلاق العارض",
     "prev": "لقطة الشاشة السابقة",
     "next": "لقطة الشاشة التالية",
-    "go_to": "لقطة الشاشة {index}"
+    "go_to": "لقطة الشاشة {index}",
+    "zoom_in": "تكبير",
+    "zoom_out": "تصغير"
   },
   "play": {
     "title": "ماذا تلعب",
@@ -546,7 +555,9 @@
     "queue": "في قائمة الانتظار للعب",
     "completed": "تاريخ الإنهاء",
     "save": "حفظ",
-    "delete": "مسح"
+    "delete": "مسح",
+    "open": "ملاحظات شخصية",
+    "description": "تبقى الملاحظات الخاصة والوسوم وقائمة الانتظار وتاريخ الإكمال على هذا الجهاز."
   },
   "writes": {
     "op_add": "إضافة إلى المكتبة",
@@ -574,10 +585,14 @@
     "unrated": "بلا تقييم",
     "value_on": "مفعّل",
     "value_off": "معطّل",
-    "fields_count": "{count} حقل"
+    "fields_count": "{count} حقل",
+    "add_game_placeholder": "عنوان اللعبة أو slug أو id"
   },
   "tools": {
     "pending_created": "بانتظار الموافقة: {operation} لـ {game}",
     "write_done": "تم تحديث {game} في Backloggd"
+  },
+  "series": {
+    "empty": "لا توجد ألعاب أخرى في هذه السلسلة."
   }
 }

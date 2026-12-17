@@ -102,4 +102,6 @@ def solve_page(client, url: str, html: str) -> str:
     page = client.get(url)
     if is_challenge(page.text):
         raise error("anubis_failed", status=502)
+    if page.status >= 400:
+        raise error("network_error", status=502)
     return page.text

@@ -56,8 +56,11 @@ def normalize_payload(payload) -> dict:
     if raw_completed not in (None, ""):
         if not isinstance(raw_completed, str):
             raise error("validation_error", field="completed_at")
+        cleaned = raw_completed.strip()
+        if len(cleaned) != 10:
+            raise error("validation_error", field="completed_at")
         try:
-            completed_at = date.fromisoformat(raw_completed.strip()[:10]).isoformat()
+            completed_at = date.fromisoformat(cleaned).isoformat()
         except ValueError:
             raise error("validation_error", field="completed_at") from None
 

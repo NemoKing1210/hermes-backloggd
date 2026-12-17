@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
-import re
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from ..errors import PluginError, error
+from ..library import search_key
 from ..storage import JsonStore
 
 CACHE_VERSION = 1
@@ -22,15 +22,13 @@ MIN_OVERLAP = 0.6
 # The site answers 403 to requests without a same-site referer.
 SITE_HEADERS = {"referer": "https://howlongtobeat.com/", "origin": "https://howlongtobeat.com"}
 
-_WORDS_RE = re.compile(r"[a-z0-9]+")
-
 
 def _words(title: str) -> list[str]:
-    return _WORDS_RE.findall((title or "").lower())
+    return [part for part in search_key(title).split() if part]
 
 
 def _normalized(title: str) -> str:
-    return " ".join(_words(title))
+    return search_key(title)
 
 
 def _jaccard(left: list[str], right: list[str]) -> float:
@@ -73,6 +71,7 @@ class HltbEnricher:
         self._client_factory = client_factory
         self._client = None
         self._token: str | None = None
+        self._last_fetch_failed = False
         self._sleep = sleep
         self.store = JsonStore(self.data_dir / "hltb_cache.json")
 
@@ -133,30 +132,37 @@ class HltbEnricher:
         )
 
     def _fetch(self, title: str) -> dict | None:
+        self._last_fetch_failed = False
         self._token = self._token or self._init_token()
         if not self._token:
+            self._last_fetch_failed = True
             return None
         try:
             response = self._search(title, self._token)
         except PluginError:
             raise
         except Exception:  # noqa: BLE001 - one failed lookup must not break a batch
+            self._last_fetch_failed = True
             return None
         if response.status == 403:
             self._token = self._init_token()
             if not self._token:
+                self._last_fetch_failed = True
                 return None
             response = self._search(title, self._token)
         if response.status == 429:
             raise error("rate_limited")
         if response.status >= 400:
+            self._last_fetch_failed = True
             return None
         try:
             payload = json.loads(response.text or "")
         except ValueError:
+            self._last_fetch_failed = True
             return None
         results = payload.get("data") if isinstance(payload, dict) else None
         if not isinstance(results, list):
+            self._last_fetch_failed = True
             return None
         match = _best_match(title, results)
         if match is None:
@@ -186,6 +192,9 @@ class HltbEnricher:
                 if dirty:
                     self.store.write(cache)
                 raise
+            if self._last_fetch_failed:
+                out[title] = None
+                continue
             ttl = TTL_FOUND if data else TTL_MISSING
             cache[key] = {
                 "v": CACHE_VERSION,

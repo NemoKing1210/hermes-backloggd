@@ -33,7 +33,7 @@ test('game actions guard on auth, prefill the log, write and confirm removal', (
   const source = read('components/GameActions.js')
   assert.match(source, /export function GameActions/)
   assert.match(source, /api\.auth\(\)/)
-  assert.match(source, /api\.gameLog\(game\.id\)/)
+  assert.match(source, /api\.gameLog\(gameKey\)/)
   assert.match(source, /api\.write\(/)
   assert.match(source, /writeFields/)
   assert.match(source, /WRITE_STATUSES/)

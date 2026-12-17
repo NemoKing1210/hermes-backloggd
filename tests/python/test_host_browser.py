@@ -1,6 +1,6 @@
+import host_browser
 import pytest
 
-import host_browser
 from backloggd_games.errors import PluginError
 
 COOKIES = [

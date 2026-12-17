@@ -387,6 +387,7 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
                             "ok": True,
                             "username": info.get("username"),
                             "account": info,
+                            "auth": actions.auth_status(service),
                             "sync": service.sync_status(),
                         }
                     )
@@ -442,13 +443,9 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
                     if not pending_id:
                         raise error("validation_error", field="id")
                     if action == "approve":
-                        return _dump(
-                            {"ok": True, "item": actions.approve_pending(service, pending_id)}
-                        )
+                        return _dump({"ok": True, "item": actions.approve_pending(service, pending_id)})
                     if action == "reject":
-                        return _dump(
-                            {"ok": True, "item": actions.reject_pending(service, pending_id)}
-                        )
+                        return _dump({"ok": True, "item": actions.reject_pending(service, pending_id)})
                     raise error("validation_error", field="action")
 
                 raise error("unknown", status=500)

@@ -128,11 +128,11 @@ def _normalize_send_result(result) -> dict:
         raise error("notifications_failed", status=502, reason="Hermes returned an unexpected response")
     if result.get("error"):
         raise error("notifications_failed", status=502, reason=short_reason(result.get("error")))
-    if result.get("success") is False:
+    if result.get("success") is False or result.get("ok") is False:
         raise error(
             "notifications_failed",
             status=502,
-            reason=short_reason(result.get("detail") or result.get("message"))
+            reason=short_reason(result.get("error") or result.get("detail") or result.get("message"))
             or "Hermes reported delivery failure",
         )
     return {"ok": True}
@@ -263,7 +263,9 @@ class HermesGatewayBridge:
             if not isinstance(platform, str) or not platform.strip():
                 continue
             platform = platform.strip().lower()
-            for item in entries or []:
+            if not isinstance(entries, list):
+                continue
+            for item in entries:
                 if not isinstance(item, dict):
                     continue
                 raw_id = item.get("id")
@@ -353,6 +355,8 @@ class HermesGatewayBridge:
                 capture_output=True,
                 check=False,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=30,
             )
         except (OSError, subprocess.SubprocessError) as exc:

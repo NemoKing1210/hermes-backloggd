@@ -73,7 +73,8 @@
     "shelved": "Aparcados",
     "abandoned": "Abandonados",
     "played_only": "Jugados sin estado",
-    "favorites": "Favoritos"
+    "favorites": "Favoritos",
+    "dropped": "Abandonados"
   },
   "sort": {
     "played": "Jugados recientemente",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "Conecta tu perfil de Backloggd",
-    "body": "Introduce tu apodo o enlace de perfil de Backloggd. Nada sale de tu equipo: el plugin lee tu perfil público directamente.",
+    "body": "Introduce tu apodo o enlace de perfil de Backloggd. Nada sale de tu equipo: el plugin lee tu perfil público directamente. Conecta una sesión de Backloggd en Ajustes para cambiar datos en el sitio.",
     "placeholder": "Apodo o https://backloggd.com/u/…",
     "connect": "Continuar",
     "hint": "Tu perfil debe ser público.",
@@ -172,6 +173,7 @@
     "total": "Juegos",
     "rated": "Valorados",
     "unrated": "Sin valorar",
+    "unrated_count": "{count} sin valorar",
     "average": "Media",
     "favorites": "Favoritos",
     "completed": "Completados",
@@ -422,7 +424,12 @@
     "pending_status_done": "Aplicado",
     "pending_status_rejected": "Rechazado",
     "pending_status_failed": "Error",
-    "pending_status_expired": "Caducado"
+    "pending_status_expired": "Caducado",
+    "connection_last_validated": "Última comprobación",
+    "backup_restore_body": "¿Restaurar esta copia? La biblioteca actual se reemplazará.",
+    "backup_delete_body": "¿Eliminar esta copia permanentemente?",
+    "trash_restore_body": "¿Restaurar esta entrada? Reemplazará los datos personales más recientes.",
+    "trash_delete_body": "¿Eliminar esta entrada permanentemente?"
   },
   "a11y": {
     "loading": "Cargando juegos",
@@ -520,7 +527,9 @@
     "close": "Cerrar visor",
     "prev": "Captura anterior",
     "next": "Captura siguiente",
-    "go_to": "Captura {index}"
+    "go_to": "Captura {index}",
+    "zoom_in": "Acercar",
+    "zoom_out": "Alejar"
   },
   "play": {
     "title": "A qué jugar",
@@ -546,7 +555,9 @@
     "queue": "En mi cola de juegos",
     "completed": "Completado el",
     "save": "Guardar",
-    "delete": "Borrar"
+    "delete": "Borrar",
+    "open": "Notas personales",
+    "description": "Las notas privadas, etiquetas, cola y fecha de finalización se guardan en este dispositivo."
   },
   "writes": {
     "op_add": "Añadir a la biblioteca",
@@ -574,10 +585,14 @@
     "unrated": "Sin puntuación",
     "value_on": "Sí",
     "value_off": "No",
-    "fields_count": "{count} campo(s)"
+    "fields_count": "{count} campo(s)",
+    "add_game_placeholder": "Título, slug o id del juego"
   },
   "tools": {
     "pending_created": "Pendiente de aprobación: {operation} para {game}",
     "write_done": "Actualizado {game} en Backloggd"
+  },
+  "series": {
+    "empty": "No hay más juegos en esta serie."
   }
 }

@@ -1,7 +1,9 @@
-import { Button, ConfirmDialog, Input, ListRow, host } from '@hermes/plugin-sdk'
+import { Button, ConfirmDialog, Input, ListRow, host, queryClient } from '@hermes/plugin-sdk'
 import { useState } from 'react'
+import { ID } from '../../const.js'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ConnectionCard } from '../../components/ConnectionCard.js'
+import { errorText } from '../../lib/onboarding.js'
 import { PendingWrites } from '../../components/PendingWrites.js'
 
 export function AccountSection({ api, config, save, t }) {
@@ -16,12 +18,13 @@ export function AccountSection({ api, config, save, t }) {
     setError(null)
     try {
       await api.setAccount(next)
-      await api.clearCache('library')
+      await queryClient.invalidateQueries?.({ queryKey: [ID] })
       await api.sync()
+      await queryClient.invalidateQueries?.({ queryKey: [ID] })
       setOpen(false)
       setValue('')
     } catch (exc) {
-      setError(String(exc?.message ?? exc))
+      setError(errorText(t, exc))
     }
   }
 

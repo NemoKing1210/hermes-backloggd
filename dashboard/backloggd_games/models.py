@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 
 
@@ -61,11 +62,13 @@ class Library:
             game = _game(payload)
             if game is not None:
                 games[str(slug)] = game
-        counts = {
-            str(key): int(value)
-            for key, value in _as_dict(data.get("counts")).items()
-            if isinstance(value, (int, float)) and not isinstance(value, bool)
-        }
+        counts = {}
+        for key, value in _as_dict(data.get("counts")).items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            if isinstance(value, float) and not math.isfinite(value):
+                continue
+            counts[str(key)] = int(value)
         synced_at = data.get("synced_at")
         version = data.get("version")
         return cls(
@@ -88,6 +91,8 @@ def _as_str(value) -> str:
 
 def _as_int(value) -> int | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if isinstance(value, float) and not math.isfinite(value):
         return None
     return int(value)
 

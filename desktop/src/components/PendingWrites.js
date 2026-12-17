@@ -1,5 +1,5 @@
 import { Button, queryClient, useQuery } from '@hermes/plugin-sdk'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ID } from '../const.js'
 import { errorText } from '../lib/onboarding.js'
@@ -15,6 +15,12 @@ export function PendingWrites({ api, t, compact = false, onChanged }) {
   const [error, setError] = useState('')
   const items = pending.data?.items ?? []
   const open = items.filter((item) => item.status === 'pending')
+  const refetch = pending.refetch
+  useEffect(() => {
+    if (!refetch) return undefined
+    const id = window.setInterval(() => refetch(), 5000)
+    return () => window.clearInterval(id)
+  }, [refetch])
 
   const act = async (id, action) => {
     setBusy(id)
@@ -49,7 +55,12 @@ export function PendingWrites({ api, t, compact = false, onChanged }) {
                     className: 'hg-note',
                     children: t(pendingStatusKey(item.status)),
                   })
-                : null,
+                : item.expires_at
+                  ? jsx('span', {
+                      className: 'hg-note',
+                      children: t('settings.pending_expires', { when: item.expires_at }),
+                    })
+                  : null,
             ],
           }),
           item.status === 'pending'
@@ -90,7 +101,7 @@ export function PendingWrites({ api, t, compact = false, onChanged }) {
           children: t('writes.pending_banner', { count: open.length }),
         }),
         itemRow(open[0]),
-        error ? jsx('p', { className: 'hg-error', children: error }) : null,
+        error ? jsx('p', { className: 'hg-error', role: 'alert', children: error }) : null,
       ],
     })
   }
@@ -99,7 +110,7 @@ export function PendingWrites({ api, t, compact = false, onChanged }) {
     className: 'hg-pending hg-stack hg-stack--sm',
     children: [
       jsx('h3', { className: 'hg-label', children: t('settings.pending_title') }),
-      error ? jsx('p', { className: 'hg-error', children: error }) : null,
+      error ? jsx('p', { className: 'hg-error', role: 'alert', children: error }) : null,
       items.length
         ? jsx('div', {
             className: 'hg-stack hg-stack--xs',

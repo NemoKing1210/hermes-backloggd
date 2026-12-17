@@ -5,14 +5,15 @@ from __future__ import annotations
 from .constants import DROP_STATUSES
 
 PENDING_LISTS = ("backlog", "wishlist")
+DROPPED_STATUSES = frozenset(DROP_STATUSES) | {"retired"}
 
 
 def _pending(game) -> bool:
-    return not game.statuses
+    return not game.statuses and any(name in (game.lists or []) for name in PENDING_LISTS)
 
 
 def _dropped(game) -> bool:
-    return bool(set(game.statuses) & DROP_STATUSES)
+    return bool(set(game.statuses) & DROPPED_STATUSES)
 
 
 def _played_family_member(game) -> bool:
@@ -52,8 +53,9 @@ def _candidate(game, source: str) -> bool:
     return not _dropped(game)
 
 
-def suggest(library, *, source: str = "both", limit: int = 5) -> list[dict]:
+def suggest(library, *, source: str = "both", limit: int = 5, exclude=None) -> list[dict]:
     """Rank backlog/wishlist games by how close they sit to played series."""
+    excluded = {str(item).strip().lower() for item in (exclude or []) if str(item).strip()}
     games = list(library.games.values())
     by_franchise: dict[str, list] = {}
     for game in games:
@@ -64,6 +66,8 @@ def suggest(library, *, source: str = "both", limit: int = 5) -> list[dict]:
 
     results: list[dict] = []
     for game in games:
+        if (game.slug or "").lower() in excluded:
+            continue
         if not _candidate(game, source):
             continue
         score = 0.0

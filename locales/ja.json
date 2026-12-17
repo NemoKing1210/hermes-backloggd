@@ -73,7 +73,8 @@
     "shelved": "棚上げ",
     "abandoned": "中断",
     "played_only": "ステータスなしでプレイ済み",
-    "favorites": "お気に入り"
+    "favorites": "お気に入り",
+    "dropped": "中断"
   },
   "sort": {
     "played": "最近プレイした順",
@@ -115,7 +116,7 @@
   },
   "onboarding": {
     "title": "Backloggd プロフィールを連携",
-    "body": "Backloggd のニックネームまたはプロフィールリンクを入力してください。データは端末から出ません — プラグインが公開プロフィールを直接読み取ります。",
+    "body": "Backloggd のニックネームまたはプロフィールリンクを入力してください。データは端末から出ません — プラグインが公開プロフィールを直接読み取ります。 設定で Backloggd セッションを接続すると、サイト上のデータを変更できます。",
     "placeholder": "ニックネームまたは https://backloggd.com/u/…",
     "connect": "続行",
     "hint": "プロフィールは公開されている必要があります。",
@@ -172,6 +173,7 @@
     "total": "ゲーム",
     "rated": "評価済み",
     "unrated": "未評価",
+    "unrated_count": "{count} 本未評価",
     "average": "平均",
     "favorites": "お気に入り",
     "completed": "完了",
@@ -422,7 +424,12 @@
     "pending_status_done": "適用済み",
     "pending_status_rejected": "拒否済み",
     "pending_status_failed": "失敗",
-    "pending_status_expired": "期限切れ"
+    "pending_status_expired": "期限切れ",
+    "connection_last_validated": "最終確認",
+    "backup_restore_body": "このバックアップを復元しますか？現在のライブラリは置き換えられます。",
+    "backup_delete_body": "このバックアップを完全に削除しますか？",
+    "trash_restore_body": "この項目を復元しますか？より新しい個人データは置き換えられます。",
+    "trash_delete_body": "この項目を完全に削除しますか？"
   },
   "a11y": {
     "loading": "ゲームを読み込み中",
@@ -520,7 +527,9 @@
     "close": "ビューアを閉じる",
     "prev": "前のスクリーンショット",
     "next": "次のスクリーンショット",
-    "go_to": "スクリーンショット {index}"
+    "go_to": "スクリーンショット {index}",
+    "zoom_in": "拡大",
+    "zoom_out": "縮小"
   },
   "play": {
     "title": "何を遊ぶか",
@@ -546,7 +555,9 @@
     "queue": "プレイ待ちリストに入れる",
     "completed": "クリア日",
     "save": "保存",
-    "delete": "消去"
+    "delete": "消去",
+    "open": "個人メモ",
+    "description": "プライベートなメモ、タグ、キュー、完了日はこのデバイスに保存されます。"
   },
   "writes": {
     "op_add": "ライブラリに追加",
@@ -574,10 +585,14 @@
     "unrated": "評価なし",
     "value_on": "オン",
     "value_off": "オフ",
-    "fields_count": "{count} 個の項目"
+    "fields_count": "{count} 個の項目",
+    "add_game_placeholder": "ゲーム名、slug、id"
   },
   "tools": {
     "pending_created": "承認待ち：{game} の {operation}",
     "write_done": "Backloggd で {game} を更新しました"
+  },
+  "series": {
+    "empty": "このシリーズに他のゲームはありません。"
   }
 }

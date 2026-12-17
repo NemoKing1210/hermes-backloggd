@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ID } from '../const.js'
 import { errorText } from '../lib/onboarding.js'
+import { WRITE_STATUSES } from '../lib/writes.js'
 
 export function ConnectionCard({ api, config, save, t }) {
   const auth = useQuery({
@@ -11,6 +12,10 @@ export function ConnectionCard({ api, config, save, t }) {
     staleTime: 15_000,
   })
   const [cookie, setCookie] = useState('')
+  const [addTitle, setAddTitle] = useState('')
+  const [addStatus, setAddStatus] = useState('completed')
+  const [addBusy, setAddBusy] = useState(false)
+  const [addError, setAddError] = useState('')
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -48,6 +53,22 @@ export function ConnectionCard({ api, config, save, t }) {
     save?.({ writes: { confirmBots: Boolean(checked) } })
   }
 
+  const addGame = async () => {
+    const query = addTitle.trim()
+    if (!query) return
+    setAddBusy(true)
+    setAddError('')
+    try {
+      await api.write({ operation: 'add', game: query, fields: { status: addStatus } })
+      setAddTitle('')
+      await refresh()
+    } catch (err) {
+      setAddError(errorText(t, err))
+    } finally {
+      setAddBusy(false)
+    }
+  }
+
   return jsxs('div', {
     className: 'hg-connection hg-stack hg-stack--sm',
     children: [
@@ -60,6 +81,14 @@ export function ConnectionCard({ api, config, save, t }) {
                 : t('settings.connection_source_manual')
             }`
           : t('settings.connection_disconnected'),
+        ...(connected && data?.last_validated_at
+          ? [
+              jsx('span', {
+                className: 'hg-note',
+                children: `${t('settings.connection_last_validated')}: ${data.last_validated_at}`,
+              }),
+            ]
+          : []),
         action: jsxs('div', {
           className: 'hg-connection__actions hg-row hg-row--wrap',
           children: [
@@ -94,6 +123,7 @@ export function ConnectionCard({ api, config, save, t }) {
               jsx(Input, {
                 type: 'password',
                 autoComplete: 'off',
+                'aria-label': t('settings.connection_manual_label'),
                 value: cookie,
                 placeholder: t('settings.connection_manual_placeholder'),
                 onChange: (event) => setCookie(event.target.value),
@@ -130,7 +160,48 @@ export function ConnectionCard({ api, config, save, t }) {
           }),
         ],
       }),
-      error ? jsx('p', { className: 'hg-error', children: error }) : null,
+      connected
+        ? jsxs('div', {
+            className: 'hg-field',
+            children: [
+              jsx('span', { className: 'hg-label', children: t('writes.op_add') }),
+              jsxs('div', {
+                className: 'hg-connection__actions hg-row hg-row--wrap',
+                children: [
+                  jsx(Input, {
+                    value: addTitle,
+                    disabled: addBusy,
+                    placeholder: t('writes.add_game_placeholder'),
+                    'aria-label': t('writes.add_game_placeholder'),
+                    onChange: (event) => setAddTitle(event.target.value),
+                  }),
+                  jsx('select', {
+                    className: 'hg-select',
+                    value: addStatus,
+                    disabled: addBusy,
+                    'aria-label': t('writes.label_status'),
+                    onChange: (event) => setAddStatus(event.target.value),
+                    children: WRITE_STATUSES.map((status) =>
+                      jsx('option', { value: status, children: t(`status.${status}`) }, status),
+                    ),
+                  }),
+                  jsx(Button, {
+                    type: 'button',
+                    variant: 'secondary',
+                    size: 'xs',
+                    disabled: addBusy || !addTitle.trim(),
+                    onClick: addGame,
+                    children: t('writes.op_add'),
+                  }),
+                ],
+              }),
+              addError
+                ? jsx('p', { className: 'hg-error', role: 'alert', children: addError })
+                : null,
+            ],
+          })
+        : null,
+      error ? jsx('p', { className: 'hg-error', role: 'alert', children: error }) : null,
       jsx(ConfirmDialog, {
         open: confirmOpen,
         onClose: () => setConfirmOpen(false),

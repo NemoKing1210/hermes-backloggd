@@ -17,6 +17,31 @@ export function barScale(values) {
   return { max, bars: numbers.map((value) => value / max) }
 }
 
+/** Integer percentage of a whole; zero when the whole is empty. */
+export function sharePercent(value, total) {
+  const part = Number(value) || 0
+  const whole = Number(total) || 0
+  if (whole <= 0) return 0
+  return Math.round((part / whole) * 100)
+}
+
+/** SVG points for a compact sparkline; `null` when there is nothing to draw. */
+export function sparklinePoints(values, width = 120, height = 32, pad = 3) {
+  const numbers = (values ?? []).map((value) => Number(value) || 0)
+  if (numbers.length < 2) return null
+  const min = Math.min(...numbers)
+  const max = Math.max(...numbers)
+  const span = max - min || 1
+  const step = (width - pad * 2) / (numbers.length - 1)
+  const points = numbers.map((value, index) => [
+    round2(pad + index * step),
+    round2(height - pad - ((value - min) / span) * (height - pad * 2)),
+  ])
+  const line = points.map(([x, y]) => `${x},${y}`).join(' ')
+  const area = `${pad},${height - pad} ${line} ${width - pad},${height - pad}`
+  return { line, area, points, last: points[points.length - 1] }
+}
+
 export function formatHours(hours, locale = 'en') {
   if (hours === null || hours === undefined || Number.isNaN(Number(hours))) return '—'
   const value = Number(hours)
@@ -26,4 +51,8 @@ export function formatHours(hours, locale = 'en') {
 
 function round(value) {
   return Math.round(value * 10) / 10
+}
+
+function round2(value) {
+  return Math.round(value * 100) / 100
 }

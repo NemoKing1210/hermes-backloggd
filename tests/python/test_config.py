@@ -231,5 +231,8 @@ def test_v1_config_migrates_and_keeps_its_values(tmp_path):
 
 def test_librarian_config_defaults_and_normalization():
     assert config.normalize_config({})["librarian"] == {"profile": ""}
-    assert config.normalize_config({"librarian": {"profile": "backloggd"}})["librarian"]["profile"] == "backloggd"
+    assert (
+        config.normalize_config({"librarian": {"profile": "backloggd"}})["librarian"]["profile"]
+        == "backloggd"
+    )
     assert config.normalize_config({"librarian": {"profile": "../bad"}})["librarian"]["profile"] == ""

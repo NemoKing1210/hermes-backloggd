@@ -32,14 +32,13 @@ All commands are wrappers around the `hermes-preview` CLI (`hermes-preview dev`,
 
 ## Loading skeleton controls
 
-The right-hand Controls panel exposes a **Loading target** selector (Off / App screen / Library
-grid / Statistics page / Settings screen / What-to-play dialog) and a **States** section with
-presets (`App skeleton`, `Library skeleton`, `Stats skeleton`, `Settings skeleton`,
-`Play dialog skeleton`). Selecting a target adds a highest-priority REST middleware rule that
-keeps the matching request pending (`/health`, `/games`, `/stats`, `/config`, `/suggest`), clears
-the relevant query cache and remounts the screen so its skeleton appears immediately. The
-Statistics preset switches to the stats tab and the Play dialog preset opens the what-to-play
-dialog. The framework also provides the Network inspector in the right panel for every previewed
+The right-hand Controls panel exposes a **States** section with presets (`App skeleton`,
+`Library skeleton`, `Stats skeleton`, `Settings skeleton`, `Play dialog skeleton`). Selecting a
+preset adds a highest-priority REST middleware rule that keeps the matching request pending
+(`/health`, `/games`, `/stats`, `/config`, `/suggest`), clears the relevant query cache and
+remounts the screen so its skeleton appears immediately. The Statistics preset switches to the
+stats tab and the Play dialog preset opens the what-to-play dialog. The separate loading-target
+selector is currently disabled in the shell; the presets cover the same screens. The framework also provides the Network inspector in the right panel for every previewed
 request.
 
 See the [framework README](https://github.com/NemoKing1210/hermes-plugin-preview#readme) and

@@ -37,6 +37,13 @@ def _drop_stale_package(package_dir: Path | None = None) -> None:
     root = _PACKAGE_DIR if package_dir is None else Path(package_dir)
     if package is None or getattr(package, "SOURCE_STAMP", None) == _package_source_stamp(root):
         return
+    previous_service = getattr(sys.modules.get(f"{_PACKAGE_NAME}.service"), "_SERVICE", None)
+    if previous_service is not None:
+        try:
+            previous_service.cancel_sync()
+            previous_service.stop_auto_sync_worker()
+        except Exception:  # reload must continue even if the old worker is stuck
+            logger.debug("Could not stop previous plugin service during reload", exc_info=True)
     for name in [
         name for name in list(sys.modules) if name == _PACKAGE_NAME or name.startswith(_PACKAGE_NAME + ".")
     ]:
@@ -257,8 +264,12 @@ async def stats():
 
 
 @router.get("/suggest")
-async def suggest(source: str | None = None, limit: int | None = None):
-    return await _run(lambda: get_service().suggest(source=source, limit=limit))
+async def suggest(
+    source: str | None = None,
+    limit: int | None = None,
+    exclude: str = Query(""),
+):
+    return await _run(lambda: get_service().suggest(source=source, limit=limit, exclude=_csv_list(exclude)))
 
 
 @router.get("/meta")
@@ -272,8 +283,13 @@ async def steam_status():
 
 
 @router.get("/steam/game")
-async def steam_game(title: str, appid: int | None = None, region: str | None = None):
-    return await _run(lambda: get_service().steam_game(title, appid=appid, region=region))
+async def steam_game(
+    title: str,
+    appid: int | None = None,
+    region: str | None = None,
+    refresh: bool = False,
+):
+    return await _run(lambda: get_service().steam_game(title, appid=appid, region=region, refresh=refresh))
 
 
 @router.get("/steam/prefetch")

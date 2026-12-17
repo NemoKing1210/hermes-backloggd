@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import random
 import re
+import unicodedata
 
 from .constants import (
     DROP_STATUSES,
@@ -91,21 +92,27 @@ GENERIC_FIRST_WORDS: frozenset[str] = frozenset(
 )
 
 _DOT_JOIN_RE = re.compile(r"(?<=[A-Za-z])\.(?=[A-Za-z])")
-_SPLIT_RE = re.compile(r"[^a-z0-9]+")
 
 
 def _normalize(title: str) -> str:
-    return _DOT_JOIN_RE.sub("", (title or "").lower())
+    text = unicodedata.normalize("NFKD", title or "")
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    return _DOT_JOIN_RE.sub("", text.casefold())
+
+
+def _words(title: str) -> list[str]:
+    cleaned = "".join(char if char.isalnum() else " " for char in _normalize(title))
+    return [part for part in cleaned.split() if part]
 
 
 def tokens(title: str) -> list[str]:
     """Search/similarity tokens: dots inside words removed, stopwords dropped."""
-    return [part for part in _SPLIT_RE.split(_normalize(title)) if part and part not in STOPWORDS]
+    return [part for part in _words(title) if part not in STOPWORDS]
 
 
 def search_key(title: str) -> str:
     """Lowercase, punctuation-free text used for substring search."""
-    return " ".join(part for part in _SPLIT_RE.split(_normalize(title)) if part)
+    return " ".join(_words(title))
 
 
 def franchise(title_tokens: list[str]) -> str:

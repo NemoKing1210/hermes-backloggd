@@ -34,12 +34,12 @@ Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_err
 
 ## Status and configuration
 
-| Method | Path | Body / query | Returns |
-| --- | --- | --- | --- |
-| `GET` | `/health` | — | `{ version, configured, has_library, synced_at, games, username }` |
-| `GET` | `/config` | — | the full normalized configuration |
-| `PUT` | `/config` | `{ "patch": { ... } }` | the configuration after the merge |
-| `POST` | `/client-locale` | `{ "locale": "ru" }` | `{ locale }` — remembered for chat replies |
+| Method | Path             | Body / query           | Returns                                                            |
+| ------ | ---------------- | ---------------------- | ------------------------------------------------------------------ |
+| `GET`  | `/health`        | —                      | `{ version, configured, has_library, synced_at, games, username }` |
+| `GET`  | `/config`        | —                      | the full normalized configuration                                  |
+| `PUT`  | `/config`        | `{ "patch": { ... } }` | the configuration after the merge                                  |
+| `POST` | `/client-locale` | `{ "locale": "ru" }`   | `{ locale }` — remembered for chat replies                         |
 
 `GET /config` returns the normalized groups `account`, `appearance`, `cards`, `blocks`, `series`,
 `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian` and `writes`
@@ -50,10 +50,10 @@ numbers range-checked, unknown keys dropped). A malformed patch is a `400 bad_re
 
 ## Account
 
-| Method | Path | Body | Returns |
-| --- | --- | --- | --- |
-| `POST` | `/account/preview` | `{ "value": "nickname or URL" }` | `{ username, display_name, avatar, profile_url }` |
-| `POST` | `/account` | `{ "value": "..." }` | the saved account; imports a matching legacy cache once |
+| Method | Path               | Body                             | Returns                                                 |
+| ------ | ------------------ | -------------------------------- | ------------------------------------------------------- |
+| `POST` | `/account/preview` | `{ "value": "nickname or URL" }` | `{ username, display_name, avatar, profile_url }`       |
+| `POST` | `/account`         | `{ "value": "..." }`             | the saved account; imports a matching legacy cache once |
 
 `value` accepts a bare nickname, `@nickname`, or a `backloggd.com/u/<name>` URL. A private or missing
 profile is reported as `profile_private` / `profile_not_found`.
@@ -66,17 +66,17 @@ included in exports, backups, diagnostics, logs or responses. Bots call writes t
 `backloggd_log` / `backloggd_pending` tools; when `writes.confirmBots` is `true`, a bot write becomes a
 pending operation approved from the plugin UI or by the bot after the user says yes.
 
-| Method | Path | Body | Returns |
-| --- | --- | --- | --- |
-| `GET` | `/auth` | — | `{ connected, source, username, user_id, connected_at, last_validated_at, browserAvailable }` |
-| `POST` | `/auth/manual` | `{ "cookie": "_backloggd_session=..." }` | auth status; invalid sessions return `auth_invalid` |
-| `POST` | `/auth/browser` | `{}` | auth status read from the Hermes browser via CDP (`browser_unavailable` / `browser_no_session` on failure) |
-| `DELETE` | `/auth` | — | disconnected auth status (deletes both secret files) |
-| `GET` | `/games/{game_id}/log` | — | `{ game, log }` current remote log fields (requires session; `auth_required` / `auth_expired`) |
-| `POST` | `/writes` | `{ "operation": "add\|status\|rate\|favorite\|fields\|remove", "game"\|"slug"\|"gameId", "fields": {...} }` | `{ ok, game, log? }`; `remove` returns `{ ok, game, removed: true }` |
-| `GET` | `/pending` | — | `{ items: [...] }` newest first |
-| `POST` | `/pending/{id}/approve` | `{}` | updated pending item (`status: done\|failed`); auth errors leave it pending |
-| `POST` | `/pending/{id}/reject` | `{}` | updated pending item (`status: rejected`) |
+| Method   | Path                    | Body                                                                                                        | Returns                                                                                                    |
+| -------- | ----------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/auth`                 | —                                                                                                           | `{ connected, source, username, user_id, connected_at, last_validated_at, browserAvailable }`              |
+| `POST`   | `/auth/manual`          | `{ "cookie": "_backloggd_session=..." }`                                                                    | auth status; invalid sessions return `auth_invalid`                                                        |
+| `POST`   | `/auth/browser`         | `{}`                                                                                                        | auth status read from the Hermes browser via CDP (`browser_unavailable` / `browser_no_session` on failure) |
+| `DELETE` | `/auth`                 | —                                                                                                           | disconnected auth status (deletes both secret files)                                                       |
+| `GET`    | `/games/{game_id}/log`  | —                                                                                                           | `{ game, log }` current remote log fields (requires session; `auth_required` / `auth_expired`)             |
+| `POST`   | `/writes`               | `{ "operation": "add\|status\|rate\|favorite\|fields\|remove", "game"\|"slug"\|"gameId", "fields": {...} }` | `{ ok, game, log? }`; `remove` returns `{ ok, game, removed: true }`                                       |
+| `GET`    | `/pending`              | —                                                                                                           | `{ items: [...] }` newest first                                                                            |
+| `POST`   | `/pending/{id}/approve` | `{}`                                                                                                        | updated pending item (`status: done\|failed`); auth errors leave it pending                                |
+| `POST`   | `/pending/{id}/reject`  | `{}`                                                                                                        | updated pending item (`status: rejected`)                                                                  |
 
 `operation` fields: `add`/`status` take `{status}` (one of `playing, completed, backlog, wishlist,
 shelved, abandoned, retired, played` and replace the shelf flags), `rate` takes `{rating: 1-10|null}`,
@@ -87,14 +87,14 @@ and may return `write_unconfirmed` without blind retries.
 
 ## Library
 
-| Method | Path | Query | Returns |
-| --- | --- | --- | --- |
-| `GET` | `/overview` | — | profile, counts per section, staleness, last sync, suggestions preview |
-| `GET` | `/games` | `section, rating, favorites, q, sort, offset, limit, seed` | `{ items, total, offset, limit }` |
-| `GET` | `/games/{game_id}` | — | the full game record with resolved metadata |
-| `GET` | `/similar/{game_id}` | `limit, min_score` | scored similar games |
-| `GET` | `/stats` | — | every aggregate the statistics page renders |
-| `GET` | `/suggest` | `source (backlog\|wishlist\|both), limit` | picks with a reason code |
+| Method | Path                 | Query                                                      | Returns                                                                |
+| ------ | -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `GET`  | `/overview`          | —                                                          | profile, counts per section, staleness, last sync, suggestions preview |
+| `GET`  | `/games`             | `section, rating, favorites, q, sort, offset, limit, seed` | `{ items, total, offset, limit }`                                      |
+| `GET`  | `/games/{game_id}`   | —                                                          | the full game record with resolved metadata                            |
+| `GET`  | `/similar/{game_id}` | `limit, min_score`                                         | scored similar games                                                   |
+| `GET`  | `/stats`             | —                                                          | every aggregate the statistics page renders                            |
+| `GET`  | `/suggest`           | `source (backlog\|wishlist\|both), limit`                  | picks with a reason code                                               |
 
 `section` is one of `all, playing, completed, backlog, wishlist, retired, shelved, abandoned,
 played_only, favorites`. `sort` is one of `played, played_asc, rating, rating_asc, unrated, title,
@@ -102,59 +102,59 @@ title_desc, status, favorites, series, shuffle`. `seed` makes `shuffle` stable a
 
 ## Enrichment
 
-| Method | Path | Query | Returns |
-| --- | --- | --- | --- |
-| `GET` | `/meta` | `slugs` (comma-separated) | cached Backloggd/Metacritic metadata |
-| `GET` | `/steam/status` | — | `{ available, region, currency }` |
-| `GET` | `/steam/game` | `title, appid, region` | price, reviews, screenshots, App ID |
-| `GET` | `/steam/prefetch` | `titles` (pipe-separated), `limit` | prefetch progress |
-| `GET` | `/hltb` | `titles` (pipe-separated) | completion-time estimates |
+| Method | Path              | Query                              | Returns                              |
+| ------ | ----------------- | ---------------------------------- | ------------------------------------ |
+| `GET`  | `/meta`           | `slugs` (comma-separated)          | cached Backloggd/Metacritic metadata |
+| `GET`  | `/steam/status`   | —                                  | `{ available, region, currency }`    |
+| `GET`  | `/steam/game`     | `title, appid, region`             | price, reviews, screenshots, App ID  |
+| `GET`  | `/steam/prefetch` | `titles` (pipe-separated), `limit` | prefetch progress                    |
+| `GET`  | `/hltb`           | `titles` (pipe-separated)          | completion-time estimates            |
 
 Enrichment is cached and lazy. A title that matches nothing returns an empty result with
 `found: false`; it never returns another game's data.
 
 ## Sync
 
-| Method | Path | Returns |
-| --- | --- | --- |
-| `POST` | `/sync` | `{ running, phase, list, page, games, started_at, finished_at, error, cancel_requested }`; `409 sync_in_progress` if a run is active |
-| `GET` | `/sync/status` | the same status object (`phase` is `idle`, `profile`, `list`, `enrich` or `done`) |
-| `POST` | `/sync/cancel` | the status object with `cancel_requested: true` |
+| Method | Path           | Returns                                                                                                                              |
+| ------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST` | `/sync`        | `{ running, phase, list, page, games, started_at, finished_at, error, cancel_requested }`; `409 sync_in_progress` if a run is active |
+| `GET`  | `/sync/status` | the same status object (`phase` is `idle`, `profile`, `list`, `enrich` or `done`)                                                    |
+| `POST` | `/sync/cancel` | the status object with `cancel_requested: true`                                                                                      |
 
 Progress is polled; there is no streaming endpoint. A failed or cancelled run leaves the previous
 library in place.
 
 ## Maintenance
 
-| Method | Path | Body / query | Returns |
-| --- | --- | --- | --- |
-| `POST` | `/cache/clear` | `{ "kind": "library"\|"meta"\|"steam"\|"hltb"\|"all" }` | `{ cleared: [...] }` |
-| `GET` | `/export` | `format=json\|csv` | a file download with `Content-Disposition` |
-| `GET` | `/diagnostics` | — | versions, paths, cache sizes, legacy-plugin presence, last errors, quarantined files and backups |
-| `GET` | `/history` | — | snapshots, latest diff and insights |
-| `GET` | `/trash` | — | deleted personal overlay entries |
-| `POST` | `/trash/restore` | `{ "id": "..." }` | restored entry |
-| `POST` | `/trash/delete` | `{ "id": "..." }` | `{ "deleted": id }` |
-| `PUT` | `/overlay/{slug}` | personal fields | `{ "personal": ... }` |
-| `DELETE` | `/overlay/{slug}` | — | moves personal data to trash |
-| `POST` | `/import` | `{ "data", "format", "mode", "preview" }` | plan counts/changes/errors and whether applied |
-| `GET` | `/backups` | — | library backup list |
-| `POST` | `/backups/restore` | `{ "name": "..." }` | restored backup name |
-| `POST` | `/backups/delete` | `{ "name": "..." }` | deleted backup name |
-| `GET` | `/notifications/status` | — | gateway status, job, targets, current settings and digest preview |
-| `PUT` | `/notifications` | settings fields | updated notification settings and status |
-| `POST` | `/notifications/test` | `{ "target": "..." }` (optional) | `{ "ok": true }` |
-| `GET` | `/wishlist.ics` | — | a `text/calendar` download of wishlist release dates |
+| Method   | Path                    | Body / query                                            | Returns                                                                                                   |
+| -------- | ----------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `POST`   | `/cache/clear`          | `{ "kind": "library"\|"meta"\|"steam"\|"hltb"\|"all" }` | `{ cleared: [...] }`                                                                                      |
+| `GET`    | `/export`               | `format=json\|csv`                                      | a file download with `Content-Disposition`                                                                |
+| `GET`    | `/diagnostics`          | —                                                       | versions, paths, cache presence flags, legacy-plugin presence, last errors, quarantined files and backups |
+| `GET`    | `/history`              | —                                                       | snapshots, latest diff and insights                                                                       |
+| `GET`    | `/trash`                | —                                                       | deleted personal overlay entries                                                                          |
+| `POST`   | `/trash/restore`        | `{ "id": "..." }`                                       | restored entry                                                                                            |
+| `POST`   | `/trash/delete`         | `{ "id": "..." }`                                       | `{ "deleted": id }`                                                                                       |
+| `PUT`    | `/overlay/{slug}`       | personal fields                                         | `{ "personal": ... }`                                                                                     |
+| `DELETE` | `/overlay/{slug}`       | —                                                       | moves personal data to trash                                                                              |
+| `POST`   | `/import`               | `{ "data", "format", "mode", "preview" }`               | plan counts/changes/errors and whether applied                                                            |
+| `GET`    | `/backups`              | —                                                       | library backup list                                                                                       |
+| `POST`   | `/backups/restore`      | `{ "name": "..." }`                                     | restored backup name                                                                                      |
+| `POST`   | `/backups/delete`       | `{ "name": "..." }`                                     | deleted backup name                                                                                       |
+| `GET`    | `/notifications/status` | —                                                       | gateway status, job, targets, current settings and digest preview                                         |
+| `PUT`    | `/notifications`        | settings fields                                         | updated notification settings and status                                                                  |
+| `POST`   | `/notifications/test`   | `{ "target": "..." }` (optional)                        | `{ "ok": true }`                                                                                          |
+| `GET`    | `/wishlist.ics`         | —                                                       | a `text/calendar` download of wishlist release dates                                                      |
 
 ## Librarian profile
 
-| Method | Path | Body | Returns |
-| --- | --- | --- | --- |
-| `GET` | `/profiles` | — | `{ available, error, current, target: "backloggd", linked, profiles: [{ id, name, title, description, isDefault, isCurrent, isLinked, hasAvatar, personaApplied, pluginInstalled }] }` |
-| `POST` | `/profiles/create` | `{}` | status + `result: { created: "backloggd", applied: { profile, files, warnings } }` |
-| `PUT` | `/profiles/link` | `{ "name": "...", "apply": false }` | status + `result: { linked, applied }` (`applied` is `null` unless `apply` is true) |
-| `POST` | `/profiles/apply` | `{ "name": "..." }` | `{ result: { profile, files, warnings } }` |
-| `DELETE` | `/profiles/link` | — | status after clearing the binding |
+| Method   | Path               | Body                                | Returns                                                                                                                                                                                |
+| -------- | ------------------ | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/profiles`        | —                                   | `{ available, error, current, target: "backloggd", linked, profiles: [{ id, name, title, description, isDefault, isCurrent, isLinked, hasAvatar, personaApplied, pluginInstalled }] }` |
+| `POST`   | `/profiles/create` | `{}`                                | status + `result: { created: "backloggd", applied: { profile, files, warnings } }`                                                                                                     |
+| `PUT`    | `/profiles/link`   | `{ "name": "...", "apply": false }` | status + `result: { linked, applied }` (`applied` is `null` unless `apply` is true)                                                                                                    |
+| `POST`   | `/profiles/apply`  | `{ "name": "..." }`                 | `{ result: { profile, files, warnings } }`                                                                                                                                             |
+| `DELETE` | `/profiles/link`   | —                                   | status after clearing the binding                                                                                                                                                      |
 
 `config.librarian.profile` stores the bound profile id (empty when unlinked). Creating the librarian
 runs `hermes profile create backloggd --clone-from <current>`, applies the Backloggd `SOUL.md`,

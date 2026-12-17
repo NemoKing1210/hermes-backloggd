@@ -3,6 +3,10 @@ const KEYS = {
   ArrowLeft: 'prev',
   Escape: 'close',
   0: 'reset',
+  '+': 'zoom_in',
+  '=': 'zoom_in',
+  '-': 'zoom_out',
+  _: 'zoom_out',
 }
 
 export function keyToAction(key) {

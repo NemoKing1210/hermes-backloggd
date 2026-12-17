@@ -437,8 +437,7 @@ def patch_local_game(library, game: dict, operation: str, params: dict, *, creat
             id=str(game.get("id") or (created_game or {}).get("id") or ""),
             title=title,
             url=str(
-                (created_game or {}).get("url")
-                or (f"https://backloggd.com/games/{slug}/" if slug else "")
+                (created_game or {}).get("url") or (f"https://backloggd.com/games/{slug}/" if slug else "")
             ),
             cover=(created_game or {}).get("cover"),
             rating=None,
@@ -486,6 +485,20 @@ class _AmbiguousError(Exception):
     pass
 
 
+SIGN_IN_TEXT_RE = re.compile(r'href=["\'][^"\']*sign_in', re.IGNORECASE)
+SLUG_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+
+def _auth_expired_response(response) -> bool:
+    if response.status in (401, 403):
+        return True
+    path = urllib.parse.urlsplit(response.url or "").path.lower()
+    if "sign_in" in path or "signin" in path:
+        return True
+    text = (response.text or "")[:50000]
+    return bool(SIGN_IN_TEXT_RE.search(text))
+
+
 def _headers(session: dict) -> dict:
     return {
         "accept": ACCEPT_JSON,
@@ -504,12 +517,12 @@ class BackloggdWriter:
         return self.auth.client()
 
     def current_log(self, game_id: str) -> dict:
-        url = f"{BASE_URL}/log/edit/{urllib.parse.quote(str(game_id))}"
+        url = f"{BASE_URL}/log/edit/{urllib.parse.quote(str(game_id), safe='')}"
         response = self._client().get(
             url,
             headers={"accept": ACCEPT_JSON, "x-requested-with": "XMLHttpRequest"},
         )
-        if response.status in (401, 403):
+        if _auth_expired_response(response):
             raise error("auth_expired", status=401)
         if response.status >= 400:
             raise error("write_failed", status=502)
@@ -520,9 +533,15 @@ class BackloggdWriter:
         return parse_log_edit(payload)
 
     def _game_page(self, slug: str) -> dict:
-        response = self._client().get(f"{BASE_URL}/games/{urllib.parse.quote(slug)}/")
-        if response.status >= 400:
+        if not SLUG_RE.fullmatch(slug or "") or ".." in (slug or ""):
+            raise error("validation_error", status=400, field="slug")
+        response = self._client().get(f"{BASE_URL}/games/{urllib.parse.quote(slug, safe='')}/")
+        if _auth_expired_response(response):
+            raise error("auth_expired", status=401)
+        if response.status == 404:
             raise error("game_not_found", status=404, query=slug)
+        if response.status >= 400:
+            raise error("write_failed", status=502)
         text = response.text or ""
         id_match = GAME_ID_RE.search(text)
         if not id_match:
@@ -543,16 +562,20 @@ class BackloggdWriter:
         slug = (slug or "").strip()
         if game_id is not None and str(game_id).strip():
             ident = str(game_id).strip()
+            if not ident.isdigit():
+                raise error("validation_error", status=400, field="gameId")
             return {"id": ident, "slug": slug, "title": query or slug or ident}
+        if slug and (not SLUG_RE.fullmatch(slug) or ".." in slug):
+            raise error("validation_error", status=400, field="slug")
         lookup = query or slug
         if not lookup:
             raise error("validation_error", field="game")
-        url = f"{BASE_URL}/autocomplete?query={urllib.parse.quote(lookup)}"
+        url = f"{BASE_URL}/autocomplete?query={urllib.parse.quote(lookup, safe='')}"
         response = self._client().get(
             url,
             headers={"accept": ACCEPT_JSON, "x-requested-with": "XMLHttpRequest"},
         )
-        if response.status in (401, 403):
+        if _auth_expired_response(response):
             raise error("auth_expired", status=401)
         if response.status >= 400:
             raise error("write_failed", status=502)
@@ -567,9 +590,18 @@ class BackloggdWriter:
                     return candidate
             return self._game_page(slug)
         if query:
-            for candidate in candidates:
-                if candidate["title"].casefold() == query.casefold():
-                    return candidate
+            exact = [c for c in candidates if c["title"].casefold() == query.casefold()]
+            if len(exact) == 1:
+                return exact[0]
+            if len(exact) > 1:
+                names = ", ".join(item["title"] for item in exact[:5])
+                raise error(
+                    "game_ambiguous",
+                    status=400,
+                    query=query,
+                    names=names,
+                    candidates=exact,
+                )
         if len(candidates) == 1:
             return candidates[0]
         if len(candidates) > 1:
@@ -662,11 +694,14 @@ class BackloggdWriter:
         except PluginError:
             raise error("write_unconfirmed", status=502) from None
 
+    def _refresh_after_success(self, game_id: str):
+        try:
+            return self.current_log(game_id)
+        except PluginError:
+            return None
+
     def apply(self, operation: str, params: dict, game: dict) -> dict:
-        session = self.auth.require_session()
-        del session
-        client = self._client()
-        del client
+        self.auth.require_session()
         current = self.current_log(game["id"])
         state = {"refreshed": False}
         if operation == "remove":
@@ -680,6 +715,8 @@ class BackloggdWriter:
                         f"{BASE_URL}/playthrough/{int(playthrough_id)}",
                         state=state,
                     )
+                    if response.status == 404:
+                        continue
                     if response.status >= 400:
                         self._status_error(response)
             except _AmbiguousError:
@@ -687,15 +724,20 @@ class BackloggdWriter:
                 if not (refreshed.get("playthrough_ids") or []):
                     return {"game": game, "removed": True, "log": refreshed}
                 raise error("write_unconfirmed", status=502) from None
-            refreshed = self.current_log(game["id"])
-            if refreshed.get("playthrough_ids") or []:
+            except PluginError:
+                refreshed = self._readback_after_success(game["id"])
+                if refreshed is not None and not (refreshed.get("playthrough_ids") or []):
+                    return {"game": game, "removed": True, "log": refreshed}
+                raise
+            refreshed = self._refresh_after_success(game["id"])
+            if refreshed is not None and (refreshed.get("playthrough_ids") or []):
                 raise error("write_failed", status=502)
             return {"game": game, "removed": True, "log": refreshed}
 
         if operation not in ("add", "status") and not current.get("exists"):
             raise error("log_missing", status=409)
         form = build_log_form(current, str(game["id"]), operation, params)
-        url = f"{BASE_URL}/api/user/{self.auth.user_id()}/log/{urllib.parse.quote(str(game['id']))}"
+        url = f"{BASE_URL}/api/user/{self.auth.user_id()}/log/{urllib.parse.quote(str(game['id']), safe='')}"
         try:
             response = self._request("POST", url, data=form, state=state)
             if response.status >= 400:
@@ -705,15 +747,15 @@ class BackloggdWriter:
             if self._applied(refreshed, operation, params):
                 return {"game": game, "log": refreshed, "applied": True}
             raise error("write_unconfirmed", status=502) from None
-        refreshed = self.current_log(game["id"])
+        refreshed = self._refresh_after_success(game["id"])
         return {"game": game, "log": refreshed, "applied": True}
 
 
 __all__ = [
-    "BackloggdWriter",
     "FIELD_KEYS",
     "OPERATIONS",
     "WRITE_STATUSES",
+    "BackloggdWriter",
     "build_log_form",
     "normalize_operation",
     "parse_autocomplete",
