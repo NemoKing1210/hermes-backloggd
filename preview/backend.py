@@ -400,7 +400,12 @@ class PreviewProfilesBridge:
         return Path(profile_id)
 
     def apply_persona(
-        self, profile_id: str, *, backup: bool = True, copy_missing_data: bool = False
+        self,
+        profile_id: str,
+        *,
+        backup: bool = True,
+        copy_missing_data: bool = False,
+        replace_memory: bool = False,
     ) -> dict:
         if not self.profile_exists(profile_id):
             raise error("hermes_profile_not_found", status=404, profile=profile_id)

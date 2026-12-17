@@ -102,6 +102,20 @@ def _merge_memory_entries(existing_text: str, entries: tuple[str, ...], limit: i
 class _HermesYamlIO:
     """YAML seam backed by Hermes' own helpers (lazy imports)."""
 
+    def ensure_available(self) -> None:
+        try:
+            import hermes_yaml  # noqa: F401
+        except Exception as exc:
+            raise error(
+                "profiles_unavailable", status=503, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
+        try:
+            from utils import atomic_yaml_write  # noqa: F401
+        except Exception as exc:
+            raise error(
+                "profiles_unavailable", status=503, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
+
     def load(self, path: Path) -> dict:
         try:
             import hermes_yaml
@@ -190,6 +204,8 @@ class HermesProfilesBridge:
         if profile_id == "default":
             return root
         profiles_root = root / "profiles"
+        if profiles_root.is_symlink():
+            raise error("validation_error", status=400, field="profile")
         candidate = profiles_root / profile_id
         try:
             profiles_resolved = profiles_root.resolve(strict=False)
@@ -289,6 +305,8 @@ class HermesProfilesBridge:
             return librarian.DEFAULT_MEMORY_LIMIT
         try:
             data = self._yaml_io.load(path)
+        except PluginError:
+            raise
         except Exception:  # noqa: BLE001 - unreadable target config falls back to default
             return librarian.DEFAULT_MEMORY_LIMIT
         if not isinstance(data, dict):
@@ -333,6 +351,7 @@ class HermesProfilesBridge:
         target = self.profile_dir(profile_id)
         if not target.is_dir():
             raise error("hermes_profile_not_found", status=404, profile=profile_id)
+        self._check_writable_subdir(target, "plugin-data", paths.PLUGIN_ID)
         source = self._data_dir()
         target_data = target / "plugin-data" / paths.PLUGIN_ID
         copied: list[str] = []
@@ -347,21 +366,35 @@ class HermesProfilesBridge:
             copied.append(name)
         return copied
 
-    def _check_writable_subdir(self, target: Path, part: str) -> None:
-        sub = target / part
-        if sub.is_symlink():
-            raise error("validation_error", status=400, field="profile")
-        try:
-            sub.resolve(strict=False).relative_to(target.resolve(strict=False))
-        except (OSError, ValueError) as exc:
-            raise error("validation_error", status=400, field="profile") from exc
+    def _check_writable_subdir(self, target: Path, *parts: str) -> None:
+        base = target.resolve(strict=False)
+        current = target
+        for part in parts:
+            current = current / part
+            if current.is_symlink():
+                raise error("validation_error", status=400, field="profile")
+            try:
+                current.resolve(strict=False).relative_to(base)
+            except (OSError, ValueError) as exc:
+                raise error("validation_error", status=400, field="profile") from exc
+
+    def _ensure_yaml_available(self) -> None:
+        ensure = getattr(self._yaml_io, "ensure_available", None)
+        if callable(ensure):
+            ensure()
 
     def apply_persona(
-        self, profile_id: str, *, backup: bool = True, copy_missing_data: bool = False
+        self,
+        profile_id: str,
+        *,
+        backup: bool = True,
+        copy_missing_data: bool = False,
+        replace_memory: bool = False,
     ) -> dict:
         target = self.profile_dir(profile_id)
         if not target.is_dir():
             raise error("hermes_profile_not_found", status=404, profile=profile_id)
+        self._ensure_yaml_available()
 
         meta_path = target / "profile.yaml"
         existing_meta: dict = {}
@@ -394,6 +427,7 @@ class HermesProfilesBridge:
 
         for part in ("memories", "assets"):
             self._check_writable_subdir(target, part)
+        memory_limit = self._target_memory_limit(target)
 
         if backup:
             self.backup_profile(profile_id)
@@ -403,12 +437,13 @@ class HermesProfilesBridge:
         files.append("SOUL.md")
 
         memory_path = target / "memories" / "MEMORY.md"
-        existing_memory = _read_text(memory_path) if memory_path.exists() else ""
-        limit = self._target_memory_limit(target)
-        merged_memory, warnings = _merge_memory_entries(
-            existing_memory, librarian.MEMORY_ENTRIES, limit
+        existing_memory = (
+            "" if replace_memory else (_read_text(memory_path) if memory_path.exists() else "")
         )
-        if merged_memory != existing_memory or not memory_path.exists():
+        merged_memory, warnings = _merge_memory_entries(
+            existing_memory, librarian.MEMORY_ENTRIES, memory_limit
+        )
+        if replace_memory or merged_memory != existing_memory or not memory_path.exists():
             _write_text_atomic(memory_path, merged_memory)
             files.append("memories/MEMORY.md")
 

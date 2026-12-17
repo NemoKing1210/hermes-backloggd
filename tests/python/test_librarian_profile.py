@@ -44,8 +44,8 @@ class FakeProfilesBridge:
     def profile_exists(self, name):
         return any(item["id"] == name for item in self.profiles)
 
-    def apply_persona(self, profile_id, *, backup=True, copy_missing_data=False):
-        self.calls.append(("apply", profile_id, backup, copy_missing_data))
+    def apply_persona(self, profile_id, *, backup=True, copy_missing_data=False, replace_memory=False):
+        self.calls.append(("apply", profile_id, backup, copy_missing_data, replace_memory))
         if self.fail_apply:
             raise error("profile_create_failed", status=502, reason="apply failed")
         return {"profile": profile_id, "files": ["SOUL.md", "profile.yaml"], "warnings": []}
@@ -79,7 +79,7 @@ def test_link_profile_with_apply_stores_binding_only_after_apply(tmp_path, monke
     bridge.fail_apply = False
     bridge.calls.clear()
     result = service.link_profile("librarian", apply=True)
-    assert bridge.calls == [("apply", "librarian", True, True)]
+    assert bridge.calls == [("apply", "librarian", True, True, False)]
     assert result["linked"] == "librarian"
     assert result["result"] == {
         "linked": "librarian",
@@ -123,7 +123,7 @@ def test_create_librarian_sequence_and_no_binding_on_late_failure(tmp_path, monk
     result = service.create_librarian()
     assert bridge.calls == [
         ("create", "backloggd"),
-        ("apply", "backloggd", False, False),
+        ("apply", "backloggd", False, False, True),
         ("copy", "backloggd", False),
     ]
     assert result["result"]["created"] == "backloggd"
@@ -146,7 +146,7 @@ def test_create_librarian_sequence_and_no_binding_on_late_failure(tmp_path, monk
     late_service = make_service(tmp_path / "late", monkeypatch, late_bridge)
     with pytest.raises(PluginError):
         late_service.create_librarian()
-    assert late_bridge.calls == [("create", "backloggd"), ("apply", "backloggd", False, False)]
+    assert late_bridge.calls == [("create", "backloggd"), ("apply", "backloggd", False, False, True)]
     assert late_bridge.profile_exists("backloggd") is True
     assert late_service.get_config()["librarian"]["profile"] == ""
 
@@ -156,7 +156,7 @@ def test_apply_librarian_and_unlink(tmp_path, monkeypatch):
     service = make_service(tmp_path, monkeypatch, bridge)
     applied = service.apply_librarian("other")
     assert applied == {"result": {"profile": "other", "files": ["SOUL.md", "profile.yaml"], "warnings": []}}
-    assert bridge.calls == [("apply", "other", True, True)]
+    assert bridge.calls == [("apply", "other", True, True, False)]
     assert service.get_config()["librarian"]["profile"] == ""
 
     with pytest.raises(PluginError) as missing:

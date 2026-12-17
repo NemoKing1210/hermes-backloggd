@@ -944,7 +944,7 @@ class Service:
         bridge = self._profiles()
         profile_id = librarian.PROFILE_ID
         bridge.create_profile(profile_id)
-        applied = bridge.apply_persona(profile_id, backup=False)
+        applied = bridge.apply_persona(profile_id, backup=False, replace_memory=True)
         copied = bridge.copy_data(profile_id, overwrite=False)
         if copied:
             applied = {

@@ -415,3 +415,76 @@ def test_apply_rejects_symlinked_assets_dir(tmp_path, monkeypatch):
         bridge.apply_persona("other", backup=True)
     assert exc.value.code == "validation_error"
     assert (target / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+
+
+def test_apply_preflights_yaml_helpers_before_writes(tmp_path, monkeypatch):
+    import sys
+
+    from backloggd_games import profiles as profiles_module
+
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    (target / "memories").mkdir()
+    (target / "memories" / "MEMORY.md").write_text("old memory", encoding="utf-8")
+    monkeypatch.setitem(sys.modules, "hermes_yaml", None)
+    bridge = HermesProfilesBridge(
+        yaml_io=profiles_module._HermesYamlIO(), data_dir=tmp_path / "plugin-data"
+    )
+    with pytest.raises(PluginError) as exc:
+        bridge.apply_persona("other", backup=True)
+    assert exc.value.code == "profiles_unavailable" and exc.value.status == 503
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+    assert (target / "memories" / "MEMORY.md").read_text(encoding="utf-8") == "old memory"
+    assert not (tmp_path / "plugin-data" / "profile-backups").exists()
+
+
+def test_new_profile_replaces_cloned_memory_with_librarian_entries(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "backloggd"
+    (target / "memories").mkdir(parents=True)
+    (target / "SOUL.md").write_text("cloned soul", encoding="utf-8")
+    (target / "memories" / "MEMORY.md").write_text("x" * 2300, encoding="utf-8")
+    bridge = make_bridge(tmp_path)
+    result = bridge.apply_persona("backloggd", backup=False, replace_memory=True)
+    assert result["warnings"] == []
+    memory = (target / "memories" / "MEMORY.md").read_text(encoding="utf-8")
+    assert memory == librarian.MEMORY_DELIMITER.join(librarian.MEMORY_ENTRIES)
+    item = next(item for item in bridge.list_profiles() if item["id"] == "backloggd")
+    assert item["personaApplied"] is True
+
+
+def test_copy_data_rejects_symlinked_plugin_data(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    plugin_data = target / "plugin-data"
+    plugin_data.mkdir()
+    source = tmp_path / "plugin-data"
+    source.mkdir()
+    (source / "library.json").write_text("{}", encoding="utf-8")
+    real_is_symlink = Path.is_symlink
+
+    def fake_is_symlink(self):
+        return True if self == plugin_data else real_is_symlink(self)
+
+    monkeypatch.setattr(Path, "is_symlink", fake_is_symlink)
+    bridge = make_bridge(tmp_path)
+    with pytest.raises(PluginError) as exc:
+        bridge.copy_data("other")
+    assert exc.value.code == "validation_error"
+    assert not (plugin_data / "hermes-backloggd" / "library.json").exists()
+
+
+def test_symlinked_profiles_root_is_rejected(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    profiles_root = root / "profiles"
+    real_is_symlink = Path.is_symlink
+
+    def fake_is_symlink(self):
+        return True if self == profiles_root else real_is_symlink(self)
+
+    monkeypatch.setattr(Path, "is_symlink", fake_is_symlink)
+    bridge = make_bridge(tmp_path)
+    with pytest.raises(PluginError) as exc:
+        bridge.profile_dir("other")
+    assert exc.value.code == "validation_error"
