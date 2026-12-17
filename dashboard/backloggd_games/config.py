@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import re
 
-from . import paths
+from . import librarian, paths
 from .constants import SECTION_IDS, SORT_MODES
 from .storage import JsonStore, write_json_atomic
 
@@ -135,6 +135,7 @@ DEFAULT_CONFIG: dict = {
         "includeSuggestions": True,
         "includeStale": True,
     },
+    "librarian": {"profile": ""},
 }
 
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
@@ -326,6 +327,12 @@ def _notifications(raw) -> dict:
     }
 
 
+def _librarian(raw) -> dict:
+    raw = _dict(raw)
+    candidate = librarian.normalize_profile_id(raw.get("profile"))
+    return {"profile": candidate if librarian.is_valid_profile_id(candidate) else ""}
+
+
 def _data(raw) -> dict:
     raw = _dict(raw)
     base = DEFAULT_CONFIG["data"]
@@ -354,6 +361,7 @@ def normalize_config(raw) -> dict:
         "prices": _prices(raw.get("prices")),
         "data": _data(raw.get("data")),
         "notifications": _notifications(raw.get("notifications")),
+        "librarian": _librarian(raw.get("librarian")),
     }
 
 

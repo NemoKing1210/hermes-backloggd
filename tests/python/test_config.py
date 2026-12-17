@@ -220,3 +220,9 @@ def test_v1_config_migrates_and_keeps_its_values(tmp_path):
     assert c["cards"] == config.DEFAULT_CONFIG["cards"]
     assert c["series"] == config.DEFAULT_CONFIG["series"]
     assert c["stats"] == config.DEFAULT_CONFIG["stats"]
+
+
+def test_librarian_config_defaults_and_normalization():
+    assert config.normalize_config({})["librarian"] == {"profile": ""}
+    assert config.normalize_config({"librarian": {"profile": "backloggd"}})["librarian"]["profile"] == "backloggd"
+    assert config.normalize_config({"librarian": {"profile": "../bad"}})["librarian"]["profile"] == ""
