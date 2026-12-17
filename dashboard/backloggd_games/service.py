@@ -18,6 +18,7 @@ from . import actions, budget, history, i18n, ical, importer, librarian, notific
 from . import config as config_module
 from . import overlay as overlay_module
 from .auto_sync import auto_sync_due
+from .auth import AuthManager
 from .constants import SECTION_IDS
 from .enrich.hltb import HltbEnricher
 from .enrich.meta import MetaEnricher
@@ -107,6 +108,8 @@ class Service:
         client_factory=None,
         gateway_bridge=None,
         profile_bridge=None,
+        browser_loader=None,
+        reconcile_delay: float | None = 1.0,
         auto_sync_worker: bool = False,
         auto_sync_interval: float = 60.0,
     ):
@@ -124,6 +127,9 @@ class Service:
         self.cookie_path = self.data_dir / "cookies.txt"
         self._client_factory = client_factory
         self._client = None
+        self._browser_loader_override = browser_loader
+        self._reconcile_delay = reconcile_delay
+        self.auth = AuthManager(self.data_dir, browser_loader=self._load_browser_cookies)
         self._gateway_bridge = gateway_bridge
         self._profile_bridge = profile_bridge
         self._meta: MetaEnricher | None = None
@@ -147,6 +153,30 @@ class Service:
         if self._client is None:
             self._client = HttpClient(self.cookie_path)
         return self._client
+
+    def _resolve_browser_loader(self):
+        if self._browser_loader_override is not None:
+            return self._browser_loader_override
+        try:
+            import host_browser
+        except ImportError as exc:
+            raise error("browser_unavailable", status=503) from exc
+        return host_browser.read_backloggd_cookie_header
+
+    def _load_browser_cookies(self) -> str:
+        return self._resolve_browser_loader()()
+
+    def auth_status(self) -> dict:
+        return self.auth.status()
+
+    def connect_manual(self, cookie_header: str) -> dict:
+        return self.auth.connect_manual(cookie_header)
+
+    def connect_browser(self) -> dict:
+        return self.auth.connect_browser()
+
+    def disconnect_auth(self) -> dict:
+        return self.auth.disconnect()
 
     def get_config(self) -> dict:
         return config_module.load_config(self.config_path)

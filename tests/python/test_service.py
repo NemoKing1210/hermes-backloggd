@@ -147,3 +147,97 @@ def test_set_account_imports_matching_legacy_cache(tmp_path, monkeypatch):
     )
     s.set_account("https://backloggd.com/u/NemoKing/")
     assert s.library_store.read({})["games"]["hades"]["rating"] == 9
+
+
+from pathlib import Path as _Path
+
+from backloggd_games.auth import AuthManager
+from backloggd_games.errors import error as _error
+from backloggd_games.http import Response as _Response
+from backloggd_games import librarian as _librarian
+
+FIXTURES = _Path(__file__).parent / "fixtures"
+
+
+class _FakeAuthClient:
+    def __init__(self, html):
+        self.html = html
+        self.cookies = {}
+
+    def add_cookie(self, name, value, **kwargs):
+        self.cookies[name] = value
+
+    def get(self, url, headers=None):
+        return _Response(200, "https://backloggd.com/", self.html, {})
+
+    def delete(self, url, headers=None):
+        return _Response(200, "https://backloggd.com/", "{}", {})
+
+    def close(self):
+        pass
+
+
+def test_service_auth_delegates_and_status(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    s = Service(data_dir=tmp_path / "data")
+    html = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    s.auth = AuthManager(s.data_dir, client_factory=lambda: _FakeAuthClient(html))
+    status = s.connect_manual("_backloggd_session=abc")
+    assert status["connected"] is True and status["username"] == "NemoKing"
+    assert s.auth_status()["user_id"] == 4242
+    assert s.disconnect_auth()["connected"] is False
+
+
+def test_service_browser_loader_injection_and_default(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    s = Service(data_dir=tmp_path / "data")
+    loader = s._resolve_browser_loader()
+    assert loader.__name__ == "read_backloggd_cookie_header"
+
+    html = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    s2 = Service(data_dir=tmp_path / "data2", browser_loader=lambda: "Cookie: _backloggd_session=x")
+    s2.auth = AuthManager(
+        s2.data_dir,
+        client_factory=lambda: _FakeAuthClient(html),
+        browser_loader=s2._resolve_browser_loader(),
+    )
+    status = s2.connect_browser()
+    assert status["connected"] is True and status["source"] == "browser"
+
+    def broken():
+        raise _error("browser_unavailable", status=503)
+
+    s3 = Service(data_dir=tmp_path / "data3", browser_loader=broken)
+    with pytest.raises(PluginError) as exc:
+        s3.connect_browser()
+    assert exc.value.code == "browser_unavailable"
+
+
+def test_service_never_exports_or_backs_up_session_secrets(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    s = Service(data_dir=tmp_path / "data")
+    lib = build_library(
+        Profile("u", "U", None, {}, []),
+        {"played": [RawCard("1", "hades", "Hades", 9, None)]},
+        [],
+        "t",
+    )
+    s.library_store.write(lib.to_dict())
+    s.update_config({})
+    (s.data_dir / "session.json").write_text(
+        json.dumps({"version": 1, "csrf_token": "SECRET-CSRF", "user_id": 1, "username": "u"}),
+        encoding="utf-8",
+    )
+    (s.data_dir / "auth-cookies.txt").write_text("SECRET-COOKIE", encoding="utf-8")
+    exported = s.export("json")[0].decode("utf-8")
+    assert "SECRET-" not in exported
+    assert "SECRET-" not in json.dumps(s.diagnostics())
+    backup_name = s.create_backup()
+    assert backup_name
+    backup_text = (s.data_dir / backup_name).read_text(encoding="utf-8")
+    assert "SECRET-" not in backup_text
+    assert "SECRET-" not in s.library_store.path.read_text(encoding="utf-8")
+    assert "SECRET-" not in s.config_path.read_text(encoding="utf-8")
+    assert s.list_backups()["items"]
+    assert "session.json" not in _librarian.DATA_FILES
+    assert "auth-cookies.txt" not in _librarian.DATA_FILES
