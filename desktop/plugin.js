@@ -1,6 +1,6 @@
 // desktop/src/index.js
 import {
-  Button as Button20,
+  Button as Button23,
   Codicon as Codicon10,
   COMPOSER_AREAS,
   PALETTE_AREA,
@@ -9,10 +9,10 @@ import {
   host as host10,
   useValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx43 } from "react/jsx-runtime";
+import { jsx as jsx46 } from "react/jsx-runtime";
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\r\n   Every colour, stroke and surface comes from the app's theme tokens, so the\r\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\r\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\r\n\r\n.hg-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  height: 100%;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  background: var(--ui-surface-background);\r\n  color: var(--ui-text-primary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-content {\r\n  padding: 12px 16px 24px;\r\n}\r\n\r\n.hg-stack {\r\n  display: grid;\r\n  gap: 16px;\r\n}\r\n\r\n.hg-stack--sm {\r\n  gap: 8px;\r\n}\r\n\r\n.hg-stack--xs {\r\n  gap: 4px;\r\n}\r\n\r\n.hg-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-row--wrap {\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.hg-grow {\r\n  flex: 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-label {\r\n  margin: 0;\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.04em;\r\n  color: var(--ui-text-quaternary);\r\n}\r\n\r\n.hg-note {\r\n  margin: 0;\r\n  font-size: 12px;\r\n  color: var(--ui-text-tertiary);\r\n}\r\n\r\n.hg-error {\r\n  margin: 0;\r\n  font-size: 13px;\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-num {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- page header cluster ------------------------------------------------ */\r\n\r\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\r\n   which clips a real header. While a page route shows the band belongs to\r\n   the page, so let that one slot span it. */\r\n[data-panel-page-header] > [data-slot='pane-tab'] {\r\n  flex: 1 1 auto;\r\n  max-width: none;\r\n}\r\n\r\n.hg-page-header {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  padding: 0 8px;\r\n  color: var(--ui-text-secondary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-page-header--inline {\r\n  height: auto;\r\n  flex-shrink: 0;\r\n  padding: 6px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-page-header__icon {\r\n  display: block;\r\n  flex-shrink: 0;\r\n  width: 20px;\r\n  height: 20px;\r\n  object-fit: contain;\r\n}\r\n\r\n.hg-page-header__title {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n  color: var(--ui-text-primary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ---- toolbar and banner ------------------------------------------------- */\r\n\r\n.hg-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-surface-background);\r\n}\r\n\r\n.hg-toolbar__search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  min-width: 160px;\r\n}\r\n\r\n.hg-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 5px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-secondary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-banner--stale {\r\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-banner__text {\r\n  min-width: 0;\r\n  flex: 1;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-banner__loader {\r\n  flex: none;\r\n  width: 14px;\r\n  height: 14px;\r\n}\r\n\r\n.hg-banner__dot {\r\n  flex: none;\r\n  width: 7px;\r\n  height: 7px;\r\n  border-radius: 999px;\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-progress {\r\n  position: relative;\r\n  flex: 0 1 160px;\r\n  height: 3px;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-quaternary);\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-progress::after {\r\n  position: absolute;\r\n  inset-block: 0;\r\n  width: 35%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n  content: '';\r\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes hg-indeterminate {\r\n  from {\r\n    inset-inline-start: -35%;\r\n  }\r\n  to {\r\n    inset-inline-start: 100%;\r\n  }\r\n}\r\n\r\n/* ---- library ------------------------------------------------------------ */\r\n\r\n.hg-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  overflow-y: auto;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-rail__group {\r\n  display: grid;\r\n  gap: 1px;\r\n}\r\n\r\n.hg-sidebar {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n}\r\n\r\n.hg-chip {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-chip:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-chip:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-filters-popover {\r\n  width: min(280px, 80vw);\r\n}\r\n\r\n.hg-rail__title {\r\n  padding: 2px 8px;\r\n}\r\n\r\n.hg-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  min-height: 26px;\r\n  padding: 3px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-rail-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row[aria-pressed='true'] {\r\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-rail-row__count {\r\n  margin-inline-start: auto;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n  padding: 0 8px;\r\n}\r\n\r\n.hg-pill {\r\n  min-width: 26px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-pill:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-pill[aria-pressed='true'] {\r\n  border-color: transparent;\r\n  background: var(--ui-accent);\r\n  color: var(--dt-primary-foreground);\r\n}\r\n\r\n.hg-pill:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-library__main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-library__scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-library__filters {\r\n  display: none;\r\n}\r\n\r\n.hg-grid {\r\n  display: grid;\r\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\r\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\r\n}\r\n\r\n.hg-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  padding: 0;\r\n  border: 0;\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-card__poster {\r\n  position: relative;\r\n  aspect-ratio: 3 / 4;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--hg-card-radius, var(--radius-md));\r\n  background: var(--ui-bg-tertiary);\r\n  transition:\r\n    border-color 0.12s,\r\n    transform 0.12s,\r\n    box-shadow 0.12s;\r\n}\r\n\r\n.hg-card__poster--poster {\r\n  aspect-ratio: 3 / 4;\r\n}\r\n\r\n.hg-card__poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-card__poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-card:hover .hg-card__poster {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-card__img {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  border-radius: var(--hg-cover-radius, 0);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-card__fallback {\r\n  display: grid;\r\n  place-items: center;\r\n  height: 100%;\r\n  padding: 8px;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  text-align: center;\r\n}\r\n\r\n/* Covers fade in once decoded; the fallback keeps the same box. */\r\n.hg-cover {\r\n  opacity: 0;\r\n  transition: opacity 0.18s ease-out;\r\n}\r\n\r\n.hg-cover--loaded {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-list-row__cover.hg-cover-fallback,\r\n.hg-hero__cover.hg-cover-fallback,\r\n.hg-choice__cover.hg-cover-fallback,\r\n.hg-similar__cover.hg-cover-fallback,\r\n.hg-series-row__cover.hg-cover-fallback,\r\n.hg-top__cover.hg-cover-fallback {\r\n  display: block;\r\n}\r\n\r\n.hg-card__fav {\r\n  position: absolute;\r\n  top: 4px;\r\n  inset-inline-end: 4px;\r\n  display: grid;\r\n  place-items: center;\r\n  width: 28px;\r\n  height: 28px;\r\n  color: var(--ui-yellow);\r\n  filter: drop-shadow(\r\n    0 1px 2px\r\n      light-dark(\r\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\r\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\r\n      )\r\n  );\r\n}\r\n\r\n.hg-card__fav .codicon {\r\n  font-size: 20px;\r\n}\r\n\r\n.hg-card__rating {\r\n  position: absolute;\r\n  bottom: 6px;\r\n  inset-inline-start: 6px;\r\n  padding: 2px 7px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-xs);\r\n  color: var(--ui-text-primary);\r\n  font-size: 11px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-card__title {\r\n  display: -webkit-box;\r\n  overflow: hidden;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  -webkit-box-orient: vertical;\r\n  -webkit-line-clamp: 2;\r\n}\r\n\r\n.hg-card__badges {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-list {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-list-row {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 4px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-list-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-list-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-list-row__cover {\r\n  width: 32px;\r\n  height: 43px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-list-row__main {\r\n  display: grid;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-list-row__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-list-row__title > span:first-child {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-list-row__rating {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* A dot carries the band; the number keeps full text contrast. */\r\n.hg-card__rating::before,\r\n.hg-list-row__rating::before {\r\n  display: inline-block;\r\n  width: 6px;\r\n  height: 6px;\r\n  margin-inline-end: 4px;\r\n  border-radius: 999px;\r\n  background: var(--ui-text-quaternary);\r\n  content: '';\r\n  vertical-align: 1px;\r\n}\r\n\r\n.hg-rating--high::before {\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-rating--mid::before {\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-rating--low::before {\r\n  background: var(--ui-red);\r\n}\r\n\r\n.hg-pagination {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 10px 16px;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-pagination__spacer {\r\n  flex: 1;\r\n}\r\n\r\n.hg-empty {\r\n  display: grid;\r\n  place-items: center;\r\n  gap: 12px;\r\n  min-height: 240px;\r\n  padding: 24px;\r\n  text-align: center;\r\n}\r\n\r\n.hg-skeleton {\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-skeleton--poster {\r\n  aspect-ratio: 3 / 4;\r\n  width: 100%;\r\n}\r\n\r\n.hg-skeleton--line {\r\n  height: 12px;\r\n  width: 80%;\r\n  border-radius: 3px;\r\n}\r\n\r\n/* ---- shared card sections ---------------------------------------------- */\r\n\r\n.hg-section {\r\n  display: grid;\r\n  gap: 8px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-section__head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 20px;\r\n}\r\n\r\n.hg-section__head .hg-label {\r\n  flex: 1;\r\n}\r\n\r\n.hg-panel {\r\n  min-width: 0;\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chips {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n/* ---- game detail -------------------------------------------------------- */\r\n\r\n.hg-game {\r\n  display: grid;\r\n  gap: 16px;\r\n  width: 100%;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-game-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-game-page .hg-content {\r\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\r\n}\r\n\r\n.hg-hero {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr);\r\n  align-items: center;\r\n  gap: 16px;\r\n  min-width: 0;\r\n  padding: 16px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: linear-gradient(\r\n    135deg,\r\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\r\n    var(--ui-bg-elevated)\r\n  );\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-hero__cover {\r\n  width: clamp(88px, 12cqi, 152px);\r\n  height: auto;\r\n  aspect-ratio: 3 / 4;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-hero__main {\r\n  display: grid;\r\n  gap: 10px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hero__title {\r\n  margin: 0;\r\n  font-size: clamp(20px, 2.4cqi, 30px);\r\n  font-weight: 600;\r\n  line-height: 1.2;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-hero__facts {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-hero__rating {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 8px;\r\n  border-radius: 999px;\r\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\r\n  color: var(--ui-text-primary);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-hero__summary {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px 12px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-bento {\r\n  display: grid;\r\n  gap: 16px;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  grid-auto-flow: dense;\r\n}\r\n\r\n.hg-section--wide,\r\n.hg-section--narrow {\r\n  grid-column: span 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-bento .hg-section {\r\n  grid-template-rows: auto 1fr;\r\n}\r\n\r\n.hg-bar {\r\n  display: grid;\r\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-bar__label,\r\n.hg-bar__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-bar__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-bar__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-stats {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid .hg-metric {\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-metric {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-metric__value {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-metric__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-price {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 10px;\r\n}\r\n\r\n.hg-price__native {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-steam__top {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\r\n  align-items: start;\r\n}\r\n\r\n.hg-steam__price {\r\n  display: grid;\r\n  gap: 4px;\r\n  justify-items: start;\r\n}\r\n\r\n.hg-steam__reviews .hg-meter {\r\n  max-width: none;\r\n}\r\n\r\n.hg-steam__facts {\r\n  display: grid;\r\n  gap: 4px 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-meta__head {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 4px 12px;\r\n}\r\n\r\n.hg-meta__rating {\r\n  color: var(--ui-text-primary);\r\n  font-size: 16px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-meta__distribution {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-meter {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 280px;\r\n}\r\n\r\n.hg-meter__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-meter__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-shots {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\r\n}\r\n\r\n.hg-shot {\r\n  display: block;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n  transition: border-color 0.12s;\r\n}\r\n\r\n.hg-shot-button {\r\n  display: block;\r\n  width: 100%;\r\n  padding: 0;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  cursor: zoom-in;\r\n}\r\n\r\n.hg-shot-button:hover .hg-shot,\r\n.hg-shot-button:focus-visible .hg-shot {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-shot-button:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hg-choice {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-choice:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-choice:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-choice__cover {\r\n  width: 40px;\r\n  height: 53px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-choice__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-choice__meta {\r\n  display: block;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-similar__grid {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\r\n}\r\n\r\n.hg-similar__group {\r\n  gap: 6px;\r\n}\r\n\r\n.hg-similar__group .hg-label {\r\n  padding-inline: 2px;\r\n}\r\n\r\n.hg-similar__card {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: start;\r\n  gap: 12px;\r\n  width: 100%;\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    border-color 0.12s,\r\n    background-color 0.12s,\r\n    box-shadow 0.12s,\r\n    transform 0.12s;\r\n}\r\n\r\n.hg-similar__card:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-similar__card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-similar__card .hg-choice__title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 1.3;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-similar__cover {\r\n  width: 56px;\r\n  height: 75px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-similar__score {\r\n  align-self: start;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-series-row {\r\n  display: grid;\r\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  padding: 4px 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-series-row__cover {\r\n  width: 28px;\r\n  height: 37px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-series-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-series-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-series-row__index {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- stats -------------------------------------------------------------- */\r\n\r\n.hg-tiles {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n}\r\n\r\n.hg-tile {\r\n  display: grid;\r\n  gap: 2px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-tile__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-tile__value {\r\n  font-size: 20px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-tile__hint {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-charts {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\r\n}\r\n\r\n.hg-chart-card {\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chart {\r\n  display: grid;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-chart__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(56px, 34%) minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-chart__label {\r\n  overflow: hidden;\r\n  color: var(--ui-text-secondary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-chart__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-chart__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-chart__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n  text-align: end;\r\n}\r\n\r\n.hg-hist {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  gap: 3px;\r\n  min-height: 92px;\r\n  margin: 0;\r\n  padding-bottom: 2px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-hist__col {\r\n  display: flex;\r\n  flex: 1;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: flex-end;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hist__bar {\r\n  width: 100%;\r\n  border-radius: 2px 2px 0 0;\r\n  background: var(--ui-accent);\r\n  opacity: 0.85;\r\n  transition: opacity 0.12s;\r\n}\r\n\r\n.hg-hist__col:hover .hg-hist__bar {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-hist__tick {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 9px;\r\n}\r\n\r\n.hg-donut {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 16px;\r\n  margin: 0;\r\n}\r\n\r\n.hg-donut__legend {\r\n  display: grid;\r\n  gap: 4px;\r\n  min-width: 0;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-donut__item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-donut__swatch {\r\n  flex: none;\r\n  width: 8px;\r\n  height: 8px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.hg-donut__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-donut__count {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-table {\r\n  display: grid;\r\n  gap: 2px;\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-table__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 3px 6px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-table__row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-table--series .hg-table__row {\r\n  grid-template-columns: minmax(0, 1.1fr) 40px 40px 48px minmax(0, 1.2fr);\r\n}\r\n\r\n.hg-table--series .hg-table__head {\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-table__head {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-table__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-table__num {\r\n  color: var(--ui-text-tertiary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-top {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\r\n}\r\n\r\n.hg-top__item {\r\n  display: grid;\r\n  gap: 4px;\r\n  padding: 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-top__item:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-top__item:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-top__cover {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-top__title {\r\n  overflow: hidden;\r\n  font-size: 11px;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-top__meta {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n/* ---- onboarding --------------------------------------------------------- */\r\n\r\n.hg-onboard {\r\n  display: grid;\r\n  flex: 1;\r\n  place-items: center;\r\n  padding: 32px 16px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.hg-onboard__card {\r\n  display: grid;\r\n  gap: 12px;\r\n  width: 100%;\r\n  max-width: 560px;\r\n  padding: 20px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-onboard__icon {\r\n  display: grid;\r\n  place-items: center;\r\n  width: 40px;\r\n  height: 40px;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-onboard__title {\r\n  margin: 0;\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-onboard__body {\r\n  margin: 0;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 13px;\r\n}\r\n\r\n.hg-onboard__form {\r\n  display: flex;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.hg-onboard__account {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-onboard__avatar {\r\n  width: 48px;\r\n  height: 48px;\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-onboard__progress {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-onboard__spinner {\r\n  flex: none;\r\n  width: 24px;\r\n  height: 24px;\r\n}\r\n\r\n/* ---- dialogs ------------------------------------------------------------ */\r\n\r\n.hg-dialog {\r\n  display: grid;\r\n  gap: 12px;\r\n}\r\n\r\n.hg-dialog__list {\r\n  display: grid;\r\n  gap: 2px;\r\n  max-height: min(60vh, 420px);\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-viewer {\r\n  display: grid;\r\n  grid-template-rows: minmax(0, 1fr) auto;\r\n  gap: 8px;\r\n  width: 92vw;\r\n  max-width: 92vw;\r\n  height: 90vh;\r\n  padding: 12px;\r\n}\r\n\r\n.hg-visually-hidden {\r\n  position: absolute;\r\n  inset-inline-start: -9999px;\r\n}\r\n\r\n.hg-viewer__tools {\r\n  position: absolute;\r\n  top: 8px;\r\n  inset-inline-end: 8px;\r\n  display: flex;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-viewer__nav {\r\n  position: absolute;\r\n  top: 50%;\r\n  transform: translateY(-50%);\r\n}\r\n\r\n.hg-viewer__nav--prev {\r\n  inset-inline-start: 8px;\r\n}\r\n\r\n.hg-viewer__nav--next {\r\n  inset-inline-end: 8px;\r\n}\r\n\r\n.hg-viewer__thumb-img {\r\n  display: block;\r\n  width: 84px;\r\n  height: 48px;\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-viewer__frame {\r\n  position: relative;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-viewer__image {\r\n  position: absolute;\r\n  inset: 0;\r\n  display: grid;\r\n  place-items: center;\r\n  transform-origin: center;\r\n}\r\n\r\n.hg-viewer__image img {\r\n  max-width: 100%;\r\n  max-height: 100%;\r\n  object-fit: contain;\r\n  user-select: none;\r\n}\r\n\r\n.hg-viewer__thumbs {\r\n  display: flex;\r\n  gap: 6px;\r\n  padding: 2px;\r\n  overflow-x: auto;\r\n}\r\n\r\n.hg-viewer__thumb {\r\n  flex: none;\r\n  padding: 0;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 4px;\r\n  background: transparent;\r\n  cursor: pointer;\r\n  opacity: 0.6;\r\n}\r\n\r\n.hg-viewer__thumb[aria-current='true'] {\r\n  border-color: var(--ui-accent);\r\n  opacity: 1;\r\n}\r\n\r\n.hg-viewer__thumb:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  opacity: 1;\r\n}\r\n\r\n/* ---- settings ----------------------------------------------------------- */\r\n\r\n.hg-settings {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 720px;\r\n  padding: 4px 0 24px;\r\n}\r\n\r\n.hg-settings__status {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 18px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-settings__error {\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-settings-section {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-settings-group {\r\n  display: grid;\r\n  gap: 2px;\r\n  margin-top: 12px;\r\n}\r\n\r\n.hg-settings-group__title {\r\n  margin: 0;\r\n  padding: 2px 0;\r\n}\r\n\r\n.hg-input--num {\r\n  width: 90px;\r\n}\r\n\r\n.hg-select-trigger {\r\n  min-width: 150px;\r\n}\r\n\r\n.hg-pre {\r\n  max-height: 220px;\r\n  margin: 0;\r\n  padding: 8px;\r\n  overflow: auto;\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  font-family: var(--font-mono);\r\n  font-size: 10px;\r\n}\r\n\r\n/* ---- responsive --------------------------------------------------------- */\r\n\r\n@container (max-width: 720px) {\r\n  .hg-library {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n\r\n  .hg-rail {\r\n    display: none;\r\n  }\r\n\r\n  .hg-library__filters {\r\n    display: inline-flex;\r\n  }\r\n}\r\n\r\n@container (min-width: 560px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (min-width: 900px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (max-width: 520px) {\r\n  .hg-page-header__account {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-page *,\r\n  .hg-dialog *,\r\n  .hg-viewer * {\r\n    animation: none !important;\r\n    transition: none !important;\r\n  }\r\n}\r\n\r\n/* ---- personal overlay, digests and import ------------------------------ */\r\n\r\n.hg-field {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-textarea {\r\n  width: 100%;\r\n  min-height: 72px;\r\n  padding: 6px 8px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-input);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  resize: vertical;\r\n}\r\n\r\n.hg-textarea:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-check-row {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-digest {\r\n  padding: 8px 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n  white-space: pre-line;\r\n}\r\n\r\n/* ---- loading skeletons -------------------------------------------------- */\r\n\r\n.hg-skel {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hg-skeleton-page {\r\n  gap: 0;\r\n}\r\n\r\n.hg-skeleton-header {\r\n  flex: 0 0 auto;\r\n  height: auto;\r\n  min-height: 46px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-icon {\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-title {\r\n  width: 132px;\r\n  height: 15px;\r\n}\r\n\r\n.hg-skel-badge {\r\n  width: 28px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-tabs {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-tab {\r\n  width: 58px;\r\n  height: 24px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-action {\r\n  width: 76px;\r\n  height: 26px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-action--icon {\r\n  width: 26px;\r\n}\r\n\r\n.hg-skeleton-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 7px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-note {\r\n  height: 9px;\r\n}\r\n\r\n.hg-skeleton-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-skel-rail-group {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  height: 18px;\r\n}\r\n\r\n.hg-skel-count {\r\n  width: 22px;\r\n  height: 10px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-skel-pill {\r\n  width: 26px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  height: 28px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-chip {\r\n  width: 64px;\r\n  height: 20px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-skel-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-skel-poster {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-skel-poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-skel-poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-skel-line {\r\n  height: 11px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-line--title {\r\n  max-width: 88%;\r\n}\r\n\r\n.hg-skel-line--meta {\r\n  width: 46px;\r\n  height: 9px;\r\n}\r\n\r\n.hg-skel-line--value {\r\n  height: 16px;\r\n}\r\n\r\n.hg-skel-badge-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-list-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 8px 10px;\r\n}\r\n\r\n.hg-skel-row-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-list-main {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skeleton-stats-body {\r\n  gap: 16px;\r\n}\r\n\r\n.hg-skel-tile {\r\n  display: grid;\r\n  gap: 6px;\r\n  align-content: center;\r\n  min-height: 64px;\r\n}\r\n\r\n.hg-skel-chart-card {\r\n  display: grid;\r\n  gap: 10px;\r\n  align-content: start;\r\n  min-height: 160px;\r\n}\r\n\r\n.hg-skel-heading {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-chart {\r\n  width: 100%;\r\n  height: 112px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-history {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-history-line {\r\n  width: 86%;\r\n  height: 10px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-history-line--short {\r\n  width: 54%;\r\n}\r\n\r\n.hg-skeleton-settings {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-section-head {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-setting-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 16px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-setting-text {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-setting-label {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-setting-hint {\r\n  max-width: 100%;\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-setting-control {\r\n  flex-shrink: 0;\r\n  width: 128px;\r\n  height: 28px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-setting-control--toggle {\r\n  width: 32px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skel-setting-note {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 2px;\r\n}\r\n\r\n.hg-skeleton-play {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px;\r\n}\r\n\r\n.hg-skel-choice-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-choice-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice-title {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-choice-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skeleton-import {\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-import-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px 0;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-import-row:first-child {\r\n  padding-top: 0;\r\n  border-top: none;\r\n}\r\n\r\n.hg-skel-import-check {\r\n  width: 16px;\r\n  height: 16px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-import-body {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-skel-import-name {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-import-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-import-action {\r\n  width: 72px;\r\n  height: 26px;\r\n  border-radius: 6px;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-skel {\r\n    animation: none;\r\n  }\r\n}\r\n";
+var styles_default = "/* Hermes Backloggd \u2014 desktop surfaces.\r\n   Every colour, stroke and surface comes from the app's theme tokens, so the\r\n   plugin follows light/dark and custom themes. Disk plugins are not scanned by\r\n   Tailwind; this file is bundled into plugin.js and injected at register time. */\r\n\r\n.hg-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  height: 100%;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  background: var(--ui-surface-background);\r\n  color: var(--ui-text-primary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-content {\r\n  padding: 12px 16px 24px;\r\n}\r\n\r\n.hg-stack {\r\n  display: grid;\r\n  gap: 16px;\r\n}\r\n\r\n.hg-stack--sm {\r\n  gap: 8px;\r\n}\r\n\r\n.hg-stack--xs {\r\n  gap: 4px;\r\n}\r\n\r\n.hg-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-row--wrap {\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.hg-grow {\r\n  flex: 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-label {\r\n  margin: 0;\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.04em;\r\n  color: var(--ui-text-quaternary);\r\n}\r\n\r\n.hg-note {\r\n  margin: 0;\r\n  font-size: 12px;\r\n  color: var(--ui-text-tertiary);\r\n}\r\n\r\n.hg-error {\r\n  margin: 0;\r\n  font-size: 13px;\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-num {\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- page header cluster ------------------------------------------------ */\r\n\r\n/* The host paints page-owned controls inside a tab slot capped at 12rem,\r\n   which clips a real header. While a page route shows the band belongs to\r\n   the page, so let that one slot span it. */\r\n[data-panel-page-header] > [data-slot='pane-tab'] {\r\n  flex: 1 1 auto;\r\n  max-width: none;\r\n}\r\n\r\n.hg-page-header {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  padding: 0 8px;\r\n  color: var(--ui-text-secondary);\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-page-header--inline {\r\n  height: auto;\r\n  flex-shrink: 0;\r\n  padding: 6px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-page-header__icon {\r\n  display: block;\r\n  flex-shrink: 0;\r\n  width: 20px;\r\n  height: 20px;\r\n  object-fit: contain;\r\n}\r\n\r\n.hg-page-header__title {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n  color: var(--ui-text-primary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ---- toolbar and banner ------------------------------------------------- */\r\n\r\n.hg-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-surface-background);\r\n}\r\n\r\n.hg-toolbar__search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  min-width: 160px;\r\n}\r\n\r\n.hg-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 5px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-secondary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-banner--stale {\r\n  background: color-mix(in srgb, var(--ui-yellow) 10%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-banner__text {\r\n  min-width: 0;\r\n  flex: 1;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-banner__loader {\r\n  flex: none;\r\n  width: 14px;\r\n  height: 14px;\r\n}\r\n\r\n.hg-banner__dot {\r\n  flex: none;\r\n  width: 7px;\r\n  height: 7px;\r\n  border-radius: 999px;\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-progress {\r\n  position: relative;\r\n  flex: 0 1 160px;\r\n  height: 3px;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-quaternary);\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-progress::after {\r\n  position: absolute;\r\n  inset-block: 0;\r\n  width: 35%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n  content: '';\r\n  animation: hg-indeterminate 1.2s ease-in-out infinite;\r\n}\r\n\r\n@keyframes hg-indeterminate {\r\n  from {\r\n    inset-inline-start: -35%;\r\n  }\r\n  to {\r\n    inset-inline-start: 100%;\r\n  }\r\n}\r\n\r\n/* ---- library ------------------------------------------------------------ */\r\n\r\n.hg-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  overflow-y: auto;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-rail__group {\r\n  display: grid;\r\n  gap: 1px;\r\n}\r\n\r\n.hg-sidebar {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n}\r\n\r\n.hg-chip {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-chip:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-chip:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-filters-popover {\r\n  width: min(280px, 80vw);\r\n}\r\n\r\n.hg-rail__title {\r\n  padding: 2px 8px;\r\n}\r\n\r\n.hg-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  min-height: 26px;\r\n  padding: 3px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-rail-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row[aria-pressed='true'] {\r\n  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-rail-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-rail-row__count {\r\n  margin-inline-start: auto;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n  padding: 0 8px;\r\n}\r\n\r\n.hg-pill {\r\n  min-width: 26px;\r\n  padding: 2px 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-secondary);\r\n  font: inherit;\r\n  font-size: 11px;\r\n  cursor: pointer;\r\n  transition:\r\n    background-color 0.12s,\r\n    color 0.12s;\r\n}\r\n\r\n.hg-pill:hover {\r\n  background: var(--ui-row-hover-background);\r\n  color: var(--ui-text-primary);\r\n}\r\n\r\n.hg-pill[aria-pressed='true'] {\r\n  border-color: transparent;\r\n  background: var(--ui-accent);\r\n  color: var(--dt-primary-foreground);\r\n}\r\n\r\n.hg-pill:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-library__main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-library__scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-library__filters {\r\n  display: none;\r\n}\r\n\r\n.hg-grid {\r\n  display: grid;\r\n  gap: calc(var(--hg-gap, 12px) + 2px) var(--hg-gap, 12px);\r\n  grid-template-columns: repeat(auto-fill, minmax(var(--hg-card-width, 150px), 1fr));\r\n}\r\n\r\n.hg-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  padding: 0;\r\n  border: 0;\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-card__poster {\r\n  position: relative;\r\n  aspect-ratio: 3 / 4;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--hg-card-radius, var(--radius-md));\r\n  background: var(--ui-bg-tertiary);\r\n  transition:\r\n    border-color 0.12s,\r\n    transform 0.12s,\r\n    box-shadow 0.12s;\r\n}\r\n\r\n.hg-card__poster--poster {\r\n  aspect-ratio: 3 / 4;\r\n}\r\n\r\n.hg-card__poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-card__poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-card:hover .hg-card__poster {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-card__img {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  border-radius: var(--hg-cover-radius, 0);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-card__fallback {\r\n  display: grid;\r\n  place-items: center;\r\n  height: 100%;\r\n  padding: 8px;\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n  text-align: center;\r\n}\r\n\r\n/* Covers fade in once decoded; the fallback keeps the same box. */\r\n.hg-cover {\r\n  opacity: 0;\r\n  transition: opacity 0.18s ease-out;\r\n}\r\n\r\n.hg-cover--loaded {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-list-row__cover.hg-cover-fallback,\r\n.hg-hero__cover.hg-cover-fallback,\r\n.hg-choice__cover.hg-cover-fallback,\r\n.hg-similar__cover.hg-cover-fallback,\r\n.hg-series-row__cover.hg-cover-fallback,\r\n.hg-top__cover.hg-cover-fallback {\r\n  display: block;\r\n}\r\n\r\n.hg-card__fav {\r\n  position: absolute;\r\n  top: 4px;\r\n  inset-inline-end: 4px;\r\n  display: grid;\r\n  place-items: center;\r\n  width: 28px;\r\n  height: 28px;\r\n  color: var(--ui-yellow);\r\n  filter: drop-shadow(\r\n    0 1px 2px\r\n      light-dark(\r\n        color-mix(in srgb, var(--ui-base) 85%, transparent),\r\n        color-mix(in srgb, var(--ui-bg-primary) 95%, transparent)\r\n      )\r\n  );\r\n}\r\n\r\n.hg-card__fav .codicon {\r\n  font-size: 20px;\r\n}\r\n\r\n.hg-card__rating {\r\n  position: absolute;\r\n  bottom: 6px;\r\n  inset-inline-start: 6px;\r\n  padding: 2px 7px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-xs);\r\n  color: var(--ui-text-primary);\r\n  font-size: 11px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-card__title {\r\n  display: -webkit-box;\r\n  overflow: hidden;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n  line-height: 1.3;\r\n  -webkit-box-orient: vertical;\r\n  -webkit-line-clamp: 2;\r\n}\r\n\r\n.hg-card__badges {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-list {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-list-row {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 4px 8px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-list-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-list-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-list-row__cover {\r\n  width: 32px;\r\n  height: 43px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-list-row__main {\r\n  display: grid;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-list-row__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  font-size: 13px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-list-row__title > span:first-child {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-list-row__rating {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* A dot carries the band; the number keeps full text contrast. */\r\n.hg-card__rating::before,\r\n.hg-list-row__rating::before {\r\n  display: inline-block;\r\n  width: 6px;\r\n  height: 6px;\r\n  margin-inline-end: 4px;\r\n  border-radius: 999px;\r\n  background: var(--ui-text-quaternary);\r\n  content: '';\r\n  vertical-align: 1px;\r\n}\r\n\r\n.hg-rating--high::before {\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-rating--mid::before {\r\n  background: var(--ui-yellow);\r\n}\r\n\r\n.hg-rating--low::before {\r\n  background: var(--ui-red);\r\n}\r\n\r\n.hg-pagination {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 10px 16px;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-pagination__spacer {\r\n  flex: 1;\r\n}\r\n\r\n.hg-empty {\r\n  display: grid;\r\n  place-items: center;\r\n  gap: 12px;\r\n  min-height: 240px;\r\n  padding: 24px;\r\n  text-align: center;\r\n}\r\n\r\n.hg-skeleton {\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-skeleton--poster {\r\n  aspect-ratio: 3 / 4;\r\n  width: 100%;\r\n}\r\n\r\n.hg-skeleton--line {\r\n  height: 12px;\r\n  width: 80%;\r\n  border-radius: 3px;\r\n}\r\n\r\n/* ---- shared card sections ---------------------------------------------- */\r\n\r\n.hg-section {\r\n  display: grid;\r\n  gap: 8px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-section__head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 20px;\r\n}\r\n\r\n.hg-section__head .hg-label {\r\n  flex: 1;\r\n}\r\n\r\n.hg-panel {\r\n  min-width: 0;\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chips {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n/* ---- game detail -------------------------------------------------------- */\r\n\r\n.hg-game {\r\n  display: grid;\r\n  gap: 16px;\r\n  width: 100%;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-game-page {\r\n  display: flex;\r\n  flex-direction: column;\r\n  flex: 1;\r\n  min-height: 0;\r\n  container-type: inline-size;\r\n}\r\n\r\n.hg-game-page .hg-content {\r\n  padding: 16px clamp(16px, 2.5cqi, 36px) 32px;\r\n}\r\n\r\n.hg-hero {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr);\r\n  align-items: center;\r\n  gap: 16px;\r\n  min-width: 0;\r\n  padding: 16px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: linear-gradient(\r\n    135deg,\r\n    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-bg-elevated)),\r\n    var(--ui-bg-elevated)\r\n  );\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-hero__cover {\r\n  width: clamp(88px, 12cqi, 152px);\r\n  height: auto;\r\n  aspect-ratio: 3 / 4;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-hero__main {\r\n  display: grid;\r\n  gap: 10px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hero__title {\r\n  margin: 0;\r\n  font-size: clamp(20px, 2.4cqi, 30px);\r\n  font-weight: 600;\r\n  line-height: 1.2;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-hero__facts {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-hero__rating {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  padding: 2px 8px;\r\n  border-radius: 999px;\r\n  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);\r\n  color: var(--ui-text-primary);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-hero__summary {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px 12px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-bento {\r\n  display: grid;\r\n  gap: 16px;\r\n  grid-template-columns: minmax(0, 1fr);\r\n  grid-auto-flow: dense;\r\n}\r\n\r\n.hg-section--wide,\r\n.hg-section--narrow {\r\n  grid-column: span 1;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-bento .hg-section {\r\n  grid-template-rows: auto 1fr;\r\n}\r\n\r\n.hg-bar {\r\n  display: grid;\r\n  grid-template-columns: 22px minmax(0, 1fr) 48px;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-bar__label,\r\n.hg-bar__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-bar__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-bar__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-stats {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));\r\n}\r\n\r\n.hg-hltb__grid .hg-metric {\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-metric {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-metric__value {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-metric__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-price {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 10px;\r\n}\r\n\r\n.hg-price__native {\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-steam__top {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\r\n  align-items: start;\r\n}\r\n\r\n.hg-steam__price {\r\n  display: grid;\r\n  gap: 4px;\r\n  justify-items: start;\r\n}\r\n\r\n.hg-steam__reviews .hg-meter {\r\n  max-width: none;\r\n}\r\n\r\n.hg-steam__facts {\r\n  display: grid;\r\n  gap: 4px 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-meta__head {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: baseline;\r\n  gap: 4px 12px;\r\n}\r\n\r\n.hg-meta__rating {\r\n  color: var(--ui-text-primary);\r\n  font-size: 16px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-meta__distribution {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-meter {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 280px;\r\n}\r\n\r\n.hg-meter__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-meter__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-green);\r\n}\r\n\r\n.hg-shots {\r\n  display: grid;\r\n  gap: 8px;\r\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\r\n}\r\n\r\n.hg-shot {\r\n  display: block;\r\n  width: 100%;\r\n  aspect-ratio: 16 / 9;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n  transition: border-color 0.12s;\r\n}\r\n\r\n.hg-shot-button {\r\n  display: block;\r\n  width: 100%;\r\n  padding: 0;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  cursor: zoom-in;\r\n}\r\n\r\n.hg-shot-button:hover .hg-shot,\r\n.hg-shot-button:focus-visible .hg-shot {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-shot-button:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n}\r\n\r\n.hg-choice {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 10px;\r\n  width: 100%;\r\n  padding: 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-choice:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-choice:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-choice__cover {\r\n  width: 40px;\r\n  height: 53px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-choice__title {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  font-weight: 500;\r\n}\r\n\r\n.hg-choice__meta {\r\n  display: block;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-similar__grid {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\r\n}\r\n\r\n.hg-similar__group {\r\n  gap: 6px;\r\n}\r\n\r\n.hg-similar__group .hg-label {\r\n  padding-inline: 2px;\r\n}\r\n\r\n.hg-similar__card {\r\n  display: grid;\r\n  grid-template-columns: auto minmax(0, 1fr) auto;\r\n  align-items: start;\r\n  gap: 12px;\r\n  width: 100%;\r\n  padding: 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n  transition:\r\n    border-color 0.12s,\r\n    background-color 0.12s,\r\n    box-shadow 0.12s,\r\n    transform 0.12s;\r\n}\r\n\r\n.hg-similar__card:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n  transform: translateY(-1px);\r\n}\r\n\r\n.hg-similar__card:focus-visible {\r\n  outline: 2px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-similar__card .hg-choice__title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 1.3;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.hg-similar__cover {\r\n  width: 56px;\r\n  height: 75px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-similar__score {\r\n  align-self: start;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-series-row {\r\n  display: grid;\r\n  grid-template-columns: 18px 28px minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  width: 100%;\r\n  padding: 4px 6px;\r\n  border: 0;\r\n  border-radius: var(--radius-sm);\r\n  background: transparent;\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-series-row__cover {\r\n  width: 28px;\r\n  height: 37px;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-series-row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-series-row:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: -1px;\r\n}\r\n\r\n.hg-series-row__index {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n/* ---- stats -------------------------------------------------------------- */\r\n\r\n.hg-tiles {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n}\r\n\r\n.hg-tile {\r\n  display: grid;\r\n  gap: 2px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-tile__label {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-tile__value {\r\n  font-size: 20px;\r\n  font-weight: 600;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-tile__hint {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-charts {\r\n  display: grid;\r\n  gap: 12px;\r\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\r\n}\r\n\r\n.hg-chart-card {\r\n  padding: 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n}\r\n\r\n.hg-chart {\r\n  display: grid;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-chart__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(56px, 34%) minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 8px;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-chart__label {\r\n  overflow: hidden;\r\n  color: var(--ui-text-secondary);\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-chart__track {\r\n  height: 6px;\r\n  overflow: hidden;\r\n  border-radius: 999px;\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-chart__fill {\r\n  height: 100%;\r\n  border-radius: 999px;\r\n  background: var(--ui-accent);\r\n}\r\n\r\n.hg-chart__value {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n  text-align: end;\r\n}\r\n\r\n.hg-hist {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  gap: 3px;\r\n  min-height: 92px;\r\n  margin: 0;\r\n  padding-bottom: 2px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-hist__col {\r\n  display: flex;\r\n  flex: 1;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: flex-end;\r\n  gap: 2px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-hist__bar {\r\n  width: 100%;\r\n  border-radius: 2px 2px 0 0;\r\n  background: var(--ui-accent);\r\n  opacity: 0.85;\r\n  transition: opacity 0.12s;\r\n}\r\n\r\n.hg-hist__col:hover .hg-hist__bar {\r\n  opacity: 1;\r\n}\r\n\r\n.hg-hist__tick {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 9px;\r\n}\r\n\r\n.hg-donut {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  align-items: center;\r\n  gap: 16px;\r\n  margin: 0;\r\n}\r\n\r\n.hg-donut__legend {\r\n  display: grid;\r\n  gap: 4px;\r\n  min-width: 0;\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-donut__item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-donut__swatch {\r\n  flex: none;\r\n  width: 8px;\r\n  height: 8px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.hg-donut__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-donut__count {\r\n  color: var(--ui-text-quaternary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-table {\r\n  display: grid;\r\n  gap: 2px;\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-table__row {\r\n  display: grid;\r\n  grid-template-columns: minmax(0, 1fr) 48px 48px 60px;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 3px 6px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-table__row:hover {\r\n  background: var(--ui-row-hover-background);\r\n}\r\n\r\n.hg-table--series .hg-table__row {\r\n  grid-template-columns: minmax(0, 1.1fr) 40px 40px 48px minmax(0, 1.2fr);\r\n}\r\n\r\n.hg-table--series .hg-table__head {\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-table__head {\r\n  color: var(--ui-text-quaternary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-table__name {\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-table__num {\r\n  color: var(--ui-text-tertiary);\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n.hg-top {\r\n  display: grid;\r\n  gap: 10px;\r\n  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));\r\n}\r\n\r\n.hg-top__item {\r\n  display: grid;\r\n  gap: 4px;\r\n  padding: 6px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-elevated);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  text-align: start;\r\n  cursor: pointer;\r\n}\r\n\r\n.hg-top__item:hover {\r\n  border-color: var(--ui-stroke-tertiary);\r\n}\r\n\r\n.hg-top__item:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-top__cover {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: 3px;\r\n  background: var(--ui-bg-tertiary);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-top__title {\r\n  overflow: hidden;\r\n  font-size: 11px;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.hg-top__meta {\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n/* ---- onboarding --------------------------------------------------------- */\r\n\r\n.hg-onboard {\r\n  display: grid;\r\n  flex: 1;\r\n  place-items: center;\r\n  padding: 32px 16px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.hg-onboard__card {\r\n  display: grid;\r\n  gap: 12px;\r\n  width: 100%;\r\n  max-width: 560px;\r\n  padding: 20px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-lg);\r\n  background: var(--ui-bg-elevated);\r\n  box-shadow: var(--shadow-sm);\r\n}\r\n\r\n.hg-onboard__icon {\r\n  display: grid;\r\n  place-items: center;\r\n  width: 40px;\r\n  height: 40px;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-onboard__title {\r\n  margin: 0;\r\n  font-size: 18px;\r\n  font-weight: 600;\r\n}\r\n\r\n.hg-onboard__body {\r\n  margin: 0;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 13px;\r\n}\r\n\r\n.hg-onboard__form {\r\n  display: flex;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.hg-onboard__account {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-onboard__avatar {\r\n  width: 48px;\r\n  height: 48px;\r\n  border-radius: var(--radius-sm);\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-onboard__progress {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-onboard__spinner {\r\n  flex: none;\r\n  width: 24px;\r\n  height: 24px;\r\n}\r\n\r\n/* ---- dialogs ------------------------------------------------------------ */\r\n\r\n.hg-dialog {\r\n  display: grid;\r\n  gap: 12px;\r\n}\r\n\r\n.hg-dialog__list {\r\n  display: grid;\r\n  gap: 2px;\r\n  max-height: min(60vh, 420px);\r\n  overflow-y: auto;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.hg-viewer {\r\n  display: grid;\r\n  grid-template-rows: minmax(0, 1fr) auto;\r\n  gap: 8px;\r\n  width: 92vw;\r\n  max-width: 92vw;\r\n  height: 90vh;\r\n  padding: 12px;\r\n}\r\n\r\n.hg-visually-hidden {\r\n  position: absolute;\r\n  inset-inline-start: -9999px;\r\n}\r\n\r\n.hg-viewer__tools {\r\n  position: absolute;\r\n  top: 8px;\r\n  inset-inline-end: 8px;\r\n  display: flex;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-viewer__nav {\r\n  position: absolute;\r\n  top: 50%;\r\n  transform: translateY(-50%);\r\n}\r\n\r\n.hg-viewer__nav--prev {\r\n  inset-inline-start: 8px;\r\n}\r\n\r\n.hg-viewer__nav--next {\r\n  inset-inline-end: 8px;\r\n}\r\n\r\n.hg-viewer__thumb-img {\r\n  display: block;\r\n  width: 84px;\r\n  height: 48px;\r\n  object-fit: cover;\r\n}\r\n\r\n.hg-viewer__frame {\r\n  position: relative;\r\n  min-height: 0;\r\n  overflow: hidden;\r\n  border-radius: var(--radius-md);\r\n  background: var(--ui-bg-tertiary);\r\n}\r\n\r\n.hg-viewer__image {\r\n  position: absolute;\r\n  inset: 0;\r\n  display: grid;\r\n  place-items: center;\r\n  transform-origin: center;\r\n}\r\n\r\n.hg-viewer__image img {\r\n  max-width: 100%;\r\n  max-height: 100%;\r\n  object-fit: contain;\r\n  user-select: none;\r\n}\r\n\r\n.hg-viewer__thumbs {\r\n  display: flex;\r\n  gap: 6px;\r\n  padding: 2px;\r\n  overflow-x: auto;\r\n}\r\n\r\n.hg-viewer__thumb {\r\n  flex: none;\r\n  padding: 0;\r\n  overflow: hidden;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: 4px;\r\n  background: transparent;\r\n  cursor: pointer;\r\n  opacity: 0.6;\r\n}\r\n\r\n.hg-viewer__thumb[aria-current='true'] {\r\n  border-color: var(--ui-accent);\r\n  opacity: 1;\r\n}\r\n\r\n.hg-viewer__thumb:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 2px;\r\n  opacity: 1;\r\n}\r\n\r\n/* ---- settings ----------------------------------------------------------- */\r\n\r\n.hg-settings {\r\n  display: grid;\r\n  gap: 4px;\r\n  max-width: 720px;\r\n  padding: 4px 0 24px;\r\n}\r\n\r\n.hg-settings__status {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-height: 18px;\r\n  color: var(--ui-text-tertiary);\r\n  font-size: 11px;\r\n}\r\n\r\n.hg-settings__error {\r\n  color: var(--dt-destructive);\r\n}\r\n\r\n.hg-settings-section {\r\n  display: grid;\r\n  gap: 2px;\r\n}\r\n\r\n.hg-settings-group {\r\n  display: grid;\r\n  gap: 2px;\r\n  margin-top: 12px;\r\n}\r\n\r\n.hg-settings-group__title {\r\n  margin: 0;\r\n  padding: 2px 0;\r\n}\r\n\r\n.hg-input--num {\r\n  width: 90px;\r\n}\r\n\r\n.hg-select-trigger {\r\n  min-width: 150px;\r\n}\r\n\r\n.hg-pre {\r\n  max-height: 220px;\r\n  margin: 0;\r\n  padding: 8px;\r\n  overflow: auto;\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-tertiary);\r\n  font-family: var(--font-mono);\r\n  font-size: 10px;\r\n}\r\n\r\n/* ---- responsive --------------------------------------------------------- */\r\n\r\n@container (max-width: 720px) {\r\n  .hg-library {\r\n    grid-template-columns: minmax(0, 1fr);\r\n  }\r\n\r\n  .hg-rail {\r\n    display: none;\r\n  }\r\n\r\n  .hg-library__filters {\r\n    display: inline-flex;\r\n  }\r\n}\r\n\r\n@container (min-width: 560px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (min-width: 900px) {\r\n  .hg-bento {\r\n    grid-template-columns: repeat(3, minmax(0, 1fr));\r\n  }\r\n\r\n  .hg-section--wide {\r\n    grid-column: span 2;\r\n  }\r\n}\r\n\r\n@container (max-width: 520px) {\r\n  .hg-page-header__account {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-page *,\r\n  .hg-dialog *,\r\n  .hg-viewer * {\r\n    animation: none !important;\r\n    transition: none !important;\r\n  }\r\n}\r\n\r\n/* ---- personal overlay, digests and import ------------------------------ */\r\n\r\n.hg-field {\r\n  display: grid;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-textarea {\r\n  width: 100%;\r\n  min-height: 72px;\r\n  padding: 6px 8px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-input);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n  resize: vertical;\r\n}\r\n\r\n.hg-textarea:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.hg-check-row {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  font-size: 12px;\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-digest {\r\n  padding: 8px 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n  white-space: pre-line;\r\n}\r\n\r\n/* ---- loading skeletons -------------------------------------------------- */\r\n\r\n.hg-skel {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hg-skeleton-page {\r\n  gap: 0;\r\n}\r\n\r\n.hg-skeleton-header {\r\n  flex: 0 0 auto;\r\n  height: auto;\r\n  min-height: 46px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-icon {\r\n  width: 20px;\r\n  height: 20px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-title {\r\n  width: 132px;\r\n  height: 15px;\r\n}\r\n\r\n.hg-skel-badge {\r\n  width: 28px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-tabs {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-tab {\r\n  width: 58px;\r\n  height: 24px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-action {\r\n  width: 76px;\r\n  height: 26px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-action--icon {\r\n  width: 26px;\r\n}\r\n\r\n.hg-skeleton-banner {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 7px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-note {\r\n  height: 9px;\r\n}\r\n\r\n.hg-skeleton-library {\r\n  display: grid;\r\n  flex: 1;\r\n  grid-template-columns: 200px minmax(0, 1fr);\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-rail {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 14px;\r\n  padding: 8px;\r\n  border-inline-end: 1px solid var(--ui-stroke-secondary);\r\n  background: var(--ui-sidebar-surface-background);\r\n}\r\n\r\n.hg-skel-rail-group {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-rail-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  height: 18px;\r\n}\r\n\r\n.hg-skel-count {\r\n  width: 22px;\r\n  height: 10px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-pills {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 4px;\r\n}\r\n\r\n.hg-skel-pill {\r\n  width: 26px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-main {\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-width: 0;\r\n  min-height: 0;\r\n}\r\n\r\n.hg-skeleton-toolbar {\r\n  display: flex;\r\n  flex-shrink: 0;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 8px 16px;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-search {\r\n  flex: 1 1 220px;\r\n  max-width: 320px;\r\n  height: 28px;\r\n  border-radius: 6px;\r\n}\r\n\r\n.hg-skel-chip {\r\n  width: 64px;\r\n  height: 20px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skeleton-scroll {\r\n  flex: 1;\r\n  min-height: 0;\r\n  padding: 12px 16px 24px;\r\n  overflow: hidden;\r\n}\r\n\r\n.hg-skel-card {\r\n  display: grid;\r\n  gap: 6px;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-skel-poster {\r\n  width: 100%;\r\n  aspect-ratio: 3 / 4;\r\n  border-radius: var(--radius-md);\r\n}\r\n\r\n.hg-skel-poster--square {\r\n  aspect-ratio: 1 / 1;\r\n}\r\n\r\n.hg-skel-poster--wide {\r\n  aspect-ratio: 16 / 9;\r\n}\r\n\r\n.hg-skel-line {\r\n  height: 11px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-line--title {\r\n  max-width: 88%;\r\n}\r\n\r\n.hg-skel-line--meta {\r\n  width: 46px;\r\n  height: 9px;\r\n}\r\n\r\n.hg-skel-line--value {\r\n  height: 16px;\r\n}\r\n\r\n.hg-skel-badge-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-list-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 12px;\r\n  padding: 8px 10px;\r\n}\r\n\r\n.hg-skel-row-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-list-main {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skeleton-stats-body {\r\n  gap: 16px;\r\n}\r\n\r\n.hg-skel-tile {\r\n  display: grid;\r\n  gap: 6px;\r\n  align-content: center;\r\n  min-height: 64px;\r\n}\r\n\r\n.hg-skel-chart-card {\r\n  display: grid;\r\n  gap: 10px;\r\n  align-content: start;\r\n  min-height: 160px;\r\n}\r\n\r\n.hg-skel-heading {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-chart {\r\n  width: 100%;\r\n  height: 112px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-history {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-history-line {\r\n  width: 86%;\r\n  height: 10px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.hg-skel-history-line--short {\r\n  width: 54%;\r\n}\r\n\r\n.hg-skeleton-settings {\r\n  display: grid;\r\n  gap: 8px;\r\n}\r\n\r\n.hg-skel-section-head {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-setting-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 16px;\r\n  padding: 10px 12px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-setting-text {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-setting-label {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-setting-hint {\r\n  max-width: 100%;\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-setting-control {\r\n  flex-shrink: 0;\r\n  width: 128px;\r\n  height: 28px;\r\n  border-radius: 7px;\r\n}\r\n\r\n.hg-skel-setting-control--toggle {\r\n  width: 32px;\r\n  height: 18px;\r\n  border-radius: 999px;\r\n}\r\n\r\n.hg-skel-setting-note {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  padding: 4px 2px;\r\n}\r\n\r\n.hg-skeleton-play {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px;\r\n}\r\n\r\n.hg-skel-choice-cover {\r\n  width: 44px;\r\n  height: 58px;\r\n  border-radius: var(--radius-sm);\r\n}\r\n\r\n.hg-skel-choice-body {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n}\r\n\r\n.hg-skel-choice-title {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-choice-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skeleton-import {\r\n  padding: 4px 0;\r\n}\r\n\r\n.hg-skel-import-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 8px 0;\r\n  border-top: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-skel-import-row:first-child {\r\n  padding-top: 0;\r\n  border-top: none;\r\n}\r\n\r\n.hg-skel-import-check {\r\n  width: 16px;\r\n  height: 16px;\r\n  border-radius: 4px;\r\n}\r\n\r\n.hg-skel-import-body {\r\n  display: flex;\r\n  flex: 1;\r\n  min-width: 0;\r\n  flex-direction: column;\r\n  gap: 5px;\r\n}\r\n\r\n.hg-skel-import-name {\r\n  height: 11px;\r\n}\r\n\r\n.hg-skel-import-meta {\r\n  height: 8px;\r\n}\r\n\r\n.hg-skel-import-action {\r\n  width: 72px;\r\n  height: 26px;\r\n  border-radius: 6px;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .hg-skel {\r\n    animation: none;\r\n  }\r\n}\r\n\r\n\r\n/* ---- authenticated writes ---------------------------------------------- */\r\n\r\n.hg-connection {\r\n  padding: 8px 0;\r\n  border-bottom: 1px solid var(--ui-stroke-secondary);\r\n}\r\n\r\n.hg-connection__actions {\r\n  min-width: 0;\r\n}\r\n\r\n.hg-pending {\r\n  padding: 8px 10px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-secondary);\r\n}\r\n\r\n.hg-pending--compact {\r\n  margin: 0 16px 8px;\r\n}\r\n\r\n.hg-pending__item {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n  min-width: 0;\r\n}\r\n\r\n.hg-pending__text {\r\n  font-size: 12px;\r\n  color: var(--ui-text-secondary);\r\n}\r\n\r\n.hg-pending__actions {\r\n  flex-shrink: 0;\r\n}\r\n\r\n.hg-game-actions {\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.hg-game-actions__row {\r\n  align-items: flex-end;\r\n}\r\n\r\n.hg-game-actions__form {\r\n  min-width: 0;\r\n}\r\n\r\n.hg-select {\r\n  min-width: 140px;\r\n  padding: 4px 8px;\r\n  border: 1px solid var(--ui-stroke-secondary);\r\n  border-radius: var(--radius-sm);\r\n  background: var(--ui-bg-input);\r\n  color: var(--ui-text-primary);\r\n  font: inherit;\r\n  font-size: 12px;\r\n}\r\n\r\n.hg-select:focus-visible {\r\n  outline: 1px solid var(--ui-accent);\r\n  outline-offset: 1px;\r\n}\r\n";
 
 // desktop/src/api.js
 var BASE = "/api/plugins/hermes-backloggd";
@@ -90,7 +90,16 @@ function createApi(rest) {
     createProfile: () => post("/profiles/create"),
     linkProfile: (name, apply = false) => call("/profiles/link", { method: "PUT", body: { name, apply } }),
     applyProfile: (name) => post("/profiles/apply", { name }),
-    unlinkProfile: () => call("/profiles/link", { method: "DELETE" })
+    unlinkProfile: () => call("/profiles/link", { method: "DELETE" }),
+    auth: () => get("/auth"),
+    connectManual: (cookie) => post("/auth/manual", { cookie }),
+    connectBrowser: () => post("/auth/browser", {}),
+    disconnectAuth: () => call("/auth", { method: "DELETE" }),
+    gameLog: (id) => get(`/games/${encodeURIComponent(id)}/log`),
+    write: (body) => post("/writes", body),
+    pending: () => get("/pending"),
+    approvePending: (id) => post(`/pending/${encodeURIComponent(id)}/approve`, {}),
+    rejectPending: (id) => post(`/pending/${encodeURIComponent(id)}/reject`, {})
   };
 }
 
@@ -139,7 +148,20 @@ var ar_default = {
     profiles_unavailable: "\u0645\u0644\u0641\u0627\u062A \u062A\u0639\u0631\u064A\u0641 Hermes \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u062B\u0628\u064A\u062A.",
     hermes_profile_not_found: "\u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \u0647\u0630\u0627 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.",
     hermes_profile_exists: "\u064A\u0648\u062C\u062F \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645 \u0628\u0627\u0644\u0641\u0639\u0644.",
-    profile_create_failed: "\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes."
+    profile_create_failed: "\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 Hermes.",
+    auth_required: "\u0627\u062A\u0635\u0644 \u0628\u062C\u0644\u0633\u0629 Backloggd \u0623\u0648\u0644\u0627\u064B.",
+    auth_expired: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u062C\u0644\u0633\u0629 Backloggd. \u0623\u0639\u062F \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0647\u0627.",
+    auth_invalid: "\u062A\u0639\u0630\u0631 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u062C\u0644\u0633\u0629 Backloggd.",
+    auth_mismatch: "\u0647\u0630\u0627 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0645\u0639\u0644\u0651\u0642 \u064A\u062E\u0635 \u062D\u0633\u0627\u0628 Backloggd \u0622\u062E\u0631.",
+    browser_unavailable: "\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0645\u062A\u0635\u0641\u062D Hermes \u063A\u064A\u0631 \u0645\u062A\u0627\u062D. \u0627\u0644\u0635\u0642 \u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 \u064A\u062F\u0648\u064A\u064B\u0627.",
+    browser_no_session: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u062C\u0644\u0633\u0629 Backloggd \u0641\u064A \u0645\u062A\u0635\u0641\u062D Hermes.",
+    log_missing: "\u0644\u0627 \u064A\u0648\u062C\u062F \u0633\u062C\u0644 Backloggd \u0644\u0647\u0630\u0647 \u0627\u0644\u0644\u0639\u0628\u0629.",
+    write_failed: "\u062A\u0639\u0630\u0631 \u062D\u0641\u0638 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0641\u064A Backloggd.",
+    write_unconfirmed: "\u0642\u062F \u0644\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0642\u062F \u0648\u0635\u0644 \u0625\u0644\u0649 Backloggd. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u0648\u0642\u0639 \u0642\u0628\u0644 \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.",
+    write_unsupported: "\u0647\u0630\u0627 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u063A\u064A\u0631 \u0645\u062F\u0639\u0648\u0645.",
+    pending_not_found: "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0645\u0639\u0644\u0651\u0642.",
+    pending_conflict: "\u062A\u0645 \u0627\u0644\u0628\u062A \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0645\u0639\u0644\u0651\u0642 \u0628\u0627\u0644\u0641\u0639\u0644.",
+    pending_expired: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0647\u0630\u0627 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0645\u0639\u0644\u0651\u0642."
   },
   status: {
     completed: "\u0645\u0643\u062A\u0645\u0644\u0629",
@@ -249,7 +271,10 @@ var ar_default = {
     year: "\u0635\u062F\u0631\u062A \u0641\u064A {year}",
     plays: "{count} \u0644\u0627\u0639\u0628\u064B\u0627",
     distribution: "\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A",
-    no_meta: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062C\u062A\u0645\u0639 \u0628\u0639\u062F."
+    no_meta: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u062C\u062A\u0645\u0639 \u0628\u0639\u062F.",
+    actions_title: "\u0625\u062C\u0631\u0627\u0621\u0627\u062A Backloggd",
+    actions_remove: "\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0633\u062C\u0644",
+    actions_remove_body: "\u0633\u064A\u0624\u062F\u064A \u0647\u0630\u0627 \u0625\u0644\u0649 \u062D\u0630\u0641 \u062C\u0645\u064A\u0639 \u0633\u062C\u0644\u0627\u062A Backloggd \u0648\u062C\u0644\u0633\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0627\u062A \u0644\u0647\u0630\u0647 \u0627\u0644\u0644\u0639\u0628\u0629."
   },
   stats: {
     placeholder_title: "\u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A \u0642\u0627\u062F\u0645\u0629 \u0642\u0631\u064A\u0628\u064B\u0627",
@@ -484,7 +509,30 @@ var ar_default = {
     profile_confirm_apply_body: "\u0633\u064A\u062A\u0645 \u0627\u0633\u062A\u0628\u062F\u0627\u0644 SOUL.md \u0648\u062F\u0645\u062C \u0625\u062F\u062E\u0627\u0644\u0627\u062A \u0627\u0644\u0630\u0627\u0643\u0631\u0629. \u064A\u062A\u0645 \u0646\u0633\u062E \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u062D\u0627\u0644\u064A\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u064B\u0627 \u0623\u0648\u0644\u064B\u0627.",
     profile_confirm_unlink: "\u0625\u0644\u063A\u0627\u0621 \u0631\u0628\u0637 \xAB{profile}\xBB\u061F",
     profile_confirm_unlink_body: "\u062A\u0628\u0642\u0649 \u0645\u0644\u0641\u0627\u062A \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \u062F\u0648\u0646 \u062A\u063A\u064A\u064A\u0631.",
-    profile_warnings: "\u062A\u0645 \u062A\u062E\u0637\u064A {count} \u0645\u0646 \u0625\u062F\u062E\u0627\u0644\u0627\u062A \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0644\u0623\u0646 \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0645\u0645\u062A\u0644\u0626\u0629."
+    profile_warnings: "\u062A\u0645 \u062A\u062E\u0637\u064A {count} \u0645\u0646 \u0625\u062F\u062E\u0627\u0644\u0627\u062A \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0644\u0623\u0646 \u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0645\u0645\u062A\u0644\u0626\u0629.",
+    connection_title: "\u0627\u062A\u0635\u0627\u0644 Backloggd",
+    connection_connected: "\u0645\u062A\u0635\u0644 \u0628\u0627\u0633\u0645",
+    connection_disconnected: "\u063A\u064A\u0631 \u0645\u062A\u0635\u0644",
+    connection_source_browser: "\u0645\u062A\u0635\u0641\u062D Hermes",
+    connection_source_manual: "\u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637",
+    connection_browser_button: "\u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0645\u0646 \u0645\u062A\u0635\u0641\u062D Hermes",
+    connection_manual_label: "\u0645\u0644\u0641 \u062A\u0639\u0631\u064A\u0641 \u0627\u0631\u062A\u0628\u0627\u0637 \u0627\u0644\u062C\u0644\u0633\u0629",
+    connection_manual_placeholder: "\u0627\u0644\u0635\u0642 \u062A\u0631\u0648\u064A\u0633\u0629 Cookie \u0645\u0646 backloggd.com",
+    connection_manual_button: "\u0627\u062A\u0635\u0627\u0644",
+    connection_disconnect: "\u0642\u0637\u0639 \u0627\u0644\u0627\u062A\u0635\u0627\u0644",
+    connection_disconnect_body: "\u0633\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u0627\u0644\u0625\u0636\u0627\u0641\u064A \u062C\u0644\u0633\u0629 Backloggd \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629. \u062A\u0628\u0642\u0649 \u0645\u0643\u062A\u0628\u062A\u0643 \u0639\u0644\u0649 \u0627\u0644\u0642\u0631\u0635.",
+    connection_confirm_bots: "\u062A\u0623\u0643\u064A\u062F \u062A\u063A\u064A\u064A\u0631\u0627\u062A \u0627\u0644\u0631\u0648\u0628\u0648\u062A\u0627\u062A",
+    connection_confirm_bots_body: "\u0627\u0637\u0644\u0628 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0642\u0628\u0644 \u0623\u0646 \u064A\u0636\u064A\u0641 \u0631\u0648\u0628\u0648\u062A \u0633\u062C\u0644 Backloggd \u0623\u0648 \u064A\u0639\u062F\u0644\u0647 \u0623\u0648 \u064A\u062D\u0630\u0641\u0647.",
+    pending_title: "\u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A \u0627\u0644\u0645\u0639\u0644\u0651\u0642\u0629",
+    pending_empty: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u063A\u064A\u064A\u0631\u0627\u062A \u0645\u0639\u0644\u0651\u0642\u0629.",
+    pending_approve: "\u0645\u0648\u0627\u0641\u0642\u0629",
+    pending_reject: "\u0631\u0641\u0636",
+    pending_expires: "\u062A\u0646\u062A\u0647\u064A {when}",
+    pending_status_pending: "\u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629",
+    pending_status_done: "\u062A\u0645 \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+    pending_status_rejected: "\u0645\u0631\u0641\u0648\u0636",
+    pending_status_failed: "\u0641\u0634\u0644",
+    pending_status_expired: "\u0645\u0646\u062A\u0647\u064A \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629"
   },
   a11y: {
     loading: "\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628",
@@ -609,6 +657,38 @@ var ar_default = {
     completed: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0625\u0646\u0647\u0627\u0621",
     save: "\u062D\u0641\u0638",
     delete: "\u0645\u0633\u062D"
+  },
+  writes: {
+    op_add: "\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0643\u062A\u0628\u0629",
+    op_status: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u062D\u0627\u0644\u0629",
+    op_rate: "\u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u062A\u0642\u064A\u064A\u0645",
+    op_favorite: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0645\u0641\u0636\u0644\u0629",
+    op_fields: "\u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0633\u062C\u0644",
+    op_remove: "\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 Backloggd",
+    label_status: "\u0627\u0644\u062D\u0627\u0644\u0629",
+    label_rating: "\u0627\u0644\u062A\u0642\u064A\u064A\u0645",
+    label_favorite: "\u0627\u0644\u0645\u0641\u0636\u0644\u0629",
+    label_review: "\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629",
+    label_spoilers: "\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u062A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u062D\u0631\u0642",
+    label_start_date: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0628\u062F\u0621",
+    label_finish_date: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0627\u0646\u062A\u0647\u0627\u0621",
+    label_platform: "\u0627\u0644\u0645\u0646\u0635\u0629",
+    label_hours: "\u0627\u0644\u0633\u0627\u0639\u0627\u062A",
+    label_minutes: "\u0627\u0644\u062F\u0642\u0627\u0626\u0642",
+    save: "\u062D\u0641\u0638",
+    saved: "\u062A\u0645 \u0627\u0644\u062D\u0641\u0638 \u0641\u064A Backloggd",
+    failed: "\u062A\u0639\u0630\u0631 \u0627\u0644\u062D\u0641\u0638 \u0641\u064A Backloggd",
+    remove: "\u0625\u0632\u0627\u0644\u0629",
+    remove_body: "\u0633\u064A\u0624\u062F\u064A \u0647\u0630\u0627 \u0625\u0644\u0649 \u0625\u0632\u0627\u0644\u0629 \u0633\u062C\u0644 Backloggd \u0644\u0647\u0630\u0647 \u0627\u0644\u0644\u0639\u0628\u0629.",
+    pending_banner: "{count} \u062A\u063A\u064A\u064A\u0631 \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629",
+    unrated: "\u0628\u0644\u0627 \u062A\u0642\u064A\u064A\u0645",
+    value_on: "\u0645\u0641\u0639\u0651\u0644",
+    value_off: "\u0645\u0639\u0637\u0651\u0644",
+    fields_count: "{count} \u062D\u0642\u0644"
+  },
+  tools: {
+    pending_created: "\u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629: {operation} \u0644\u0640 {game}",
+    write_done: "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B {game} \u0641\u064A Backloggd"
   }
 };
 
@@ -653,7 +733,20 @@ var de_default = {
     profiles_unavailable: "Hermes-Profile sind in dieser Installation nicht verf\xFCgbar.",
     hermes_profile_not_found: "Dieses Hermes-Profil existiert nicht.",
     hermes_profile_exists: "Ein Hermes-Profil mit diesem Namen existiert bereits.",
-    profile_create_failed: "Das Hermes-Profil konnte nicht erstellt werden."
+    profile_create_failed: "Das Hermes-Profil konnte nicht erstellt werden.",
+    auth_required: "Verbinde zuerst eine Backloggd-Sitzung.",
+    auth_expired: "Deine Backloggd-Sitzung ist abgelaufen. Verbinde sie erneut.",
+    auth_invalid: "Die Backloggd-Sitzung konnte nicht \xFCberpr\xFCft werden.",
+    auth_mismatch: "Diese ausstehende \xC4nderung geh\xF6rt zu einem anderen Backloggd-Konto.",
+    browser_unavailable: "Der Zugriff auf den Hermes-Browser ist nicht verf\xFCgbar. F\xFCge dein Cookie manuell ein.",
+    browser_no_session: "Im Hermes-Browser wurde keine Backloggd-Sitzung gefunden.",
+    log_missing: "F\xFCr dieses Spiel existiert kein Backloggd-Log.",
+    write_failed: "Die \xC4nderung konnte nicht auf Backloggd gespeichert werden.",
+    write_unconfirmed: "Die \xC4nderung hat Backloggd m\xF6glicherweise nicht erreicht. Pr\xFCfe die Seite vor einem erneuten Versuch.",
+    write_unsupported: "Diese \xC4nderung wird nicht unterst\xFCtzt.",
+    pending_not_found: "Diese ausstehende \xC4nderung wurde nicht gefunden.",
+    pending_conflict: "\xDCber diese ausstehende \xC4nderung wurde bereits entschieden.",
+    pending_expired: "Diese ausstehende \xC4nderung ist abgelaufen."
   },
   status: {
     completed: "Abgeschlossen",
@@ -763,7 +856,10 @@ var de_default = {
     year: "Erschienen {year}",
     plays: "{count} Spieler",
     distribution: "Bewertungsverteilung",
-    no_meta: "Noch keine Community-Daten."
+    no_meta: "Noch keine Community-Daten.",
+    actions_title: "Backloggd-Aktionen",
+    actions_remove: "Log entfernen",
+    actions_remove_body: "Dadurch werden alle Backloggd-Logs und Tagebucheintr\xE4ge dieses Spiels gel\xF6scht."
   },
   stats: {
     placeholder_title: "Statistiken kommen bald",
@@ -998,7 +1094,30 @@ var de_default = {
     profile_confirm_apply_body: "SOUL.md wird ersetzt und Ged\xE4chtniseintr\xE4ge werden zusammengef\xFChrt. Vorhandene Dateien werden zuerst gesichert.",
     profile_confirm_unlink: "\u201E{profile}\u201C trennen?",
     profile_confirm_unlink_body: "Die Profildateien bleiben unver\xE4ndert.",
-    profile_warnings: "{count} Ged\xE4chtniseintr\xE4ge wurden \xFCbersprungen, weil das Ged\xE4chtnis voll ist."
+    profile_warnings: "{count} Ged\xE4chtniseintr\xE4ge wurden \xFCbersprungen, weil das Ged\xE4chtnis voll ist.",
+    connection_title: "Backloggd-Verbindung",
+    connection_connected: "Verbunden als",
+    connection_disconnected: "Nicht verbunden",
+    connection_source_browser: "Hermes-Browser",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Aus dem Hermes-Browser verbinden",
+    connection_manual_label: "Sitzungs-Cookie",
+    connection_manual_placeholder: "Cookie-Header von backloggd.com einf\xFCgen",
+    connection_manual_button: "Verbinden",
+    connection_disconnect: "Trennen",
+    connection_disconnect_body: "Das Plugin vergisst die gespeicherte Backloggd-Sitzung. Deine Bibliothek bleibt auf der Festplatte.",
+    connection_confirm_bots: "Bot-\xC4nderungen best\xE4tigen",
+    connection_confirm_bots_body: "Vor dem Hinzuf\xFCgen, Bearbeiten oder Entfernen eines Backloggd-Logs durch einen Bot um Best\xE4tigung bitten.",
+    pending_title: "Ausstehende \xC4nderungen",
+    pending_empty: "Keine ausstehenden \xC4nderungen.",
+    pending_approve: "Best\xE4tigen",
+    pending_reject: "Ablehnen",
+    pending_expires: "L\xE4uft ab {when}",
+    pending_status_pending: "Wartet auf Best\xE4tigung",
+    pending_status_done: "Angewendet",
+    pending_status_rejected: "Abgelehnt",
+    pending_status_failed: "Fehlgeschlagen",
+    pending_status_expired: "Abgelaufen"
   },
   a11y: {
     loading: "Spiele werden geladen",
@@ -1123,6 +1242,38 @@ var de_default = {
     completed: "Abgeschlossen am",
     save: "Speichern",
     delete: "Leeren"
+  },
+  writes: {
+    op_add: "Zur Bibliothek hinzuf\xFCgen",
+    op_status: "Status \xE4ndern",
+    op_rate: "Bewertung setzen",
+    op_favorite: "Favorit \xE4ndern",
+    op_fields: "Log bearbeiten",
+    op_remove: "Von Backloggd entfernen",
+    label_status: "Status",
+    label_rating: "Bewertung",
+    label_favorite: "Favorit",
+    label_review: "Rezension",
+    label_spoilers: "Rezension enth\xE4lt Spoiler",
+    label_start_date: "Startdatum",
+    label_finish_date: "Enddatum",
+    label_platform: "Plattform",
+    label_hours: "Stunden",
+    label_minutes: "Minuten",
+    save: "Speichern",
+    saved: "Auf Backloggd gespeichert",
+    failed: "Speichern auf Backloggd fehlgeschlagen",
+    remove: "Entfernen",
+    remove_body: "Dadurch wird das Backloggd-Log dieses Spiels entfernt.",
+    pending_banner: "{count} \xC4nderung(en) warten auf Best\xE4tigung",
+    unrated: "Keine Bewertung",
+    value_on: "An",
+    value_off: "Aus",
+    fields_count: "{count} Feld(er)"
+  },
+  tools: {
+    pending_created: "Wartet auf Best\xE4tigung: {operation} f\xFCr {game}",
+    write_done: "{game} auf Backloggd aktualisiert"
   }
 };
 
@@ -1167,7 +1318,20 @@ var en_default = {
     profiles_unavailable: "Hermes profiles are unavailable in this install.",
     hermes_profile_not_found: "That Hermes profile does not exist.",
     hermes_profile_exists: "A Hermes profile with that name already exists.",
-    profile_create_failed: "Could not create the Hermes profile."
+    profile_create_failed: "Could not create the Hermes profile.",
+    auth_required: "Connect a Backloggd session first.",
+    auth_expired: "Your Backloggd session has expired. Reconnect it.",
+    auth_invalid: "The Backloggd session could not be verified.",
+    auth_mismatch: "This pending change belongs to a different Backloggd account.",
+    browser_unavailable: "Hermes browser access is unavailable. Paste your cookie manually instead.",
+    browser_no_session: "No Backloggd session was found in the Hermes browser.",
+    log_missing: "No Backloggd log exists for this game.",
+    write_failed: "The change could not be saved to Backloggd.",
+    write_unconfirmed: "The change may not have reached Backloggd. Check the site before retrying.",
+    write_unsupported: "This change is not supported.",
+    pending_not_found: "That pending change was not found.",
+    pending_conflict: "That pending change was already decided.",
+    pending_expired: "That pending change has expired."
   },
   status: {
     completed: "Completed",
@@ -1277,7 +1441,10 @@ var en_default = {
     year: "Released {year}",
     plays: "{count} players",
     distribution: "Rating distribution",
-    no_meta: "No community data yet."
+    no_meta: "No community data yet.",
+    actions_title: "Backloggd actions",
+    actions_remove: "Remove log",
+    actions_remove_body: "This deletes all Backloggd logs and journal sessions for this game."
   },
   stats: {
     placeholder_title: "Stats are on their way",
@@ -1512,7 +1679,30 @@ var en_default = {
     profile_confirm_apply_body: "SOUL.md will be replaced and memory entries merged. Existing files are backed up first.",
     profile_confirm_unlink: "Unlink \u201C{profile}\u201D?",
     profile_confirm_unlink_body: "The profile files stay untouched.",
-    profile_warnings: "{count} memory entries were skipped because memory is full."
+    profile_warnings: "{count} memory entries were skipped because memory is full.",
+    connection_title: "Backloggd connection",
+    connection_connected: "Connected as",
+    connection_disconnected: "Not connected",
+    connection_source_browser: "Hermes browser",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Connect from Hermes browser",
+    connection_manual_label: "Session cookie",
+    connection_manual_placeholder: "Paste the Cookie header from backloggd.com",
+    connection_manual_button: "Connect",
+    connection_disconnect: "Disconnect",
+    connection_disconnect_body: "The plugin will forget the saved Backloggd session. Your library stays on disk.",
+    connection_confirm_bots: "Confirm bot changes",
+    connection_confirm_bots_body: "Ask for approval before a bot adds, edits or removes a Backloggd log.",
+    pending_title: "Pending changes",
+    pending_empty: "No pending changes.",
+    pending_approve: "Approve",
+    pending_reject: "Reject",
+    pending_expires: "Expires {when}",
+    pending_status_pending: "Waiting for approval",
+    pending_status_done: "Applied",
+    pending_status_rejected: "Rejected",
+    pending_status_failed: "Failed",
+    pending_status_expired: "Expired"
   },
   a11y: {
     loading: "Loading games",
@@ -1637,6 +1827,38 @@ var en_default = {
     completed: "Completed on",
     save: "Save",
     delete: "Clear"
+  },
+  writes: {
+    op_add: "Add to library",
+    op_status: "Change status",
+    op_rate: "Set rating",
+    op_favorite: "Change favorite",
+    op_fields: "Edit log",
+    op_remove: "Remove from Backloggd",
+    label_status: "Status",
+    label_rating: "Rating",
+    label_favorite: "Favorite",
+    label_review: "Review",
+    label_spoilers: "Review contains spoilers",
+    label_start_date: "Start date",
+    label_finish_date: "Finish date",
+    label_platform: "Platform",
+    label_hours: "Hours",
+    label_minutes: "Minutes",
+    save: "Save",
+    saved: "Saved to Backloggd",
+    failed: "Could not save to Backloggd",
+    remove: "Remove",
+    remove_body: "This removes the Backloggd log for this game.",
+    pending_banner: "{count} change(s) awaiting approval",
+    unrated: "No rating",
+    value_on: "On",
+    value_off: "Off",
+    fields_count: "{count} field(s)"
+  },
+  tools: {
+    pending_created: "Pending approval: {operation} for {game}",
+    write_done: "Updated {game} on Backloggd"
   }
 };
 
@@ -1681,7 +1903,20 @@ var es_default = {
     profiles_unavailable: "Los perfiles de Hermes no est\xE1n disponibles en esta instalaci\xF3n.",
     hermes_profile_not_found: "Ese perfil de Hermes no existe.",
     hermes_profile_exists: "Ya existe un perfil de Hermes con ese nombre.",
-    profile_create_failed: "No se pudo crear el perfil de Hermes."
+    profile_create_failed: "No se pudo crear el perfil de Hermes.",
+    auth_required: "Conecta primero una sesi\xF3n de Backloggd.",
+    auth_expired: "Tu sesi\xF3n de Backloggd ha caducado. Vuelve a conectarla.",
+    auth_invalid: "No se pudo verificar la sesi\xF3n de Backloggd.",
+    auth_mismatch: "Este cambio pendiente pertenece a otra cuenta de Backloggd.",
+    browser_unavailable: "El acceso al navegador de Hermes no est\xE1 disponible. Pega tu cookie manualmente.",
+    browser_no_session: "No se encontr\xF3 ninguna sesi\xF3n de Backloggd en el navegador de Hermes.",
+    log_missing: "No existe ning\xFAn registro de Backloggd para este juego.",
+    write_failed: "No se pudo guardar el cambio en Backloggd.",
+    write_unconfirmed: "Puede que el cambio no haya llegado a Backloggd. Revisa el sitio antes de reintentar.",
+    write_unsupported: "Este cambio no es compatible.",
+    pending_not_found: "No se encontr\xF3 ese cambio pendiente.",
+    pending_conflict: "Ese cambio pendiente ya se decidi\xF3.",
+    pending_expired: "Ese cambio pendiente ha caducado."
   },
   status: {
     completed: "Completado",
@@ -1791,7 +2026,10 @@ var es_default = {
     year: "Publicado en {year}",
     plays: "{count} jugadores",
     distribution: "Distribuci\xF3n de valoraciones",
-    no_meta: "A\xFAn no hay datos de la comunidad."
+    no_meta: "A\xFAn no hay datos de la comunidad.",
+    actions_title: "Acciones de Backloggd",
+    actions_remove: "Eliminar registro",
+    actions_remove_body: "Esto borra todos los registros y sesiones de diario de este juego en Backloggd."
   },
   stats: {
     placeholder_title: "Las estad\xEDsticas est\xE1n en camino",
@@ -2026,7 +2264,30 @@ var es_default = {
     profile_confirm_apply_body: "Se reemplazar\xE1 SOUL.md y se combinar\xE1n las entradas de memoria. Primero se hacen copias de seguridad de los archivos existentes.",
     profile_confirm_unlink: "\xBFDesvincular \xAB{profile}\xBB?",
     profile_confirm_unlink_body: "Los archivos del perfil no se modificar\xE1n.",
-    profile_warnings: "Se omitieron {count} entradas de memoria porque la memoria est\xE1 llena."
+    profile_warnings: "Se omitieron {count} entradas de memoria porque la memoria est\xE1 llena.",
+    connection_title: "Conexi\xF3n con Backloggd",
+    connection_connected: "Conectado como",
+    connection_disconnected: "Sin conexi\xF3n",
+    connection_source_browser: "Navegador de Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Conectar desde el navegador de Hermes",
+    connection_manual_label: "Cookie de sesi\xF3n",
+    connection_manual_placeholder: "Pega el encabezado Cookie de backloggd.com",
+    connection_manual_button: "Conectar",
+    connection_disconnect: "Desconectar",
+    connection_disconnect_body: "El plugin olvidar\xE1 la sesi\xF3n guardada de Backloggd. Tu biblioteca permanece en el disco.",
+    connection_confirm_bots: "Confirmar cambios de bots",
+    connection_confirm_bots_body: "Pedir aprobaci\xF3n antes de que un bot a\xF1ada, edite o elimine un registro de Backloggd.",
+    pending_title: "Cambios pendientes",
+    pending_empty: "No hay cambios pendientes.",
+    pending_approve: "Aprobar",
+    pending_reject: "Rechazar",
+    pending_expires: "Caduca el {when}",
+    pending_status_pending: "Esperando aprobaci\xF3n",
+    pending_status_done: "Aplicado",
+    pending_status_rejected: "Rechazado",
+    pending_status_failed: "Error",
+    pending_status_expired: "Caducado"
   },
   a11y: {
     loading: "Cargando juegos",
@@ -2151,6 +2412,38 @@ var es_default = {
     completed: "Completado el",
     save: "Guardar",
     delete: "Borrar"
+  },
+  writes: {
+    op_add: "A\xF1adir a la biblioteca",
+    op_status: "Cambiar estado",
+    op_rate: "Poner puntuaci\xF3n",
+    op_favorite: "Cambiar favorito",
+    op_fields: "Editar registro",
+    op_remove: "Quitar de Backloggd",
+    label_status: "Estado",
+    label_rating: "Puntuaci\xF3n",
+    label_favorite: "Favorito",
+    label_review: "Rese\xF1a",
+    label_spoilers: "La rese\xF1a contiene spoilers",
+    label_start_date: "Fecha de inicio",
+    label_finish_date: "Fecha de fin",
+    label_platform: "Plataforma",
+    label_hours: "Horas",
+    label_minutes: "Minutos",
+    save: "Guardar",
+    saved: "Guardado en Backloggd",
+    failed: "No se pudo guardar en Backloggd",
+    remove: "Quitar",
+    remove_body: "Esto elimina el registro de Backloggd de este juego.",
+    pending_banner: "{count} cambio(s) esperando aprobaci\xF3n",
+    unrated: "Sin puntuaci\xF3n",
+    value_on: "S\xED",
+    value_off: "No",
+    fields_count: "{count} campo(s)"
+  },
+  tools: {
+    pending_created: "Pendiente de aprobaci\xF3n: {operation} para {game}",
+    write_done: "Actualizado {game} en Backloggd"
   }
 };
 
@@ -2195,7 +2488,20 @@ var fr_default = {
     profiles_unavailable: "Les profils Hermes ne sont pas disponibles dans cette installation.",
     hermes_profile_not_found: "Ce profil Hermes n'existe pas.",
     hermes_profile_exists: "Un profil Hermes portant ce nom existe d\xE9j\xE0.",
-    profile_create_failed: "Impossible de cr\xE9er le profil Hermes."
+    profile_create_failed: "Impossible de cr\xE9er le profil Hermes.",
+    auth_required: "Connectez d'abord une session Backloggd.",
+    auth_expired: "Votre session Backloggd a expir\xE9. Reconnectez-la.",
+    auth_invalid: "Impossible de v\xE9rifier la session Backloggd.",
+    auth_mismatch: "Cette modification en attente appartient \xE0 un autre compte Backloggd.",
+    browser_unavailable: "L'acc\xE8s au navigateur Hermes est indisponible. Collez votre cookie manuellement.",
+    browser_no_session: "Aucune session Backloggd n'a \xE9t\xE9 trouv\xE9e dans le navigateur Hermes.",
+    log_missing: "Aucun journal Backloggd n'existe pour ce jeu.",
+    write_failed: "La modification n'a pas pu \xEAtre enregistr\xE9e sur Backloggd.",
+    write_unconfirmed: "La modification n'a peut-\xEAtre pas atteint Backloggd. V\xE9rifiez le site avant de r\xE9essayer.",
+    write_unsupported: "Cette modification n'est pas prise en charge.",
+    pending_not_found: "Cette modification en attente est introuvable.",
+    pending_conflict: "Cette modification en attente a d\xE9j\xE0 \xE9t\xE9 trait\xE9e.",
+    pending_expired: "Cette modification en attente a expir\xE9."
   },
   status: {
     completed: "Termin\xE9",
@@ -2305,7 +2611,10 @@ var fr_default = {
     year: "Sorti en {year}",
     plays: "{count} joueurs",
     distribution: "R\xE9partition des notes",
-    no_meta: "Pas encore de donn\xE9es communautaires."
+    no_meta: "Pas encore de donn\xE9es communautaires.",
+    actions_title: "Actions Backloggd",
+    actions_remove: "Supprimer le journal",
+    actions_remove_body: "Cela supprime tous les journaux et sessions de ce jeu sur Backloggd."
   },
   stats: {
     placeholder_title: "Les statistiques arrivent bient\xF4t",
@@ -2540,7 +2849,30 @@ var fr_default = {
     profile_confirm_apply_body: "SOUL.md sera remplac\xE9 et les entr\xE9es de m\xE9moire fusionn\xE9es. Les fichiers existants sont d'abord sauvegard\xE9s.",
     profile_confirm_unlink: "D\xE9lier \xAB {profile} \xBB ?",
     profile_confirm_unlink_body: "Les fichiers du profil restent intacts.",
-    profile_warnings: "{count} entr\xE9es de m\xE9moire ont \xE9t\xE9 ignor\xE9es car la m\xE9moire est pleine."
+    profile_warnings: "{count} entr\xE9es de m\xE9moire ont \xE9t\xE9 ignor\xE9es car la m\xE9moire est pleine.",
+    connection_title: "Connexion Backloggd",
+    connection_connected: "Connect\xE9 en tant que",
+    connection_disconnected: "Non connect\xE9",
+    connection_source_browser: "Navigateur Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Connecter depuis le navigateur Hermes",
+    connection_manual_label: "Cookie de session",
+    connection_manual_placeholder: "Collez l'en-t\xEAte Cookie de backloggd.com",
+    connection_manual_button: "Connecter",
+    connection_disconnect: "D\xE9connecter",
+    connection_disconnect_body: "Le plugin oubliera la session Backloggd enregistr\xE9e. Votre biblioth\xE8que reste sur le disque.",
+    connection_confirm_bots: "Confirmer les actions des bots",
+    connection_confirm_bots_body: "Demander confirmation avant qu'un bot n'ajoute, modifie ou supprime un journal Backloggd.",
+    pending_title: "Modifications en attente",
+    pending_empty: "Aucune modification en attente.",
+    pending_approve: "Approuver",
+    pending_reject: "Rejeter",
+    pending_expires: "Expire {when}",
+    pending_status_pending: "En attente d'approbation",
+    pending_status_done: "Appliqu\xE9",
+    pending_status_rejected: "Rejet\xE9",
+    pending_status_failed: "\xC9chec",
+    pending_status_expired: "Expir\xE9"
   },
   a11y: {
     loading: "Chargement des jeux",
@@ -2665,6 +2997,38 @@ var fr_default = {
     completed: "Termin\xE9 le",
     save: "Enregistrer",
     delete: "Effacer"
+  },
+  writes: {
+    op_add: "Ajouter \xE0 la biblioth\xE8que",
+    op_status: "Changer le statut",
+    op_rate: "D\xE9finir la note",
+    op_favorite: "Changer le favori",
+    op_fields: "Modifier le journal",
+    op_remove: "Retirer de Backloggd",
+    label_status: "Statut",
+    label_rating: "Note",
+    label_favorite: "Favori",
+    label_review: "Avis",
+    label_spoilers: "L'avis contient des spoilers",
+    label_start_date: "Date de d\xE9but",
+    label_finish_date: "Date de fin",
+    label_platform: "Plateforme",
+    label_hours: "Heures",
+    label_minutes: "Minutes",
+    save: "Enregistrer",
+    saved: "Enregistr\xE9 sur Backloggd",
+    failed: "\xC9chec de l'enregistrement sur Backloggd",
+    remove: "Retirer",
+    remove_body: "Cela supprime le journal Backloggd de ce jeu.",
+    pending_banner: "{count} modification(s) en attente d'approbation",
+    unrated: "Sans note",
+    value_on: "Activ\xE9",
+    value_off: "D\xE9sactiv\xE9",
+    fields_count: "{count} champ(s)"
+  },
+  tools: {
+    pending_created: "En attente d'approbation : {operation} pour {game}",
+    write_done: "{game} mis \xE0 jour sur Backloggd"
   }
 };
 
@@ -2709,7 +3073,20 @@ var it_default = {
     profiles_unavailable: "I profili Hermes non sono disponibili in questa installazione.",
     hermes_profile_not_found: "Quel profilo Hermes non esiste.",
     hermes_profile_exists: "Esiste gi\xE0 un profilo Hermes con quel nome.",
-    profile_create_failed: "Impossibile creare il profilo Hermes."
+    profile_create_failed: "Impossibile creare il profilo Hermes.",
+    auth_required: "Collega prima una sessione Backloggd.",
+    auth_expired: "La sessione Backloggd \xE8 scaduta. Ricollegala.",
+    auth_invalid: "Impossibile verificare la sessione Backloggd.",
+    auth_mismatch: "Questa modifica in sospeso appartiene a un altro account Backloggd.",
+    browser_unavailable: "L'accesso al browser Hermes non \xE8 disponibile. Incolla il cookie manualmente.",
+    browser_no_session: "Nessuna sessione Backloggd trovata nel browser Hermes.",
+    log_missing: "Non esiste un log Backloggd per questo gioco.",
+    write_failed: "Impossibile salvare la modifica su Backloggd.",
+    write_unconfirmed: "La modifica potrebbe non essere arrivata a Backloggd. Controlla il sito prima di riprovare.",
+    write_unsupported: "Questa modifica non \xE8 supportata.",
+    pending_not_found: "Modifica in sospeso non trovata.",
+    pending_conflict: "Questa modifica in sospeso \xE8 gi\xE0 stata gestita.",
+    pending_expired: "Questa modifica in sospeso \xE8 scaduta."
   },
   status: {
     completed: "Completato",
@@ -2819,7 +3196,10 @@ var it_default = {
     year: "Uscito nel {year}",
     plays: "{count} giocatori",
     distribution: "Distribuzione dei voti",
-    no_meta: "Ancora nessun dato della community."
+    no_meta: "Ancora nessun dato della community.",
+    actions_title: "Azioni Backloggd",
+    actions_remove: "Rimuovi log",
+    actions_remove_body: "Questo elimina tutti i log e le sessioni di questo gioco su Backloggd."
   },
   stats: {
     placeholder_title: "Le statistiche stanno arrivando",
@@ -3054,7 +3434,30 @@ var it_default = {
     profile_confirm_apply_body: "SOUL.md verr\xE0 sostituito e le voci di memoria unite. I file esistenti vengono prima salvati in un backup.",
     profile_confirm_unlink: "Scollegare \xAB{profile}\xBB?",
     profile_confirm_unlink_body: "I file del profilo restano invariati.",
-    profile_warnings: "{count} voci di memoria sono state saltate perch\xE9 la memoria \xE8 piena."
+    profile_warnings: "{count} voci di memoria sono state saltate perch\xE9 la memoria \xE8 piena.",
+    connection_title: "Connessione Backloggd",
+    connection_connected: "Connesso come",
+    connection_disconnected: "Non connesso",
+    connection_source_browser: "Browser Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Connetti dal browser Hermes",
+    connection_manual_label: "Cookie di sessione",
+    connection_manual_placeholder: "Incolla l'intestazione Cookie di backloggd.com",
+    connection_manual_button: "Connetti",
+    connection_disconnect: "Disconnetti",
+    connection_disconnect_body: "Il plugin dimenticher\xE0 la sessione Backloggd salvata. La libreria resta sul disco.",
+    connection_confirm_bots: "Conferma modifiche dei bot",
+    connection_confirm_bots_body: "Chiedi conferma prima che un bot aggiunga, modifichi o rimuova un log Backloggd.",
+    pending_title: "Modifiche in sospeso",
+    pending_empty: "Nessuna modifica in sospeso.",
+    pending_approve: "Approva",
+    pending_reject: "Rifiuta",
+    pending_expires: "Scade {when}",
+    pending_status_pending: "In attesa di approvazione",
+    pending_status_done: "Applicata",
+    pending_status_rejected: "Rifiutata",
+    pending_status_failed: "Errore",
+    pending_status_expired: "Scaduta"
   },
   a11y: {
     loading: "Caricamento giochi",
@@ -3179,6 +3582,38 @@ var it_default = {
     completed: "Completato il",
     save: "Salva",
     delete: "Cancella"
+  },
+  writes: {
+    op_add: "Aggiungi alla libreria",
+    op_status: "Cambia stato",
+    op_rate: "Imposta voto",
+    op_favorite: "Cambia preferito",
+    op_fields: "Modifica log",
+    op_remove: "Rimuovi da Backloggd",
+    label_status: "Stato",
+    label_rating: "Voto",
+    label_favorite: "Preferito",
+    label_review: "Recensione",
+    label_spoilers: "La recensione contiene spoiler",
+    label_start_date: "Data di inizio",
+    label_finish_date: "Data di fine",
+    label_platform: "Piattaforma",
+    label_hours: "Ore",
+    label_minutes: "Minuti",
+    save: "Salva",
+    saved: "Salvato su Backloggd",
+    failed: "Salvataggio su Backloggd non riuscito",
+    remove: "Rimuovi",
+    remove_body: "Questo rimuove il log Backloggd di questo gioco.",
+    pending_banner: "{count} modifica/e in attesa di approvazione",
+    unrated: "Senza voto",
+    value_on: "S\xEC",
+    value_off: "No",
+    fields_count: "{count} campo/i"
+  },
+  tools: {
+    pending_created: "In attesa di approvazione: {operation} per {game}",
+    write_done: "{game} aggiornato su Backloggd"
   }
 };
 
@@ -3223,7 +3658,20 @@ var ja_default = {
     profiles_unavailable: "\u3053\u306E\u30A4\u30F3\u30B9\u30C8\u30FC\u30EB\u3067\u306F Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002",
     hermes_profile_not_found: "\u305D\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306F\u5B58\u5728\u3057\u307E\u305B\u3093\u3002",
     hermes_profile_exists: "\u540C\u3058\u540D\u524D\u306E Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u304C\u65E2\u306B\u5B58\u5728\u3057\u307E\u3059\u3002",
-    profile_create_failed: "Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u4F5C\u6210\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
+    profile_create_failed: "Hermes \u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u3092\u4F5C\u6210\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+    auth_required: "\u5148\u306B Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u63A5\u7D9A\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    auth_expired: "Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u306E\u6709\u52B9\u671F\u9650\u304C\u5207\u308C\u307E\u3057\u305F\u3002\u518D\u63A5\u7D9A\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    auth_invalid: "Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+    auth_mismatch: "\u3053\u306E\u4FDD\u7559\u4E2D\u306E\u5909\u66F4\u306F\u5225\u306E Backloggd \u30A2\u30AB\u30A6\u30F3\u30C8\u306E\u3082\u306E\u3067\u3059\u3002",
+    browser_unavailable: "Hermes \u30D6\u30E9\u30A6\u30B6\u3078\u306E\u30A2\u30AF\u30BB\u30B9\u304C\u5229\u7528\u3067\u304D\u307E\u305B\u3093\u3002Cookie \u3092\u624B\u52D5\u3067\u8CBC\u308A\u4ED8\u3051\u3066\u304F\u3060\u3055\u3044\u3002",
+    browser_no_session: "Hermes \u30D6\u30E9\u30A6\u30B6\u306B Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002",
+    log_missing: "\u3053\u306E\u30B2\u30FC\u30E0\u306E Backloggd \u30ED\u30B0\u306F\u3042\u308A\u307E\u305B\u3093\u3002",
+    write_failed: "\u5909\u66F4\u3092 Backloggd \u306B\u4FDD\u5B58\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+    write_unconfirmed: "\u5909\u66F4\u304C Backloggd \u306B\u5C4A\u3044\u3066\u3044\u306A\u3044\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059\u3002\u518D\u8A66\u884C\u524D\u306B\u30B5\u30A4\u30C8\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    write_unsupported: "\u3053\u306E\u5909\u66F4\u306F\u30B5\u30DD\u30FC\u30C8\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
+    pending_not_found: "\u4FDD\u7559\u4E2D\u306E\u5909\u66F4\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002",
+    pending_conflict: "\u3053\u306E\u4FDD\u7559\u4E2D\u306E\u5909\u66F4\u306F\u3059\u3067\u306B\u51E6\u7406\u3055\u308C\u3066\u3044\u307E\u3059\u3002",
+    pending_expired: "\u3053\u306E\u4FDD\u7559\u4E2D\u306E\u5909\u66F4\u306F\u671F\u9650\u5207\u308C\u3067\u3059\u3002"
   },
   status: {
     completed: "\u5B8C\u4E86",
@@ -3333,7 +3781,10 @@ var ja_default = {
     year: "{year} \u5E74\u767A\u58F2",
     plays: "\u30D7\u30EC\u30A4\u30E4\u30FC {count} \u4EBA",
     distribution: "\u8A55\u4FA1\u5206\u5E03",
-    no_meta: "\u30B3\u30DF\u30E5\u30CB\u30C6\u30A3\u30C7\u30FC\u30BF\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\u3002"
+    no_meta: "\u30B3\u30DF\u30E5\u30CB\u30C6\u30A3\u30C7\u30FC\u30BF\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093\u3002",
+    actions_title: "Backloggd \u64CD\u4F5C",
+    actions_remove: "\u30ED\u30B0\u3092\u524A\u9664",
+    actions_remove_body: "\u3053\u306E\u30B2\u30FC\u30E0\u306E Backloggd \u30ED\u30B0\u3068\u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u3059\u3079\u3066\u524A\u9664\u3057\u307E\u3059\u3002"
   },
   stats: {
     placeholder_title: "\u7D71\u8A08\u306F\u8FD1\u65E5\u516C\u958B",
@@ -3568,7 +4019,30 @@ var ja_default = {
     profile_confirm_apply_body: "SOUL.md \u306F\u7F6E\u304D\u63DB\u3048\u3089\u308C\u3001\u30E1\u30E2\u30EA\u9805\u76EE\u306F\u7D71\u5408\u3055\u308C\u307E\u3059\u3002\u65E2\u5B58\u306E\u30D5\u30A1\u30A4\u30EB\u306F\u5148\u306B\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u3055\u308C\u307E\u3059\u3002",
     profile_confirm_unlink: "\u300C{profile}\u300D\u306E\u30EA\u30F3\u30AF\u3092\u89E3\u9664\u3057\u307E\u3059\u304B\uFF1F",
     profile_confirm_unlink_body: "\u30D7\u30ED\u30D5\u30A1\u30A4\u30EB\u306E\u30D5\u30A1\u30A4\u30EB\u306F\u5909\u66F4\u3055\u308C\u307E\u305B\u3093\u3002",
-    profile_warnings: "\u30E1\u30E2\u30EA\u304C\u3044\u3063\u3071\u3044\u306E\u305F\u3081 {count} \u4EF6\u306E\u30E1\u30E2\u30EA\u9805\u76EE\u3092\u30B9\u30AD\u30C3\u30D7\u3057\u307E\u3057\u305F\u3002"
+    profile_warnings: "\u30E1\u30E2\u30EA\u304C\u3044\u3063\u3071\u3044\u306E\u305F\u3081 {count} \u4EF6\u306E\u30E1\u30E2\u30EA\u9805\u76EE\u3092\u30B9\u30AD\u30C3\u30D7\u3057\u307E\u3057\u305F\u3002",
+    connection_title: "Backloggd \u63A5\u7D9A",
+    connection_connected: "\u63A5\u7D9A\u4E2D",
+    connection_disconnected: "\u672A\u63A5\u7D9A",
+    connection_source_browser: "Hermes \u30D6\u30E9\u30A6\u30B6",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Hermes \u30D6\u30E9\u30A6\u30B6\u304B\u3089\u63A5\u7D9A",
+    connection_manual_label: "\u30BB\u30C3\u30B7\u30E7\u30F3 Cookie",
+    connection_manual_placeholder: "backloggd.com \u306E Cookie \u30D8\u30C3\u30C0\u30FC\u3092\u8CBC\u308A\u4ED8\u3051",
+    connection_manual_button: "\u63A5\u7D9A",
+    connection_disconnect: "\u5207\u65AD",
+    connection_disconnect_body: "\u4FDD\u5B58\u3055\u308C\u305F Backloggd \u30BB\u30C3\u30B7\u30E7\u30F3\u3092\u524A\u9664\u3057\u307E\u3059\u3002\u30E9\u30A4\u30D6\u30E9\u30EA\u306F\u30C7\u30A3\u30B9\u30AF\u306B\u6B8B\u308A\u307E\u3059\u3002",
+    connection_confirm_bots: "\u30DC\u30C3\u30C8\u306E\u5909\u66F4\u3092\u78BA\u8A8D\u3059\u308B",
+    connection_confirm_bots_body: "\u30DC\u30C3\u30C8\u304C Backloggd \u30ED\u30B0\u3092\u8FFD\u52A0\u30FB\u7DE8\u96C6\u30FB\u524A\u9664\u3059\u308B\u524D\u306B\u627F\u8A8D\u3092\u6C42\u3081\u307E\u3059\u3002",
+    pending_title: "\u4FDD\u7559\u4E2D\u306E\u5909\u66F4",
+    pending_empty: "\u4FDD\u7559\u4E2D\u306E\u5909\u66F4\u306F\u3042\u308A\u307E\u305B\u3093\u3002",
+    pending_approve: "\u627F\u8A8D",
+    pending_reject: "\u62D2\u5426",
+    pending_expires: "\u6709\u52B9\u671F\u9650 {when}",
+    pending_status_pending: "\u627F\u8A8D\u5F85\u3061",
+    pending_status_done: "\u9069\u7528\u6E08\u307F",
+    pending_status_rejected: "\u62D2\u5426\u6E08\u307F",
+    pending_status_failed: "\u5931\u6557",
+    pending_status_expired: "\u671F\u9650\u5207\u308C"
   },
   a11y: {
     loading: "\u30B2\u30FC\u30E0\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D",
@@ -3693,6 +4167,38 @@ var ja_default = {
     completed: "\u30AF\u30EA\u30A2\u65E5",
     save: "\u4FDD\u5B58",
     delete: "\u6D88\u53BB"
+  },
+  writes: {
+    op_add: "\u30E9\u30A4\u30D6\u30E9\u30EA\u306B\u8FFD\u52A0",
+    op_status: "\u30B9\u30C6\u30FC\u30BF\u30B9\u3092\u5909\u66F4",
+    op_rate: "\u8A55\u4FA1\u3092\u8A2D\u5B9A",
+    op_favorite: "\u304A\u6C17\u306B\u5165\u308A\u3092\u5909\u66F4",
+    op_fields: "\u30ED\u30B0\u3092\u7DE8\u96C6",
+    op_remove: "Backloggd \u304B\u3089\u524A\u9664",
+    label_status: "\u30B9\u30C6\u30FC\u30BF\u30B9",
+    label_rating: "\u8A55\u4FA1",
+    label_favorite: "\u304A\u6C17\u306B\u5165\u308A",
+    label_review: "\u30EC\u30D3\u30E5\u30FC",
+    label_spoilers: "\u30EC\u30D3\u30E5\u30FC\u306B\u30CD\u30BF\u30D0\u30EC\u3092\u542B\u3080",
+    label_start_date: "\u958B\u59CB\u65E5",
+    label_finish_date: "\u5B8C\u4E86\u65E5",
+    label_platform: "\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0",
+    label_hours: "\u6642\u9593",
+    label_minutes: "\u5206",
+    save: "\u4FDD\u5B58",
+    saved: "Backloggd \u306B\u4FDD\u5B58\u3057\u307E\u3057\u305F",
+    failed: "Backloggd \u306B\u4FDD\u5B58\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F",
+    remove: "\u524A\u9664",
+    remove_body: "\u3053\u306E\u30B2\u30FC\u30E0\u306E Backloggd \u30ED\u30B0\u3092\u524A\u9664\u3057\u307E\u3059\u3002",
+    pending_banner: "\u627F\u8A8D\u5F85\u3061\u306E\u5909\u66F4 {count} \u4EF6",
+    unrated: "\u8A55\u4FA1\u306A\u3057",
+    value_on: "\u30AA\u30F3",
+    value_off: "\u30AA\u30D5",
+    fields_count: "{count} \u500B\u306E\u9805\u76EE"
+  },
+  tools: {
+    pending_created: "\u627F\u8A8D\u5F85\u3061\uFF1A{game} \u306E {operation}",
+    write_done: "Backloggd \u3067 {game} \u3092\u66F4\u65B0\u3057\u307E\u3057\u305F"
   }
 };
 
@@ -3737,7 +4243,20 @@ var ko_default = {
     profiles_unavailable: "\uC774 \uC124\uCE58\uC5D0\uC11C\uB294 Hermes \uD504\uB85C\uD544\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
     hermes_profile_not_found: "\uD574\uB2F9 Hermes \uD504\uB85C\uD544\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
     hermes_profile_exists: "\uAC19\uC740 \uC774\uB984\uC758 Hermes \uD504\uB85C\uD544\uC774 \uC774\uBBF8 \uC788\uC2B5\uB2C8\uB2E4.",
-    profile_create_failed: "Hermes \uD504\uB85C\uD544\uC744 \uB9CC\uB4E4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4."
+    profile_create_failed: "Hermes \uD504\uB85C\uD544\uC744 \uB9CC\uB4E4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
+    auth_required: "\uBA3C\uC800 Backloggd \uC138\uC158\uC744 \uC5F0\uACB0\uD558\uC138\uC694.",
+    auth_expired: "Backloggd \uC138\uC158\uC774 \uB9CC\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC5F0\uACB0\uD558\uC138\uC694.",
+    auth_invalid: "Backloggd \uC138\uC158\uC744 \uD655\uC778\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    auth_mismatch: "\uC774 \uB300\uAE30 \uC911\uC778 \uBCC0\uACBD\uC740 \uB2E4\uB978 Backloggd \uACC4\uC815\uC758 \uAC83\uC785\uB2C8\uB2E4.",
+    browser_unavailable: "Hermes \uBE0C\uB77C\uC6B0\uC800 \uC811\uADFC\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uCFE0\uD0A4\uB97C \uC9C1\uC811 \uBD99\uC5EC\uB123\uC73C\uC138\uC694.",
+    browser_no_session: "Hermes \uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C Backloggd \uC138\uC158\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
+    log_missing: "\uC774 \uAC8C\uC784\uC758 Backloggd \uB85C\uADF8\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    write_failed: "\uBCC0\uACBD \uC0AC\uD56D\uC744 Backloggd\uC5D0 \uC800\uC7A5\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
+    write_unconfirmed: "\uBCC0\uACBD \uC0AC\uD56D\uC774 Backloggd\uC5D0 \uB3C4\uB2EC\uD558\uC9C0 \uC54A\uC558\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD558\uAE30 \uC804\uC5D0 \uC0AC\uC774\uD2B8\uB97C \uD655\uC778\uD558\uC138\uC694.",
+    write_unsupported: "\uC774 \uBCC0\uACBD\uC740 \uC9C0\uC6D0\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    pending_not_found: "\uB300\uAE30 \uC911\uC778 \uBCC0\uACBD\uC744 \uCC3E\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4.",
+    pending_conflict: "\uC774 \uB300\uAE30 \uC911\uC778 \uBCC0\uACBD\uC740 \uC774\uBBF8 \uCC98\uB9AC\uB418\uC5C8\uC2B5\uB2C8\uB2E4.",
+    pending_expired: "\uC774 \uB300\uAE30 \uC911\uC778 \uBCC0\uACBD\uC740 \uB9CC\uB8CC\uB418\uC5C8\uC2B5\uB2C8\uB2E4."
   },
   status: {
     completed: "\uC644\uB8CC",
@@ -3847,7 +4366,10 @@ var ko_default = {
     year: "{year}\uB144 \uCD9C\uC2DC",
     plays: "\uD50C\uB808\uC774\uC5B4 {count}\uBA85",
     distribution: "\uD3C9\uC810 \uBD84\uD3EC",
-    no_meta: "\uC544\uC9C1 \uCEE4\uBBA4\uB2C8\uD2F0 \uB370\uC774\uD130\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4."
+    no_meta: "\uC544\uC9C1 \uCEE4\uBBA4\uB2C8\uD2F0 \uB370\uC774\uD130\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    actions_title: "Backloggd \uC791\uC5C5",
+    actions_remove: "\uB85C\uADF8 \uC81C\uAC70",
+    actions_remove_body: "\uC774 \uAC8C\uC784\uC758 \uBAA8\uB4E0 Backloggd \uB85C\uADF8\uC640 \uC138\uC158\uC744 \uC0AD\uC81C\uD569\uB2C8\uB2E4."
   },
   stats: {
     placeholder_title: "\uD1B5\uACC4\uAC00 \uACE7 \uC81C\uACF5\uB429\uB2C8\uB2E4",
@@ -4082,7 +4604,30 @@ var ko_default = {
     profile_confirm_apply_body: "SOUL.md\uAC00 \uAD50\uCCB4\uB418\uACE0 \uBA54\uBAA8\uB9AC \uD56D\uBAA9\uC774 \uBCD1\uD569\uB429\uB2C8\uB2E4. \uAE30\uC874 \uD30C\uC77C\uC744 \uBA3C\uC800 \uBC31\uC5C5\uD569\uB2C8\uB2E4.",
     profile_confirm_unlink: "'{profile}' \uC5F0\uACB0\uC744 \uD574\uC81C\uD560\uAE4C\uC694?",
     profile_confirm_unlink_body: "\uD504\uB85C\uD544 \uD30C\uC77C\uC740 \uBCC0\uACBD\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
-    profile_warnings: "\uBA54\uBAA8\uB9AC\uAC00 \uAC00\uB4DD \uCC28\uC11C \uBA54\uBAA8\uB9AC \uD56D\uBAA9 {count}\uAC1C\uB97C \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4."
+    profile_warnings: "\uBA54\uBAA8\uB9AC\uAC00 \uAC00\uB4DD \uCC28\uC11C \uBA54\uBAA8\uB9AC \uD56D\uBAA9 {count}\uAC1C\uB97C \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4.",
+    connection_title: "Backloggd \uC5F0\uACB0",
+    connection_connected: "\uC5F0\uACB0\uB41C \uACC4\uC815",
+    connection_disconnected: "\uC5F0\uACB0 \uC548 \uB428",
+    connection_source_browser: "Hermes \uBE0C\uB77C\uC6B0\uC800",
+    connection_source_manual: "\uCFE0\uD0A4",
+    connection_browser_button: "Hermes \uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C \uC5F0\uACB0",
+    connection_manual_label: "\uC138\uC158 \uCFE0\uD0A4",
+    connection_manual_placeholder: "backloggd.com\uC758 Cookie \uD5E4\uB354 \uBD99\uC5EC\uB123\uAE30",
+    connection_manual_button: "\uC5F0\uACB0",
+    connection_disconnect: "\uC5F0\uACB0 \uD574\uC81C",
+    connection_disconnect_body: "\uD50C\uB7EC\uADF8\uC778\uC774 \uC800\uC7A5\uB41C Backloggd \uC138\uC158\uC744 \uC78A\uC2B5\uB2C8\uB2E4. \uB77C\uC774\uBE0C\uB7EC\uB9AC\uB294 \uB514\uC2A4\uD06C\uC5D0 \uB0A8\uC2B5\uB2C8\uB2E4.",
+    connection_confirm_bots: "\uBD07 \uBCC0\uACBD \uD655\uC778",
+    connection_confirm_bots_body: "\uBD07\uC774 Backloggd \uB85C\uADF8\uB97C \uCD94\uAC00, \uD3B8\uC9D1 \uB610\uB294 \uC0AD\uC81C\uD558\uAE30 \uC804\uC5D0 \uC2B9\uC778\uC744 \uC694\uCCAD\uD569\uB2C8\uB2E4.",
+    pending_title: "\uB300\uAE30 \uC911\uC778 \uBCC0\uACBD",
+    pending_empty: "\uB300\uAE30 \uC911\uC778 \uBCC0\uACBD\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    pending_approve: "\uC2B9\uC778",
+    pending_reject: "\uAC70\uBD80",
+    pending_expires: "\uB9CC\uB8CC {when}",
+    pending_status_pending: "\uC2B9\uC778 \uB300\uAE30 \uC911",
+    pending_status_done: "\uC801\uC6A9\uB428",
+    pending_status_rejected: "\uAC70\uBD80\uB428",
+    pending_status_failed: "\uC2E4\uD328",
+    pending_status_expired: "\uB9CC\uB8CC\uB428"
   },
   a11y: {
     loading: "\uAC8C\uC784 \uBD88\uB7EC\uC624\uB294 \uC911",
@@ -4207,6 +4752,38 @@ var ko_default = {
     completed: "\uC644\uB8CC\uC77C",
     save: "\uC800\uC7A5",
     delete: "\uC9C0\uC6B0\uAE30"
+  },
+  writes: {
+    op_add: "\uB77C\uC774\uBE0C\uB7EC\uB9AC\uC5D0 \uCD94\uAC00",
+    op_status: "\uC0C1\uD0DC \uBCC0\uACBD",
+    op_rate: "\uD3C9\uC810 \uC124\uC815",
+    op_favorite: "\uC990\uACA8\uCC3E\uAE30 \uBCC0\uACBD",
+    op_fields: "\uB85C\uADF8 \uD3B8\uC9D1",
+    op_remove: "Backloggd\uC5D0\uC11C \uC81C\uAC70",
+    label_status: "\uC0C1\uD0DC",
+    label_rating: "\uD3C9\uC810",
+    label_favorite: "\uC990\uACA8\uCC3E\uAE30",
+    label_review: "\uB9AC\uBDF0",
+    label_spoilers: "\uB9AC\uBDF0\uC5D0 \uC2A4\uD3EC\uC77C\uB7EC \uD3EC\uD568",
+    label_start_date: "\uC2DC\uC791\uC77C",
+    label_finish_date: "\uC644\uB8CC\uC77C",
+    label_platform: "\uD50C\uB7AB\uD3FC",
+    label_hours: "\uC2DC\uAC04",
+    label_minutes: "\uBD84",
+    save: "\uC800\uC7A5",
+    saved: "Backloggd\uC5D0 \uC800\uC7A5\uB428",
+    failed: "Backloggd\uC5D0 \uC800\uC7A5\uD558\uC9C0 \uBABB\uD568",
+    remove: "\uC81C\uAC70",
+    remove_body: "\uC774 \uAC8C\uC784\uC758 Backloggd \uB85C\uADF8\uB97C \uC81C\uAC70\uD569\uB2C8\uB2E4.",
+    pending_banner: "\uC2B9\uC778 \uB300\uAE30 \uC911\uC778 \uBCC0\uACBD {count}\uAC1C",
+    unrated: "\uD3C9\uC810 \uC5C6\uC74C",
+    value_on: "\uCF1C\uC9D0",
+    value_off: "\uAEBC\uC9D0",
+    fields_count: "\uD544\uB4DC {count}\uAC1C"
+  },
+  tools: {
+    pending_created: "\uC2B9\uC778 \uB300\uAE30: {game}\uC758 {operation}",
+    write_done: "Backloggd\uC5D0\uC11C {game} \uC5C5\uB370\uC774\uD2B8\uB428"
   }
 };
 
@@ -4251,7 +4828,20 @@ var pt_default = {
     profiles_unavailable: "Os perfis do Hermes n\xE3o est\xE3o dispon\xEDveis nesta instala\xE7\xE3o.",
     hermes_profile_not_found: "Esse perfil do Hermes n\xE3o existe.",
     hermes_profile_exists: "J\xE1 existe um perfil do Hermes com esse nome.",
-    profile_create_failed: "N\xE3o foi poss\xEDvel criar o perfil do Hermes."
+    profile_create_failed: "N\xE3o foi poss\xEDvel criar o perfil do Hermes.",
+    auth_required: "Conecte primeiro uma sess\xE3o do Backloggd.",
+    auth_expired: "Sua sess\xE3o do Backloggd expirou. Conecte-a novamente.",
+    auth_invalid: "N\xE3o foi poss\xEDvel verificar a sess\xE3o do Backloggd.",
+    auth_mismatch: "Esta altera\xE7\xE3o pendente pertence a outra conta do Backloggd.",
+    browser_unavailable: "O acesso ao navegador do Hermes n\xE3o est\xE1 dispon\xEDvel. Cole o cookie manualmente.",
+    browser_no_session: "Nenhuma sess\xE3o do Backloggd foi encontrada no navegador do Hermes.",
+    log_missing: "N\xE3o existe registro no Backloggd para este jogo.",
+    write_failed: "N\xE3o foi poss\xEDvel salvar a altera\xE7\xE3o no Backloggd.",
+    write_unconfirmed: "A altera\xE7\xE3o pode n\xE3o ter chegado ao Backloggd. Verifique o site antes de tentar novamente.",
+    write_unsupported: "Esta altera\xE7\xE3o n\xE3o \xE9 suportada.",
+    pending_not_found: "Essa altera\xE7\xE3o pendente n\xE3o foi encontrada.",
+    pending_conflict: "Essa altera\xE7\xE3o pendente j\xE1 foi decidida.",
+    pending_expired: "Essa altera\xE7\xE3o pendente expirou."
   },
   status: {
     completed: "Conclu\xEDdo",
@@ -4361,7 +4951,10 @@ var pt_default = {
     year: "Lan\xE7ado em {year}",
     plays: "{count} jogadores",
     distribution: "Distribui\xE7\xE3o de avalia\xE7\xF5es",
-    no_meta: "Ainda n\xE3o h\xE1 dados da comunidade."
+    no_meta: "Ainda n\xE3o h\xE1 dados da comunidade.",
+    actions_title: "A\xE7\xF5es do Backloggd",
+    actions_remove: "Remover registro",
+    actions_remove_body: "Isso apaga todos os registros e sess\xF5es de di\xE1rio deste jogo no Backloggd."
   },
   stats: {
     placeholder_title: "As estat\xEDsticas est\xE3o a caminho",
@@ -4596,7 +5189,30 @@ var pt_default = {
     profile_confirm_apply_body: "SOUL.md ser\xE1 substitu\xEDdo e as entradas de mem\xF3ria mescladas. Os arquivos existentes s\xE3o copiados como backup primeiro.",
     profile_confirm_unlink: "Desvincular \xAB{profile}\xBB?",
     profile_confirm_unlink_body: "Os arquivos do perfil permanecem intactos.",
-    profile_warnings: "{count} entradas de mem\xF3ria foram ignoradas porque a mem\xF3ria est\xE1 cheia."
+    profile_warnings: "{count} entradas de mem\xF3ria foram ignoradas porque a mem\xF3ria est\xE1 cheia.",
+    connection_title: "Conex\xE3o com o Backloggd",
+    connection_connected: "Conectado como",
+    connection_disconnected: "Desconectado",
+    connection_source_browser: "Navegador do Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "Conectar pelo navegador do Hermes",
+    connection_manual_label: "Cookie de sess\xE3o",
+    connection_manual_placeholder: "Cole o cabe\xE7alho Cookie do backloggd.com",
+    connection_manual_button: "Conectar",
+    connection_disconnect: "Desconectar",
+    connection_disconnect_body: "O plugin esquecer\xE1 a sess\xE3o salva do Backloggd. Sua biblioteca continua no disco.",
+    connection_confirm_bots: "Confirmar altera\xE7\xF5es de bots",
+    connection_confirm_bots_body: "Pedir aprova\xE7\xE3o antes que um bot adicione, edite ou remova um registro do Backloggd.",
+    pending_title: "Altera\xE7\xF5es pendentes",
+    pending_empty: "Nenhuma altera\xE7\xE3o pendente.",
+    pending_approve: "Aprovar",
+    pending_reject: "Rejeitar",
+    pending_expires: "Expira em {when}",
+    pending_status_pending: "Aguardando aprova\xE7\xE3o",
+    pending_status_done: "Aplicado",
+    pending_status_rejected: "Rejeitado",
+    pending_status_failed: "Falhou",
+    pending_status_expired: "Expirado"
   },
   a11y: {
     loading: "Carregando jogos",
@@ -4721,6 +5337,38 @@ var pt_default = {
     completed: "Conclu\xEDdo em",
     save: "Salvar",
     delete: "Limpar"
+  },
+  writes: {
+    op_add: "Adicionar \xE0 biblioteca",
+    op_status: "Alterar status",
+    op_rate: "Definir nota",
+    op_favorite: "Alterar favorito",
+    op_fields: "Editar registro",
+    op_remove: "Remover do Backloggd",
+    label_status: "Status",
+    label_rating: "Nota",
+    label_favorite: "Favorito",
+    label_review: "Resenha",
+    label_spoilers: "A resenha cont\xE9m spoilers",
+    label_start_date: "Data de in\xEDcio",
+    label_finish_date: "Data de t\xE9rmino",
+    label_platform: "Plataforma",
+    label_hours: "Horas",
+    label_minutes: "Minutos",
+    save: "Salvar",
+    saved: "Salvo no Backloggd",
+    failed: "N\xE3o foi poss\xEDvel salvar no Backloggd",
+    remove: "Remover",
+    remove_body: "Isso remove o registro deste jogo no Backloggd.",
+    pending_banner: "{count} altera\xE7\xE3o(\xF5es) aguardando aprova\xE7\xE3o",
+    unrated: "Sem nota",
+    value_on: "Ligado",
+    value_off: "Desligado",
+    fields_count: "{count} campo(s)"
+  },
+  tools: {
+    pending_created: "Aguardando aprova\xE7\xE3o: {operation} para {game}",
+    write_done: "{game} atualizado no Backloggd"
   }
 };
 
@@ -4765,7 +5413,20 @@ var ru_default = {
     profiles_unavailable: "\u041F\u0440\u043E\u0444\u0438\u043B\u0438 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u0432 \u044D\u0442\u043E\u0439 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0435.",
     hermes_profile_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0444\u0438\u043B\u044F Hermes \u043D\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442.",
     hermes_profile_exists: "\u041F\u0440\u043E\u0444\u0438\u043B\u044C Hermes \u0441 \u0442\u0430\u043A\u0438\u043C \u0438\u043C\u0435\u043D\u0435\u043C \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442.",
-    profile_create_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u043F\u0440\u043E\u0444\u0438\u043B\u044C Hermes."
+    profile_create_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u043F\u0440\u043E\u0444\u0438\u043B\u044C Hermes.",
+    auth_required: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0441\u0435\u0441\u0441\u0438\u044E Backloggd.",
+    auth_expired: "\u0421\u0435\u0441\u0441\u0438\u044F Backloggd \u0438\u0441\u0442\u0435\u043A\u043B\u0430. \u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0435\u0451 \u0441\u043D\u043E\u0432\u0430.",
+    auth_invalid: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0441\u0435\u0441\u0441\u0438\u044E Backloggd.",
+    auth_mismatch: "\u042D\u0442\u043E \u043E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u043E\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u043A \u0434\u0440\u0443\u0433\u043E\u043C\u0443 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0443 Backloggd.",
+    browser_unavailable: "\u0414\u043E\u0441\u0442\u0443\u043F \u043A \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0443 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 cookie \u0432\u0440\u0443\u0447\u043D\u0443\u044E.",
+    browser_no_session: "\u0412 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 Hermes \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430 \u0441\u0435\u0441\u0441\u0438\u044F Backloggd.",
+    log_missing: "\u0423 \u044D\u0442\u043E\u0439 \u0438\u0433\u0440\u044B \u043D\u0435\u0442 \u043B\u043E\u0433\u0430 \u043D\u0430 Backloggd.",
+    write_failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u043D\u0430 Backloggd.",
+    write_unconfirmed: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u043C\u043E\u0433\u043B\u043E \u043D\u0435 \u0434\u043E\u0439\u0442\u0438 \u0434\u043E Backloggd. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0430\u0439\u0442 \u043F\u0435\u0440\u0435\u0434 \u043F\u043E\u0432\u0442\u043E\u0440\u043E\u043C.",
+    write_unsupported: "\u042D\u0442\u043E \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044F.",
+    pending_not_found: "\u041E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u043E\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E.",
+    pending_conflict: "\u042D\u0442\u043E \u043E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u043E\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 \u0443\u0436\u0435 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u0430\u043D\u043E.",
+    pending_expired: "\u0421\u0440\u043E\u043A \u043E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u043E\u0433\u043E \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0438\u0441\u0442\u0451\u043A."
   },
   status: {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -4875,7 +5536,10 @@ var ru_default = {
     year: "\u0413\u043E\u0434 \u0432\u044B\u0445\u043E\u0434\u0430: {year}",
     plays: "\u0418\u0433\u0440\u043E\u043A\u043E\u0432: {count}",
     distribution: "\u0420\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u043E\u0446\u0435\u043D\u043E\u043A",
-    no_meta: "\u0414\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u043E\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442."
+    no_meta: "\u0414\u0430\u043D\u043D\u044B\u0445 \u0441\u043E\u043E\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442.",
+    actions_title: "\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044F Backloggd",
+    actions_remove: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u043B\u043E\u0433",
+    actions_remove_body: "\u042D\u0442\u043E \u0443\u0434\u0430\u043B\u0438\u0442 \u0432\u0441\u0435 \u043B\u043E\u0433\u0438 \u0438 \u0436\u0443\u0440\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u0441\u0441\u0438\u0438 \u044D\u0442\u043E\u0439 \u0438\u0433\u0440\u044B \u043D\u0430 Backloggd."
   },
   stats: {
     placeholder_title: "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0441\u043A\u043E\u0440\u043E \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F",
@@ -5110,7 +5774,30 @@ var ru_default = {
     profile_confirm_apply_body: "SOUL.md \u0431\u0443\u0434\u0435\u0442 \u0437\u0430\u043C\u0435\u043D\u0451\u043D, \u0430 \u0437\u0430\u043F\u0438\u0441\u0438 \u043F\u0430\u043C\u044F\u0442\u0438 \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0435\u043D\u044B. \u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u0444\u0430\u0439\u043B\u044B \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E.",
     profile_confirm_unlink: "\u041E\u0442\u0432\u044F\u0437\u0430\u0442\u044C \xAB{profile}\xBB?",
     profile_confirm_unlink_body: "\u0424\u0430\u0439\u043B\u044B \u043F\u0440\u043E\u0444\u0438\u043B\u044F \u043E\u0441\u0442\u0430\u043D\u0443\u0442\u0441\u044F \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439.",
-    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u043F\u0430\u043C\u044F\u0442\u0438: {count} \u2014 \u043F\u0430\u043C\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430."
+    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u043F\u0430\u043C\u044F\u0442\u0438: {count} \u2014 \u043F\u0430\u043C\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430.",
+    connection_title: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 Backloggd",
+    connection_connected: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u043A\u0430\u043A",
+    connection_disconnected: "\u041D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+    connection_source_browser: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0438\u0437 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430 Hermes",
+    connection_manual_label: "Cookie \u0441\u0435\u0441\u0441\u0438\u0438",
+    connection_manual_placeholder: "\u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A Cookie \u0441 backloggd.com",
+    connection_manual_button: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    connection_disconnect: "\u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    connection_disconnect_body: "\u041F\u043B\u0430\u0433\u0438\u043D \u0437\u0430\u0431\u0443\u0434\u0435\u0442 \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u0443\u044E \u0441\u0435\u0441\u0441\u0438\u044E Backloggd. \u0411\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0430 \u043E\u0441\u0442\u0430\u043D\u0435\u0442\u0441\u044F \u043D\u0430 \u0434\u0438\u0441\u043A\u0435.",
+    connection_confirm_bots: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0442\u044C \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0431\u043E\u0442\u043E\u0432",
+    connection_confirm_bots_body: "\u0421\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u0442\u044C \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435, \u043F\u0440\u0435\u0436\u0434\u0435 \u0447\u0435\u043C \u0431\u043E\u0442 \u0434\u043E\u0431\u0430\u0432\u0438\u0442, \u0438\u0437\u043C\u0435\u043D\u0438\u0442 \u0438\u043B\u0438 \u0443\u0434\u0430\u043B\u0438\u0442 \u043B\u043E\u0433 Backloggd.",
+    pending_title: "\u041E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+    pending_empty: "\u041E\u0442\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0445 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439 \u043D\u0435\u0442.",
+    pending_approve: "\u041E\u0434\u043E\u0431\u0440\u0438\u0442\u044C",
+    pending_reject: "\u041E\u0442\u043A\u043B\u043E\u043D\u0438\u0442\u044C",
+    pending_expires: "\u0418\u0441\u0442\u0435\u043A\u0430\u0435\u0442 {when}",
+    pending_status_pending: "\u0416\u0434\u0451\u0442 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F",
+    pending_status_done: "\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u043E",
+    pending_status_rejected: "\u041E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u043E",
+    pending_status_failed: "\u041E\u0448\u0438\u0431\u043A\u0430",
+    pending_status_expired: "\u0418\u0441\u0442\u0435\u043A\u043B\u043E"
   },
   a11y: {
     loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0438\u0433\u0440",
@@ -5235,6 +5922,38 @@ var ru_default = {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
     save: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C",
     delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C"
+  },
+  writes: {
+    op_add: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0443",
+    op_status: "\u0421\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u0442\u0430\u0442\u0443\u0441",
+    op_rate: "\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043E\u0446\u0435\u043D\u043A\u0443",
+    op_favorite: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435",
+    op_fields: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u043B\u043E\u0433",
+    op_remove: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0441 Backloggd",
+    label_status: "\u0421\u0442\u0430\u0442\u0443\u0441",
+    label_rating: "\u041E\u0446\u0435\u043D\u043A\u0430",
+    label_favorite: "\u0418\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435",
+    label_review: "\u041E\u0431\u0437\u043E\u0440",
+    label_spoilers: "\u041E\u0431\u0437\u043E\u0440 \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u043F\u043E\u0439\u043B\u0435\u0440\u044B",
+    label_start_date: "\u0414\u0430\u0442\u0430 \u043D\u0430\u0447\u0430\u043B\u0430",
+    label_finish_date: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F",
+    label_platform: "\u041F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0430",
+    label_hours: "\u0427\u0430\u0441\u044B",
+    label_minutes: "\u041C\u0438\u043D\u0443\u0442\u044B",
+    save: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C",
+    saved: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E \u043D\u0430 Backloggd",
+    failed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043D\u0430 Backloggd",
+    remove: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C",
+    remove_body: "\u042D\u0442\u043E \u0443\u0434\u0430\u043B\u0438\u0442 \u043B\u043E\u0433 \u044D\u0442\u043E\u0439 \u0438\u0433\u0440\u044B \u043D\u0430 Backloggd.",
+    pending_banner: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439, \u0436\u0434\u0443\u0449\u0438\u0445 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F: {count}",
+    unrated: "\u0411\u0435\u0437 \u043E\u0446\u0435\u043D\u043A\u0438",
+    value_on: "\u0412\u043A\u043B.",
+    value_off: "\u0412\u044B\u043A\u043B.",
+    fields_count: "\u041F\u043E\u043B\u0435\u0439: {count}"
+  },
+  tools: {
+    pending_created: "\u0416\u0434\u0451\u0442 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F: {operation} \u0434\u043B\u044F {game}",
+    write_done: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u043D\u0430 Backloggd: {game}"
   }
 };
 
@@ -5279,7 +5998,20 @@ var tr_default = {
     profiles_unavailable: "Hermes profilleri bu kurulumda kullan\u0131lam\u0131yor.",
     hermes_profile_not_found: "Bu Hermes profili mevcut de\u011Fil.",
     hermes_profile_exists: "Bu adda bir Hermes profili zaten var.",
-    profile_create_failed: "Hermes profili olu\u015Fturulamad\u0131."
+    profile_create_failed: "Hermes profili olu\u015Fturulamad\u0131.",
+    auth_required: "\xD6nce bir Backloggd oturumu ba\u011Flay\u0131n.",
+    auth_expired: "Backloggd oturumunuzun s\xFCresi doldu. Yeniden ba\u011Flay\u0131n.",
+    auth_invalid: "Backloggd oturumu do\u011Frulanamad\u0131.",
+    auth_mismatch: "Bu bekleyen de\u011Fi\u015Fiklik ba\u015Fka bir Backloggd hesab\u0131na ait.",
+    browser_unavailable: "Hermes taray\u0131c\u0131 eri\u015Fimi kullan\u0131lam\u0131yor. \xC7erezi elle yap\u0131\u015Ft\u0131r\u0131n.",
+    browser_no_session: "Hermes taray\u0131c\u0131s\u0131nda Backloggd oturumu bulunamad\u0131.",
+    log_missing: "Bu oyun i\xE7in Backloggd g\xFCnl\xFC\u011F\xFC yok.",
+    write_failed: "De\u011Fi\u015Fiklik Backloggd'ye kaydedilemedi.",
+    write_unconfirmed: "De\u011Fi\u015Fiklik Backloggd'ye ula\u015Fmam\u0131\u015F olabilir. Yeniden denemeden \xF6nce siteyi kontrol edin.",
+    write_unsupported: "Bu de\u011Fi\u015Fiklik desteklenmiyor.",
+    pending_not_found: "Bekleyen de\u011Fi\u015Fiklik bulunamad\u0131.",
+    pending_conflict: "Bu bekleyen de\u011Fi\u015Fiklik zaten kararla\u015Ft\u0131r\u0131ld\u0131.",
+    pending_expired: "Bu bekleyen de\u011Fi\u015Fikli\u011Fin s\xFCresi doldu."
   },
   status: {
     completed: "Tamamland\u0131",
@@ -5389,7 +6121,10 @@ var tr_default = {
     year: "{year} y\u0131l\u0131nda \xE7\u0131kt\u0131",
     plays: "{count} oyuncu",
     distribution: "Puan da\u011F\u0131l\u0131m\u0131",
-    no_meta: "Hen\xFCz topluluk verisi yok."
+    no_meta: "Hen\xFCz topluluk verisi yok.",
+    actions_title: "Backloggd eylemleri",
+    actions_remove: "G\xFCnl\xFC\u011F\xFC kald\u0131r",
+    actions_remove_body: "Bu, bu oyunun t\xFCm Backloggd g\xFCnl\xFCklerini ve oturumlar\u0131n\u0131 siler."
   },
   stats: {
     placeholder_title: "\u0130statistikler yolda",
@@ -5624,7 +6359,30 @@ var tr_default = {
     profile_confirm_apply_body: "SOUL.md de\u011Fi\u015Ftirilecek ve bellek girdileri birle\u015Ftirilecek. Mevcut dosyalar \xF6nce yedeklenir.",
     profile_confirm_unlink: "\xAB{profile}\xBB ba\u011Flant\u0131s\u0131 kald\u0131r\u0131ls\u0131n m\u0131?",
     profile_confirm_unlink_body: "Profil dosyalar\u0131 de\u011Fi\u015Fmeden kal\u0131r.",
-    profile_warnings: "Bellek dolu oldu\u011Fu i\xE7in {count} bellek girdisi atland\u0131."
+    profile_warnings: "Bellek dolu oldu\u011Fu i\xE7in {count} bellek girdisi atland\u0131.",
+    connection_title: "Backloggd ba\u011Flant\u0131s\u0131",
+    connection_connected: "Ba\u011Fl\u0131 hesap",
+    connection_disconnected: "Ba\u011Fl\u0131 de\u011Fil",
+    connection_source_browser: "Hermes taray\u0131c\u0131s\u0131",
+    connection_source_manual: "\xC7erez",
+    connection_browser_button: "Hermes taray\u0131c\u0131s\u0131ndan ba\u011Flan",
+    connection_manual_label: "Oturum \xE7erezi",
+    connection_manual_placeholder: "backloggd.com Cookie ba\u015Fl\u0131\u011F\u0131n\u0131 yap\u0131\u015Ft\u0131r\u0131n",
+    connection_manual_button: "Ba\u011Flan",
+    connection_disconnect: "Ba\u011Flant\u0131y\u0131 kes",
+    connection_disconnect_body: "Eklenti kay\u0131tl\u0131 Backloggd oturumunu unutur. Kitapl\u0131\u011F\u0131n\u0131z diskte kal\u0131r.",
+    connection_confirm_bots: "Bot de\u011Fi\u015Fikliklerini onayla",
+    connection_confirm_bots_body: "Bir bot Backloggd g\xFCnl\xFC\u011F\xFC eklemeden, d\xFCzenlemeden veya kald\u0131rmadan \xF6nce onay isteyin.",
+    pending_title: "Bekleyen de\u011Fi\u015Fiklikler",
+    pending_empty: "Bekleyen de\u011Fi\u015Fiklik yok.",
+    pending_approve: "Onayla",
+    pending_reject: "Reddet",
+    pending_expires: "S\xFCre biti\u015Fi: {when}",
+    pending_status_pending: "Onay bekliyor",
+    pending_status_done: "Uyguland\u0131",
+    pending_status_rejected: "Reddedildi",
+    pending_status_failed: "Ba\u015Far\u0131s\u0131z",
+    pending_status_expired: "S\xFCresi doldu"
   },
   a11y: {
     loading: "Oyunlar y\xFCkleniyor",
@@ -5749,6 +6507,38 @@ var tr_default = {
     completed: "Tamamlanma tarihi",
     save: "Kaydet",
     delete: "Temizle"
+  },
+  writes: {
+    op_add: "Kitapl\u0131\u011Fa ekle",
+    op_status: "Durumu de\u011Fi\u015Ftir",
+    op_rate: "Puan ver",
+    op_favorite: "Favoriyi de\u011Fi\u015Ftir",
+    op_fields: "G\xFCnl\xFC\u011F\xFC d\xFCzenle",
+    op_remove: "Backloggd'den kald\u0131r",
+    label_status: "Durum",
+    label_rating: "Puan",
+    label_favorite: "Favori",
+    label_review: "\u0130nceleme",
+    label_spoilers: "\u0130nceleme spoiler i\xE7eriyor",
+    label_start_date: "Ba\u015Flang\u0131\xE7 tarihi",
+    label_finish_date: "Biti\u015F tarihi",
+    label_platform: "Platform",
+    label_hours: "Saat",
+    label_minutes: "Dakika",
+    save: "Kaydet",
+    saved: "Backloggd'ye kaydedildi",
+    failed: "Backloggd'ye kaydedilemedi",
+    remove: "Kald\u0131r",
+    remove_body: "Bu, oyunun Backloggd g\xFCnl\xFC\u011F\xFCn\xFC kald\u0131r\u0131r.",
+    pending_banner: "Onay bekleyen {count} de\u011Fi\u015Fiklik",
+    unrated: "Puan yok",
+    value_on: "A\xE7\u0131k",
+    value_off: "Kapal\u0131",
+    fields_count: "{count} alan"
+  },
+  tools: {
+    pending_created: "Onay bekliyor: {game} i\xE7in {operation}",
+    write_done: "{game} Backloggd'de g\xFCncellendi"
   }
 };
 
@@ -5793,7 +6583,20 @@ var uk_default = {
     profiles_unavailable: "\u041F\u0440\u043E\u0444\u0456\u043B\u0456 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0456 \u0432 \u0446\u0456\u0439 \u0456\u043D\u0441\u0442\u0430\u043B\u044F\u0446\u0456\u0457.",
     hermes_profile_not_found: "\u0422\u0430\u043A\u043E\u0433\u043E \u043F\u0440\u043E\u0444\u0456\u043B\u044E Hermes \u043D\u0435 \u0456\u0441\u043D\u0443\u0454.",
     hermes_profile_exists: "\u041F\u0440\u043E\u0444\u0456\u043B\u044C Hermes \u0437 \u0442\u0430\u043A\u0438\u043C \u0456\u043C'\u044F\u043C \u0443\u0436\u0435 \u0456\u0441\u043D\u0443\u0454.",
-    profile_create_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0441\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Hermes."
+    profile_create_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0441\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u043F\u0440\u043E\u0444\u0456\u043B\u044C Hermes.",
+    auth_required: "\u0421\u043F\u043E\u0447\u0430\u0442\u043A\u0443 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0456\u0442\u044C \u0441\u0435\u0441\u0456\u044E Backloggd.",
+    auth_expired: "\u0421\u0435\u0441\u0456\u044F Backloggd \u0437\u0430\u043A\u0456\u043D\u0447\u0438\u043B\u0430\u0441\u044F. \u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0456\u0442\u044C \u0457\u0457 \u0437\u043D\u043E\u0432\u0443.",
+    auth_invalid: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0441\u0435\u0441\u0456\u044E Backloggd.",
+    auth_mismatch: "\u0426\u044F \u0432\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u0430 \u0437\u043C\u0456\u043D\u0430 \u043D\u0430\u043B\u0435\u0436\u0438\u0442\u044C \u0434\u043E \u0456\u043D\u0448\u043E\u0433\u043E \u0430\u043A\u0430\u0443\u043D\u0442\u0430 Backloggd.",
+    browser_unavailable: "\u0414\u043E\u0441\u0442\u0443\u043F \u0434\u043E \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430 Hermes \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0438\u0439. \u0412\u0441\u0442\u0430\u0432\u0442\u0435 cookie \u0432\u0440\u0443\u0447\u043D\u0443.",
+    browser_no_session: "\u0423 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0456 Hermes \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E \u0441\u0435\u0441\u0456\u044E Backloggd.",
+    log_missing: "\u0414\u043B\u044F \u0446\u0456\u0454\u0457 \u0433\u0440\u0438 \u043D\u0435\u043C\u0430\u0454 \u043B\u043E\u0433\u0443 \u043D\u0430 Backloggd.",
+    write_failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u0437\u043C\u0456\u043D\u0443 \u043D\u0430 Backloggd.",
+    write_unconfirmed: "\u0417\u043C\u0456\u043D\u0430 \u043C\u043E\u0433\u043B\u0430 \u043D\u0435 \u0434\u0456\u0439\u0442\u0438 \u0434\u043E Backloggd. \u041F\u0435\u0440\u0435\u0432\u0456\u0440\u0442\u0435 \u0441\u0430\u0439\u0442 \u043F\u0435\u0440\u0435\u0434 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043D\u044F\u043C.",
+    write_unsupported: "\u0426\u044F \u0437\u043C\u0456\u043D\u0430 \u043D\u0435 \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u0443\u0454\u0442\u044C\u0441\u044F.",
+    pending_not_found: "\u0412\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u0443 \u0437\u043C\u0456\u043D\u0443 \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E.",
+    pending_conflict: "\u0426\u044E \u0432\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u0443 \u0437\u043C\u0456\u043D\u0443 \u0432\u0436\u0435 \u043E\u0431\u0440\u043E\u0431\u043B\u0435\u043D\u043E.",
+    pending_expired: "\u0422\u0435\u0440\u043C\u0456\u043D \u0432\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u043E\u0457 \u0437\u043C\u0456\u043D\u0438 \u043C\u0438\u043D\u0443\u0432."
   },
   status: {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
@@ -5903,7 +6706,10 @@ var uk_default = {
     year: "\u0420\u0456\u043A \u0432\u0438\u0445\u043E\u0434\u0443: {year}",
     plays: "\u0413\u0440\u0430\u0432\u0446\u0456\u0432: {count}",
     distribution: "\u0420\u043E\u0437\u043F\u043E\u0434\u0456\u043B \u043E\u0446\u0456\u043D\u043E\u043A",
-    no_meta: "\u0414\u0430\u043D\u0438\u0445 \u0441\u043F\u0456\u043B\u044C\u043D\u043E\u0442\u0438 \u0449\u0435 \u043D\u0435\u043C\u0430\u0454."
+    no_meta: "\u0414\u0430\u043D\u0438\u0445 \u0441\u043F\u0456\u043B\u044C\u043D\u043E\u0442\u0438 \u0449\u0435 \u043D\u0435\u043C\u0430\u0454.",
+    actions_title: "\u0414\u0456\u0457 Backloggd",
+    actions_remove: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u043B\u043E\u0433",
+    actions_remove_body: "\u0426\u0435 \u0432\u0438\u0434\u0430\u043B\u0438\u0442\u044C \u0443\u0441\u0456 \u043B\u043E\u0433\u0438 \u0442\u0430 \u0436\u0443\u0440\u043D\u0430\u043B\u044C\u043D\u0456 \u0441\u0435\u0441\u0456\u0457 \u0446\u0456\u0454\u0457 \u0433\u0440\u0438 \u043D\u0430 Backloggd."
   },
   stats: {
     placeholder_title: "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0441\u043A\u043E\u0440\u043E \u0437'\u044F\u0432\u0438\u0442\u044C\u0441\u044F",
@@ -6138,7 +6944,30 @@ var uk_default = {
     profile_confirm_apply_body: "SOUL.md \u0431\u0443\u0434\u0435 \u0437\u0430\u043C\u0456\u043D\u0435\u043D\u043E, \u0430 \u0437\u0430\u043F\u0438\u0441\u0438 \u043F\u0430\u043C'\u044F\u0442\u0456 \u043E\u0431'\u0454\u0434\u043D\u0430\u043D\u043E. \u041D\u0430\u044F\u0432\u043D\u0456 \u0444\u0430\u0439\u043B\u0438 \u0441\u043F\u0435\u0440\u0448\u0443 \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u044E\u0442\u044C\u0441\u044F \u0432 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443 \u043A\u043E\u043F\u0456\u044E.",
     profile_confirm_unlink: "\u0412\u0456\u0434\u0432'\u044F\u0437\u0430\u0442\u0438 \xAB{profile}\xBB?",
     profile_confirm_unlink_body: "\u0424\u0430\u0439\u043B\u0438 \u043F\u0440\u043E\u0444\u0456\u043B\u044E \u0437\u0430\u043B\u0438\u0448\u0430\u0442\u044C\u0441\u044F \u0431\u0435\u0437 \u0437\u043C\u0456\u043D.",
-    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0456\u0432 \u043F\u0430\u043C'\u044F\u0442\u0456: {count} \u2014 \u043F\u0430\u043C'\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u0432\u043D\u0435\u043D\u0430."
+    profile_warnings: "\u041F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E \u0437\u0430\u043F\u0438\u0441\u0456\u0432 \u043F\u0430\u043C'\u044F\u0442\u0456: {count} \u2014 \u043F\u0430\u043C'\u044F\u0442\u044C \u0437\u0430\u043F\u043E\u0432\u043D\u0435\u043D\u0430.",
+    connection_title: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F Backloggd",
+    connection_connected: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E \u044F\u043A",
+    connection_disconnected: "\u041D\u0435 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+    connection_source_browser: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 Hermes",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438 \u0437 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430 Hermes",
+    connection_manual_label: "Cookie \u0441\u0435\u0441\u0456\u0457",
+    connection_manual_placeholder: "\u0412\u0441\u0442\u0430\u0432\u0442\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A Cookie \u0437 backloggd.com",
+    connection_manual_button: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438",
+    connection_disconnect: "\u0412\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438",
+    connection_disconnect_body: "\u041F\u043B\u0430\u0433\u0456\u043D \u0437\u0430\u0431\u0443\u0434\u0435 \u0437\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u0443 \u0441\u0435\u0441\u0456\u044E Backloggd. \u0411\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0430 \u0437\u0430\u043B\u0438\u0448\u0438\u0442\u044C\u0441\u044F \u043D\u0430 \u0434\u0438\u0441\u043A\u0443.",
+    connection_confirm_bots: "\u041F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0443\u0432\u0430\u0442\u0438 \u0437\u043C\u0456\u043D\u0438 \u0431\u043E\u0442\u0456\u0432",
+    connection_confirm_bots_body: "\u041F\u0438\u0442\u0430\u0442\u0438 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F, \u043F\u0435\u0440\u0448 \u043D\u0456\u0436 \u0431\u043E\u0442 \u0434\u043E\u0434\u0430\u0441\u0442\u044C, \u0437\u043C\u0456\u043D\u0438\u0442\u044C \u0430\u0431\u043E \u0432\u0438\u0434\u0430\u043B\u0438\u0442\u044C \u043B\u043E\u0433 Backloggd.",
+    pending_title: "\u0412\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u0456 \u0437\u043C\u0456\u043D\u0438",
+    pending_empty: "\u0412\u0456\u0434\u043A\u043B\u0430\u0434\u0435\u043D\u0438\u0445 \u0437\u043C\u0456\u043D \u043D\u0435\u043C\u0430\u0454.",
+    pending_approve: "\u0421\u0445\u0432\u0430\u043B\u0438\u0442\u0438",
+    pending_reject: "\u0412\u0456\u0434\u0445\u0438\u043B\u0438\u0442\u0438",
+    pending_expires: "\u0421\u043F\u043B\u0438\u0432\u0430\u0454 {when}",
+    pending_status_pending: "\u041E\u0447\u0456\u043A\u0443\u0454 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F",
+    pending_status_done: "\u0417\u0430\u0441\u0442\u043E\u0441\u043E\u0432\u0430\u043D\u043E",
+    pending_status_rejected: "\u0412\u0456\u0434\u0445\u0438\u043B\u0435\u043D\u043E",
+    pending_status_failed: "\u041F\u043E\u043C\u0438\u043B\u043A\u0430",
+    pending_status_expired: "\u0422\u0435\u0440\u043C\u0456\u043D \u043C\u0438\u043D\u0443\u0432"
   },
   a11y: {
     loading: "\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0456\u0433\u043E\u0440",
@@ -6263,6 +7092,38 @@ var uk_default = {
     completed: "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043E",
     save: "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438",
     delete: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u0438"
+  },
+  writes: {
+    op_add: "\u0414\u043E\u0434\u0430\u0442\u0438 \u0434\u043E \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0438",
+    op_status: "\u0417\u043C\u0456\u043D\u0438\u0442\u0438 \u0441\u0442\u0430\u0442\u0443\u0441",
+    op_rate: "\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u0438 \u043E\u0446\u0456\u043D\u043A\u0443",
+    op_favorite: "\u0417\u043C\u0456\u043D\u0438\u0442\u0438 \u043E\u0431\u0440\u0430\u043D\u0435",
+    op_fields: "\u0417\u043C\u0456\u043D\u0438\u0442\u0438 \u043B\u043E\u0433",
+    op_remove: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0437 Backloggd",
+    label_status: "\u0421\u0442\u0430\u0442\u0443\u0441",
+    label_rating: "\u041E\u0446\u0456\u043D\u043A\u0430",
+    label_favorite: "\u041E\u0431\u0440\u0430\u043D\u0435",
+    label_review: "\u041E\u0433\u043B\u044F\u0434",
+    label_spoilers: "\u041E\u0433\u043B\u044F\u0434 \u043C\u0456\u0441\u0442\u0438\u0442\u044C \u0441\u043F\u043E\u0439\u043B\u0435\u0440\u0438",
+    label_start_date: "\u0414\u0430\u0442\u0430 \u043F\u043E\u0447\u0430\u0442\u043A\u0443",
+    label_finish_date: "\u0414\u0430\u0442\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u044F",
+    label_platform: "\u041F\u043B\u0430\u0442\u0444\u043E\u0440\u043C\u0430",
+    label_hours: "\u0413\u043E\u0434\u0438\u043D\u0438",
+    label_minutes: "\u0425\u0432\u0438\u043B\u0438\u043D\u0438",
+    save: "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438",
+    saved: "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043E \u043D\u0430 Backloggd",
+    failed: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u043D\u0430 Backloggd",
+    remove: "\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438",
+    remove_body: "\u0426\u0435 \u0432\u0438\u0434\u0430\u043B\u0438\u0442\u044C \u043B\u043E\u0433 \u0446\u0456\u0454\u0457 \u0433\u0440\u0438 \u043D\u0430 Backloggd.",
+    pending_banner: "\u0417\u043C\u0456\u043D, \u0449\u043E \u0447\u0435\u043A\u0430\u044E\u0442\u044C \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F: {count}",
+    unrated: "\u0411\u0435\u0437 \u043E\u0446\u0456\u043D\u043A\u0438",
+    value_on: "\u0423\u0432\u0456\u043C\u043A.",
+    value_off: "\u0412\u0438\u043C\u043A.",
+    fields_count: "\u041F\u043E\u043B\u0456\u0432: {count}"
+  },
+  tools: {
+    pending_created: "\u041E\u0447\u0456\u043A\u0443\u0454 \u043F\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043D\u043D\u044F: {operation} \u0434\u043B\u044F {game}",
+    write_done: "\u041E\u043D\u043E\u0432\u043B\u0435\u043D\u043E \u043D\u0430 Backloggd: {game}"
   }
 };
 
@@ -6307,7 +7168,20 @@ var zh_default = {
     profiles_unavailable: "\u6B64\u5B89\u88C5\u4E2D\u65E0\u6CD5\u4F7F\u7528 Hermes \u914D\u7F6E\u6587\u4EF6\u3002",
     hermes_profile_not_found: "\u8BE5 Hermes \u914D\u7F6E\u6587\u4EF6\u4E0D\u5B58\u5728\u3002",
     hermes_profile_exists: "\u5DF2\u5B58\u5728\u540C\u540D Hermes \u914D\u7F6E\u6587\u4EF6\u3002",
-    profile_create_failed: "\u65E0\u6CD5\u521B\u5EFA Hermes \u914D\u7F6E\u6587\u4EF6\u3002"
+    profile_create_failed: "\u65E0\u6CD5\u521B\u5EFA Hermes \u914D\u7F6E\u6587\u4EF6\u3002",
+    auth_required: "\u8BF7\u5148\u8FDE\u63A5 Backloggd \u4F1A\u8BDD\u3002",
+    auth_expired: "\u4F60\u7684 Backloggd \u4F1A\u8BDD\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u8FDE\u63A5\u3002",
+    auth_invalid: "\u65E0\u6CD5\u9A8C\u8BC1 Backloggd \u4F1A\u8BDD\u3002",
+    auth_mismatch: "\u6B64\u5F85\u5904\u7406\u66F4\u6539\u5C5E\u4E8E\u53E6\u4E00\u4E2A Backloggd \u8D26\u6237\u3002",
+    browser_unavailable: "Hermes \u6D4F\u89C8\u5668\u8BBF\u95EE\u4E0D\u53EF\u7528\uFF0C\u8BF7\u624B\u52A8\u7C98\u8D34 Cookie\u3002",
+    browser_no_session: "\u5728 Hermes \u6D4F\u89C8\u5668\u4E2D\u672A\u627E\u5230 Backloggd \u4F1A\u8BDD\u3002",
+    log_missing: "\u6B64\u6E38\u620F\u6CA1\u6709 Backloggd \u65E5\u5FD7\u3002",
+    write_failed: "\u65E0\u6CD5\u5C06\u66F4\u6539\u4FDD\u5B58\u5230 Backloggd\u3002",
+    write_unconfirmed: "\u66F4\u6539\u53EF\u80FD\u672A\u5230\u8FBE Backloggd\uFF0C\u8BF7\u5148\u68C0\u67E5\u7F51\u7AD9\u518D\u91CD\u8BD5\u3002",
+    write_unsupported: "\u4E0D\u652F\u6301\u6B64\u66F4\u6539\u3002",
+    pending_not_found: "\u672A\u627E\u5230\u8BE5\u5F85\u5904\u7406\u66F4\u6539\u3002",
+    pending_conflict: "\u8BE5\u5F85\u5904\u7406\u66F4\u6539\u5DF2\u5904\u7406\u3002",
+    pending_expired: "\u8BE5\u5F85\u5904\u7406\u66F4\u6539\u5DF2\u8FC7\u671F\u3002"
   },
   status: {
     completed: "\u5DF2\u5B8C\u6210",
@@ -6417,7 +7291,10 @@ var zh_default = {
     year: "{year} \u5E74\u53D1\u884C",
     plays: "{count} \u4F4D\u73A9\u5BB6",
     distribution: "\u8BC4\u5206\u5206\u5E03",
-    no_meta: "\u6682\u65E0\u793E\u533A\u6570\u636E\u3002"
+    no_meta: "\u6682\u65E0\u793E\u533A\u6570\u636E\u3002",
+    actions_title: "Backloggd \u64CD\u4F5C",
+    actions_remove: "\u79FB\u9664\u65E5\u5FD7",
+    actions_remove_body: "\u8FD9\u5C06\u5220\u9664\u8BE5\u6E38\u620F\u7684\u6240\u6709 Backloggd \u65E5\u5FD7\u548C\u65E5\u5FD7\u4F1A\u8BDD\u3002"
   },
   stats: {
     placeholder_title: "\u7EDF\u8BA1\u6570\u636E\u5373\u5C06\u63A8\u51FA",
@@ -6652,7 +7529,30 @@ var zh_default = {
     profile_confirm_apply_body: "\u5C06\u66FF\u6362 SOUL.md \u5E76\u5408\u5E76\u8BB0\u5FC6\u6761\u76EE\u3002\u4F1A\u5148\u5907\u4EFD\u73B0\u6709\u6587\u4EF6\u3002",
     profile_confirm_unlink: "\u53D6\u6D88\u5173\u8054\u201C{profile}\u201D\uFF1F",
     profile_confirm_unlink_body: "\u914D\u7F6E\u6587\u4EF6\u4E2D\u7684\u6587\u4EF6\u4FDD\u6301\u4E0D\u53D8\u3002",
-    profile_warnings: "\u7531\u4E8E\u8BB0\u5FC6\u5DF2\u6EE1\uFF0C\u8DF3\u8FC7\u4E86 {count} \u6761\u8BB0\u5FC6\u6761\u76EE\u3002"
+    profile_warnings: "\u7531\u4E8E\u8BB0\u5FC6\u5DF2\u6EE1\uFF0C\u8DF3\u8FC7\u4E86 {count} \u6761\u8BB0\u5FC6\u6761\u76EE\u3002",
+    connection_title: "Backloggd \u8FDE\u63A5",
+    connection_connected: "\u5DF2\u8FDE\u63A5\u4E3A",
+    connection_disconnected: "\u672A\u8FDE\u63A5",
+    connection_source_browser: "Hermes \u6D4F\u89C8\u5668",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "\u4ECE Hermes \u6D4F\u89C8\u5668\u8FDE\u63A5",
+    connection_manual_label: "\u4F1A\u8BDD Cookie",
+    connection_manual_placeholder: "\u7C98\u8D34 backloggd.com \u7684 Cookie \u8BF7\u6C42\u5934",
+    connection_manual_button: "\u8FDE\u63A5",
+    connection_disconnect: "\u65AD\u5F00\u8FDE\u63A5",
+    connection_disconnect_body: "\u63D2\u4EF6\u5C06\u5FD8\u8BB0\u5DF2\u4FDD\u5B58\u7684 Backloggd \u4F1A\u8BDD\uFF0C\u672C\u5730\u5E93\u4ECD\u4FDD\u7559\u5728\u78C1\u76D8\u4E0A\u3002",
+    connection_confirm_bots: "\u786E\u8BA4\u673A\u5668\u4EBA\u66F4\u6539",
+    connection_confirm_bots_body: "\u5728\u673A\u5668\u4EBA\u6DFB\u52A0\u3001\u7F16\u8F91\u6216\u5220\u9664 Backloggd \u65E5\u5FD7\u524D\u8BF7\u6C42\u786E\u8BA4\u3002",
+    pending_title: "\u5F85\u5904\u7406\u66F4\u6539",
+    pending_empty: "\u6CA1\u6709\u5F85\u5904\u7406\u66F4\u6539\u3002",
+    pending_approve: "\u6279\u51C6",
+    pending_reject: "\u62D2\u7EDD",
+    pending_expires: "\u5230\u671F\u65F6\u95F4 {when}",
+    pending_status_pending: "\u7B49\u5F85\u6279\u51C6",
+    pending_status_done: "\u5DF2\u5E94\u7528",
+    pending_status_rejected: "\u5DF2\u62D2\u7EDD",
+    pending_status_failed: "\u5931\u8D25",
+    pending_status_expired: "\u5DF2\u8FC7\u671F"
   },
   a11y: {
     loading: "\u6B63\u5728\u52A0\u8F7D\u6E38\u620F",
@@ -6777,6 +7677,38 @@ var zh_default = {
     completed: "\u5B8C\u6210\u65E5\u671F",
     save: "\u4FDD\u5B58",
     delete: "\u6E05\u9664"
+  },
+  writes: {
+    op_add: "\u6DFB\u52A0\u5230\u5E93",
+    op_status: "\u66F4\u6539\u72B6\u6001",
+    op_rate: "\u8BBE\u7F6E\u8BC4\u5206",
+    op_favorite: "\u66F4\u6539\u6536\u85CF",
+    op_fields: "\u7F16\u8F91\u65E5\u5FD7",
+    op_remove: "\u4ECE Backloggd \u79FB\u9664",
+    label_status: "\u72B6\u6001",
+    label_rating: "\u8BC4\u5206",
+    label_favorite: "\u6536\u85CF",
+    label_review: "\u8BC4\u6D4B",
+    label_spoilers: "\u8BC4\u6D4B\u5305\u542B\u5267\u900F",
+    label_start_date: "\u5F00\u59CB\u65E5\u671F",
+    label_finish_date: "\u5B8C\u6210\u65E5\u671F",
+    label_platform: "\u5E73\u53F0",
+    label_hours: "\u5C0F\u65F6",
+    label_minutes: "\u5206\u949F",
+    save: "\u4FDD\u5B58",
+    saved: "\u5DF2\u4FDD\u5B58\u5230 Backloggd",
+    failed: "\u65E0\u6CD5\u4FDD\u5B58\u5230 Backloggd",
+    remove: "\u79FB\u9664",
+    remove_body: "\u8FD9\u5C06\u79FB\u9664\u8BE5\u6E38\u620F\u7684 Backloggd \u65E5\u5FD7\u3002",
+    pending_banner: "{count} \u9879\u66F4\u6539\u7B49\u5F85\u6279\u51C6",
+    unrated: "\u65E0\u8BC4\u5206",
+    value_on: "\u5F00",
+    value_off: "\u5173",
+    fields_count: "{count} \u4E2A\u5B57\u6BB5"
+  },
+  tools: {
+    pending_created: "\u7B49\u5F85\u6279\u51C6\uFF1A{operation}\uFF08{game}\uFF09",
+    write_done: "\u5DF2\u5728 Backloggd \u66F4\u65B0 {game}"
   }
 };
 
@@ -6821,7 +7753,20 @@ var zh_hant_default = {
     profiles_unavailable: "\u6B64\u5B89\u88DD\u4E2D\u7121\u6CD5\u4F7F\u7528 Hermes \u8A2D\u5B9A\u6A94\u3002",
     hermes_profile_not_found: "\u8A72 Hermes \u8A2D\u5B9A\u6A94\u4E0D\u5B58\u5728\u3002",
     hermes_profile_exists: "\u5DF2\u5B58\u5728\u540C\u540D\u7684 Hermes \u8A2D\u5B9A\u6A94\u3002",
-    profile_create_failed: "\u7121\u6CD5\u5EFA\u7ACB Hermes \u8A2D\u5B9A\u6A94\u3002"
+    profile_create_failed: "\u7121\u6CD5\u5EFA\u7ACB Hermes \u8A2D\u5B9A\u6A94\u3002",
+    auth_required: "\u8ACB\u5148\u9023\u63A5 Backloggd \u5DE5\u4F5C\u968E\u6BB5\u3002",
+    auth_expired: "\u4F60\u7684 Backloggd \u5DE5\u4F5C\u968E\u6BB5\u5DF2\u904E\u671F\uFF0C\u8ACB\u91CD\u65B0\u9023\u63A5\u3002",
+    auth_invalid: "\u7121\u6CD5\u9A57\u8B49 Backloggd \u5DE5\u4F5C\u968E\u6BB5\u3002",
+    auth_mismatch: "\u6B64\u5F85\u8655\u7406\u8B8A\u66F4\u5C6C\u65BC\u53E6\u4E00\u500B Backloggd \u5E33\u6236\u3002",
+    browser_unavailable: "Hermes \u700F\u89BD\u5668\u5B58\u53D6\u4E0D\u53EF\u7528\uFF0C\u8ACB\u624B\u52D5\u8CBC\u4E0A Cookie\u3002",
+    browser_no_session: "\u5728 Hermes \u700F\u89BD\u5668\u4E2D\u627E\u4E0D\u5230 Backloggd \u5DE5\u4F5C\u968E\u6BB5\u3002",
+    log_missing: "\u6B64\u904A\u6232\u6C92\u6709 Backloggd \u65E5\u8A8C\u3002",
+    write_failed: "\u7121\u6CD5\u5C07\u8B8A\u66F4\u5132\u5B58\u5230 Backloggd\u3002",
+    write_unconfirmed: "\u8B8A\u66F4\u53EF\u80FD\u672A\u9001\u9054 Backloggd\uFF0C\u8ACB\u5148\u6AA2\u67E5\u7DB2\u7AD9\u518D\u91CD\u8A66\u3002",
+    write_unsupported: "\u4E0D\u652F\u63F4\u6B64\u8B8A\u66F4\u3002",
+    pending_not_found: "\u627E\u4E0D\u5230\u8A72\u5F85\u8655\u7406\u8B8A\u66F4\u3002",
+    pending_conflict: "\u8A72\u5F85\u8655\u7406\u8B8A\u66F4\u5DF2\u8655\u7406\u3002",
+    pending_expired: "\u8A72\u5F85\u8655\u7406\u8B8A\u66F4\u5DF2\u904E\u671F\u3002"
   },
   status: {
     completed: "\u5DF2\u5B8C\u6210",
@@ -6931,7 +7876,10 @@ var zh_hant_default = {
     year: "\u767C\u884C\u65BC {year}",
     plays: "{count} \u4F4D\u73A9\u5BB6",
     distribution: "\u8A55\u5206\u5206\u5E03",
-    no_meta: "\u5C1A\u7121\u793E\u7FA4\u8CC7\u6599\u3002"
+    no_meta: "\u5C1A\u7121\u793E\u7FA4\u8CC7\u6599\u3002",
+    actions_title: "Backloggd \u64CD\u4F5C",
+    actions_remove: "\u79FB\u9664\u65E5\u8A8C",
+    actions_remove_body: "\u9019\u6703\u522A\u9664\u6B64\u904A\u6232\u7684\u6240\u6709 Backloggd \u65E5\u8A8C\u548C\u5DE5\u4F5C\u968E\u6BB5\u3002"
   },
   stats: {
     placeholder_title: "\u7D71\u8A08\u8CC7\u6599\u5373\u5C07\u63A8\u51FA",
@@ -7166,7 +8114,30 @@ var zh_hant_default = {
     profile_confirm_apply_body: "\u5C07\u53D6\u4EE3 SOUL.md \u4E26\u5408\u4F75\u8A18\u61B6\u9805\u76EE\u3002\u6703\u5148\u5099\u4EFD\u73FE\u6709\u6A94\u6848\u3002",
     profile_confirm_unlink: "\u8981\u53D6\u6D88\u95DC\u806F\u300C{profile}\u300D\u55CE\uFF1F",
     profile_confirm_unlink_body: "\u8A2D\u5B9A\u6A94\u4E2D\u7684\u6A94\u6848\u4FDD\u6301\u4E0D\u8B8A\u3002",
-    profile_warnings: "\u7531\u65BC\u8A18\u61B6\u5DF2\u6EFF\uFF0C\u7565\u904E\u4E86 {count} \u689D\u8A18\u61B6\u9805\u76EE\u3002"
+    profile_warnings: "\u7531\u65BC\u8A18\u61B6\u5DF2\u6EFF\uFF0C\u7565\u904E\u4E86 {count} \u689D\u8A18\u61B6\u9805\u76EE\u3002",
+    connection_title: "Backloggd \u9023\u7DDA",
+    connection_connected: "\u5DF2\u9023\u63A5\u70BA",
+    connection_disconnected: "\u672A\u9023\u63A5",
+    connection_source_browser: "Hermes \u700F\u89BD\u5668",
+    connection_source_manual: "Cookie",
+    connection_browser_button: "\u5F9E Hermes \u700F\u89BD\u5668\u9023\u63A5",
+    connection_manual_label: "\u5DE5\u4F5C\u968E\u6BB5 Cookie",
+    connection_manual_placeholder: "\u8CBC\u4E0A backloggd.com \u7684 Cookie \u6A19\u982D",
+    connection_manual_button: "\u9023\u63A5",
+    connection_disconnect: "\u4E2D\u65B7\u9023\u63A5",
+    connection_disconnect_body: "\u5916\u639B\u6703\u5FD8\u8A18\u5DF2\u5132\u5B58\u7684 Backloggd \u5DE5\u4F5C\u968E\u6BB5\uFF0C\u672C\u6A5F\u5A92\u9AD4\u5EAB\u4ECD\u4FDD\u7559\u5728\u78C1\u789F\u4E0A\u3002",
+    connection_confirm_bots: "\u78BA\u8A8D\u6A5F\u5668\u4EBA\u8B8A\u66F4",
+    connection_confirm_bots_body: "\u5728\u6A5F\u5668\u4EBA\u65B0\u589E\u3001\u7DE8\u8F2F\u6216\u79FB\u9664 Backloggd \u65E5\u8A8C\u524D\u8981\u6C42\u78BA\u8A8D\u3002",
+    pending_title: "\u5F85\u8655\u7406\u8B8A\u66F4",
+    pending_empty: "\u6C92\u6709\u5F85\u8655\u7406\u8B8A\u66F4\u3002",
+    pending_approve: "\u6838\u51C6",
+    pending_reject: "\u62D2\u7D55",
+    pending_expires: "\u5230\u671F\u6642\u9593 {when}",
+    pending_status_pending: "\u7B49\u5F85\u6838\u51C6",
+    pending_status_done: "\u5DF2\u5957\u7528",
+    pending_status_rejected: "\u5DF2\u62D2\u7D55",
+    pending_status_failed: "\u5931\u6557",
+    pending_status_expired: "\u5DF2\u904E\u671F"
   },
   a11y: {
     loading: "\u6B63\u5728\u8F09\u5165\u904A\u6232",
@@ -7291,6 +8262,38 @@ var zh_hant_default = {
     completed: "\u5B8C\u6210\u65E5\u671F",
     save: "\u5132\u5B58",
     delete: "\u6E05\u9664"
+  },
+  writes: {
+    op_add: "\u52A0\u5165\u5A92\u9AD4\u5EAB",
+    op_status: "\u8B8A\u66F4\u72C0\u614B",
+    op_rate: "\u8A2D\u5B9A\u8A55\u5206",
+    op_favorite: "\u8B8A\u66F4\u6700\u611B",
+    op_fields: "\u7DE8\u8F2F\u65E5\u8A8C",
+    op_remove: "\u5F9E Backloggd \u79FB\u9664",
+    label_status: "\u72C0\u614B",
+    label_rating: "\u8A55\u5206",
+    label_favorite: "\u6700\u611B",
+    label_review: "\u8A55\u8AD6",
+    label_spoilers: "\u8A55\u8AD6\u5305\u542B\u5287\u900F",
+    label_start_date: "\u958B\u59CB\u65E5\u671F",
+    label_finish_date: "\u5B8C\u6210\u65E5\u671F",
+    label_platform: "\u5E73\u53F0",
+    label_hours: "\u5C0F\u6642",
+    label_minutes: "\u5206\u9418",
+    save: "\u5132\u5B58",
+    saved: "\u5DF2\u5132\u5B58\u5230 Backloggd",
+    failed: "\u7121\u6CD5\u5132\u5B58\u5230 Backloggd",
+    remove: "\u79FB\u9664",
+    remove_body: "\u9019\u6703\u79FB\u9664\u6B64\u904A\u6232\u7684 Backloggd \u65E5\u8A8C\u3002",
+    pending_banner: "{count} \u9805\u8B8A\u66F4\u7B49\u5F85\u6838\u51C6",
+    unrated: "\u7121\u8A55\u5206",
+    value_on: "\u958B",
+    value_off: "\u95DC",
+    fields_count: "{count} \u500B\u6B04\u4F4D"
+  },
+  tools: {
+    pending_created: "\u7B49\u5F85\u6838\u51C6\uFF1A{operation}\uFF08{game}\uFF09",
+    write_done: "\u5DF2\u5728 Backloggd \u66F4\u65B0 {game}"
   }
 };
 
@@ -7332,7 +8335,7 @@ function injectStyles(doc, css, id = STYLE_ID) {
 // desktop/src/pages/App.js
 import {
   Badge as Badge10,
-  Button as Button13,
+  Button as Button15,
   Codicon as Codicon8,
   DropdownMenu as DropdownMenu2,
   DropdownMenuContent as DropdownMenuContent2,
@@ -7344,13 +8347,13 @@ import {
   Tip as Tip2,
   host as host5,
   pluginSettingsHref,
-  queryClient as queryClient2,
+  queryClient as queryClient5,
   useI18n,
   usePluginI18n as usePluginI18n4,
-  useQuery as useQuery4
+  useQuery as useQuery6
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback5, useEffect as useEffect7, useRef as useRef5, useState as useState7 } from "react";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { useCallback as useCallback5, useEffect as useEffect8, useRef as useRef5, useState as useState9 } from "react";
+import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
 
 // desktop/assets/plugin-icon.png
 var plugin_icon_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAXFklEQVR42uWbe5Rdd3XfP/v3O+feOy/N6GnJEpaNLWzJVvGLKClkyYvwMNhNgulENMElz5WXU0pX00KaoMoNTkqa0mDCCrQ1SYHQoNTURbYpULAANzg4sWNkSRgjJMt6WNI878zcxznnt/vH75x7f+fMHdnualdWV2etWXPn3nPP+e3924/v/u79g//Pf+TlXb7XwCPmb3XFu1/k84O3ONjn/g8/ddL+v7exL23N8hI+F8BrdNNtNxmVXSp6Fc4N+0uMgIoCggEBzb+kCIJBTflBioiI8df5P0BoWMbf1t9e/f0NEt7E2NLliF1Q5DuIeZSj9x3qW+w+heIZL0sBe03PlC5560+IyD8BdiH2Il/P/++tVPLXUr60917xfvV6gs+C63vfURDjf3tfzz9zSYrI1xX9fY7+yYPLZHlpCsi/sPHW9aLyMSR6GyhomqFkvUWp38/eAjV/LZUwEQpVEpblihAD6nLrsGXFyAAFFvcRb04YImwtX0D2J6oLd3F4/8JKSpCVhX/rVlF9GIm245Kuv7szIN6yqRhWKHQgqCL5v4OUUBUmtJ7CCqTyumI1PcXkfuav85sUN2Ky5DF1yW0c/eTUICWYgQoZ/7EJcfogYrbjuh0g8sIHW+d3X5HKoi+q4YoFlC7KXVW1bwkigZbz69Xl1wTP1fB2CqgFLGm7g4l2iTGfY8dkjcnDUl1SRQGTBvY5aXQ+iomuxaUdIC5vtfYXULWCcCdLu1MOgb2/JcWFQg94zrL/A6VV79O3kpis08E2flh0+HfYvz9jctKssEGTFvZnbHjLG8XYL+KSLkrkH/BiAU9QVUSqCjADFgcYU961kvt4L1sWGCWIO6FbGFO5vfgM0n+2gjqMtZrpzRy574merGUL2K/+6+79qIL2olxgfhXti/cCVPNnDdgJpWyyUgTLQf6Sm7xSCZQs33mh4iIEyim5lyCi2NiI4Tf8Xi9zgb0GcKx/4/UgfxeXZt6PwoheXUzwoJL/hQsIFyrLTdgY/2vzXaua/KDXoUWpVhRcvNbq96y4xInIbVz7069g//4sl7lQgIe3RuRHkdgAWUkOpCycDlLEoOgdmipgBYkMEnnz1NShi110poUudHJAM2j3ZXBaZRBOMMvTMIiiKVE8ZIQ3ekj9SKiAW5xXqPxgLp2UN0CXm3LxvgSalsAirCCRIDZPh4lDFxLcdAs33ULbXexoROOGSxj7+9sZfu0WtJNBpjkK1N5SevfXQdmkqgRdMWiqoGrM68L3Iv+tfQ4wqG71aQbBI9ABCG6F3bd5HnaKdjPoOjRz/rPhGLt+mNrlE9SuXsPQDZto7NxAtG0N8cgoBouizP23Q5z+R1/wKV0MqiZXvlRMekB6DLOB5u4VZlxVQZ3g9Mp+0XSQqCfLlsk6nfnR0o2qKY3CODQPuIXwgi52IXEwWiPeNEL8yjU0rl1P/dUbaey8hNqVq7G1EQQho0VyYo7Fr50gOXSe9lNnGL39Gtbs2UXzy8eYv/cv0fWjYAxSiyA2iOmnN9W8OlkRf+gg1xFvsWbM/+sBUV8BWUt6cEr6KXZ5MBKf7grztII2uwz/8GWs/pkbqV+/kforJzBmyN82bdE9Nkvzwe/SfuoF2ofOkhyfIT235JWmDrqO1pNnGHvL1ay56zVE64boHpslOT5HcnoB1+x690AgslC3yFCcx6PAHXpQvFiqLleSliNYVAnLeZpy0s//oSZN2c8jg861GXv7drb+8R4cSuup08z82dO0nzxN58gFkhOzpBcWoZX4RUUGahZTj5CJhg+GzqGJIz0/T+NV6xl6/xuwWFJS0vlFkufm6DwzTXJ0is6zM3SemSL53hwyUu/Hi2U1RRUu9zKSrKyAMLi9WL0kgiYZZqLOhnveQPvkLM/t+TTd71yANIerNQu1CIktTMQ+OOfryLoppmbRHJm7uRbaTOiemOHUu/6c+rY11K/ZQO1V66i9ai1jt15FfMdOICKlw8zHHufCPd+EugzICpTBU6gUcRdRgOrgtDdIGSLQTYmumCC6dDVTH36U7rdOYl4x0QuePkkIBshchjpRMSJZkrF+/RjnzzextQgVQbuO5NQ8w9vW0j05Q+ep0zmiU6KROnZ8mGjTKGbjKkYnr2XdL76WztFp5j9zBFkzDG6A3/dcooQc9WLFUL8ykUrkraIuFKyQzbVx3S524yiM1Hz2yRyaaZ6JlHSxgyBEkRE33+JNu6/hO//jbtlz+41ks4tEtQico3tiBjMyRLx53N9rJIKGJV3q0Dl+jsWvP0vzz5/k7LsP0JmfZeTNVw6AzIOKrAJ02WUWvdwFZCWz1wq2FySGbLpNeqpJ/ep1UItKoAzncMbwA7uu5C+f+D7aSVi3aZx//9t7ZPVYzMfveYc8/cwZPXT0FBIZkudmfDm/dhg5co4HPvUrXPPKDRz97lmOn57l2Atz3P/5x3l+YQlbs7j5brBBFTjd4wcKNKsDU3nfAlxHgoQry03fLA+K1kArpXtshnjrBGas4f1fBGsNrtnig//0rTz2+d+QD/3mHUirw0f2TXLZ5RtYmm+yaqzBZ+/9aVaNNdBuhjuziCDUtkxA5njsqec4O7XAzqs3yy/ueS0f+hd38uYfuAa3tkHcGKV16HyetatI1AQWURRXg9Nm3wJMXUlzRwqLlRBmhu8XYCNxdJ+ZYuRHrsKsHyb9/gxxIyY5N8ddv/pmfv2uN0l7fpZ//HO3yK7rL9Mbt2+R9twi1hoW5xbZvmOz3Pdv7tQ9d36U5MwCSkb0igk0Uz7wh/+dD/zbA5A5pR4xsnqE9tkmYz91PRmQPjvjM5EGe5b7vRIas+kDJXOxLFCqrbUSIrTMO4ggCGqE5LtTGGrEW1bhjk2TTDd5y9+7gXvvfrukix0asQVVfugHtwukvWRdR6Gb6Ntv38U/eMdTfOqLf40lI1k/zHXXXMq3v7GX+bklOXFqRk+cneOb3z7BB3/389SvvYSMhO7xWahFPgCWeEbxwKlQiCnBZH2RGJCbu/Z5gLLoUsIdRJbOsRkUpbFtHa0DR7jhlqt56BO/DIi2Wok0l7o6PbvE2QtNOT+9wLmpBT1zYYEzLzQ5c36Os9OLnDo5haRC+3yTkStW8/y5eX7z3z3M1Zet062bJrhxxxau2LKGP7j3S8RXbyA7u0B6vpXXbheh0UoxYDl9FZVjQCw9ZsoX0qUIW/q/qApjS/p8k4wO8bZ1YAyznZQf+9X7OHlymumZJZ1ptmi2ErSdKZ20n7LE+Dhixe9kktF9YYGhHRs500n5wN33e+AUGxhqQOYgFjZsX0f78DQspbCqERRNYVUYFFOyQpZYFgOcarWU1D61mfMNFRIzjkinWmQXFomvXAOjdb7/xEm+/43vwZoGDNUgUVjKkFpMtHaszHLlf50RXDul8zfnyTa3sEM1zHgD7WRkzY4vsCJDtHEc1o3QPvI9SPM45IKdDxliGcQe6UXSYMCnFbstBNVxVXgFiQw61yE7s0i0bS0ojP74dibuuJZ422p0KCZb6NA5dI75//Rt2o+e8kqpWmOWQZKx8NVnGbttG5c+sAdGGtBs037qBRY/d4Slh75LbfflGBp0j0wFvh2wwiUrYGWMMFgBveCn4ER99YSIqRAEIQPls0P7W2fIFlps/MTbGLt9e+5JGZo5xELtuk2Mvn07cx/5KxYeeAaXZN6k8QFLhixjP3Udq/7hq5EowuEQB2ImiP/OpYy+89XM3vsYydMXcDi6x+cgtsGGalCumbLgxoSbNpDOUTbdPiyO7yBmC+oyldwO5CJICwEL2kqoXTXBho/dRmPnJpKFVs6J+OszdagqJrbYeh3XbePyWCA5iSmNCI1jXCuBzCHG0MIRK0QqpALRyAgLBw6THp1h8cAJkueaSD0uBzxTgJ8cpxgpLMVhbYTLntBvfuTGwVBYRHMhtS+8DCY7CxNzPlus/Z3XU9+5me78Iliha5UpkzAjqe8oWINzSnexTeYEV4vRRg1txGS1mDRV0oWO3yJrWBLHNolYawxL1mGNkDYXGLl9B8SG5OiFvCQO/d/0/xpTXq/pWcLF+gIixU3CYKclf3X9h1rv/+O/dBNDu6+i21xAYqtdnG5Qwzt1FW/TIWqquNz21IBTxWX5r1NfDue1hQBLZLzHreKRbDNfcJu5gRpLZNjIkrVajP3KzdRu2oguJLmggQLCqG9spaO0PA2awX2cHBKXyE0pQ2IRtJNir5hg4q6bSbsdMIYYaON4j5vg3mwj/8Ft5haGaaPERWgtaPQSvypYIFFlDOHndQxRlY0ulp90Y7RwqqiKQ4ktY3fdCGlWIT0qbJbq8vRYSQOmKr8PXqaHeYuSttQEJc/dC13G3nktZv0qtJvRNcoFMmZyUjkjE4dKCpwnZYaUDIdKn3AqVuPU0cQRo7ygXb5gWhixmonTAyx6KkadLJhMtN3VxusvI75+nWeVRCseapZ3j/rF3sWgsKiP6rnpB8C/eC15sNFEMRuGGZvcgWYJXaNsxfJONy5dlOtp9Boze3SUG2jQJOM+maetGhBL/kUq8Ftugtt1lAPS5L3mPF+WJU7QZUocX3abWaOWf2WmeSBbklWjowzfcTVzTzwKYwUWMMubpkVcKDKBsStAYTukZGmf7Sl5S4gCc0tY7NB40zaiy1ejix0WjfLjbphfc2s8o4yS5pq/VUe41fk28aO2rY9Jh1GEnDPWJo7XuZq8202IQ3k3a/Xr2uF+WSQR0U+4dfIa1xBEdJ+u5YumTZKlWn/DZWI+/Ne4JEOsrXRJpdK70QJ0reACWUu0x4NLD/xo2P0pBRNl+K1XkWFwRdugl0EGsCwBY60CLr+/yxcxK0oqYDA4lBdIcSKkqJwkAzEKIqc1owO4dordOq61my6BpcSnvBKt50oNV0UGttqi8irLzcyQ+u4RTgUXeMkotV2XkqZdMDCC4XMsMSxTJKjeqsNc6wk7DsiiPqMdaQp6hIS6GrKecpUGhm+T8DPmnN6mozwgTWZwfMit5ZgkfNjMgArrNdJ7ZdZTaE5wGIlfu4X2l54rtwqqtX+REsW8GCm6ArsuQeSwAosJtV0bMZtXkbYTRAwxynFJeT/TNMnYwCXs0DqC8J+lyadlTsekxojYUv/TKeJEdFisPqCLcr9ZQBC+mm3iNQyDCpmBfyYXGBVLrEJMpCqI4ohu2uCpM+fARP02nLEBY7wy27W8FhCDkoksA79BcEkd8Q0b/QNdglrIgBqGMSwiKaKCJVLy9yekrquI8DFbe64oPmKLA8aIUNA6yGVEoJkgkV7hYoZtpGuI6eAkA1EB6aQaXTEu9tIRsjNtZCgKdrq67gGt+GoQVHUeAatoAYXDUlJRH98iQ7xzQw/cFKpyCB2BBoYPmXm+pV2WcHxFWtRU6GjYtRVVdaLB5qT5aMcUjr1mjve5CX2eJf7INGlg6AqoiPbYqFRFxutEV0yQPXcKRiqUfo8P8JlNSpltUAzIg5uExGJv1kf9bqnzvb7LJ3A4nBRN3X5Qs1hOkvEfZQEjoqMpYmuRuJoNI6IUZXavn4qII2O4leins6Y8aBZpoWTGaB1Lpioqon4jNNd7hFwxAV99fsDwlJTAnKqA6AppMGsJ0VBAfw/oBeIpbzNWR9YNQ1oIIAGw8d+PMaxR8ZlhtIZOL5GdnCabbaOtBO061HmlisV3i0ZrRGuHkMvHZHyopt2FLpE1WIUM7U+hFK0ebwxiN46UJ0RCJKjh1EjeKV/JAjRgWHUQTygKmSLDFjMUoU61AM2IoEXqQcicw8UGjJGl3/sLWn96BDfdRhPNy2B6gAty3i7yVWH0ynHG/vkuqb1+K+lCC6zJm5KmZ+EuX6RFMavqfaATUvdhwHdacKPmRVwgp79UeySIb1UHHWHtsznqL0C1zxyK86UvTpj95Yfp7H8GJoaQyCI1U0lPIWb3Pf3k0BTT73qQVb93C0Pv2EHWbItEFhHBOdf3oKLAyrJyR7g0U1jhDA0r9AXskPZAgxZkh/G+nZueIhBHuJkO2YUWREYQz5sUOEKcIrFF1DD78w/Ruf9ZZNO4b3OLQV3uixhwOewO2hEqBlk1hAzVmX/PV2h98mmisRHIXLEhWsWn2enFYD7IBd2gANcZGTjXFiDB1QEf5lXYLyMKnt2PuOhMl+43nicyNSTVPqp36tvXKsz8wkN0HjqGrB+FVPMAZMocQ3V4MmefcAI2QlYNM//er7H0p4eQ0SFc4lDV3qSml9eRPn4OGnGZHA0Doa4wVVI2iNO5AeaN9TCChkNiTmE4ZvHjT5LNLGLGakjq/G8jxhjD3C89TOdAIbzLLdHkbi+9WkPz3mFhqhqasBZKGGL+fV+n/WeHicby+ezMxxEzMkz3iydInjjnW+UMGNNdNvCxEh/gJvLuuRSjZcu5kjxwyVCN9Pg8s7/wIHJqiWhsmGhsGLnQYe7nHqbz+WPI+hE0pU9KAJorQQqeUcTPA4vJSRdPYWmPwTVeCSMN5t/3NVqfeJKoHmNH69jROp2Dx2ne/RdIIy67krAsBQbKWIETZHckl206jIm2oZqCml5YK8poqXCBzQ72khHqr3sFaoXuo6fInl9Axhu+Oyzidz4cf61A7MIqBMmTQtniep0t59ClLvHNG4m2rcGdWaD7+DmwfgbBg6OCBSKgwArFmgwbxbjka/qV391dzA1H/jl7DexLVX7yOTF2m2aJhrBRBsFhBzLWwM2nLO1/xgs5HCPjDf+ZBP4XjrVXJ8wlGD2mPOlVqluiCJmISJ6aInn8HMQWGa37KlCDmcNe7a/VTpFirOLS7+UnTwwHcVEwJ+jA/E8wPyIiqqqVokjKQ54iHshEBlk91M+1WpnfXzYaH0LrQEipeJ1UprwKODtSh1VBYCt2PpwIYcBgRP6pih4cEANuySMV/8XPtomVChcoOXAtzQeIAazPPM6nNsWnSw36jMqAQUaxiNjlQTbfQS3Sbm/wMSA9s5xdDd8L5wRLgCg/0CJiyTrzmORhPyb3L8NZ4X0O9hqOf+pvQL+stmZBMsl9WIxBxQSZ1/SBTLUrKwYxuXDYoFPrc3xxTZgRRGyeJYpr+r+aC6NVylsCsw87RKErkAdS0Yx4yCj6Sb70++eY/KwtfCTIGYclJ1LeK6qZDyYFOSp9n5YKBR342bIdQwNBbO97mtPuBbgqagivuKpCpaTE3v1NWVF936+M3AsOiSxJa5q0/tugwv6n+0PEgQIUJi1znznNxM5MoqE3qqZJ0eDpK8FW+noBfDamMp2R1xXSJ1R7Zp6jzL6QgXUUlifBDlcbHxK0vUwofDjUYRQjjrgea9L+WQ7e800mD1sOf9QNUECghNnPHGT8uq0SD90s6pJciF6rTIOCtnpuoHzExQT1hJQaLj6m5a+N6VlEmdGVftFsAtMP2V6pzAH06wuHtUqtUdPOwt0c/OBHmPysZf++LJR4wNm6w358fvYP/ivjO9eJjX8IESOQSBHQxB97C13CH2sb0EfMrUYKnwyVUCDEIGBp4FolpVXBTWjq/QMSiogDdUS1GGOspu3f4pF/fbcX/ieyl3psTmCvH6K+/F13Shzdg61vQR3qUh+He4jqImPyvZMhZVL1xQ9GaeUkWDBhSVDchAowxkdTG4GJwSVH1KW/ziP3PMjkpPVnBF72wcn8aMk1d64lq/+sIHcA12HMKMGOlgYrTaWhKhc5IUbpuNvyUrY/2FRmdw2BUoKzhOrmMPKkKp+hef6T/NXHly4m/Es8O9w/XwPAVb+2BZItGIbRzBBFxYCDYnukpPp54/y1SF4OFnKZ/mfWCURlZqKwLslnaawRMqPY/Hslx3VCZBSpNRFzkoP7zvaXfnHhX95Z3N27o5d/2Ppv40eF3Xtf8lr/NwTaawrMUD2A9H//ZxLYHzy08nr/Dn25J8f/FzPGxCCGZuEuAAAAAElFTkSuQmCC";
@@ -7777,58 +8780,10 @@ function ImportPreviewSkeleton({ t }) {
   });
 }
 
-// desktop/src/components/PlayDialog.js
-import {
-  Badge,
-  Button as Button2,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@hermes/plugin-sdk";
-import { jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
-
-// desktop/src/components/Cover.js
-import { useEffect, useRef, useState } from "react";
-import { jsx as jsx4 } from "react/jsx-runtime";
-function Cover({ alt = "", className, fallback, fallbackClassName, priority = false, src }) {
-  const [status, setStatus] = useState(src ? "loading" : "error");
-  const imgRef = useRef(null);
-  useEffect(() => {
-    setStatus(src ? "loading" : "error");
-  }, [src]);
-  useEffect(() => {
-    const settled = imageStatus(imgRef.current);
-    if (settled) setStatus(settled);
-  });
-  if (!src || status === "error") {
-    return jsx4("span", {
-      className: join(fallbackClassName, "hg-cover-fallback"),
-      "aria-hidden": "true",
-      children: fallback
-    });
-  }
-  return jsx4("img", {
-    ref: imgRef,
-    src,
-    alt,
-    className: join(className, "hg-cover", status === "loaded" && "hg-cover--loaded"),
-    decoding: "async",
-    loading: priority ? "eager" : "lazy",
-    fetchPriority: priority ? "high" : void 0,
-    onError: () => setStatus("error"),
-    onLoad: () => setStatus("loaded")
-  });
-}
-function imageStatus(node) {
-  if (!node?.complete) return null;
-  return node.naturalWidth > 0 ? "loaded" : "error";
-}
-function join(...parts) {
-  return parts.filter(Boolean).join(" ");
-}
+// desktop/src/components/PendingWrites.js
+import { Button as Button2, queryClient, useQuery } from "@hermes/plugin-sdk";
+import { useState } from "react";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 
 // desktop/src/lib/onboarding.js
 var NAME = /^[A-Za-z0-9_-]{1,64}$/;
@@ -7865,6 +8820,214 @@ function errorText(t, error) {
   return !text || text === key ? t("errors.unknown") : text;
 }
 
+// desktop/src/lib/writes.js
+var WRITE_STATUSES = [
+  "playing",
+  "completed",
+  "backlog",
+  "wishlist",
+  "shelved",
+  "abandoned",
+  "retired",
+  "played"
+];
+var NUMERIC_FIELDS = ["platform", "hours", "minutes"];
+var PENDING_STATUSES = ["pending", "done", "rejected", "failed", "expired"];
+function optionalNumber(value) {
+  if (value === "" || value === null || value === void 0) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+function writeFields(operation, form = {}) {
+  if (operation === "add" || operation === "status") return { status: form.status };
+  if (operation === "rate") {
+    const value = form.rating;
+    return { rating: value === "" || value === null || value === void 0 ? null : Number(value) };
+  }
+  if (operation === "favorite") return { favorite: Boolean(form.favorite) };
+  if (operation === "fields") {
+    const out = {};
+    if ("review" in form) out.review = form.review == null ? "" : String(form.review);
+    if ("reviewSpoilers" in form) out.reviewSpoilers = Boolean(form.reviewSpoilers);
+    if ("startDate" in form) out.startDate = form.startDate == null ? "" : String(form.startDate);
+    if ("finishDate" in form) out.finishDate = form.finishDate == null ? "" : String(form.finishDate);
+    for (const key of NUMERIC_FIELDS) {
+      if (key in form) out[key] = optionalNumber(form[key]);
+    }
+    return out;
+  }
+  return {};
+}
+function pendingText(t, item) {
+  const operation = item?.operation || "";
+  const label = t(`writes.op_${operation}`);
+  const game = item?.game ?? {};
+  const title = game.title || game.slug || "";
+  const params = item?.params ?? {};
+  let detail = "";
+  if (operation === "add" || operation === "status") {
+    detail = params.status ? t(`status.${params.status}`) : "";
+  } else if (operation === "rate") {
+    detail = params.rating === null || params.rating === void 0 ? t("writes.unrated") : String(params.rating);
+  } else if (operation === "favorite") {
+    detail = params.favorite ? t("writes.value_on") : t("writes.value_off");
+  } else if (operation === "fields") {
+    const count = Object.keys(params).length;
+    detail = count ? t("writes.fields_count", { count }) : "";
+  }
+  return [label, title, detail].filter(Boolean).join(" \xB7 ");
+}
+function pendingStatusKey(status) {
+  return PENDING_STATUSES.includes(status) ? `settings.pending_status_${status}` : "settings.pending_status_pending";
+}
+
+// desktop/src/components/PendingWrites.js
+function PendingWrites({ api, t, compact = false, onChanged }) {
+  const pending = useQuery({
+    queryKey: [ID, "pending"],
+    queryFn: () => api.pending(),
+    staleTime: 5e3
+  });
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const items = pending.data?.items ?? [];
+  const open = items.filter((item) => item.status === "pending");
+  const act = async (id, action) => {
+    setBusy(id);
+    setError("");
+    try {
+      if (action === "approve") await api.approvePending(id);
+      else await api.rejectPending(id);
+      await queryClient.invalidateQueries?.({ queryKey: [ID] });
+      onChanged?.();
+    } catch (err) {
+      setError(errorText(t, err));
+      await queryClient.invalidateQueries?.({ queryKey: [ID, "pending"] });
+    } finally {
+      setBusy("");
+    }
+  };
+  if (!open.length && compact) return null;
+  const itemRow = (item) => jsxs3(
+    "div",
+    {
+      className: "hg-pending__item",
+      children: [
+        jsxs3("div", {
+          className: "hg-grow hg-stack hg-stack--xs",
+          children: [
+            jsx4("span", { className: "hg-pending__text", children: pendingText(t, item) }),
+            item.status !== "pending" ? jsx4("span", {
+              className: "hg-note",
+              children: t(pendingStatusKey(item.status))
+            }) : null
+          ]
+        }),
+        item.status === "pending" ? jsxs3("div", {
+          className: "hg-pending__actions hg-row",
+          children: [
+            jsx4(Button2, {
+              type: "button",
+              variant: "secondary",
+              size: "xs",
+              disabled: Boolean(busy),
+              onClick: () => act(item.id, "approve"),
+              children: t("settings.pending_approve")
+            }),
+            jsx4(Button2, {
+              type: "button",
+              variant: "ghost",
+              size: "xs",
+              disabled: Boolean(busy),
+              onClick: () => act(item.id, "reject"),
+              children: t("settings.pending_reject")
+            })
+          ]
+        }) : null
+      ]
+    },
+    item.id
+  );
+  if (compact) {
+    return jsxs3("div", {
+      className: "hg-pending hg-pending--compact",
+      role: "status",
+      children: [
+        jsx4("span", {
+          className: "hg-pending__text",
+          children: t("writes.pending_banner", { count: open.length })
+        }),
+        itemRow(open[0]),
+        error ? jsx4("p", { className: "hg-error", children: error }) : null
+      ]
+    });
+  }
+  return jsxs3("div", {
+    className: "hg-pending hg-stack hg-stack--sm",
+    children: [
+      jsx4("h3", { className: "hg-label", children: t("settings.pending_title") }),
+      error ? jsx4("p", { className: "hg-error", children: error }) : null,
+      items.length ? jsx4("div", {
+        className: "hg-stack hg-stack--xs",
+        children: items.map(itemRow)
+      }) : jsx4("p", { className: "hg-note", children: t("settings.pending_empty") })
+    ]
+  });
+}
+
+// desktop/src/components/PlayDialog.js
+import {
+  Badge,
+  Button as Button3,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from "@hermes/plugin-sdk";
+import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+
+// desktop/src/components/Cover.js
+import { useEffect, useRef, useState as useState2 } from "react";
+import { jsx as jsx5 } from "react/jsx-runtime";
+function Cover({ alt = "", className, fallback, fallbackClassName, priority = false, src }) {
+  const [status, setStatus] = useState2(src ? "loading" : "error");
+  const imgRef = useRef(null);
+  useEffect(() => {
+    setStatus(src ? "loading" : "error");
+  }, [src]);
+  useEffect(() => {
+    const settled = imageStatus(imgRef.current);
+    if (settled) setStatus(settled);
+  });
+  if (!src || status === "error") {
+    return jsx5("span", {
+      className: join(fallbackClassName, "hg-cover-fallback"),
+      "aria-hidden": "true",
+      children: fallback
+    });
+  }
+  return jsx5("img", {
+    ref: imgRef,
+    src,
+    alt,
+    className: join(className, "hg-cover", status === "loaded" && "hg-cover--loaded"),
+    decoding: "async",
+    loading: priority ? "eager" : "lazy",
+    fetchPriority: priority ? "high" : void 0,
+    onError: () => setStatus("error"),
+    onLoad: () => setStatus("loaded")
+  });
+}
+function imageStatus(node) {
+  if (!node?.complete) return null;
+  return node.naturalWidth > 0 ? "loaded" : "error";
+}
+function join(...parts) {
+  return parts.filter(Boolean).join(" ");
+}
+
 // desktop/src/lib/suggest.js
 function reasonLabel(reason, t) {
   const code = typeof reason === "string" ? reason : reason?.code;
@@ -7877,31 +9040,31 @@ function reasonLabel(reason, t) {
 
 // desktop/src/components/PlayDialog.js
 function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
-  return jsx5(Dialog, {
+  return jsx6(Dialog, {
     open: true,
     onOpenChange: (open) => {
       if (!open) onClose?.();
     },
-    children: jsxs3(DialogContent, {
+    children: jsxs4(DialogContent, {
       className: "hg-dialog",
       children: [
-        jsxs3(DialogHeader, {
+        jsxs4(DialogHeader, {
           children: [
-            jsx5(DialogTitle, { children: t("play.title") }),
-            jsx5(DialogDescription, { children: t("play.body") })
+            jsx6(DialogTitle, { children: t("play.title") }),
+            jsx6(DialogDescription, { children: t("play.body") })
           ]
         }),
         body(),
-        jsxs3(DialogFooter, {
+        jsxs4(DialogFooter, {
           children: [
-            jsx5(Button2, {
+            jsx6(Button3, {
               variant: "secondary",
               size: "sm",
               onClick: onAnother,
               disabled: loading,
               children: t("play.another")
             }),
-            jsx5(Button2, {
+            jsx6(Button3, {
               variant: "ghost",
               size: "sm",
               onClick: onClose,
@@ -7913,39 +9076,39 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
     })
   });
   function body() {
-    if (loading) return jsx5(PlayDialogSkeleton, { t });
-    if (error) return jsx5("p", { className: "hg-note", children: errorText(t, error) });
-    if (!items?.length) return jsx5("p", { className: "hg-note", children: t("play.empty") });
-    return jsx5("div", {
+    if (loading) return jsx6(PlayDialogSkeleton, { t });
+    if (error) return jsx6("p", { className: "hg-note", children: errorText(t, error) });
+    if (!items?.length) return jsx6("p", { className: "hg-note", children: t("play.empty") });
+    return jsx6("div", {
       className: "hg-dialog__list",
       children: items.map((item) => {
         const reasons = (item.reasons ?? []).map((reason) => reasonLabel(reason, t)).filter(Boolean);
-        return jsxs3(
+        return jsxs4(
           "button",
           {
             type: "button",
             className: "hg-choice",
             onClick: () => onOpen?.(item),
             children: [
-              jsx5(Cover, {
+              jsx6(Cover, {
                 className: "hg-choice__cover",
                 fallbackClassName: "hg-choice__cover",
                 src: item.cover
               }),
-              jsxs3("span", {
+              jsxs4("span", {
                 className: "hg-grow",
                 children: [
-                  jsxs3("span", {
+                  jsxs4("span", {
                     className: "hg-choice__title",
                     children: [
                       item.title,
-                      item.rating !== null && item.rating !== void 0 ? jsx5(Badge, {
+                      item.rating !== null && item.rating !== void 0 ? jsx6(Badge, {
                         variant: "secondary",
                         children: t("library.card_rating", { value: item.rating })
                       }) : null
                     ]
                   }),
-                  reasons.length ? jsx5("span", { className: "hg-choice__meta", children: reasons.join(" \xB7 ") }) : null
+                  reasons.length ? jsx6("span", { className: "hg-choice__meta", children: reasons.join(" \xB7 ") }) : null
                 ]
               })
             ]
@@ -7958,8 +9121,8 @@ function PlayDialog({ error, items, loading, onAnother, onClose, onOpen, t }) {
 }
 
 // desktop/src/components/SyncBanner.js
-import { Button as Button3, Loader } from "@hermes/plugin-sdk";
-import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Button as Button4, Loader } from "@hermes/plugin-sdk";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 
 // desktop/src/lib/time.js
 var MINUTE = 6e4;
@@ -7990,21 +9153,21 @@ function SyncBanner({
 }) {
   if (running) {
     const label2 = phase ? format(t("library.sync_progress"), { phase }) : t("library.sync_running");
-    return jsxs4("div", {
+    return jsxs5("div", {
       role: "status",
       "aria-live": "polite",
       className: "hg-banner",
       children: [
-        jsx6(Loader, { className: "hg-banner__loader", label: label2 }),
-        jsx6("span", { className: "hg-banner__text", children: label2 }),
-        jsx6("span", { className: "hg-progress", "aria-hidden": "true" }),
-        jsx6(Button3, {
+        jsx7(Loader, { className: "hg-banner__loader", label: label2 }),
+        jsx7("span", { className: "hg-banner__text", children: label2 }),
+        jsx7("span", { className: "hg-progress", "aria-hidden": "true" }),
+        jsx7(Button4, {
           variant: "ghost",
           size: "xs",
           onClick: onRefresh,
           children: t("library.refresh")
         }),
-        onCancel ? jsx6(Button3, {
+        onCancel ? jsx7(Button4, {
           variant: "ghost",
           size: "xs",
           onClick: onCancel,
@@ -8016,13 +9179,13 @@ function SyncBanner({
   if (!stale) return null;
   const age = ageText(syncedAt, Date.now(), locale);
   const label = age ? format(t("library.stale"), { when: age }) : t("library.stale_unknown");
-  return jsxs4("div", {
+  return jsxs5("div", {
     role: "status",
     className: "hg-banner hg-banner--stale",
     children: [
-      jsx6("span", { className: "hg-banner__dot", "aria-hidden": "true" }),
-      jsx6("span", { className: "hg-banner__text", children: label }),
-      jsx6(Button3, {
+      jsx7("span", { className: "hg-banner__dot", "aria-hidden": "true" }),
+      jsx7("span", { className: "hg-banner__text", children: label }),
+      jsx7(Button4, {
         variant: "ghost",
         size: "xs",
         onClick: onRefresh,
@@ -8158,6 +9321,74 @@ function syncKey(status) {
 
 // desktop/src/lib/ui.js
 var FALLBACK = {
+  // Writes / connection
+  "errors.auth_required": "Connect a Backloggd session first.",
+  "errors.auth_expired": "Your Backloggd session has expired. Reconnect it.",
+  "errors.auth_invalid": "The Backloggd session could not be verified.",
+  "errors.auth_mismatch": "This pending change belongs to a different Backloggd account.",
+  "errors.browser_unavailable": "Hermes browser access is unavailable. Paste your cookie manually instead.",
+  "errors.browser_no_session": "No Backloggd session was found in the Hermes browser.",
+  "errors.log_missing": "No Backloggd log exists for this game.",
+  "errors.write_failed": "The change could not be saved to Backloggd.",
+  "errors.write_unconfirmed": "The change may not have reached Backloggd. Check the site before retrying.",
+  "errors.write_unsupported": "This change is not supported.",
+  "errors.pending_not_found": "That pending change was not found.",
+  "errors.pending_conflict": "That pending change was already decided.",
+  "errors.pending_expired": "That pending change has expired.",
+  "settings.connection_title": "Backloggd connection",
+  "settings.connection_connected": "Connected as",
+  "settings.connection_disconnected": "Not connected",
+  "settings.connection_source_browser": "Hermes browser",
+  "settings.connection_source_manual": "Cookie",
+  "settings.connection_browser_button": "Connect from Hermes browser",
+  "settings.connection_manual_label": "Session cookie",
+  "settings.connection_manual_placeholder": "Paste the Cookie header from backloggd.com",
+  "settings.connection_manual_button": "Connect",
+  "settings.connection_disconnect": "Disconnect",
+  "settings.connection_disconnect_body": "The plugin will forget the saved Backloggd session. Your library stays on disk.",
+  "settings.connection_confirm_bots": "Confirm bot changes",
+  "settings.connection_confirm_bots_body": "Ask for approval before a bot adds, edits or removes a Backloggd log.",
+  "settings.pending_title": "Pending changes",
+  "settings.pending_empty": "No pending changes.",
+  "settings.pending_approve": "Approve",
+  "settings.pending_reject": "Reject",
+  "settings.pending_expires": "Expires {when}",
+  "settings.pending_status_pending": "Waiting for approval",
+  "settings.pending_status_done": "Applied",
+  "settings.pending_status_rejected": "Rejected",
+  "settings.pending_status_failed": "Failed",
+  "settings.pending_status_expired": "Expired",
+  "writes.op_add": "Add to library",
+  "writes.op_status": "Change status",
+  "writes.op_rate": "Set rating",
+  "writes.op_favorite": "Change favorite",
+  "writes.op_fields": "Edit log",
+  "writes.op_remove": "Remove from Backloggd",
+  "writes.label_status": "Status",
+  "writes.label_rating": "Rating",
+  "writes.label_favorite": "Favorite",
+  "writes.label_review": "Review",
+  "writes.label_spoilers": "Review contains spoilers",
+  "writes.label_start_date": "Start date",
+  "writes.label_finish_date": "Finish date",
+  "writes.label_platform": "Platform",
+  "writes.label_hours": "Hours",
+  "writes.label_minutes": "Minutes",
+  "writes.save": "Save",
+  "writes.saved": "Saved to Backloggd",
+  "writes.failed": "Could not save to Backloggd",
+  "writes.remove": "Remove",
+  "writes.remove_body": "This removes the Backloggd log for this game.",
+  "writes.pending_banner": "{count} change(s) awaiting approval",
+  "writes.unrated": "No rating",
+  "writes.value_on": "On",
+  "writes.value_off": "Off",
+  "writes.fields_count": "{count} field(s)",
+  "game.actions_title": "Backloggd actions",
+  "game.actions_remove": "Remove log",
+  "game.actions_remove_body": "This deletes all Backloggd logs and journal sessions for this game.",
+  "tools.pending_created": "Pending approval: {operation} for {game}",
+  "tools.write_done": "Updated {game} on Backloggd",
   "nav.games": "Games",
   "palette.open": "Games: open library",
   "palette.suggest": "Games: what to play",
@@ -8554,35 +9785,327 @@ var $selectedGame = atom(null);
 var $filters = atom(null);
 
 // desktop/src/pages/GamePage.js
-import { Badge as Badge6, Button as Button8, Codicon as Codicon2, Tip, host as host2, usePluginI18n, useQuery } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useState as useState4 } from "react";
-import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Badge as Badge6, Button as Button10, Codicon as Codicon2, Tip, host as host2, queryClient as queryClient4, usePluginI18n, useQuery as useQuery3 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback2, useState as useState6 } from "react";
+import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
+
+// desktop/src/components/GameActions.js
+import { Button as Button5, ConfirmDialog, Input, queryClient as queryClient2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect2, useState as useState3 } from "react";
+import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+var EMPTY_FORM = {
+  status: "",
+  rating: "",
+  favorite: false,
+  review: "",
+  reviewSpoilers: false,
+  startDate: "",
+  finishDate: "",
+  platform: "",
+  hours: "",
+  minutes: ""
+};
+function inferStatus(log) {
+  if (!log) return "";
+  if (log.status && WRITE_STATUSES.includes(log.status)) return log.status;
+  const flags = log.flags ?? {};
+  if (flags.is_wishlist) return "wishlist";
+  if (flags.is_backlog) return "backlog";
+  if (flags.is_playing) return "playing";
+  if (flags.is_play) return "played";
+  return "";
+}
+function GameActions({ game, t, onChanged }) {
+  const api = getApi();
+  const auth = useQuery2({
+    queryKey: [ID, "auth"],
+    queryFn: () => api.auth(),
+    staleTime: 15e3
+  });
+  const connected = Boolean(auth.data?.connected);
+  const logQuery = useQuery2({
+    queryKey: [ID, "game-log", game.id],
+    queryFn: () => api.gameLog(game.id),
+    enabled: connected,
+    staleTime: 5e3
+  });
+  const [form, setForm] = useState3(EMPTY_FORM);
+  const [busy, setBusy] = useState3(false);
+  const [error, setError] = useState3("");
+  const [saved, setSaved] = useState3(false);
+  const [confirmRemove, setConfirmRemove] = useState3(false);
+  useEffect2(() => {
+    const log = logQuery.data?.log;
+    if (!log) return;
+    const pt = log.playthrough ?? {};
+    setForm({
+      status: inferStatus(log),
+      rating: pt.rating == null ? "" : String(pt.rating),
+      favorite: Boolean(log.game_liked),
+      review: pt.review ?? "",
+      reviewSpoilers: Boolean(pt.review_spoilers),
+      startDate: pt.start_date ?? "",
+      finishDate: pt.finish_date ?? "",
+      platform: pt.platform == null ? "" : String(pt.platform),
+      hours: pt.hours_played == null ? "" : String(pt.hours_played),
+      minutes: pt.mins_played == null ? "" : String(pt.mins_played)
+    });
+  }, [game.id, logQuery.data]);
+  if (!connected) return null;
+  const update = (patch) => {
+    setSaved(false);
+    setForm((current) => ({ ...current, ...patch }));
+  };
+  const submit = async (operation, fields) => {
+    setBusy(true);
+    setError("");
+    setSaved(false);
+    try {
+      await api.write({ operation, game: game.slug, fields });
+      setSaved(true);
+      await queryClient2.invalidateQueries?.({ queryKey: [ID] });
+      await logQuery.refetch?.();
+      onChanged?.();
+    } catch (err) {
+      setError(errorText(t, err));
+      await logQuery.refetch?.();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const changeStatus = (value) => {
+    update({ status: value });
+    if (value) void submit("status", { status: value });
+  };
+  const changeFavorite = (checked) => {
+    update({ favorite: checked });
+    void submit("favorite", { favorite: checked });
+  };
+  return jsxs6("section", {
+    className: "hg-game-actions hg-panel hg-stack hg-stack--sm",
+    children: [
+      jsx8("h3", { className: "hg-label", children: t("game.actions_title") }),
+      error ? jsx8("p", { className: "hg-error", children: error }) : null,
+      saved ? jsx8("p", { className: "hg-note", children: t("writes.saved") }) : null,
+      jsxs6("div", {
+        className: "hg-game-actions__row hg-row hg-row--wrap",
+        children: [
+          jsxs6("label", {
+            className: "hg-field",
+            children: [
+              jsx8("span", { className: "hg-label", children: t("writes.label_status") }),
+              jsx8("select", {
+                className: "hg-select",
+                value: form.status,
+                disabled: busy,
+                "aria-label": t("writes.label_status"),
+                onChange: (event) => changeStatus(event.target.value),
+                children: [
+                  jsx8("option", { value: "", children: "\u2014" }),
+                  ...WRITE_STATUSES.map(
+                    (status) => jsx8("option", { value: status, children: t(`status.${status}`) }, status)
+                  )
+                ]
+              })
+            ]
+          }),
+          jsxs6("label", {
+            className: "hg-field",
+            children: [
+              jsx8("span", { className: "hg-label", children: t("writes.label_rating") }),
+              jsxs6("div", {
+                className: "hg-row hg-row--wrap",
+                children: [
+                  jsx8(Input, {
+                    type: "number",
+                    min: 1,
+                    max: 10,
+                    value: form.rating,
+                    disabled: busy,
+                    className: "hg-input--num",
+                    "aria-label": t("writes.label_rating"),
+                    onChange: (event) => update({ rating: event.target.value })
+                  }),
+                  jsx8(Button5, {
+                    type: "button",
+                    variant: "secondary",
+                    size: "xs",
+                    disabled: busy,
+                    onClick: () => submit("rate", writeFields("rate", form)),
+                    children: t("writes.save")
+                  })
+                ]
+              })
+            ]
+          }),
+          jsxs6("label", {
+            className: "hg-check-row",
+            children: [
+              jsx8("input", {
+                type: "checkbox",
+                checked: form.favorite,
+                disabled: busy,
+                onChange: (event) => changeFavorite(event.target.checked)
+              }),
+              jsx8("span", { children: t("writes.label_favorite") })
+            ]
+          })
+        ]
+      }),
+      jsxs6("div", {
+        className: "hg-game-actions__form hg-stack hg-stack--sm",
+        children: [
+          jsxs6("label", {
+            className: "hg-field",
+            children: [
+              jsx8("span", { className: "hg-label", children: t("writes.label_review") }),
+              jsx8("textarea", {
+                className: "hg-textarea",
+                rows: 3,
+                value: form.review,
+                onChange: (event) => update({ review: event.target.value })
+              })
+            ]
+          }),
+          jsxs6("label", {
+            className: "hg-check-row",
+            children: [
+              jsx8("input", {
+                type: "checkbox",
+                checked: form.reviewSpoilers,
+                onChange: (event) => update({ reviewSpoilers: event.target.checked })
+              }),
+              jsx8("span", { children: t("writes.label_spoilers") })
+            ]
+          }),
+          jsxs6("div", {
+            className: "hg-row hg-row--wrap",
+            children: [
+              jsxs6("label", {
+                className: "hg-field",
+                children: [
+                  jsx8("span", { className: "hg-label", children: t("writes.label_start_date") }),
+                  jsx8(Input, {
+                    type: "date",
+                    value: form.startDate,
+                    onChange: (event) => update({ startDate: event.target.value })
+                  })
+                ]
+              }),
+              jsxs6("label", {
+                className: "hg-field",
+                children: [
+                  jsx8("span", { className: "hg-label", children: t("writes.label_finish_date") }),
+                  jsx8(Input, {
+                    type: "date",
+                    value: form.finishDate,
+                    onChange: (event) => update({ finishDate: event.target.value })
+                  })
+                ]
+              }),
+              jsxs6("label", {
+                className: "hg-field",
+                children: [
+                  jsx8("span", { className: "hg-label", children: t("writes.label_platform") }),
+                  jsx8(Input, {
+                    type: "number",
+                    value: form.platform,
+                    className: "hg-input--num",
+                    onChange: (event) => update({ platform: event.target.value })
+                  })
+                ]
+              }),
+              jsxs6("label", {
+                className: "hg-field",
+                children: [
+                  jsx8("span", { className: "hg-label", children: t("writes.label_hours") }),
+                  jsx8(Input, {
+                    type: "number",
+                    value: form.hours,
+                    className: "hg-input--num",
+                    onChange: (event) => update({ hours: event.target.value })
+                  })
+                ]
+              }),
+              jsxs6("label", {
+                className: "hg-field",
+                children: [
+                  jsx8("span", { className: "hg-label", children: t("writes.label_minutes") }),
+                  jsx8(Input, {
+                    type: "number",
+                    value: form.minutes,
+                    className: "hg-input--num",
+                    onChange: (event) => update({ minutes: event.target.value })
+                  })
+                ]
+              })
+            ]
+          })
+        ]
+      }),
+      jsxs6("div", {
+        className: "hg-row hg-row--wrap",
+        children: [
+          jsx8(Button5, {
+            type: "button",
+            variant: "secondary",
+            size: "xs",
+            disabled: busy,
+            onClick: () => submit("fields", writeFields("fields", form)),
+            children: t("writes.save")
+          }),
+          jsx8(Button5, {
+            type: "button",
+            variant: "ghost",
+            size: "xs",
+            disabled: busy,
+            onClick: () => setConfirmRemove(true),
+            children: t("game.actions_remove")
+          })
+        ]
+      }),
+      jsx8(ConfirmDialog, {
+        open: confirmRemove,
+        onClose: () => setConfirmRemove(false),
+        onConfirm: async () => {
+          await submit("remove", {});
+          setConfirmRemove(false);
+        },
+        title: t("game.actions_remove"),
+        description: t("game.actions_remove_body"),
+        confirmLabel: t("game.actions_remove"),
+        busyLabel: t("settings.saving"),
+        destructive: true
+      })
+    ]
+  });
+}
 
 // desktop/src/components/ErrorView.js
-import { Button as Button4, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
-import { jsx as jsx7 } from "react/jsx-runtime";
+import { Button as Button6, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
+import { jsx as jsx9 } from "react/jsx-runtime";
 function ErrorView({ error, onRetry, t, titleKey = "library.error_title" }) {
-  return jsx7("div", {
+  return jsx9("div", {
     className: "hg-empty",
-    children: jsx7(ErrorState2, {
+    children: jsx9(ErrorState2, {
       title: t(titleKey),
       description: errorText(t, error),
-      children: onRetry ? jsx7(Button4, { onClick: onRetry, children: t("app.retry") }) : null
+      children: onRetry ? jsx9(Button6, { onClick: onRetry, children: t("app.retry") }) : null
     })
   });
 }
 
 // desktop/src/components/ScreenshotViewer.js
 import {
-  Button as Button5,
+  Button as Button7,
   Codicon,
   Dialog as Dialog2,
   DialogContent as DialogContent2,
   DialogDescription as DialogDescription2,
   DialogTitle as DialogTitle2
 } from "@hermes/plugin-sdk";
-import { useCallback, useEffect as useEffect2, useRef as useRef2, useState as useState2 } from "react";
-import { jsx as jsx8, jsxs as jsxs5 } from "react/jsx-runtime";
+import { useCallback, useEffect as useEffect3, useRef as useRef2, useState as useState4 } from "react";
+import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
 
 // desktop/src/lib/viewer.js
 var KEYS = {
@@ -8615,8 +10138,8 @@ function panBounds(scale, width, height, offset) {
 // desktop/src/components/ScreenshotViewer.js
 function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
   const shot = shots[index];
-  const [zoom, setZoom] = useState2(1);
-  const [offset, setOffset] = useState2({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState4(1);
+  const [offset, setOffset] = useState4({ x: 0, y: 0 });
   const drag = useRef2(null);
   const frame = useRef2(null);
   const reset = useCallback(() => {
@@ -8630,7 +10153,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
     },
     [index, onIndex, reset, shots.length]
   );
-  useEffect2(() => {
+  useEffect3(() => {
     const onKey = (event) => {
       const action = keyToAction(event.key);
       if (!action) return;
@@ -8647,23 +10170,23 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
   const width = frame.current?.clientWidth ?? 800;
   const height = frame.current?.clientHeight ?? 600;
   const transformed = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
-  return jsx8(Dialog2, {
+  return jsx10(Dialog2, {
     open: true,
     onOpenChange: (open) => {
       if (!open) onClose();
     },
-    children: jsxs5(DialogContent2, {
+    children: jsxs7(DialogContent2, {
       className: "hg-viewer",
       children: [
-        jsx8(DialogTitle2, {
+        jsx10(DialogTitle2, {
           className: "hg-visually-hidden",
           children: shot.alt ?? t("blocks.screenshots")
         }),
-        jsx8(DialogDescription2, {
+        jsx10(DialogDescription2, {
           className: "hg-visually-hidden",
           children: t("viewer.hint")
         }),
-        jsxs5("div", {
+        jsxs7("div", {
           ref: frame,
           className: "hg-viewer__frame",
           onWheel: (event) => {
@@ -8688,9 +10211,9 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
           },
           style: { cursor: zoom > 1 ? "grab" : "zoom-in" },
           children: [
-            jsx8("div", {
+            jsx10("div", {
               className: "hg-viewer__image",
-              children: jsx8("img", {
+              children: jsx10("img", {
                 src: shot.full,
                 alt: shot.alt ?? "",
                 draggable: false,
@@ -8700,10 +10223,10 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                 }
               })
             }),
-            jsxs5("div", {
+            jsxs7("div", {
               className: "hg-viewer__tools",
               children: [
-                jsx8(Button5, {
+                jsx10(Button7, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.open_original"),
@@ -8712,48 +10235,48 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                     if (opened === void 0)
                       window.open(shot.full, "_blank", "noopener,noreferrer");
                   },
-                  children: jsx8(Codicon, { name: "link-external" })
+                  children: jsx10(Codicon, { name: "link-external" })
                 }),
-                jsx8(Button5, {
+                jsx10(Button7, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.reset"),
                   onClick: reset,
-                  children: jsx8(Codicon, { name: "screen-normal" })
+                  children: jsx10(Codicon, { name: "screen-normal" })
                 }),
-                jsx8(Button5, {
+                jsx10(Button7, {
                   variant: "secondary",
                   size: "icon-xs",
                   "aria-label": t("viewer.close"),
                   onClick: onClose,
-                  children: jsx8(Codicon, { name: "close" })
+                  children: jsx10(Codicon, { name: "close" })
                 })
               ]
             }),
-            jsx8(Button5, {
+            jsx10(Button7, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.prev"),
               onClick: () => go(-1),
               className: "hg-viewer__nav hg-viewer__nav--prev",
-              children: jsx8(Codicon, { name: "chevron-left" })
+              children: jsx10(Codicon, { name: "chevron-left" })
             }),
-            jsx8(Button5, {
+            jsx10(Button7, {
               variant: "secondary",
               size: "icon-sm",
               "aria-label": t("viewer.next"),
               onClick: () => go(1),
               className: "hg-viewer__nav hg-viewer__nav--next",
-              children: jsx8(Codicon, { name: "chevron-right" })
+              children: jsx10(Codicon, { name: "chevron-right" })
             })
           ]
         }),
-        jsx8("div", {
+        jsx10("div", {
           role: "list",
           "aria-label": t("blocks.screenshots"),
           className: "hg-viewer__thumbs",
           children: shots.map(
-            (item, i) => jsx8(
+            (item, i) => jsx10(
               "button",
               {
                 type: "button",
@@ -8765,7 +10288,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
                   onIndex(i);
                   reset();
                 },
-                children: jsx8("img", {
+                children: jsx10("img", {
                   src: item.thumbnail,
                   alt: "",
                   loading: "lazy",
@@ -8783,7 +10306,7 @@ function ScreenshotViewer({ ctx, index, onClose, onIndex, shots, t }) {
 
 // desktop/src/components/blocks/HltbBlock.js
 import { Skeleton as Skeleton3 } from "@hermes/plugin-sdk";
-import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
 
 // desktop/src/lib/hltb.js
 var HLTB_ROWS = [
@@ -8802,7 +10325,7 @@ function hltbCells(data) {
 
 // desktop/src/components/blocks/MetaBlock.js
 import { Badge as Badge2, Skeleton as Skeleton2 } from "@hermes/plugin-sdk";
-import { jsx as jsx9, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
 
 // desktop/src/lib/options.js
 var PAGE_SIZES = [12, 24, 36, 48, 72, 96, 120];
@@ -9012,38 +10535,38 @@ function priceParts(steam, locale = "en-US") {
 
 // desktop/src/components/blocks/MetaBlock.js
 function MetaBlock({ error, loading, meta, showDistribution = true, showGenres = true, t }) {
-  if (loading) return jsx9(Skeleton2, { style: { height: "64px" } });
-  if (error) return jsx9(Note, { text: t("errors.meta_unavailable") });
-  if (!meta) return jsx9(Note, { text: t("game.no_meta") });
+  if (loading) return jsx11(Skeleton2, { style: { height: "64px" } });
+  if (error) return jsx11(Note, { text: t("errors.meta_unavailable") });
+  if (!meta) return jsx11(Note, { text: t("game.no_meta") });
   const distribution = distributionBars(meta);
-  const head = meta.community_rating || meta.year || meta.plays ? jsxs6("div", {
+  const head = meta.community_rating || meta.year || meta.plays ? jsxs8("div", {
     className: "hg-meta__head",
     children: [
-      meta.community_rating ? jsx9("span", {
+      meta.community_rating ? jsx11("span", {
         className: "hg-meta__rating",
         children: t("game.community", {
           value: meta.community_rating,
           count: meta.rating_count ?? 0
         })
       }) : null,
-      meta.year ? jsx9("span", { className: "hg-note", children: t("game.year", { year: meta.year }) }) : null,
-      meta.plays ? jsx9("span", {
+      meta.year ? jsx11("span", { className: "hg-note", children: t("game.year", { year: meta.year }) }) : null,
+      meta.plays ? jsx11("span", {
         className: "hg-note",
         children: t("game.plays", { count: meta.plays })
       }) : null
     ]
   }) : null;
-  return jsxs6("div", {
+  return jsxs8("div", {
     className: "hg-stack hg-stack--sm",
     children: [
       head,
-      showGenres && meta.genres?.length ? jsx9("div", {
+      showGenres && meta.genres?.length ? jsx11("div", {
         className: "hg-chips",
         children: meta.genres.map(
-          (genre) => jsx9(Badge2, { variant: "outline", children: genre }, genre)
+          (genre) => jsx11(Badge2, { variant: "outline", children: genre }, genre)
         )
       }) : null,
-      showDistribution && distribution.length ? jsx9("div", {
+      showDistribution && distribution.length ? jsx11("div", {
         className: "hg-meta__distribution",
         children: distribution.map(bar)
       }) : null
@@ -9052,55 +10575,55 @@ function MetaBlock({ error, loading, meta, showDistribution = true, showGenres =
 }
 function bar(item, index) {
   const width = `${Math.max(0, Math.min(100, item.share))}%`;
-  return jsxs6(
+  return jsxs8(
     "div",
     {
       className: "hg-bar",
       children: [
-        jsx9("span", { className: "hg-bar__label", children: item.label }),
-        jsx9("div", {
+        jsx11("span", { className: "hg-bar__label", children: item.label }),
+        jsx11("div", {
           className: "hg-bar__track",
-          children: jsx9("div", { className: "hg-bar__fill", style: { width } })
+          children: jsx11("div", { className: "hg-bar__fill", style: { width } })
         }),
-        jsx9("span", { className: "hg-bar__value", children: item.count })
+        jsx11("span", { className: "hg-bar__value", children: item.count })
       ]
     },
     index
   );
 }
 function Note({ text }) {
-  return jsx9("p", { className: "hg-note", children: text });
+  return jsx11("p", { className: "hg-note", children: text });
 }
 
 // desktop/src/components/blocks/HltbBlock.js
 function HltbBlock({ data, error, loading, t }) {
-  if (loading) return jsx10(Skeleton3, { style: { height: "64px" } });
-  if (error) return jsx10(Note, { text: t("errors.hltb_unavailable") });
+  if (loading) return jsx12(Skeleton3, { style: { height: "64px" } });
+  if (error) return jsx12(Note, { text: t("errors.hltb_unavailable") });
   const cells = hltbCells(data);
-  if (!cells.length) return jsx10(Note, { text: t("hltb.empty") });
-  return jsxs7("div", {
+  if (!cells.length) return jsx12(Note, { text: t("hltb.empty") });
+  return jsxs9("div", {
     className: "hg-stack hg-stack--sm",
     children: [
-      jsx10("div", {
+      jsx12("div", {
         className: "hg-hltb__grid",
         children: cells.map(
-          (cell) => jsxs7(
+          (cell) => jsxs9(
             "div",
             {
               className: "hg-metric",
               children: [
-                jsx10("span", {
+                jsx12("span", {
                   className: "hg-metric__value",
                   children: t("hltb.hours", { hours: cell.hours })
                 }),
-                jsx10("span", { className: "hg-metric__label", children: t(cell.labelKey) })
+                jsx12("span", { className: "hg-metric__label", children: t(cell.labelKey) })
               ]
             },
             cell.key
           )
         )
       }),
-      data.matched ? jsx10("div", {
+      data.matched ? jsx12("div", {
         className: "hg-note",
         children: `${data.matched} \xB7 ${Math.round((data.match ?? 0) * 100)}%`
       }) : null
@@ -9109,20 +10632,20 @@ function HltbBlock({ data, error, loading, t }) {
 }
 
 // desktop/src/components/blocks/PersonalBlock.js
-import { Button as Button6, Input, queryClient } from "@hermes/plugin-sdk";
-import { useEffect as useEffect3, useState as useState3 } from "react";
-import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Button as Button8, Input as Input2, queryClient as queryClient3 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect4, useState as useState5 } from "react";
+import { jsx as jsx13, jsxs as jsxs10 } from "react/jsx-runtime";
 function PersonalBlock({ game, t }) {
   const api = getApi();
   const personal = game?.personal ?? {};
-  const [note, setNote] = useState3(personal.note ?? "");
-  const [tags, setTags] = useState3((personal.tags ?? []).join(", "));
-  const [queue, setQueue] = useState3(Boolean(personal.queue));
-  const [completedAt, setCompletedAt] = useState3(personal.completed_at ?? "");
-  const [busy, setBusy] = useState3(false);
-  const [error, setError] = useState3("");
-  const [saved, setSaved] = useState3(false);
-  useEffect3(() => {
+  const [note, setNote] = useState5(personal.note ?? "");
+  const [tags, setTags] = useState5((personal.tags ?? []).join(", "));
+  const [queue, setQueue] = useState5(Boolean(personal.queue));
+  const [completedAt, setCompletedAt] = useState5(personal.completed_at ?? "");
+  const [busy, setBusy] = useState5(false);
+  const [error, setError] = useState5("");
+  const [saved, setSaved] = useState5(false);
+  useEffect4(() => {
     const next = game?.personal ?? {};
     setNote(next.note ?? "");
     setTags((next.tags ?? []).join(", "));
@@ -9131,7 +10654,7 @@ function PersonalBlock({ game, t }) {
     setSaved(false);
   }, [game?.slug, personal.updated_at]);
   const refresh = async () => {
-    await queryClient.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient3.invalidateQueries?.({ queryKey: [ID] });
   };
   const save = async () => {
     setBusy(true);
@@ -9164,14 +10687,14 @@ function PersonalBlock({ game, t }) {
       setBusy(false);
     }
   };
-  return jsxs8("div", {
+  return jsxs10("div", {
     className: "hg-stack hg-stack--sm",
     children: [
-      jsxs8("label", {
+      jsxs10("label", {
         className: "hg-field",
         children: [
-          jsx11("span", { className: "hg-label", children: t("personal.note") }),
-          jsx11("textarea", {
+          jsx13("span", { className: "hg-label", children: t("personal.note") }),
+          jsx13("textarea", {
             className: "hg-textarea",
             rows: 4,
             value: note,
@@ -9183,11 +10706,11 @@ function PersonalBlock({ game, t }) {
           })
         ]
       }),
-      jsxs8("label", {
+      jsxs10("label", {
         className: "hg-field",
         children: [
-          jsx11("span", { className: "hg-label", children: t("personal.tags") }),
-          jsx11(Input, {
+          jsx13("span", { className: "hg-label", children: t("personal.tags") }),
+          jsx13(Input2, {
             value: tags,
             placeholder: t("personal.tags_placeholder"),
             onChange: (event) => {
@@ -9197,13 +10720,13 @@ function PersonalBlock({ game, t }) {
           })
         ]
       }),
-      jsxs8("div", {
+      jsxs10("div", {
         className: "hg-row hg-row--wrap",
         children: [
-          jsxs8("label", {
+          jsxs10("label", {
             className: "hg-check-row",
             children: [
-              jsx11("input", {
+              jsx13("input", {
                 type: "checkbox",
                 checked: queue,
                 onChange: (event) => {
@@ -9211,14 +10734,14 @@ function PersonalBlock({ game, t }) {
                   setQueue(event.target.checked);
                 }
               }),
-              jsx11("span", { children: t("personal.queue") })
+              jsx13("span", { children: t("personal.queue") })
             ]
           }),
-          jsxs8("label", {
+          jsxs10("label", {
             className: "hg-check-row",
             children: [
-              jsx11("span", { children: t("personal.completed") }),
-              jsx11(Input, {
+              jsx13("span", { children: t("personal.completed") }),
+              jsx13(Input2, {
                 type: "date",
                 value: completedAt,
                 onChange: (event) => {
@@ -9230,23 +10753,23 @@ function PersonalBlock({ game, t }) {
           })
         ]
       }),
-      jsxs8("div", {
+      jsxs10("div", {
         className: "hg-row",
         children: [
-          jsx11(Button6, {
+          jsx13(Button8, {
             size: "xs",
             onClick: () => void save(),
             disabled: busy,
             children: t("personal.save")
           }),
-          jsx11(Button6, {
+          jsx13(Button8, {
             variant: "ghost",
             size: "xs",
             onClick: () => void clear(),
             disabled: busy,
             children: t("personal.delete")
           }),
-          saved ? jsx11("span", {
+          saved ? jsx13("span", {
             role: "status",
             "aria-live": "polite",
             className: "hg-note",
@@ -9254,29 +10777,29 @@ function PersonalBlock({ game, t }) {
           }) : null
         ]
       }),
-      error ? jsx11("p", { role: "alert", className: "hg-error", children: error }) : null
+      error ? jsx13("p", { role: "alert", className: "hg-error", children: error }) : null
     ]
   });
 }
 
 // desktop/src/components/blocks/ScreenshotsBlock.js
 import { Skeleton as Skeleton4, host } from "@hermes/plugin-sdk";
-import { jsx as jsx12 } from "react/jsx-runtime";
+import { jsx as jsx14 } from "react/jsx-runtime";
 function ScreenshotsBlock({ error, loading, onOpenShot, screenshots, t }) {
-  if (loading) return jsx12(Skeleton4, { style: { height: "160px" } });
-  if (error) return jsx12(Note, { text: t("errors.steam_unavailable") });
+  if (loading) return jsx14(Skeleton4, { style: { height: "160px" } });
+  if (error) return jsx14(Note, { text: t("errors.steam_unavailable") });
   if (!screenshots?.length) return null;
-  return jsx12("div", {
+  return jsx14("div", {
     className: "hg-shots",
     children: screenshots.slice(0, 6).map(
-      (shot, index) => jsx12(
+      (shot, index) => jsx14(
         "button",
         {
           type: "button",
           className: "hg-shot-button",
           "aria-label": `${t("blocks.screenshots")} ${index + 1}`,
           onClick: () => onOpenShot ? onOpenShot(index) : host.openExternal(shot.full),
-          children: jsx12("img", {
+          children: jsx14("img", {
             src: shot.thumbnail,
             alt: "",
             loading: "lazy",
@@ -9291,28 +10814,28 @@ function ScreenshotsBlock({ error, loading, onOpenShot, screenshots, t }) {
 
 // desktop/src/components/blocks/SeriesBlock.js
 import { Badge as Badge3 } from "@hermes/plugin-sdk";
-import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 function SeriesBlock({ items, limit = 0, onOpen, t }) {
-  if (!items?.length) return jsx13(Note, { text: t("similar.empty") });
+  if (!items?.length) return jsx15(Note, { text: t("similar.empty") });
   const shown = limit > 0 ? items.slice(0, limit) : items;
-  return jsx13("div", {
+  return jsx15("div", {
     className: "hg-stack hg-stack--xs",
     children: shown.map(
-      (game, index) => jsxs9(
+      (game, index) => jsxs11(
         "button",
         {
           type: "button",
           className: "hg-series-row",
           onClick: () => onOpen?.(game),
           children: [
-            jsx13("span", { className: "hg-series-row__index", children: index + 1 }),
-            jsx13(Cover, {
+            jsx15("span", { className: "hg-series-row__index", children: index + 1 }),
+            jsx15(Cover, {
               className: "hg-series-row__cover",
               fallbackClassName: "hg-series-row__cover",
               src: game.cover
             }),
-            jsx13("span", { className: "hg-grow", children: game.title }),
-            game.rating !== null && game.rating !== void 0 ? jsx13(Badge3, { variant: "secondary", children: `${game.rating}/10` }) : null
+            jsx15("span", { className: "hg-grow", children: game.title }),
+            game.rating !== null && game.rating !== void 0 ? jsx15(Badge3, { variant: "secondary", children: `${game.rating}/10` }) : null
           ]
         },
         game.slug
@@ -9323,54 +10846,54 @@ function SeriesBlock({ items, limit = 0, onOpen, t }) {
 
 // desktop/src/components/blocks/SimilarBlock.js
 import { Badge as Badge4, Skeleton as Skeleton5 } from "@hermes/plugin-sdk";
-import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
-  if (loading) return jsx14(Skeleton5, { style: { height: "96px" } });
-  if (error) return jsx14(Note, { text: t("errors.unknown") });
-  if (!items?.length) return jsx14(Note, { text: t("similar.empty") });
+  if (loading) return jsx16(Skeleton5, { style: { height: "96px" } });
+  if (error) return jsx16(Note, { text: t("errors.unknown") });
+  if (!items?.length) return jsx16(Note, { text: t("similar.empty") });
   const groups = similarGroups(items);
   const played = showPlayed ? groups.played : [];
-  if (!groups.fresh.length && !played.length) return jsx14(Note, { text: t("similar.empty") });
-  return jsxs10("div", {
+  if (!groups.fresh.length && !played.length) return jsx16(Note, { text: t("similar.empty") });
+  return jsxs12("div", {
     className: "hg-stack hg-stack--sm",
     children: [group(t("similar.fresh"), groups.fresh), group(t("similar.played"), played)]
   });
   function group(label, list) {
     if (!list.length) return null;
-    return jsxs10("div", {
+    return jsxs12("div", {
       className: "hg-stack hg-stack--xs hg-similar__group",
       children: [
-        jsx14("div", { className: "hg-label", children: label }),
-        jsx14("div", {
+        jsx16("div", { className: "hg-label", children: label }),
+        jsx16("div", {
           className: "hg-similar__grid",
           children: list.map(
-            (item) => jsxs10(
+            (item) => jsxs12(
               "button",
               {
                 type: "button",
                 className: "hg-similar__card",
                 onClick: () => onOpen?.(item),
                 children: [
-                  jsx14(Cover, {
+                  jsx16(Cover, {
                     className: "hg-similar__cover",
                     fallbackClassName: "hg-similar__cover",
                     src: item.cover
                   }),
-                  jsxs10("span", {
+                  jsxs12("span", {
                     className: "hg-grow hg-stack hg-stack--xs",
                     children: [
-                      jsx14("span", { className: "hg-choice__title", children: item.title }),
-                      jsxs10("span", {
+                      jsx16("span", { className: "hg-choice__title", children: item.title }),
+                      jsxs12("span", {
                         className: "hg-chips",
                         children: signalChips(item.signals, t).map(
-                          (chip) => jsx14(Badge4, { variant: "outline", children: chip }, chip)
+                          (chip) => jsx16(Badge4, { variant: "outline", children: chip }, chip)
                         )
                       })
                     ]
                   }),
-                  jsx14("span", {
+                  jsx16("span", {
                     className: "hg-similar__score",
-                    children: jsx14(Badge4, {
+                    children: jsx16(Badge4, {
                       variant: "secondary",
                       children: t("similar.score", { score: item.score })
                     })
@@ -9387,8 +10910,8 @@ function SimilarBlock({ error, items, loading, onOpen, showPlayed = true, t }) {
 }
 
 // desktop/src/components/blocks/SteamBlock.js
-import { Badge as Badge5, Button as Button7, Skeleton as Skeleton6 } from "@hermes/plugin-sdk";
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Badge as Badge5, Button as Button9, Skeleton as Skeleton6 } from "@hermes/plugin-sdk";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
 function SteamBlock({
   data,
   error,
@@ -9402,9 +10925,9 @@ function SteamBlock({
   showTags = true,
   t
 }) {
-  if (loading) return jsx15(Skeleton6, { style: { height: "120px" } });
-  if (error) return jsx15(Note, { text: t("errors.steam_unavailable") });
-  if (!data || !data.available) return jsx15(Note, { text: t("steam.empty") });
+  if (loading) return jsx17(Skeleton6, { style: { height: "120px" } });
+  if (error) return jsx17(Note, { text: t("errors.steam_unavailable") });
+  if (!data || !data.available) return jsx17(Note, { text: t("steam.empty") });
   const { native, converted } = priceParts(data, locale);
   const level = confidenceLabel(data.match);
   const reviews = data.reviews ?? {};
@@ -9412,12 +10935,12 @@ function SteamBlock({
   const positive = Number(reviews.total_positive ?? 0);
   const positiveShare = total ? Math.round(positive / total * 100) : 0;
   const priceContent = [
-    showPrice ? data.price === 0 ? jsx15("span", { className: "hg-price__native", children: t("steam.free") }) : native ? jsx15("span", { className: "hg-price__native", children: native }) : null : null,
-    showPrice && data.discount ? jsx15(Badge5, {
+    showPrice ? data.price === 0 ? jsx17("span", { className: "hg-price__native", children: t("steam.free") }) : native ? jsx17("span", { className: "hg-price__native", children: native }) : null : null,
+    showPrice && data.discount ? jsx17(Badge5, {
       variant: "secondary",
       children: t("steam.discount", { percent: data.discount })
     }) : null,
-    converted ? jsx15("span", {
+    converted ? jsx17("span", {
       className: "hg-note",
       children: t("steam.converted", {
         amount: converted,
@@ -9427,46 +10950,46 @@ function SteamBlock({
       })
     }) : null
   ].filter(Boolean);
-  return jsxs11("div", {
+  return jsxs13("div", {
     className: "hg-stack hg-stack--sm",
     children: [
-      jsxs11("div", {
+      jsxs13("div", {
         className: "hg-row hg-row--wrap",
         children: [
-          jsx15("strong", { children: data.name }),
-          jsx15(Badge5, { variant: "outline", children: t("steam.appid", { appid: data.appid }) }),
-          jsx15(Badge5, {
+          jsx17("strong", { children: data.name }),
+          jsx17(Badge5, { variant: "outline", children: t("steam.appid", { appid: data.appid }) }),
+          jsx17(Badge5, {
             variant: "secondary",
             children: t("steam.region", { region: data.region })
           }),
-          jsx15(Badge5, {
+          jsx17(Badge5, {
             variant: level === "high" ? "secondary" : "outline",
             title: t("steam.confidence", { level: t(`steam.confidence_${level}`) }),
             children: t(`steam.confidence_${level}`)
           })
         ]
       }),
-      priceContent.length || showReviews && total ? jsxs11("div", {
+      priceContent.length || showReviews && total ? jsxs13("div", {
         className: "hg-steam__top",
         children: [
-          priceContent.length ? jsx15("div", {
+          priceContent.length ? jsx17("div", {
             className: "hg-steam__price",
-            children: jsx15("div", { className: "hg-price", children: priceContent })
+            children: jsx17("div", { className: "hg-price", children: priceContent })
           }) : null,
-          showReviews && total ? jsx15("div", {
+          showReviews && total ? jsx17("div", {
             className: "hg-steam__reviews",
-            children: jsxs11("div", {
+            children: jsxs13("div", {
               className: "hg-meter",
               children: [
-                jsx15("span", {
+                jsx17("span", {
                   className: "hg-note",
                   children: t("steam.reviews", { percent: positiveShare, total })
                 }),
-                jsx15("div", {
+                jsx17("div", {
                   className: "hg-meter__track",
                   role: "img",
                   "aria-label": t("steam.reviews", { percent: positiveShare, total }),
-                  children: jsx15("div", {
+                  children: jsx17("div", {
                     className: "hg-meter__fill",
                     style: { width: `${positiveShare}%` }
                   })
@@ -9476,32 +10999,32 @@ function SteamBlock({
           }) : null
         ]
       }) : null,
-      jsx15("div", {
+      jsx17("div", {
         className: "hg-steam__facts",
         children: [
-          showMetacritic && data.metacritic ? jsx15("span", { children: t("steam.metacritic", { score: data.metacritic }) }) : null,
-          data.release ? jsx15("span", { children: t("steam.release", { date: data.release }) }) : null,
-          data.developer ? jsx15("span", { children: t("steam.developer", { name: data.developer }) }) : null,
-          data.owners ? jsx15("span", { children: t("steam.owners", { range: data.owners }) }) : null,
-          data.average_playtime ? jsx15("span", {
+          showMetacritic && data.metacritic ? jsx17("span", { children: t("steam.metacritic", { score: data.metacritic }) }) : null,
+          data.release ? jsx17("span", { children: t("steam.release", { date: data.release }) }) : null,
+          data.developer ? jsx17("span", { children: t("steam.developer", { name: data.developer }) }) : null,
+          data.owners ? jsx17("span", { children: t("steam.owners", { range: data.owners }) }) : null,
+          data.average_playtime ? jsx17("span", {
             children: t("steam.playtime", { hours: Math.round(data.average_playtime / 60) })
           }) : null
         ]
       }),
-      showDescription && data.description ? jsx15("p", { className: "hg-note", children: data.description }) : null,
-      showTags && (data.genres?.length || data.categories?.length || data.tags?.length) ? jsx15("div", {
+      showDescription && data.description ? jsx17("p", { className: "hg-note", children: data.description }) : null,
+      showTags && (data.genres?.length || data.categories?.length || data.tags?.length) ? jsx17("div", {
         className: "hg-chips",
         children: [
           ...(data.genres ?? []).map(
-            (item) => jsx15(Badge5, { variant: "outline", children: item }, `g:${item}`)
+            (item) => jsx17(Badge5, { variant: "outline", children: item }, `g:${item}`)
           ),
           ...(data.categories ?? []).map(
-            (item) => jsx15(Badge5, { variant: "outline", children: item }, `c:${item}`)
+            (item) => jsx17(Badge5, { variant: "outline", children: item }, `c:${item}`)
           ),
-          ...(data.tags ?? []).slice(0, 12).map((item) => jsx15(Badge5, { variant: "outline", children: item }, `t:${item}`))
+          ...(data.tags ?? []).slice(0, 12).map((item) => jsx17(Badge5, { variant: "outline", children: item }, `t:${item}`))
         ]
       }) : null,
-      onRefine ? jsx15(Button7, {
+      onRefine ? jsx17(Button9, {
         variant: "ghost",
         size: "xs",
         onClick: onRefine,
@@ -9566,33 +11089,33 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   const details = blockDetails(config);
   const queries = queryBlocks(blocks);
   const seriesLimit = Number(config?.series?.limit ?? 0);
-  const [shotIndex, setShotIndex] = useState4(null);
-  const detail = useQuery({
+  const [shotIndex, setShotIndex] = useState6(null);
+  const detail = useQuery3({
     queryKey: [ID, "game", game.id],
     queryFn: () => api.game(game.id),
     staleTime: 6e4
   });
   const row = detail.data?.game ?? game;
   const series = detail.data?.series ?? [];
-  const meta = useQuery({
+  const meta = useQuery3({
     queryKey: [ID, "game-meta", row.slug],
     queryFn: () => api.meta([row.slug]),
     enabled: queries.meta,
     staleTime: 10 * 6e4
   });
-  const hltb = useQuery({
+  const hltb = useQuery3({
     queryKey: [ID, "game-hltb", row.title],
     queryFn: () => api.hltb([row.title]),
     enabled: queries.hltb,
     staleTime: 10 * 6e4
   });
-  const steam = useQuery({
+  const steam = useQuery3({
     queryKey: [ID, "game-steam", row.title],
     queryFn: () => api.steamGame(row.title),
     enabled: queries.steam,
     staleTime: 10 * 6e4
   });
-  const similar = useQuery({
+  const similar = useQuery3({
     queryKey: [ID, "game-similar", row.id],
     queryFn: () => api.similar(row.id),
     enabled: queries.similar,
@@ -9613,20 +11136,20 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     const ok = await ctx?.os?.writeClipboard?.(row.title);
     host2.notify({ kind: ok ? "info" : "error", message: ok ? t("game.copied") : row.title });
   };
-  return jsxs12("div", {
+  return jsxs14("div", {
     className: "hg-game-page",
     children: [
       header(),
-      detail.error ? jsx16("div", {
+      detail.error ? jsx18("div", {
         className: "hg-scroll hg-content",
-        children: jsx16(ErrorView, {
+        children: jsx18(ErrorView, {
           error: detail.error,
           onRetry: () => detail.refetch?.(),
           t,
           titleKey: "game.not_found"
         })
       }) : body(),
-      shotIndex !== null && steam.data?.screenshots?.length ? jsx16(ScreenshotViewer, {
+      shotIndex !== null && steam.data?.screenshots?.length ? jsx18(ScreenshotViewer, {
         ctx,
         index: shotIndex,
         onClose: () => setShotIndex(null),
@@ -9637,68 +11160,76 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
     ]
   });
   function header() {
-    return jsx16(PageHeader, {
+    return jsx18(PageHeader, {
       id: "hermes-backloggd:game-header",
       children: [
-        jsx16(Button8, {
+        jsx18(Button10, {
           variant: "ghost",
           size: "icon-xs",
           "aria-label": t("game.back"),
           onClick: onBack,
-          children: jsx16(Codicon2, { name: "arrow-left" })
+          children: jsx18(Codicon2, { name: "arrow-left" })
         }),
-        jsx16("span", { className: "hg-page-header__title", children: row.title }),
-        jsx16("div", { className: "hg-grow" }),
-        row.url ? jsx16(Tip, {
+        jsx18("span", { className: "hg-page-header__title", children: row.title }),
+        jsx18("div", { className: "hg-grow" }),
+        row.url ? jsx18(Tip, {
           label: t("game.open"),
-          children: jsx16(Button8, {
+          children: jsx18(Button10, {
             variant: "ghost",
             size: "icon-xs",
             "aria-label": t("game.open"),
             onClick: () => host2.openExternal(row.url),
-            children: jsx16(Codicon2, { name: "link-external" })
+            children: jsx18(Codicon2, { name: "link-external" })
           })
         }) : null,
-        jsx16(Tip, {
+        jsx18(Tip, {
           label: t("game.copy"),
-          children: jsx16(Button8, {
+          children: jsx18(Button10, {
             variant: "ghost",
             size: "icon-xs",
             "aria-label": t("game.copy"),
             onClick: copyTitle,
-            children: jsx16(Codicon2, { name: "copy" })
+            children: jsx18(Codicon2, { name: "copy" })
           })
         })
       ]
     });
   }
   function body() {
-    return jsx16("div", {
+    return jsx18("div", {
       className: "hg-scroll",
-      children: jsx16("div", {
+      children: jsx18("div", {
         className: "hg-content",
-        children: jsxs12("div", {
+        children: jsxs14("div", {
           className: "hg-game",
           children: [
             hero(),
-            jsx16("div", {
+            jsx18(GameActions, {
+              game: row,
+              t,
+              onChanged: () => {
+                detail.refetch?.();
+                queryClient4.invalidateQueries?.({ queryKey: [ID] });
+              }
+            }),
+            jsx18("div", {
               className: "hg-bento",
               children: sections.map(
-                (item) => jsxs12(
+                (item) => jsxs14(
                   "section",
                   {
                     className: `hg-section hg-section--${item.span}`,
                     children: [
-                      jsx16("div", {
+                      jsx18("div", {
                         className: "hg-section__head",
-                        children: jsx16("h3", {
+                        children: jsx18("h3", {
                           className: "hg-label",
                           children: t(`blocks.${item.id}`)
                         })
                       }),
-                      jsx16("div", {
+                      jsx18("div", {
                         className: "hg-panel",
-                        children: jsx16(ErrorBoundary, { t, children: blockFor(item.id) })
+                        children: jsx18(ErrorBoundary, { t, children: blockFor(item.id) })
                       })
                     ]
                   },
@@ -9717,40 +11248,40 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       hltb: hltb.data?.[row.title],
       t
     });
-    return jsxs12("section", {
+    return jsxs14("section", {
       className: "hg-hero",
       children: [
-        row.cover ? jsx16(Cover, {
+        row.cover ? jsx18(Cover, {
           alt: row.title,
           priority: true,
           className: "hg-hero__cover",
           fallbackClassName: "hg-hero__cover",
           src: row.cover
-        }) : jsx16("div", { className: "hg-hero__cover" }),
-        jsxs12("div", {
+        }) : jsx18("div", { className: "hg-hero__cover" }),
+        jsxs14("div", {
           className: "hg-hero__main",
           children: [
-            jsx16("h1", { className: "hg-hero__title", children: row.title }),
-            jsxs12("div", {
+            jsx18("h1", { className: "hg-hero__title", children: row.title }),
+            jsxs14("div", {
               className: "hg-hero__facts",
               children: [
                 ...(row.statuses ?? []).map(
-                  (status) => jsx16(Badge6, { variant: "outline", children: t(`status.${status}`) }, status)
+                  (status) => jsx18(Badge6, { variant: "outline", children: t(`status.${status}`) }, status)
                 ),
-                row.rating !== null && row.rating !== void 0 ? jsxs12("span", {
+                row.rating !== null && row.rating !== void 0 ? jsxs14("span", {
                   className: "hg-hero__rating",
                   children: [
-                    jsx16(Codicon2, { name: "star-full" }),
+                    jsx18(Codicon2, { name: "star-full" }),
                     t("library.card_rating", { value: row.rating })
                   ]
                 }) : null,
-                row.favorite ? jsx16(Badge6, { variant: "secondary", children: t("library.favorite") }) : null
+                row.favorite ? jsx18(Badge6, { variant: "secondary", children: t("library.favorite") }) : null
               ]
             }),
-            row.franchise ? jsx16("div", { className: "hg-note", children: row.franchise }) : null,
-            summary.length ? jsx16("div", {
+            row.franchise ? jsx18("div", { className: "hg-note", children: row.franchise }) : null,
+            summary.length ? jsx18("div", {
               className: "hg-hero__summary",
-              children: summary.map((item) => jsx16("span", { children: item.text }, item.id))
+              children: summary.map((item) => jsx18("span", { children: item.text }, item.id))
             }) : null
           ]
         })
@@ -9759,7 +11290,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
   }
   function blockFor(id) {
     if (id === "screenshots") {
-      return jsx16(ScreenshotsBlock, {
+      return jsx18(ScreenshotsBlock, {
         error: steam.error,
         loading: queries.steam && steam.isPending,
         onOpenShot: setShotIndex,
@@ -9768,7 +11299,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       });
     }
     if (id === "steam") {
-      return jsx16(SteamBlock, {
+      return jsx18(SteamBlock, {
         data: steam.data,
         error: steam.error,
         loading: queries.steam && steam.isPending,
@@ -9783,7 +11314,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       });
     }
     if (id === "backloggd") {
-      return jsx16(MetaBlock, {
+      return jsx18(MetaBlock, {
         error: meta.error,
         loading: queries.meta && meta.isPending,
         meta: meta.data?.[row.slug],
@@ -9793,10 +11324,10 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       });
     }
     if (id === "personal") {
-      return jsx16(PersonalBlock, { game: row, t });
+      return jsx18(PersonalBlock, { game: row, t });
     }
     if (id === "hltb") {
-      return jsx16(HltbBlock, {
+      return jsx18(HltbBlock, {
         data: hltb.data?.[row.title],
         error: hltb.error,
         loading: queries.hltb && hltb.isPending,
@@ -9804,7 +11335,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       });
     }
     if (id === "similar") {
-      return jsx16(SimilarBlock, {
+      return jsx18(SimilarBlock, {
         error: similar.error,
         items: similar.data?.items,
         loading: queries.similar && similar.isPending,
@@ -9814,7 +11345,7 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
       });
     }
     if (id === "series") {
-      return jsx16(SeriesBlock, {
+      return jsx18(SeriesBlock, {
         items: series,
         limit: seriesLimit,
         onOpen: onOpenGame,
@@ -9826,23 +11357,23 @@ function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
 }
 
 // desktop/src/pages/LibraryPage.js
-import { usePluginI18n as usePluginI18n2, useQuery as useQuery2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback3, useEffect as useEffect5, useLayoutEffect, useMemo, useRef as useRef4, useState as useState5 } from "react";
-import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
+import { usePluginI18n as usePluginI18n2, useQuery as useQuery4 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback3, useEffect as useEffect6, useLayoutEffect, useMemo, useRef as useRef4, useState as useState7 } from "react";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 
 // desktop/src/components/EmptyLibrary.js
-import { Button as Button9, EmptyState } from "@hermes/plugin-sdk";
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Button as Button11, EmptyState } from "@hermes/plugin-sdk";
+import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
 function EmptyLibrary({ onClear, t, variant }) {
   const noMatch = variant === "no-match";
-  return jsxs13("div", {
+  return jsxs15("div", {
     className: "hg-empty",
     children: [
-      jsx17(EmptyState, {
+      jsx19(EmptyState, {
         title: noMatch ? t("library.no_match_title") : t("library.empty_title"),
         description: noMatch ? t("library.no_match_body") : t("library.empty_body")
       }),
-      noMatch ? jsx17(Button9, {
+      noMatch ? jsx19(Button11, {
         variant: "secondary",
         onClick: onClear,
         children: t("library.clear_filters")
@@ -9853,7 +11384,7 @@ function EmptyLibrary({ onClear, t, variant }) {
 
 // desktop/src/components/FilterSidebar.js
 import { Codicon as Codicon3 } from "@hermes/plugin-sdk";
-import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
 
 // desktop/src/lib/filters.js
 var SORTS = SORT_IDS;
@@ -9903,15 +11434,15 @@ function orderedSections(config, counts) {
 function FilterSidebar({ config, filters, onChange, sections, t }) {
   const counts = new Map((sections ?? []).map((item) => [item.id, item.count]));
   const showCounts = config?.appearance?.showSectionCounts !== false;
-  return jsxs14("div", {
+  return jsxs16("div", {
     className: "hg-sidebar",
     children: [
-      jsx18("div", {
+      jsx20("div", {
         className: "hg-rail__group",
         children: orderedSections(config, counts).map((id) => {
           const active = filters.section === id;
           const count = counts.get(id) ?? 0;
-          return jsxs14(
+          return jsxs16(
             "button",
             {
               type: "button",
@@ -9919,23 +11450,23 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
               className: "hg-rail-row",
               onClick: () => onChange({ section: id }),
               children: [
-                jsx18("span", { children: t(`sections.${id}`) }),
-                showCounts ? jsx18("span", { className: "hg-rail-row__count", children: count }) : null
+                jsx20("span", { children: t(`sections.${id}`) }),
+                showCounts ? jsx20("span", { className: "hg-rail-row__count", children: count }) : null
               ]
             },
             id
           );
         })
       }),
-      jsxs14("div", {
+      jsxs16("div", {
         className: "hg-rail__group",
         children: [
-          jsx18("div", { className: "hg-label hg-rail__title", children: t("filters.rating") }),
-          jsxs14("div", {
+          jsx20("div", { className: "hg-label hg-rail__title", children: t("filters.rating") }),
+          jsxs16("div", {
             className: "hg-pills",
             children: [
               ...Array.from({ length: 10 }, (_, index) => 10 - index).map(
-                (value) => jsx18(
+                (value) => jsx20(
                   "button",
                   {
                     type: "button",
@@ -9947,7 +11478,7 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
                   value
                 )
               ),
-              jsx18("button", {
+              jsx20("button", {
                 type: "button",
                 "aria-pressed": filters.rating === NO_RATING,
                 className: "hg-pill",
@@ -9958,14 +11489,14 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
           })
         ]
       }),
-      jsxs14("button", {
+      jsxs16("button", {
         type: "button",
         "aria-pressed": filters.favorites,
         className: "hg-rail-row",
         onClick: () => onChange({ favorites: !filters.favorites }),
         children: [
-          jsx18(Codicon3, { name: "star-full" }),
-          jsx18("span", { children: t("filters.favorites") })
+          jsx20(Codicon3, { name: "star-full" }),
+          jsx20("span", { children: t("filters.favorites") })
         ]
       })
     ]
@@ -9974,7 +11505,7 @@ function FilterSidebar({ config, filters, onChange, sections, t }) {
 
 // desktop/src/components/GameCard.js
 import { Badge as Badge7, Codicon as Codicon4, Skeleton as Skeleton7, host as host3 } from "@hermes/plugin-sdk";
-import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/lib/rating.js
 function ratingTone(rating) {
@@ -10003,40 +11534,40 @@ function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster
   };
   const status = show.status ? statusLabel(game, t) : null;
   const showCommunity = show.community && Boolean(community);
-  return jsxs15("button", {
+  return jsxs17("button", {
     type: "button",
     className: "hg-card",
     "data-focus-id": game.slug,
     onClick: open,
     title: game.title,
     children: [
-      jsxs15("span", {
+      jsxs17("span", {
         className: `hg-card__poster hg-card__poster--${ratio}`,
         children: [
-          jsx19(Cover, {
+          jsx21(Cover, {
             className: "hg-card__img",
             fallback: game.title,
             fallbackClassName: "hg-card__fallback",
             priority,
             src: game.cover
           }),
-          show.favorite && game.favorite ? jsx19("span", {
+          show.favorite && game.favorite ? jsx21("span", {
             className: "hg-card__fav",
             title: t("library.favorite"),
-            children: jsx19(Codicon4, { name: "star-full" })
+            children: jsx21(Codicon4, { name: "star-full" })
           }) : null,
-          show.rating && game.rating !== null && game.rating !== void 0 ? jsx19("span", {
+          show.rating && game.rating !== null && game.rating !== void 0 ? jsx21("span", {
             className: `hg-card__rating ${ratingTone(game.rating)}`,
             children: t("library.card_rating", { value: game.rating })
           }) : null
         ]
       }),
-      show.title ? jsx19("span", { className: "hg-card__title", children: game.title }) : null,
-      status || showCommunity ? jsxs15("span", {
+      show.title ? jsx21("span", { className: "hg-card__title", children: game.title }) : null,
+      status || showCommunity ? jsxs17("span", {
         className: "hg-card__badges",
         children: [
-          status ? jsx19(Badge7, { variant: "secondary", children: status }) : null,
-          showCommunity ? jsx19(Badge7, {
+          status ? jsx21(Badge7, { variant: "secondary", children: status }) : null,
+          showCommunity ? jsx21(Badge7, {
             variant: "outline",
             children: t("library.community", { value: community })
           }) : null
@@ -10048,7 +11579,7 @@ function GameCard({ flags, game, meta, onOpen, priority = false, ratio = "poster
 
 // desktop/src/components/GameRow.js
 import { Badge as Badge8, Codicon as Codicon5, host as host4 } from "@hermes/plugin-sdk";
-import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 function GameRow({ flags, game, meta, onOpen, t }) {
   const community = meta?.[game.slug]?.community_rating;
   const open = () => onOpen ? onOpen(game) : host4.openExternal(game.url);
@@ -10063,7 +11594,7 @@ function GameRow({ flags, game, meta, onOpen, t }) {
   const showStatus = show.status && Boolean(status);
   const showCommunity = show.community && Boolean(community);
   const showFavorite = show.favorite && Boolean(game.favorite);
-  return jsxs16("button", {
+  return jsxs18("button", {
     type: "button",
     className: "hg-list-row",
     "data-focus-id": game.slug,
@@ -10071,26 +11602,26 @@ function GameRow({ flags, game, meta, onOpen, t }) {
     title: game.title,
     "aria-label": show.title ? void 0 : game.title,
     children: [
-      jsx20(Cover, {
+      jsx22(Cover, {
         className: "hg-list-row__cover",
         fallbackClassName: "hg-list-row__cover",
         src: game.cover
       }),
-      jsxs16("span", {
+      jsxs18("span", {
         className: "hg-list-row__main",
         children: [
-          show.title || showFavorite ? jsxs16("span", {
+          show.title || showFavorite ? jsxs18("span", {
             className: "hg-list-row__title",
             children: [
-              show.title ? jsx20("span", { children: game.title }) : null,
-              showFavorite ? jsx20(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
+              show.title ? jsx22("span", { children: game.title }) : null,
+              showFavorite ? jsx22(Codicon5, { name: "star-full", title: t("library.favorite") }) : null
             ]
           }) : null,
-          jsxs16("span", {
+          jsxs18("span", {
             className: "hg-card__badges",
             children: [
-              showStatus ? jsx20(Badge8, { variant: "secondary", children: t(`status.${status}`) }) : null,
-              showCommunity ? jsx20(Badge8, {
+              showStatus ? jsx22(Badge8, { variant: "secondary", children: t(`status.${status}`) }) : null,
+              showCommunity ? jsx22(Badge8, {
                 variant: "outline",
                 children: t("library.community", { value: community })
               }) : null
@@ -10098,7 +11629,7 @@ function GameRow({ flags, game, meta, onOpen, t }) {
           })
         ]
       }),
-      show.rating && game.rating !== null && game.rating !== void 0 ? jsx20("span", {
+      show.rating && game.rating !== null && game.rating !== void 0 ? jsx22("span", {
         className: `hg-list-row__rating ${ratingTone(game.rating)}`,
         children: t("library.card_rating", { value: game.rating })
       }) : null
@@ -10107,32 +11638,32 @@ function GameRow({ flags, game, meta, onOpen, t }) {
 }
 
 // desktop/src/components/Pagination.js
-import { Button as Button10 } from "@hermes/plugin-sdk";
-import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Button as Button12 } from "@hermes/plugin-sdk";
+import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 function Pagination({ limit, offset, onChange, t, total }) {
   const { from, to } = pageLabel(offset, limit, total);
   const prev = Math.max(0, offset - limit);
   const next = offset + limit;
-  return jsxs17("div", {
+  return jsxs19("div", {
     className: "hg-pagination",
     children: [
-      jsx21("span", { className: "hg-pagination__spacer" }),
-      jsx21("span", { className: "hg-num", children: t("library.results", { from, to, total }) }),
-      jsx21(Button10, {
+      jsx23("span", { className: "hg-pagination__spacer" }),
+      jsx23("span", { className: "hg-num", children: t("library.results", { from, to, total }) }),
+      jsx23(Button12, {
         variant: "secondary",
         size: "xs",
         disabled: offset <= 0,
         onClick: () => onChange({ offset: prev }),
         children: t("library.prev")
       }),
-      jsx21(Button10, {
+      jsx23(Button12, {
         variant: "secondary",
         size: "xs",
         disabled: next >= total,
         onClick: () => onChange({ offset: next }),
         children: t("library.next")
       }),
-      next < total ? jsx21(Button10, {
+      next < total ? jsx23(Button12, {
         variant: "ghost",
         size: "xs",
         onClick: () => onChange({ limit: limit + PAGE_SIZES[1], offset: 0 }),
@@ -10144,7 +11675,7 @@ function Pagination({ limit, offset, onChange, t, total }) {
 
 // desktop/src/components/Toolbar.js
 import {
-  Button as Button11,
+  Button as Button13,
   Codicon as Codicon6,
   DropdownMenu,
   DropdownMenuContent,
@@ -10156,8 +11687,8 @@ import {
   SearchField,
   SegmentedControl
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect4, useRef as useRef3 } from "react";
-import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
+import { useEffect as useEffect5, useRef as useRef3 } from "react";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 
 // desktop/src/lib/keys.js
 var EDITABLE = /* @__PURE__ */ new Set(["INPUT", "TEXTAREA", "SELECT"]);
@@ -10184,7 +11715,7 @@ function Toolbar({
 }) {
   const searchRef = useRef3(null);
   const chips = filterChips(filters, t);
-  useEffect4(() => {
+  useEffect5(() => {
     const onKey = (event) => {
       if (!shouldFocusSearch(event)) return;
       event.preventDefault();
@@ -10200,10 +11731,10 @@ function Toolbar({
     if (key === "favorites") onChange({ favorites: false });
     if (key === "q") onChange({ q: "" });
   };
-  return jsxs18("div", {
+  return jsxs20("div", {
     className: "hg-toolbar",
     children: [
-      jsx22(SearchField, {
+      jsx24(SearchField, {
         containerClassName: "hg-toolbar__search",
         inputRef: searchRef,
         placeholder: t("app.search"),
@@ -10212,47 +11743,47 @@ function Toolbar({
         onClear: () => onSearch(""),
         "aria-label": t("app.search")
       }),
-      libraryTotal ? jsx22("span", {
+      libraryTotal ? jsx24("span", {
         className: "hg-note hg-num",
         children: t("app.games_total", { count: libraryTotal })
       }) : null,
       ...chips.map(
-        (chip) => jsxs18(
+        (chip) => jsxs20(
           "button",
           {
             type: "button",
             className: "hg-chip",
             onClick: () => clear(chip.key),
-            children: [jsx22("span", { children: chip.label }), jsx22(Codicon6, { name: "close" })]
+            children: [jsx24("span", { children: chip.label }), jsx24(Codicon6, { name: "close" })]
           },
           chip.key
         )
       ),
-      chips.length ? jsx22(Button11, {
+      chips.length ? jsx24(Button13, {
         variant: "text",
         size: "xs",
         onClick: () => onChange({ section: "all", rating: null, favorites: false, q: "", offset: 0 }),
         children: t("filters.clear")
       }) : null,
-      jsx22("div", { className: "hg-grow" }),
-      jsx22("span", { className: "hg-note hg-num", children: String(total ?? 0) }),
-      jsx22(DropdownMenu, {
+      jsx24("div", { className: "hg-grow" }),
+      jsx24("span", { className: "hg-note hg-num", children: String(total ?? 0) }),
+      jsx24(DropdownMenu, {
         children: [
-          jsx22(DropdownMenuTrigger, {
+          jsx24(DropdownMenuTrigger, {
             asChild: true,
-            children: jsx22(Button11, {
+            children: jsx24(Button13, {
               variant: "secondary",
               size: "xs",
               children: [
-                jsx22(Codicon6, { name: "sort-precedence" }),
-                jsx22("span", { children: t(`sort.${filters.sort}`) })
+                jsx24(Codicon6, { name: "sort-precedence" }),
+                jsx24("span", { children: t(`sort.${filters.sort}`) })
               ]
             })
           }),
-          jsx22(DropdownMenuContent, {
+          jsx24(DropdownMenuContent, {
             align: "end",
             children: options.map(
-              (option) => jsx22(
+              (option) => jsx24(
                 DropdownMenuItem,
                 {
                   onSelect: () => onChange({ sort: option.value, offset: 0 }),
@@ -10264,7 +11795,7 @@ function Toolbar({
           })
         ]
       }),
-      jsx22(SegmentedControl, {
+      jsx24(SegmentedControl, {
         value: view,
         onChange: (next) => onChange({ view: next }),
         options: [
@@ -10272,18 +11803,18 @@ function Toolbar({
           { id: "list", label: t("library.view_list") }
         ]
       }),
-      jsxs18(Popover, {
+      jsxs20(Popover, {
         children: [
-          jsx22(PopoverTrigger, {
+          jsx24(PopoverTrigger, {
             asChild: true,
-            children: jsx22(Button11, {
+            children: jsx24(Button13, {
               className: "hg-library__filters",
               variant: "secondary",
               size: "xs",
-              children: [jsx22(Codicon6, { name: "filter" }), t("filters.show")]
+              children: [jsx24(Codicon6, { name: "filter" }), t("filters.show")]
             })
           }),
-          jsx22(PopoverContent, {
+          jsx24(PopoverContent, {
             align: "end",
             className: "hg-filters-popover",
             children: filtersPanel
@@ -10307,11 +11838,11 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   const api = getApi();
   const storage = ctx?.storage;
   const scrollRef = useRef4(null);
-  const [filters, setFilters] = useState5(() => ({
+  const [filters, setFilters] = useState7(() => ({
     ...defaultFilters(config),
     ...loadPrefs(storage)
   }));
-  useEffect5(() => {
+  useEffect6(() => {
     setFilters((current) => {
       if (current.q === query) return current;
       scrollMemory = 0;
@@ -10326,15 +11857,15 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       return next;
     });
   }, []);
-  useEffect5(() => {
+  useEffect6(() => {
     savePrefs(storage, filters);
   }, [filters, storage]);
-  const overview = useQuery2({
+  const overview = useQuery4({
     queryKey: [ID, "overview"],
     queryFn: () => api.overview(),
     staleTime: 3e4
   });
-  useEffect5(() => {
+  useEffect6(() => {
     const sections = overview.data?.sections;
     if (!sections) return;
     const counts = new Map(sections.map((item) => [item.id, item.count]));
@@ -10342,7 +11873,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
       update({ section: "all" });
     }
   }, [config, filters.section, overview.data, update]);
-  const games = useQuery2({
+  const games = useQuery4({
     queryKey: [ID, "games", filters],
     queryFn: () => api.games({
       section: filters.section,
@@ -10363,7 +11894,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   }, [items.length]);
   const slugs = useMemo(() => items.map((game) => game.slug), [items]);
   const flags = cardFlags(config);
-  const meta = useQuery2({
+  const meta = useQuery4({
     queryKey: [ID, "meta", slugs.join(",")],
     queryFn: () => api.meta(slugs),
     enabled: flags.community && slugs.length > 0,
@@ -10371,9 +11902,9 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   });
   const clear = () => update({ section: "all", rating: null, favorites: false, q: "", offset: 0 });
   if (games.error) {
-    return jsx23("div", {
+    return jsx25("div", {
       className: "hg-scroll hg-content",
-      children: jsx23(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t })
+      children: jsx25(ErrorView, { error: games.error, onRetry: () => games.refetch?.(), t })
     });
   }
   const total = games.data?.total ?? 0;
@@ -10391,21 +11922,21 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     "--hg-card-radius": `${cardRadius}px`,
     "--hg-cover-radius": `${coverRadius}px`
   };
-  const sidebar = jsx23(FilterSidebar, {
+  const sidebar = jsx25(FilterSidebar, {
     config,
     filters,
     onChange: update,
     sections: overview.data?.sections,
     t
   });
-  return jsxs19("div", {
+  return jsxs21("div", {
     className: "hg-library",
     children: [
-      jsx23("nav", { className: "hg-rail", "aria-label": t("a11y.filters"), children: sidebar }),
-      jsxs19("div", {
+      jsx25("nav", { className: "hg-rail", "aria-label": t("a11y.filters"), children: sidebar }),
+      jsxs21("div", {
         className: "hg-library__main",
         children: [
-          jsx23(Toolbar, {
+          jsx25(Toolbar, {
             filters,
             filtersPanel: sidebar,
             libraryTotal,
@@ -10416,7 +11947,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
             total,
             view: filters.view
           }),
-          jsx23("div", {
+          jsx25("div", {
             ref: scrollRef,
             className: "hg-library__scroll",
             onScroll: (event) => {
@@ -10424,7 +11955,7 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
             },
             children: body()
           }),
-          total ? jsx23(Pagination, {
+          total ? jsx25(Pagination, {
             limit: filters.limit,
             offset: filters.offset,
             onChange: update,
@@ -10437,28 +11968,28 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   });
   function body() {
     if (loading) {
-      return jsx23(LibrarySkeleton, { t, count: 12, view: filters.view, style: gridStyle, ratio: coverRatio });
+      return jsx25(LibrarySkeleton, { t, count: 12, view: filters.view, style: gridStyle, ratio: coverRatio });
     }
     if (!items.length) {
-      return jsx23(EmptyLibrary, {
+      return jsx25(EmptyLibrary, {
         variant: libraryTotal > 0 || filters.q ? "no-match" : "empty",
         onClear: clear,
         t
       });
     }
     if (filters.view === "list") {
-      return jsx23("div", {
+      return jsx25("div", {
         className: "hg-list",
         children: items.map(
-          (game) => jsx23(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug)
+          (game) => jsx25(GameRow, { flags, game, meta: meta.data, onOpen, t }, game.slug)
         )
       });
     }
-    return jsx23("div", {
+    return jsx25("div", {
       className: "hg-grid",
       style: gridStyle,
       children: items.map(
-        (game, index) => jsx23(
+        (game, index) => jsx25(
           GameCard,
           { flags, game, meta: meta.data, onOpen, priority: index < 8, ratio: coverRatio, t },
           game.slug
@@ -10469,11 +12000,11 @@ function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
 }
 
 // desktop/src/pages/StatsPage.js
-import { EmptyState as EmptyState2, Skeleton as Skeleton8, usePluginI18n as usePluginI18n3, useQuery as useQuery3 } from "@hermes/plugin-sdk";
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { EmptyState as EmptyState2, Skeleton as Skeleton8, usePluginI18n as usePluginI18n3, useQuery as useQuery5 } from "@hermes/plugin-sdk";
+import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/BarChart.js
-import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/lib/charts.js
 function donutSegments(partition) {
@@ -10500,27 +12031,27 @@ function round(value) {
 // desktop/src/components/charts/BarChart.js
 function BarChart({ items }) {
   const { bars } = barScale(items.map((item) => item.value));
-  return jsx24("div", {
+  return jsx26("div", {
     className: "hg-chart",
     children: items.map(
-      (item, index) => jsxs20(
+      (item, index) => jsxs22(
         "div",
         {
           className: "hg-chart__row",
           children: [
-            jsx24("span", {
+            jsx26("span", {
               className: "hg-chart__label",
               title: item.label,
               children: item.label
             }),
-            jsx24("div", {
+            jsx26("div", {
               className: "hg-chart__track",
-              children: jsx24("div", {
+              children: jsx26("div", {
                 className: "hg-chart__fill",
                 style: { width: `${Math.round(bars[index] * 100)}%`, background: item.color }
               })
             }),
-            jsx24("span", { className: "hg-chart__value", children: item.value })
+            jsx26("span", { className: "hg-chart__value", children: item.value })
           ]
         },
         item.key ?? item.label
@@ -10530,7 +12061,7 @@ function BarChart({ items }) {
 }
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 var PALETTE = [
   "var(--ui-accent)",
   "var(--ui-blue)",
@@ -10545,17 +12076,17 @@ function Donut({ labels, segments, size = 148 }) {
   const radius = 46;
   const circumference = 2 * Math.PI * radius;
   const total = segments.reduce((sum, item) => sum + item.count, 0);
-  return jsxs21("figure", {
+  return jsxs23("figure", {
     className: "hg-donut",
     children: [
-      jsxs21("svg", {
+      jsxs23("svg", {
         width: size,
         height: size,
         viewBox: "0 0 120 120",
         role: "img",
         "aria-label": labels.aria,
         children: [
-          jsx25("circle", {
+          jsx27("circle", {
             cx: 60,
             cy: 60,
             r: radius,
@@ -10564,7 +12095,7 @@ function Donut({ labels, segments, size = 148 }) {
             strokeWidth: 14
           }),
           ...segments.map(
-            (segment, index) => jsx25(
+            (segment, index) => jsx27(
               "circle",
               {
                 cx: 60,
@@ -10580,7 +12111,7 @@ function Donut({ labels, segments, size = 148 }) {
               segment.id
             )
           ),
-          jsx25("text", {
+          jsx27("text", {
             x: 60,
             y: 58,
             textAnchor: "middle",
@@ -10589,7 +12120,7 @@ function Donut({ labels, segments, size = 148 }) {
             fill: "var(--ui-text-primary)",
             children: total
           }),
-          jsx25("text", {
+          jsx27("text", {
             x: 60,
             y: 72,
             textAnchor: "middle",
@@ -10599,23 +12130,23 @@ function Donut({ labels, segments, size = 148 }) {
           })
         ]
       }),
-      jsx25("figcaption", {
+      jsx27("figcaption", {
         className: "hg-donut__legend",
         children: segments.map(
-          (segment, index) => jsxs21(
+          (segment, index) => jsxs23(
             "div",
             {
               className: "hg-donut__item",
               children: [
-                jsx25("span", {
+                jsx27("span", {
                   className: "hg-donut__swatch",
                   style: { background: PALETTE[index % PALETTE.length] }
                 }),
-                jsx25("span", {
+                jsx27("span", {
                   className: "hg-donut__name",
                   children: labels.byId[segment.id] ?? segment.id
                 }),
-                jsx25("span", {
+                jsx27("span", {
                   className: "hg-donut__count",
                   children: `${segment.count} \xB7 ${segment.pct}%`
                 })
@@ -10630,29 +12161,29 @@ function Donut({ labels, segments, size = 148 }) {
 }
 
 // desktop/src/components/charts/Histogram.js
-import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 var HEIGHT = 72;
 function Histogram({ items, label }) {
   const { max } = barScale(items.map((item) => item.count));
-  return jsx26("figure", {
+  return jsx28("figure", {
     className: "hg-hist",
     role: "img",
     "aria-label": label,
     children: items.map(
-      (item) => jsxs22(
+      (item) => jsxs24(
         "div",
         {
           className: "hg-hist__col",
           title: `${item.rating}: ${item.count}`,
           children: [
-            jsx26("div", {
+            jsx28("div", {
               className: "hg-hist__bar",
               style: {
                 height: `${Math.round(item.count / max * HEIGHT)}px`,
                 minHeight: item.count ? "2px" : "0"
               }
             }),
-            jsx26("span", {
+            jsx28("span", {
               className: "hg-hist__tick",
               children: item.rating === "unrated" ? "\u2014" : item.rating
             })
@@ -10665,14 +12196,14 @@ function Histogram({ items, label }) {
 }
 
 // desktop/src/components/charts/StatTile.js
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function StatTile({ hint, label, value }) {
-  return jsxs23("div", {
+  return jsxs25("div", {
     className: "hg-tile",
     children: [
-      jsx27("span", { className: "hg-tile__label", children: label }),
-      jsx27("span", { className: "hg-tile__value", children: value }),
-      hint ? jsx27("span", { className: "hg-tile__hint", children: hint }) : null
+      jsx29("span", { className: "hg-tile__label", children: label }),
+      jsx29("span", { className: "hg-tile__value", children: value }),
+      hint ? jsx29("span", { className: "hg-tile__hint", children: hint }) : null
     ]
   });
 }
@@ -10706,12 +12237,12 @@ var BANDS = [
 function StatsPage({ config, onOpenGame }) {
   const t = makeT(usePluginI18n3(ID));
   const api = getApi();
-  const stats = useQuery3({
+  const stats = useQuery5({
     queryKey: [ID, "stats"],
     queryFn: () => api.stats(),
     staleTime: 3e4
   });
-  const historyQuery = useQuery3({
+  const historyQuery = useQuery5({
     queryKey: [ID, "history"],
     queryFn: () => api.history(),
     staleTime: 3e4
@@ -10719,11 +12250,11 @@ function StatsPage({ config, onOpenGame }) {
   const visible = new Set(visibleStatCards(config));
   const limits = statLimits(config);
   if (stats.error) {
-    return jsx28("div", {
+    return jsx30("div", {
       className: "hg-scroll",
-      children: jsx28("div", {
+      children: jsx30("div", {
         className: "hg-content",
-        children: jsx28(ErrorView, {
+        children: jsx30(ErrorView, {
           error: stats.error,
           onRetry: () => stats.refetch?.(),
           t,
@@ -10732,15 +12263,15 @@ function StatsPage({ config, onOpenGame }) {
       })
     });
   }
-  if (stats.isPending) return jsx28(StatsSkeleton, { t });
+  if (stats.isPending) return jsx30(StatsSkeleton, { t });
   if (visible.size === 0) {
-    return jsx28("div", {
+    return jsx30("div", {
       className: "hg-scroll",
-      children: jsx28("div", {
+      children: jsx30("div", {
         className: "hg-content",
-        children: jsx28("div", {
+        children: jsx30("div", {
           className: "hg-empty",
-          children: jsx28(EmptyState2, {
+          children: jsx30(EmptyState2, {
             title: t("stats.all_hidden")
           })
         })
@@ -10750,13 +12281,13 @@ function StatsPage({ config, onOpenGame }) {
   const data = stats.data ?? {};
   const totals = data.totals ?? {};
   if (!totals.total) {
-    return jsx28("div", {
+    return jsx30("div", {
       className: "hg-scroll",
-      children: jsx28("div", {
+      children: jsx30("div", {
         className: "hg-content",
-        children: jsx28("div", {
+        children: jsx30("div", {
           className: "hg-empty",
-          children: jsx28(EmptyState2, {
+          children: jsx30(EmptyState2, {
             title: t("stats.empty"),
             description: t("stats.empty_body")
           })
@@ -10771,7 +12302,7 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.partition",
-        jsx28(Donut, {
+        jsx30(Donut, {
           segments,
           labels: {
             aria: t("stats.partition"),
@@ -10788,7 +12319,7 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.bands",
-        jsx28(BarChart, {
+        jsx30(BarChart, {
           items: BANDS.map((band) => ({
             key: band.key,
             label: t(band.labelKey),
@@ -10803,7 +12334,7 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.histogram",
-        jsx28(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
+        jsx30(Histogram, { items: data.rating_histogram ?? [], label: t("stats.histogram") })
       )
     );
   }
@@ -10811,17 +12342,17 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.genres",
-        jsxs24("div", {
+        jsxs26("div", {
           className: "hg-stack hg-stack--sm",
           children: [
-            jsx28(BarChart, {
+            jsx30(BarChart, {
               items: (data.genres ?? []).slice(0, limits.genres).map((item) => ({
                 key: item.name,
                 label: item.name,
                 value: item.count
               }))
             }),
-            jsx28("p", {
+            jsx30("p", {
               className: "hg-note",
               children: t("stats.coverage", {
                 count: data.coverage?.meta ?? 0,
@@ -10837,7 +12368,7 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.lengths",
-        jsx28(BarChart, {
+        jsx30(BarChart, {
           items: (data.lengths ?? []).map((item) => ({
             key: item.id,
             label: t(`stats.${item.id}`),
@@ -10851,7 +12382,7 @@ function StatsPage({ config, onOpenGame }) {
     charts.push(
       card(
         "stats.years",
-        jsx28(BarChart, {
+        jsx30(BarChart, {
           items: (data.years ?? []).slice(0, limits.years).map((item) => ({
             key: String(item.year),
             label: String(item.year),
@@ -10861,12 +12392,12 @@ function StatsPage({ config, onOpenGame }) {
       )
     );
   }
-  return jsx28("div", {
+  return jsx30("div", {
     className: "hg-scroll",
-    children: jsxs24("div", {
+    children: jsxs26("div", {
       className: "hg-content hg-stack",
       children: [
-        visible.has("tiles") ? jsxs24("div", {
+        visible.has("tiles") ? jsxs26("div", {
           className: "hg-tiles",
           children: [
             tile("stats.total", totals.total),
@@ -10877,17 +12408,17 @@ function StatsPage({ config, onOpenGame }) {
             tile("stats.dropped", dropped)
           ]
         }) : null,
-        charts.length ? jsx28("div", { className: "hg-charts", children: charts }) : null,
+        charts.length ? jsx30("div", { className: "hg-charts", children: charts }) : null,
         visible.has("budget") && data.budget ? section("stats.budget", budgetView(data.budget)) : null,
         visible.has("history") ? section("stats.history", historyView()) : null,
         visible.has("series") ? section("stats.series", seriesTable(data.series ?? [], limits.series)) : null,
         visible.has("top") ? section("stats.top", topPodium(data.top_games ?? [], limits.top)) : null,
         visible.has("recent") ? section(
           "stats.recent",
-          jsx28("div", {
+          jsx30("div", {
             className: "hg-chips",
             children: (data.recent ?? []).map(
-              (game) => jsx28(
+              (game) => jsx30(
                 "button",
                 {
                   type: "button",
@@ -10902,10 +12433,10 @@ function StatsPage({ config, onOpenGame }) {
         ) : null,
         visible.has("dropped") && data.dropped?.length ? section(
           "stats.dropped_title",
-          jsx28("div", {
+          jsx30("div", {
             className: "hg-chips",
             children: data.dropped.map(
-              (game) => jsx28(
+              (game) => jsx30(
                 "button",
                 {
                   type: "button",
@@ -10927,14 +12458,14 @@ function StatsPage({ config, onOpenGame }) {
       ["wishlist", "stats.budget_wishlist"],
       ["completed", "stats.budget_completed"]
     ];
-    return jsxs24("div", {
+    return jsxs26("div", {
       className: "hg-stack hg-stack--sm",
       children: [
-        jsx28("div", {
+        jsx30("div", {
           className: "hg-tiles",
           children: rows.map(([key, labelKey]) => {
             const bucket = budget?.[key] ?? {};
-            return jsx28(
+            return jsx30(
               StatTile,
               {
                 label: t(labelKey),
@@ -10945,7 +12476,7 @@ function StatsPage({ config, onOpenGame }) {
             );
           })
         }),
-        jsx28("p", {
+        jsx30("p", {
           className: "hg-note",
           children: t("stats.budget_coverage", {
             covered: budget?.coverage?.with_hltb ?? 0,
@@ -10957,34 +12488,34 @@ function StatsPage({ config, onOpenGame }) {
   }
   function historyView() {
     if (historyQuery.error) {
-      return jsx28("p", {
+      return jsx30("p", {
         role: "alert",
         className: "hg-error",
         children: errorText(t, historyQuery.error)
       });
     }
-    if (historyQuery.isPending) return jsx28(Skeleton8, { style: { height: "80px" } });
+    if (historyQuery.isPending) return jsx30(Skeleton8, { style: { height: "80px" } });
     const history = historyQuery.data ?? {};
     const snapshots = history.snapshots ?? [];
     if (!snapshots.length) {
-      return jsx28("p", { className: "hg-note", children: t("stats.history_empty") });
+      return jsx30("p", { className: "hg-note", children: t("stats.history_empty") });
     }
     const diff = history.latest_diff;
     const insights = history.insights ?? [];
-    return jsxs24("div", {
+    return jsxs26("div", {
       className: "hg-stack hg-stack--sm",
       children: [
-        insights.length ? jsx28("div", {
+        insights.length ? jsx30("div", {
           className: "hg-chips",
           children: insights.map(
-            (item, index) => jsx28(
+            (item, index) => jsx30(
               "span",
               { className: "hg-note", children: t(`stats.insight_${item.code}`, item.params) },
               `${item.code}-${index}`
             )
           )
         }) : null,
-        diff ? jsxs24("div", {
+        diff ? jsxs26("div", {
           className: "hg-stack hg-stack--xs",
           children: [
             diffRow("stats.history_added", diff.added),
@@ -10993,12 +12524,12 @@ function StatsPage({ config, onOpenGame }) {
             ratingRow(diff.rating_changed)
           ].filter(Boolean)
         }) : null,
-        jsxs24("div", {
+        jsxs26("div", {
           className: "hg-stack hg-stack--xs",
           children: [
-            jsx28("span", { className: "hg-label", children: t("stats.history_snapshots") }),
+            jsx30("span", { className: "hg-label", children: t("stats.history_snapshots") }),
             ...snapshots.slice(-5).reverse().map(
-              (item) => jsx28(
+              (item) => jsx30(
                 "p",
                 {
                   className: "hg-note",
@@ -11016,74 +12547,74 @@ function StatsPage({ config, onOpenGame }) {
     if (!items?.length) return null;
     const names = items.slice(0, 6).map((item) => item.title).join(", ");
     const more = items.length > 6 ? ` +${items.length - 6}` : "";
-    return jsxs24("p", {
+    return jsxs26("p", {
       className: "hg-note",
-      children: [jsx28("strong", { children: `${t(labelKey)}: ` }), `${names}${more}`]
+      children: [jsx30("strong", { children: `${t(labelKey)}: ` }), `${names}${more}`]
     });
   }
   function ratingRow(items) {
     if (!items?.length) return null;
     const text = items.slice(0, 6).map((item) => `${item.title} ${item.from ?? "\u2014"} \u2192 ${item.to ?? "\u2014"}`).join(", ");
-    return jsxs24("p", {
+    return jsxs26("p", {
       className: "hg-note",
-      children: [jsx28("strong", { children: `${t("stats.history_rating")}: ` }), text]
+      children: [jsx30("strong", { children: `${t("stats.history_rating")}: ` }), text]
     });
   }
   function tile(labelKey, value, hint) {
-    return jsx28(StatTile, { label: t(labelKey), value, hint }, labelKey);
+    return jsx30(StatTile, { label: t(labelKey), value, hint }, labelKey);
   }
   function card(labelKey, children) {
-    return jsxs24(
+    return jsxs26(
       "section",
       {
         className: "hg-section hg-chart-card",
-        children: [jsx28("h3", { className: "hg-label", children: t(labelKey) }), children]
+        children: [jsx30("h3", { className: "hg-label", children: t(labelKey) }), children]
       },
       labelKey
     );
   }
   function section(labelKey, children) {
-    return jsxs24(
+    return jsxs26(
       "section",
       {
         className: "hg-section",
         children: [
-          jsx28("h3", { className: "hg-label", children: t(labelKey) }),
-          jsx28("div", { className: "hg-panel", children })
+          jsx30("h3", { className: "hg-label", children: t(labelKey) }),
+          jsx30("div", { className: "hg-panel", children })
         ]
       },
       labelKey
     );
   }
   function seriesTable(rows, limit) {
-    if (!rows.length) return jsx28("p", { className: "hg-note", children: "\u2014" });
-    return jsxs24("div", {
+    if (!rows.length) return jsx30("p", { className: "hg-note", children: "\u2014" });
+    return jsxs26("div", {
       className: "hg-table hg-table--series",
       children: [
-        jsxs24("div", {
+        jsxs26("div", {
           className: "hg-table__row hg-table__head",
           children: [
-            jsx28("span", {}),
-            jsx28("span", { className: "hg-table__num", children: t("stats.series_count") }),
-            jsx28("span", { className: "hg-table__num", children: t("stats.series_completed") }),
-            jsx28("span", { className: "hg-table__num", children: t("stats.series_avg") }),
-            jsx28("span", { children: t("stats.series_best") })
+            jsx30("span", {}),
+            jsx30("span", { className: "hg-table__num", children: t("stats.series_count") }),
+            jsx30("span", { className: "hg-table__num", children: t("stats.series_completed") }),
+            jsx30("span", { className: "hg-table__num", children: t("stats.series_avg") }),
+            jsx30("span", { children: t("stats.series_best") })
           ]
         }),
         ...rows.slice(0, limit).map(
-          (row) => jsxs24(
+          (row) => jsxs26(
             "div",
             {
               className: "hg-table__row",
               children: [
-                jsx28("span", { className: "hg-table__name", title: row.name, children: row.name }),
-                jsx28("span", { className: "hg-table__num", children: row.count }),
-                jsx28("span", { className: "hg-table__num", children: row.completed }),
-                jsx28("span", {
+                jsx30("span", { className: "hg-table__name", title: row.name, children: row.name }),
+                jsx30("span", { className: "hg-table__num", children: row.count }),
+                jsx30("span", { className: "hg-table__num", children: row.completed }),
+                jsx30("span", {
                   className: "hg-table__num",
                   children: row.avg ? `${row.avg}/10` : "\u2014"
                 }),
-                jsx28("span", {
+                jsx30("span", {
                   className: "hg-table__name",
                   title: row.best || "",
                   children: row.best || "\u2014"
@@ -11097,10 +12628,10 @@ function StatsPage({ config, onOpenGame }) {
     });
   }
   function topPodium(games, limit) {
-    return jsx28("div", {
+    return jsx30("div", {
       className: "hg-top",
       children: games.slice(0, limit).map(
-        (game) => jsxs24(
+        (game) => jsxs26(
           "button",
           {
             type: "button",
@@ -11108,13 +12639,13 @@ function StatsPage({ config, onOpenGame }) {
             "data-focus-id": game.slug,
             onClick: () => onOpenGame?.(game),
             children: [
-              jsx28(Cover, {
+              jsx30(Cover, {
                 className: "hg-top__cover",
                 fallbackClassName: "hg-top__cover",
                 src: game.cover
               }),
-              jsx28("span", { className: "hg-top__title", title: game.title, children: game.title }),
-              jsx28("span", {
+              jsx30("span", { className: "hg-top__title", title: game.title, children: game.title }),
+              jsx30("span", {
                 className: "hg-top__meta",
                 children: t("library.card_rating", { value: game.rating })
               })
@@ -11128,18 +12659,18 @@ function StatsPage({ config, onOpenGame }) {
 }
 
 // desktop/src/pages/Onboarding.js
-import { Badge as Badge9, Button as Button12, Codicon as Codicon7, Input as Input2, Loader as Loader2 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback4, useEffect as useEffect6, useState as useState6 } from "react";
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
+import { Badge as Badge9, Button as Button14, Codicon as Codicon7, Input as Input3, Loader as Loader2 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback4, useEffect as useEffect7, useState as useState8 } from "react";
+import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   const api = getApi();
-  const [step, setStep] = useState6(initialStep ?? "connect");
-  const [value, setValue] = useState6("");
-  const [profile, setProfile] = useState6(null);
-  const [busy, setBusy] = useState6(false);
-  const [error, setError] = useState6(null);
-  const [syncing, setSyncing] = useState6(false);
-  const [progress, setProgress] = useState6(null);
+  const [step, setStep] = useState8(initialStep ?? "connect");
+  const [value, setValue] = useState8("");
+  const [profile, setProfile] = useState8(null);
+  const [busy, setBusy] = useState8(false);
+  const [error, setError] = useState8(null);
+  const [syncing, setSyncing] = useState8(false);
+  const [progress, setProgress] = useState8(null);
   const valid = validateAccountInput(value);
   const connect = useCallback4(async () => {
     if (!valid || busy) return;
@@ -11168,7 +12699,7 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
       setBusy(false);
     }
   }, [api, profile, t, username]);
-  useEffect6(() => {
+  useEffect7(() => {
     if (!syncing || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -11199,42 +12730,42 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
   if (step === "sync") {
     const name = profile?.username || username;
     const total = profile?.counts?.total;
-    return jsx29("div", {
+    return jsx31("div", {
       className: "hg-onboard",
       dir,
-      children: jsxs25("div", {
+      children: jsxs27("div", {
         className: "hg-onboard__card",
         children: [
           icon(),
-          jsx29("h2", { className: "hg-onboard__title", children: t("onboarding.sync_title") }),
-          jsx29("p", { className: "hg-onboard__body", children: t("onboarding.sync_body") }),
-          jsxs25("div", {
+          jsx31("h2", { className: "hg-onboard__title", children: t("onboarding.sync_title") }),
+          jsx31("p", { className: "hg-onboard__body", children: t("onboarding.sync_body") }),
+          jsxs27("div", {
             className: "hg-onboard__account",
             children: [
-              profile?.avatar ? jsx29("img", { src: profile.avatar, alt: "", className: "hg-onboard__avatar" }) : null,
-              jsxs25("div", {
+              profile?.avatar ? jsx31("img", { src: profile.avatar, alt: "", className: "hg-onboard__avatar" }) : null,
+              jsxs27("div", {
                 className: "hg-grow",
                 children: [
-                  jsx29("div", { children: profile?.display_name || name }),
-                  jsx29("div", { className: "hg-note", children: `@${name}` })
+                  jsx31("div", { children: profile?.display_name || name }),
+                  jsx31("div", { className: "hg-note", children: `@${name}` })
                 ]
               }),
-              total ? jsx29(Badge9, { variant: "secondary", children: String(total) }) : null
+              total ? jsx31(Badge9, { variant: "secondary", children: String(total) }) : null
             ]
           }),
-          error ? jsx29("p", { role: "alert", className: "hg-error", children: error }) : null,
-          syncing ? jsxs25("div", {
+          error ? jsx31("p", { role: "alert", className: "hg-error", children: error }) : null,
+          syncing ? jsxs27("div", {
             role: "status",
             "aria-live": "polite",
             className: "hg-onboard__progress",
             children: [
-              jsx29(Loader2, { className: "hg-onboard__spinner", "aria-hidden": "true" }),
-              jsxs25("div", {
+              jsx31(Loader2, { className: "hg-onboard__spinner", "aria-hidden": "true" }),
+              jsxs27("div", {
                 children: [
-                  jsx29("div", {
+                  jsx31("div", {
                     children: progress?.phase ? format(t("library.sync_progress"), { phase: progress.phase }) : t("library.sync_running")
                   }),
-                  progress?.games ? jsx29("div", {
+                  progress?.games ? jsx31("div", {
                     children: format(t("onboarding.sync_games"), {
                       count: progress.games
                     })
@@ -11243,22 +12774,22 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
               })
             ]
           }) : null,
-          jsxs25("div", {
+          jsxs27("div", {
             className: "hg-row hg-row--wrap",
             children: [
-              jsx29(Button12, {
+              jsx31(Button14, {
                 onClick: startSync,
                 disabled: busy || syncing,
                 children: syncing ? t("library.sync_running") : t("onboarding.start_sync")
               }),
-              syncing ? jsx29(Button12, {
+              syncing ? jsx31(Button14, {
                 variant: "ghost",
                 onClick: () => api.cancelSync().catch(() => {
                 }),
                 disabled: busy,
                 children: t("library.cancel_sync")
               }) : null,
-              step === "sync" && profile ? jsx29(Button12, {
+              step === "sync" && profile ? jsx31(Button14, {
                 variant: "ghost",
                 onClick: () => {
                   setProfile(null);
@@ -11273,45 +12804,45 @@ function Onboarding({ ctx, dir, onDone, step: initialStep, t, username }) {
       })
     });
   }
-  return jsx29("div", {
+  return jsx31("div", {
     className: "hg-onboard",
     dir,
-    children: jsxs25("div", {
+    children: jsxs27("div", {
       className: "hg-onboard__card",
       children: [
         icon(),
-        jsx29("h2", { className: "hg-onboard__title", children: t("onboarding.title") }),
-        jsx29("p", { className: "hg-onboard__body", children: t("onboarding.body") }),
-        jsxs25("form", {
+        jsx31("h2", { className: "hg-onboard__title", children: t("onboarding.title") }),
+        jsx31("p", { className: "hg-onboard__body", children: t("onboarding.body") }),
+        jsxs27("form", {
           className: "hg-onboard__form",
           onSubmit: (event) => {
             event.preventDefault();
             connect();
           },
           children: [
-            jsx29(Input2, {
+            jsx31(Input3, {
               value,
               placeholder: t("onboarding.placeholder"),
               "aria-label": t("onboarding.placeholder"),
               onChange: (event) => setValue(event.target.value),
               autoFocus: true
             }),
-            jsx29(Button12, {
+            jsx31(Button14, {
               type: "submit",
               disabled: !valid || busy,
               children: t("onboarding.connect")
             })
           ]
         }),
-        error ? jsx29("p", { role: "alert", className: "hg-error", children: error }) : null,
-        jsx29("p", { className: "hg-onboard__body", children: t("onboarding.hint") })
+        error ? jsx31("p", { role: "alert", className: "hg-error", children: error }) : null,
+        jsx31("p", { className: "hg-onboard__body", children: t("onboarding.hint") })
       ]
     })
   });
   function icon() {
-    return jsx29("div", {
+    return jsx31("div", {
       className: "hg-onboard__icon",
-      children: jsx29(Codicon7, { name: "game" })
+      children: jsx31(Codicon7, { name: "game" })
     });
   }
 }
@@ -11326,37 +12857,37 @@ function App({ ctx, initialTab, initialPlaying = false }) {
   const { locale } = useI18n();
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
   const api = getApi();
-  const [tab, setTab] = useState7(() => initialTab ?? loadTab(ctx?.storage));
-  const [search, setSearch] = useState7("");
-  const [debounced, setDebounced] = useState7("");
-  const [forceConnect, setForceConnect] = useState7(false);
-  const [openGame, setOpenGame] = useState7(null);
-  const [playing, setPlaying] = useState7(Boolean(initialPlaying));
-  const [sync, setSync] = useState7(null);
+  const [tab, setTab] = useState9(() => initialTab ?? loadTab(ctx?.storage));
+  const [search, setSearch] = useState9("");
+  const [debounced, setDebounced] = useState9("");
+  const [forceConnect, setForceConnect] = useState9(false);
+  const [openGame, setOpenGame] = useState9(null);
+  const [playing, setPlaying] = useState9(Boolean(initialPlaying));
+  const [sync, setSync] = useState9(null);
   const pendingFocus = useRef5("");
   const cancelFocus = useRef5(null);
   const finishedSync = useRef5("");
   const autoTried = useRef5(false);
-  const health = useQuery4({
+  const health = useQuery6({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
-  const config = useQuery4({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  useEffect7(() => {
+  const config = useQuery6({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  useEffect8(() => {
     if (health.data) $health.set(health.data);
   }, [health.data]);
-  useEffect7(() => {
+  useEffect8(() => {
     if (config.data) $config.set(config.data);
   }, [config.data]);
-  useEffect7(() => {
+  useEffect8(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
-  useEffect7(() => {
+  useEffect8(() => {
     saveTab(ctx?.storage, tab);
   }, [ctx, tab]);
-  useEffect7(() => {
+  useEffect8(() => {
     const id = setTimeout(() => setDebounced(search.trim()), 250);
     return () => clearTimeout(id);
   }, [search]);
@@ -11370,19 +12901,19 @@ function App({ ctx, initialTab, initialPlaying = false }) {
     cancelFocus.current?.();
     cancelFocus.current = restoreFocus(document, pendingFocus.current);
   }, []);
-  useEffect7(() => () => cancelFocus.current?.(), []);
+  useEffect8(() => () => cancelFocus.current?.(), []);
   const refresh = useCallback5(async () => {
     await Promise.all([health.refetch?.(), config.refetch?.()]);
-    await queryClient2.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient5.invalidateQueries?.({ queryKey: [ID] });
   }, [health, config]);
-  const suggestions = useQuery4({
+  const suggestions = useQuery6({
     queryKey: [ID, "play"],
     queryFn: () => api.suggest({ limit: 8 }),
     enabled: playing,
     staleTime: 0
   });
   const hasLibrary = Boolean(health.data?.has_library);
-  useEffect7(() => {
+  useEffect8(() => {
     if (!hasLibrary || !ctx?.setInterval) return void 0;
     let alive = true;
     const tick = async () => {
@@ -11399,13 +12930,13 @@ function App({ ctx, initialTab, initialPlaying = false }) {
       stop?.();
     };
   }, [api, ctx, hasLibrary]);
-  useEffect7(() => {
+  useEffect8(() => {
     const key = syncKey(sync);
     if (!key || key === finishedSync.current) return;
     finishedSync.current = key;
     refresh();
   }, [sync, refresh]);
-  useEffect7(() => {
+  useEffect8(() => {
     if (autoTried.current || !health.data || !config.data) return;
     if (!autoSyncDue(config.data, health.data)) return;
     autoTried.current = true;
@@ -11413,18 +12944,18 @@ function App({ ctx, initialTab, initialPlaying = false }) {
     });
   }, [api, config.data, health.data]);
   if (health.isPending || config.isPending) {
-    return jsx30(PageSkeleton, { dir, t });
+    return jsx32(PageSkeleton, { dir, t });
   }
   if (health.error || config.error) {
-    return jsx30("div", {
+    return jsx32("div", {
       className: "hg-page",
       dir,
-      children: jsx30("div", {
+      children: jsx32("div", {
         className: "hg-scroll hg-content",
-        children: jsx30(ErrorState3, {
+        children: jsx32(ErrorState3, {
           title: t("app.error_title"),
           description: String((health.error || config.error)?.message ?? ""),
-          children: jsx30(Button13, { onClick: refresh, children: t("app.retry") })
+          children: jsx32(Button15, { onClick: refresh, children: t("app.retry") })
         })
       })
     });
@@ -11432,7 +12963,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
   const configured = Boolean(config.data?.account?.username);
   const step = nextOnboardingStep({ configured, hasLibrary });
   if (forceConnect || step !== "ready") {
-    return jsx30(Onboarding, {
+    return jsx32(Onboarding, {
       ctx,
       dir,
       t,
@@ -11454,12 +12985,12 @@ function App({ ctx, initialTab, initialPlaying = false }) {
       refresh();
     }
   };
-  return jsxs26("div", {
+  return jsxs28("div", {
     className: "hg-page",
     dir,
     children: [
       openGame ? null : pageHeader(),
-      jsx30(SyncBanner, {
+      jsx32(SyncBanner, {
         locale,
         t,
         stale,
@@ -11470,16 +13001,17 @@ function App({ ctx, initialTab, initialPlaying = false }) {
         onCancel: () => api.cancelSync().catch(() => {
         })
       }),
-      jsx30("div", {
+      openGame ? null : jsx32(PendingWrites, { api, t, compact: true }),
+      jsx32("div", {
         className: "hg-body",
-        children: jsx30(ErrorBoundary, {
+        children: jsx32(ErrorBoundary, {
           t,
           key: openGame ? `game:${openGame.id ?? openGame.slug}` : tab,
           onBack: openGame ? closeGame : void 0,
           children: content()
         })
       }),
-      playing ? jsx30(PlayDialog, {
+      playing ? jsx32(PlayDialog, {
         error: suggestions.error,
         items: suggestions.data?.items,
         loading: suggestions.isPending,
@@ -11494,59 +13026,59 @@ function App({ ctx, initialTab, initialPlaying = false }) {
     ]
   });
   function pageHeader() {
-    return jsx30(PageHeader, {
+    return jsx32(PageHeader, {
       children: [
-        jsx30("img", {
+        jsx32("img", {
           alt: "",
           className: "hg-page-header__icon",
           height: 20,
           src: plugin_icon_default,
           width: 20
         }),
-        jsx30("span", { className: "hg-page-header__title", children: t("app.title") }),
-        config.data?.account?.username ? jsx30(Badge10, {
+        jsx32("span", { className: "hg-page-header__title", children: t("app.title") }),
+        config.data?.account?.username ? jsx32(Badge10, {
           className: "hg-page-header__account",
           variant: "secondary",
           children: config.data.account.username
         }) : null,
-        jsx30(SegmentedControl2, {
+        jsx32(SegmentedControl2, {
           value: tab,
           onChange: setTab,
           options: TABS2.map((item) => ({ id: item.id, label: t(item.labelKey) }))
         }),
-        jsx30("div", { className: "hg-grow" }),
-        jsx30(Tip2, {
+        jsx32("div", { className: "hg-grow" }),
+        jsx32(Tip2, {
           label: t("app.what_to_play"),
-          children: jsx30(Button13, {
+          children: jsx32(Button15, {
             variant: "secondary",
             size: "icon-xs",
             "aria-label": t("app.what_to_play"),
             onClick: () => setPlaying(true),
-            children: jsx30(Codicon8, { name: "play" })
+            children: jsx32(Codicon8, { name: "play" })
           })
         }),
-        jsxs26(DropdownMenu2, {
+        jsxs28(DropdownMenu2, {
           children: [
-            jsx30(DropdownMenuTrigger2, {
+            jsx32(DropdownMenuTrigger2, {
               asChild: true,
-              children: jsx30(Button13, {
+              children: jsx32(Button15, {
                 variant: "ghost",
                 size: "icon-xs",
                 "aria-label": t("app.more"),
-                children: jsx30(Codicon8, { name: "ellipsis" })
+                children: jsx32(Codicon8, { name: "ellipsis" })
               })
             }),
-            jsxs26(DropdownMenuContent2, {
+            jsxs28(DropdownMenuContent2, {
               align: "end",
               children: [
-                jsx30(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
-                jsx30(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
-                jsx30(DropdownMenuSeparator, {}),
-                jsx30(DropdownMenuItem2, {
+                jsx32(DropdownMenuItem2, { onSelect: syncNow, children: t("app.menu_sync") }),
+                jsx32(DropdownMenuItem2, { onSelect: refresh, children: t("app.menu_reload") }),
+                jsx32(DropdownMenuSeparator, {}),
+                jsx32(DropdownMenuItem2, {
                   onSelect: () => host5.navigate(pluginSettingsHref(ID)),
                   children: t("app.menu_settings")
                 }),
-                jsx30(DropdownMenuItem2, {
+                jsx32(DropdownMenuItem2, {
                   onSelect: () => setForceConnect(true),
                   children: t("app.menu_change_account")
                 })
@@ -11559,7 +13091,7 @@ function App({ ctx, initialTab, initialPlaying = false }) {
   }
   function content() {
     if (openGame) {
-      return jsx30(GamePage, {
+      return jsx32(GamePage, {
         config: config.data,
         ctx,
         game: openGame,
@@ -11569,9 +13101,9 @@ function App({ ctx, initialTab, initialPlaying = false }) {
       });
     }
     if (tab === "stats") {
-      return jsx30(StatsPage, { config: config.data, onOpenGame: openGameFrom });
+      return jsx32(StatsPage, { config: config.data, onOpenGame: openGameFrom });
     }
-    return jsx30(LibraryPage, {
+    return jsx32(LibraryPage, {
       config: config.data,
       ctx,
       onOpen: openGameFrom,
@@ -11583,9 +13115,9 @@ function App({ ctx, initialTab, initialPlaying = false }) {
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n5, useI18n as useI18n3, useQuery as useQuery9, queryClient as queryClient6 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback6, useEffect as useEffect9, useRef as useRef6, useState as useState12 } from "react";
-import { jsx as jsx42, jsxs as jsxs38 } from "react/jsx-runtime";
+import { usePluginI18n as usePluginI18n5, useI18n as useI18n3, useQuery as useQuery12, queryClient as queryClient10 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback6, useEffect as useEffect10, useRef as useRef6, useState as useState15 } from "react";
+import { jsx as jsx45, jsxs as jsxs41 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 var PRESETS = {
@@ -11608,13 +13140,150 @@ function mergeDeep(base, patch) {
 }
 
 // desktop/src/pages/settings/AccountSection.js
-import { Button as Button14, ConfirmDialog, Input as Input3, ListRow, host as host6 } from "@hermes/plugin-sdk";
-import { useState as useState8 } from "react";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
-function AccountSection({ api, config, t }) {
-  const [open, setOpen] = useState8(false);
-  const [value, setValue] = useState8("");
-  const [error, setError] = useState8(null);
+import { Button as Button17, ConfirmDialog as ConfirmDialog3, Input as Input5, ListRow as ListRow2, host as host6 } from "@hermes/plugin-sdk";
+import { useState as useState11 } from "react";
+import { jsx as jsx34, jsxs as jsxs30 } from "react/jsx-runtime";
+
+// desktop/src/components/ConnectionCard.js
+import { Button as Button16, ConfirmDialog as ConfirmDialog2, Input as Input4, ListRow, queryClient as queryClient6, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { useState as useState10 } from "react";
+import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
+function ConnectionCard({ api, config, save, t }) {
+  const auth = useQuery7({
+    queryKey: [ID, "auth"],
+    queryFn: () => api.auth(),
+    staleTime: 15e3
+  });
+  const [cookie, setCookie] = useState10("");
+  const [busy, setBusy] = useState10("");
+  const [error, setError] = useState10("");
+  const [confirmOpen, setConfirmOpen] = useState10(false);
+  const data = auth.data;
+  const connected = Boolean(data?.connected);
+  const confirmBots = Boolean(config?.writes?.confirmBots);
+  const refresh = async () => {
+    await queryClient6.invalidateQueries?.({ queryKey: [ID] });
+  };
+  const run = async (kind, action) => {
+    setBusy(kind);
+    setError("");
+    try {
+      await action();
+      await refresh();
+      return true;
+    } catch (err) {
+      setError(errorText(t, err));
+      await refresh();
+      return false;
+    } finally {
+      setBusy("");
+    }
+  };
+  const connectManual = async () => {
+    if (!cookie.trim()) return;
+    const ok = await run("manual", () => api.connectManual(cookie));
+    if (ok) setCookie("");
+  };
+  const toggleConfirm = (checked) => {
+    save?.({ writes: { confirmBots: Boolean(checked) } });
+  };
+  return jsxs29("div", {
+    className: "hg-connection hg-stack hg-stack--sm",
+    children: [
+      jsx33(ListRow, {
+        title: t("settings.connection_title"),
+        description: connected ? `${t("settings.connection_connected")} ${data.username || ""} \xB7 ${data.source === "browser" ? t("settings.connection_source_browser") : t("settings.connection_source_manual")}` : t("settings.connection_disconnected"),
+        action: jsxs29("div", {
+          className: "hg-connection__actions hg-row hg-row--wrap",
+          children: [
+            jsx33(Button16, {
+              type: "button",
+              variant: "secondary",
+              size: "xs",
+              disabled: Boolean(busy) || data?.browserAvailable === false,
+              onClick: () => run("browser", () => api.connectBrowser()),
+              children: t("settings.connection_browser_button")
+            }),
+            connected ? jsx33(Button16, {
+              type: "button",
+              variant: "ghost",
+              size: "xs",
+              disabled: Boolean(busy),
+              onClick: () => setConfirmOpen(true),
+              children: t("settings.connection_disconnect")
+            }) : null
+          ]
+        })
+      }),
+      jsxs29("div", {
+        className: "hg-field",
+        children: [
+          jsx33("span", { className: "hg-label", children: t("settings.connection_manual_label") }),
+          jsxs29("div", {
+            className: "hg-connection__actions hg-row",
+            children: [
+              jsx33(Input4, {
+                type: "password",
+                autoComplete: "off",
+                value: cookie,
+                placeholder: t("settings.connection_manual_placeholder"),
+                onChange: (event) => setCookie(event.target.value)
+              }),
+              jsx33(Button16, {
+                type: "button",
+                variant: "secondary",
+                size: "xs",
+                disabled: Boolean(busy) || !cookie.trim(),
+                onClick: connectManual,
+                children: t("settings.connection_manual_button")
+              })
+            ]
+          })
+        ]
+      }),
+      jsxs29("label", {
+        className: "hg-field",
+        children: [
+          jsxs29("span", {
+            className: "hg-check-row",
+            children: [
+              jsx33("input", {
+                type: "checkbox",
+                checked: confirmBots,
+                onChange: (event) => toggleConfirm(event.target.checked)
+              }),
+              jsx33("span", { children: t("settings.connection_confirm_bots") })
+            ]
+          }),
+          jsx33("span", {
+            className: "hg-note",
+            children: t("settings.connection_confirm_bots_body")
+          })
+        ]
+      }),
+      error ? jsx33("p", { className: "hg-error", children: error }) : null,
+      jsx33(ConfirmDialog2, {
+        open: confirmOpen,
+        onClose: () => setConfirmOpen(false),
+        onConfirm: async () => {
+          await run("disconnect", () => api.disconnectAuth());
+          setConfirmOpen(false);
+        },
+        title: t("settings.connection_disconnect"),
+        description: t("settings.connection_disconnect_body"),
+        confirmLabel: t("settings.connection_disconnect"),
+        busyLabel: t("settings.saving"),
+        destructive: true
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/settings/AccountSection.js
+function AccountSection({ api, config, save, t }) {
+  const [open, setOpen] = useState11(false);
+  const [value, setValue] = useState11("");
+  const [error, setError] = useState11(null);
   const account = config?.account ?? {};
   const confirm = async () => {
     const next = value.trim();
@@ -11630,29 +13299,31 @@ function AccountSection({ api, config, t }) {
       setError(String(exc?.message ?? exc));
     }
   };
-  return jsxs27("div", {
-    style: { display: "grid", gap: "4px" },
+  return jsxs30("div", {
+    className: "hg-stack",
     children: [
-      jsx31(ListRow, {
+      jsx34(ConnectionCard, { api, config, save, t }),
+      jsx34(PendingWrites, { api, t }),
+      jsx34(ListRow2, {
         title: account.username || "\u2014",
         description: account.display_name || t("onboarding.title"),
-        action: jsxs27("div", {
+        action: jsxs30("div", {
           className: "hg-row hg-row--wrap",
           children: [
-            account.profile_url ? jsx31(Button14, {
+            account.profile_url ? jsx34(Button17, {
               variant: "secondary",
               size: "xs",
               onClick: () => host6.openExternal(account.profile_url),
               children: t("settings.open_profile")
             }) : null,
-            jsx31(Button14, {
+            jsx34(Button17, {
               variant: "secondary",
               size: "xs",
               onClick: () => api.sync().catch(() => {
               }),
               children: t("settings.resync")
             }),
-            jsx31(Button14, {
+            jsx34(Button17, {
               variant: "ghost",
               size: "xs",
               onClick: () => setOpen(true),
@@ -11661,7 +13332,7 @@ function AccountSection({ api, config, t }) {
           ]
         })
       }),
-      jsx31(ConfirmDialog, {
+      jsx34(ConfirmDialog3, {
         open,
         onClose: () => setOpen(false),
         onConfirm: confirm,
@@ -11670,16 +13341,16 @@ function AccountSection({ api, config, t }) {
         confirmLabel: t("settings.change_account"),
         busyLabel: t("settings.saving"),
         destructive: true,
-        children: jsxs27("div", {
+        children: jsxs30("div", {
           className: "hg-stack hg-stack--xs",
           children: [
-            jsx31(Input3, {
+            jsx34(Input5, {
               value,
               autoFocus: true,
               placeholder: t("onboarding.placeholder"),
               onChange: (event) => setValue(event.target.value)
             }),
-            error ? jsx31("p", {
+            error ? jsx34("p", {
               className: "hg-error",
               children: error
             }) : null
@@ -11691,35 +13362,35 @@ function AccountSection({ api, config, t }) {
 }
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button15, ListRow as ListRow2, host as host7, useQuery as useQuery5 } from "@hermes/plugin-sdk";
-import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Button as Button18, ListRow as ListRow3, host as host7, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { jsx as jsx35, jsxs as jsxs31 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-backloggd";
 function AboutSection({ api, t }) {
-  const diagnostics = useQuery5({
+  const diagnostics = useQuery8({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
   const data = diagnostics.data;
-  return jsxs28("div", {
+  return jsxs31("div", {
     className: "hg-settings-section",
     children: [
-      jsx32(ListRow2, {
+      jsx35(ListRow3, {
         title: t("settings.version", { version: data?.version ?? "\u2014" }),
         description: t("settings.license"),
-        action: jsx32(Button15, {
+        action: jsx35(Button18, {
           variant: "secondary",
           size: "xs",
           onClick: () => host7.openExternal(REPO),
           children: t("settings.repo")
         })
       }),
-      jsx32(ListRow2, {
+      jsx35(ListRow3, {
         title: t("settings.data_path", { path: data?.data_dir ?? "\u2014" })
       }),
-      jsx32(ListRow2, {
+      jsx35(ListRow3, {
         title: t("settings.diagnostics"),
-        below: jsx32("pre", {
+        below: jsx35("pre", {
           className: "hg-pre",
           children: JSON.stringify(data ?? {}, null, 2)
         })
@@ -11729,34 +13400,34 @@ function AboutSection({ api, t }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button16, ConfirmDialog as ConfirmDialog2, Input as Input5, ListRow as ListRow3, queryClient as queryClient3, useQuery as useQuery6 } from "@hermes/plugin-sdk";
-import { useState as useState9 } from "react";
-import { jsx as jsx34, jsxs as jsxs30 } from "react/jsx-runtime";
+import { Button as Button19, ConfirmDialog as ConfirmDialog4, Input as Input7, ListRow as ListRow4, queryClient as queryClient7, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { useState as useState12 } from "react";
+import { jsx as jsx37, jsxs as jsxs33 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
 import {
-  Input as Input4,
+  Input as Input6,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue
 } from "@hermes/plugin-sdk";
-import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx36, jsxs as jsxs32 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs29(Select, {
+  return jsxs32(Select, {
     value,
     onValueChange: onChange,
     children: [
-      jsx33(SelectTrigger, { className: "hg-select-trigger", children: jsx33(SelectValue, {}) }),
-      jsx33(SelectContent, {
-        children: options.map(([id, label]) => jsx33(SelectItem, { value: id, children: label }, id))
+      jsx36(SelectTrigger, { className: "hg-select-trigger", children: jsx36(SelectValue, {}) }),
+      jsx36(SelectContent, {
+        children: options.map(([id, label]) => jsx36(SelectItem, { value: id, children: label }, id))
       })
     ]
   });
 }
 function numberInput({ value, min, max, onChange }) {
-  return jsx33(Input4, {
+  return jsx36(Input6, {
     type: "number",
     min,
     max,
@@ -11772,11 +13443,11 @@ function numberInput({ value, min, max, onChange }) {
   });
 }
 function Group({ title, children }) {
-  return jsxs29("section", {
+  return jsxs32("section", {
     className: "hg-settings-group",
     children: [
-      jsx33("h3", { className: "hg-label hg-settings-group__title", children: title }),
-      jsx33("div", { className: "hg-settings-section", children })
+      jsx36("h3", { className: "hg-label hg-settings-group__title", children: title }),
+      jsx36("div", { className: "hg-settings-section", children })
     ]
   });
 }
@@ -11791,26 +13462,26 @@ var CACHE_KINDS = [
 ];
 function DataSection({ api, config, save, t }) {
   const data = config?.data ?? {};
-  const [confirm, setConfirm] = useState9(null);
-  const [mode, setMode] = useState9("merge");
-  const [importText, setImportText] = useState9("");
-  const [importFormat, setImportFormat] = useState9("auto");
-  const [preview, setPreview] = useState9(null);
-  const [importError, setImportError] = useState9("");
-  const [busy, setBusy] = useState9("");
-  const [actionError, setActionError] = useState9("");
+  const [confirm, setConfirm] = useState12(null);
+  const [mode, setMode] = useState12("merge");
+  const [importText, setImportText] = useState12("");
+  const [importFormat, setImportFormat] = useState12("auto");
+  const [preview, setPreview] = useState12(null);
+  const [importError, setImportError] = useState12("");
+  const [busy, setBusy] = useState12("");
+  const [actionError, setActionError] = useState12("");
   const apiClient = api ?? getApi();
-  const diagnostics = useQuery6({
+  const diagnostics = useQuery9({
     queryKey: [ID, "diagnostics"],
     queryFn: () => apiClient.diagnostics(),
     staleTime: 3e4
   });
-  const backups = useQuery6({
+  const backups = useQuery9({
     queryKey: [ID, "backups"],
     queryFn: () => apiClient.backups(),
     staleTime: 1e4
   });
-  const trash = useQuery6({
+  const trash = useQuery9({
     queryKey: [ID, "trash"],
     queryFn: () => apiClient.trash(),
     staleTime: 1e4
@@ -11822,7 +13493,7 @@ function DataSection({ api, config, save, t }) {
     patch({ [key]: Math.max(lo, Math.min(hi, Math.round(value))) });
   };
   const refresh = async () => {
-    await queryClient3.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient7.invalidateQueries?.({ queryKey: [ID] });
   };
   const runPreview = async (text, nextMode, format2) => {
     setBusy("preview");
@@ -11898,10 +13569,10 @@ function DataSection({ api, config, save, t }) {
   const backupItems = backups.data?.items ?? [];
   const trashItems = trash.data?.items ?? [];
   const importErrors = preview?.errors ?? [];
-  return jsxs30("div", {
+  return jsxs33("div", {
     className: "hg-settings-section",
     children: [
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.auto_sync"),
         action: select(
           data.autoSync ?? "daily",
@@ -11909,9 +13580,9 @@ function DataSection({ api, config, save, t }) {
           (value) => patch({ autoSync: value })
         )
       }),
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.stale_hours"),
-        action: jsx34(Input5, {
+        action: jsx37(Input7, {
           type: "number",
           min: 1,
           max: 8760,
@@ -11920,9 +13591,9 @@ function DataSection({ api, config, save, t }) {
           className: "hg-input--num"
         })
       }),
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.meta_batch"),
-        action: jsx34(Input5, {
+        action: jsx37(Input7, {
           type: "number",
           min: 1,
           max: 48,
@@ -11931,7 +13602,7 @@ function DataSection({ api, config, save, t }) {
           className: "hg-input--num"
         })
       }),
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.request_delay"),
         action: numberInput({
           value: data.requestDelayMs ?? 500,
@@ -11940,7 +13611,7 @@ function DataSection({ api, config, save, t }) {
           onChange: (value) => patch({ requestDelayMs: value })
         })
       }),
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.max_pages"),
         action: numberInput({
           value: data.maxPages ?? 20,
@@ -11949,13 +13620,13 @@ function DataSection({ api, config, save, t }) {
           onChange: (value) => patch({ maxPages: value })
         })
       }),
-      jsxs30(ListRow3, {
+      jsxs33(ListRow4, {
         title: t("settings.cache"),
-        action: jsxs30("div", {
+        action: jsxs33("div", {
           className: "hg-row hg-row--wrap",
           children: CACHE_KINDS.map(
-            ([kind, labelKey]) => jsx34(
-              Button16,
+            ([kind, labelKey]) => jsx37(
+              Button19,
               {
                 variant: "secondary",
                 size: "xs",
@@ -11967,24 +13638,24 @@ function DataSection({ api, config, save, t }) {
           )
         })
       }),
-      jsx34(ListRow3, {
+      jsx37(ListRow4, {
         title: t("settings.export_json"),
-        action: jsxs30("div", {
+        action: jsxs33("div", {
           className: "hg-row hg-row--wrap",
           children: [
-            jsx34(Button16, {
+            jsx37(Button19, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.exportUrl("json"), "_blank", "noopener,noreferrer"),
               children: "JSON"
             }),
-            jsx34(Button16, {
+            jsx37(Button19, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               children: "CSV"
             }),
-            jsx34(Button16, {
+            jsx37(Button19, {
               variant: "secondary",
               size: "xs",
               onClick: () => window.open(apiClient.wishlistIcsUrl(), "_blank", "noopener,noreferrer"),
@@ -11993,12 +13664,12 @@ function DataSection({ api, config, save, t }) {
           ]
         })
       }),
-      jsxs30("div", {
+      jsxs33("div", {
         className: "hg-stack hg-stack--sm",
         children: [
-          jsx34("span", { className: "hg-label", children: t("settings.import_title") }),
-          jsx34("p", { className: "hg-note", children: t("settings.import_hint") }),
-          jsx34("textarea", {
+          jsx37("span", { className: "hg-label", children: t("settings.import_title") }),
+          jsx37("p", { className: "hg-note", children: t("settings.import_hint") }),
+          jsx37("textarea", {
             className: "hg-textarea",
             rows: 4,
             "aria-label": t("settings.import_title"),
@@ -12010,10 +13681,10 @@ function DataSection({ api, config, save, t }) {
               setPreview(null);
             }
           }),
-          jsxs30("div", {
+          jsxs33("div", {
             className: "hg-row hg-row--wrap",
             children: [
-              jsx34("input", {
+              jsx37("input", {
                 type: "file",
                 accept: ".json,.csv,application/json,text/csv",
                 "aria-label": t("settings.import_title"),
@@ -12027,20 +13698,20 @@ function DataSection({ api, config, save, t }) {
                 ],
                 changeMode
               ),
-              jsx34(Button16, {
+              jsx37(Button19, {
                 variant: "secondary",
                 size: "xs",
                 disabled: busy !== "" || !importText.trim(),
                 onClick: () => void runPreview(importText, mode, importFormat),
                 children: t("settings.import_preview")
               }),
-              jsx34(Button16, {
+              jsx37(Button19, {
                 size: "xs",
                 disabled: busy !== "" || !importText.trim(),
                 onClick: () => void applyImport(),
                 children: t("settings.import_apply")
               }),
-              jsx34(Button16, {
+              jsx37(Button19, {
                 variant: "ghost",
                 size: "xs",
                 onClick: () => {
@@ -12052,10 +13723,10 @@ function DataSection({ api, config, save, t }) {
               })
             ]
           }),
-          busy === "preview" ? jsx34(ImportPreviewSkeleton, { t }) : preview ? jsxs30("div", {
+          busy === "preview" ? jsx37(ImportPreviewSkeleton, { t }) : preview ? jsxs33("div", {
             className: "hg-stack hg-stack--xs",
             children: [
-              jsx34("p", {
+              jsx37("p", {
                 role: "status",
                 className: "hg-note",
                 children: preview.applied ? t("settings.import_done") : t("settings.import_summary", {
@@ -12064,15 +13735,15 @@ function DataSection({ api, config, save, t }) {
                   skipped: preview.skipped ?? 0
                 })
               }),
-              importErrors.length ? jsxs30("div", {
+              importErrors.length ? jsxs33("div", {
                 className: "hg-stack hg-stack--xs",
                 children: [
-                  jsx34("span", {
+                  jsx37("span", {
                     className: "hg-label",
                     children: t("settings.import_errors")
                   }),
                   importErrors.map(
-                    (item, index) => jsx34(
+                    (item, index) => jsx37(
                       "p",
                       {
                         className: "hg-error",
@@ -12085,30 +13756,30 @@ function DataSection({ api, config, save, t }) {
               }) : null
             ]
           }) : null,
-          importError ? jsx34("p", { role: "alert", className: "hg-error", children: importError }) : null
+          importError ? jsx37("p", { role: "alert", className: "hg-error", children: importError }) : null
         ]
       }),
-      jsxs30("div", {
+      jsxs33("div", {
         className: "hg-stack hg-stack--xs",
         children: [
-          jsx34("span", { className: "hg-label", children: t("settings.backups") }),
+          jsx37("span", { className: "hg-label", children: t("settings.backups") }),
           backupItems.length ? backupItems.map(
-            (item) => jsx34(
-              ListRow3,
+            (item) => jsx37(
+              ListRow4,
               {
                 title: item.name,
                 description: new Date(item.modified_at).toLocaleString(),
-                action: jsxs30("div", {
+                action: jsxs33("div", {
                   className: "hg-row",
                   children: [
-                    jsx34(Button16, {
+                    jsx37(Button19, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
                       onClick: () => void runAction("restore", () => apiClient.restoreBackup(item.name)),
                       children: t("settings.backup_restore")
                     }),
-                    jsx34(Button16, {
+                    jsx37(Button19, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
@@ -12120,30 +13791,30 @@ function DataSection({ api, config, save, t }) {
               },
               item.name
             )
-          ) : jsx34("p", { className: "hg-note", children: t("settings.backups_empty") })
+          ) : jsx37("p", { className: "hg-note", children: t("settings.backups_empty") })
         ]
       }),
-      jsxs30("div", {
+      jsxs33("div", {
         className: "hg-stack hg-stack--xs",
         children: [
-          jsx34("span", { className: "hg-label", children: t("settings.trash") }),
+          jsx37("span", { className: "hg-label", children: t("settings.trash") }),
           trashItems.length ? trashItems.map(
-            (item) => jsx34(
-              ListRow3,
+            (item) => jsx37(
+              ListRow4,
               {
                 title: item.title || item.slug,
                 description: item.deleted_at,
-                action: jsxs30("div", {
+                action: jsxs33("div", {
                   className: "hg-row",
                   children: [
-                    jsx34(Button16, {
+                    jsx37(Button19, {
                       variant: "secondary",
                       size: "xs",
                       disabled: busy !== "",
                       onClick: () => void runAction("restore", () => apiClient.restoreTrash(item.id)),
                       children: t("settings.trash_restore")
                     }),
-                    jsx34(Button16, {
+                    jsx37(Button19, {
                       variant: "ghost",
                       size: "xs",
                       disabled: busy !== "",
@@ -12155,28 +13826,28 @@ function DataSection({ api, config, save, t }) {
               },
               item.id
             )
-          ) : jsx34("p", { className: "hg-note", children: t("settings.trash_empty") })
+          ) : jsx37("p", { className: "hg-note", children: t("settings.trash_empty") })
         ]
       }),
-      jsxs30("div", {
+      jsxs33("div", {
         className: "hg-stack hg-stack--xs",
         children: [
-          jsx34("span", { className: "hg-label", children: t("settings.corrupt_files") }),
-          corrupt.length ? jsx34("p", { className: "hg-note", children: corrupt.join(", ") }) : jsx34("p", { className: "hg-note", children: "\u2014" })
+          jsx37("span", { className: "hg-label", children: t("settings.corrupt_files") }),
+          corrupt.length ? jsx37("p", { className: "hg-note", children: corrupt.join(", ") }) : jsx37("p", { className: "hg-note", children: "\u2014" })
         ]
       }),
-      diagnostics.error ? jsx34("p", {
+      diagnostics.error ? jsx37("p", {
         role: "alert",
         className: "hg-error",
         children: errorText(t, diagnostics.error)
       }) : null,
-      actionError ? jsx34("p", { role: "alert", className: "hg-error", children: actionError }) : null,
-      legacy?.present ? jsx34("p", {
+      actionError ? jsx37("p", { role: "alert", className: "hg-error", children: actionError }) : null,
+      legacy?.present ? jsx37("p", {
         role: "status",
         className: "hg-note",
         children: t("settings.legacy", { path: legacy.path })
       }) : null,
-      jsx34(ConfirmDialog2, {
+      jsx37(ConfirmDialog4, {
         open: confirm !== null,
         onClose: () => setConfirm(null),
         onConfirm: async () => {
@@ -12194,8 +13865,8 @@ function DataSection({ api, config, save, t }) {
 }
 
 // desktop/src/pages/settings/GamePageSection.js
-import { Input as Input6, ListRow as ListRow4, ToggleRow } from "@hermes/plugin-sdk";
-import { jsx as jsx35, jsxs as jsxs31 } from "react/jsx-runtime";
+import { Input as Input8, ListRow as ListRow5, ToggleRow } from "@hermes/plugin-sdk";
+import { jsx as jsx38, jsxs as jsxs34 } from "react/jsx-runtime";
 var BLOCK_LABELS = {
   backloggd: "blocks.backloggd",
   hltb: "blocks.hltb",
@@ -12228,13 +13899,13 @@ function GamePageSection({ config, save, t }) {
   });
   const setSeriesLimit = (limit) => save({ series: { ...series, limit } });
   const setSuggest = (values) => save({ suggest: { ...suggest, ...values } });
-  return jsxs31("div", {
+  return jsxs34("div", {
     className: "hg-settings-section",
     children: [
-      jsxs31(Group, {
+      jsxs34(Group, {
         title: t("settings.blocks"),
         children: BLOCK_KEYS.filter((key) => BLOCK_LABELS[key]).map(
-          (key) => jsx35(
+          (key) => jsx38(
             ToggleRow,
             {
               label: t(BLOCK_LABELS[key]),
@@ -12245,10 +13916,10 @@ function GamePageSection({ config, save, t }) {
           )
         )
       }),
-      jsxs31(Group, {
+      jsxs34(Group, {
         title: t("settings.group_block_details"),
         children: BLOCK_DETAIL_KEYS.map(
-          (key) => jsx35(
+          (key) => jsx38(
             ToggleRow,
             {
               label: t(DETAIL_LABELS[key]),
@@ -12259,12 +13930,12 @@ function GamePageSection({ config, save, t }) {
           )
         )
       }),
-      jsxs31(Group, {
+      jsxs34(Group, {
         title: t("blocks.similar"),
         children: [
-          jsx35(ListRow4, {
+          jsx38(ListRow5, {
             title: t("settings.similar_limit"),
-            action: jsx35(Input6, {
+            action: jsx38(Input8, {
               type: "number",
               min: 1,
               max: 24,
@@ -12273,9 +13944,9 @@ function GamePageSection({ config, save, t }) {
               className: "hg-input--num"
             })
           }),
-          jsx35(ListRow4, {
+          jsx38(ListRow5, {
             title: t("settings.similar_min"),
-            action: jsx35(Input6, {
+            action: jsx38(Input8, {
               type: "number",
               min: 1,
               max: 100,
@@ -12286,9 +13957,9 @@ function GamePageSection({ config, save, t }) {
           })
         ]
       }),
-      jsxs31(Group, {
+      jsxs34(Group, {
         title: t("blocks.series"),
-        children: jsx35(ListRow4, {
+        children: jsx38(ListRow5, {
           title: t("settings.series_limit"),
           action: numberInput({
             value: series.limit ?? 0,
@@ -12298,10 +13969,10 @@ function GamePageSection({ config, save, t }) {
           })
         })
       }),
-      jsxs31(Group, {
+      jsxs34(Group, {
         title: t("app.what_to_play"),
         children: [
-          jsx35(ListRow4, {
+          jsx38(ListRow5, {
             title: t("settings.suggest_source"),
             action: select(
               suggest.source ?? "both",
@@ -12309,9 +13980,9 @@ function GamePageSection({ config, save, t }) {
               (value) => setSuggest({ source: value })
             )
           }),
-          jsx35(ListRow4, {
+          jsx38(ListRow5, {
             title: t("settings.suggest_limit"),
-            action: jsx35(Input6, {
+            action: jsx38(Input8, {
               type: "number",
               min: 1,
               max: 10,
@@ -12327,31 +13998,31 @@ function GamePageSection({ config, save, t }) {
 }
 
 // desktop/src/pages/settings/LibrarySection.js
-import { ListRow as ListRow6, SegmentedControl as SegmentedControl3, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx37, jsxs as jsxs33 } from "react/jsx-runtime";
+import { ListRow as ListRow7, SegmentedControl as SegmentedControl3, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
+import { jsx as jsx40, jsxs as jsxs36 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/OrderList.js
-import { Button as Button17, Codicon as Codicon9, ListRow as ListRow5 } from "@hermes/plugin-sdk";
-import { jsx as jsx36, jsxs as jsxs32 } from "react/jsx-runtime";
+import { Button as Button20, Codicon as Codicon9, ListRow as ListRow6 } from "@hermes/plugin-sdk";
+import { jsx as jsx39, jsxs as jsxs35 } from "react/jsx-runtime";
 function OrderList({ items, onMove, onToggle, t }) {
   const last = items.length - 1;
-  return jsxs32("div", {
+  return jsxs35("div", {
     className: "hg-stack hg-stack--xs",
     children: items.map((item, index) => {
       const pinned = index === 0;
-      const action = pinned ? null : jsxs32("div", {
+      const action = pinned ? null : jsxs35("div", {
         className: "hg-row",
         children: [
-          jsx36(Button17, {
+          jsx39(Button20, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
             "aria-label": t(item.visible ? "settings.hide_section" : "settings.show_section"),
             title: t(item.visible ? "settings.hide_section" : "settings.show_section"),
             onClick: () => onToggle(item.id),
-            children: jsx36(Codicon9, { name: item.visible ? "eye" : "eye-closed" })
+            children: jsx39(Codicon9, { name: item.visible ? "eye" : "eye-closed" })
           }),
-          jsx36(Button17, {
+          jsx39(Button20, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
@@ -12359,9 +14030,9 @@ function OrderList({ items, onMove, onToggle, t }) {
             title: t("settings.move_up"),
             disabled: index === 1,
             onClick: () => onMove(item.id, -1),
-            children: jsx36(Codicon9, { name: "arrow-up" })
+            children: jsx39(Codicon9, { name: "arrow-up" })
           }),
-          jsx36(Button17, {
+          jsx39(Button20, {
             type: "button",
             variant: "ghost",
             size: "icon-xs",
@@ -12369,11 +14040,11 @@ function OrderList({ items, onMove, onToggle, t }) {
             title: t("settings.move_down"),
             disabled: index === last,
             onClick: () => onMove(item.id, 1),
-            children: jsx36(Codicon9, { name: "arrow-down" })
+            children: jsx39(Codicon9, { name: "arrow-down" })
           })
         ]
       });
-      return jsx36(ListRow5, { title: item.label, action }, item.id);
+      return jsx39(ListRow6, { title: item.label, action }, item.id);
     })
   });
 }
@@ -12423,21 +14094,21 @@ function LibrarySection({ config, save, t, ctx }) {
   const defaultSectionOptions = SECTIONS.filter((id) => id === "all" || !hidden.has(id)).map(
     (id) => [id, t(`sections.${id}`)]
   );
-  return jsxs33("div", {
+  return jsxs36("div", {
     className: "hg-settings-section",
     children: [
-      jsxs33(Group, {
+      jsxs36(Group, {
         title: t("settings.group_layout"),
         children: [
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.preset"),
-            action: jsx37(SegmentedControl3, {
+            action: jsx40(SegmentedControl3, {
               value: appearance.preset ?? "default",
               onChange: choosePreset,
               options: PRESET_IDS.map((id) => ({ id, label: t(`settings.preset_${id}`) }))
             })
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.card_width"),
             action: numberInput({
               value: appearance.cardWidth ?? 160,
@@ -12446,7 +14117,7 @@ function LibrarySection({ config, save, t, ctx }) {
               onChange: (value) => layout({ cardWidth: value })
             })
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.gap"),
             action: numberInput({
               value: appearance.gap ?? 12,
@@ -12455,7 +14126,7 @@ function LibrarySection({ config, save, t, ctx }) {
               onChange: (value) => layout({ gap: value })
             })
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.card_radius"),
             action: numberInput({
               value: appearance.cardRadius ?? 8,
@@ -12464,7 +14135,7 @@ function LibrarySection({ config, save, t, ctx }) {
               onChange: (value) => layout({ cardRadius: value })
             })
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.cover_radius"),
             action: numberInput({
               value: appearance.coverRadius ?? 4,
@@ -12473,9 +14144,9 @@ function LibrarySection({ config, save, t, ctx }) {
               onChange: (value) => layout({ coverRadius: value })
             })
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.cover_ratio"),
-            action: jsx37(SegmentedControl3, {
+            action: jsx40(SegmentedControl3, {
               value: appearance.coverRatio ?? "poster",
               onChange: (value) => layout({ coverRatio: value }),
               options: COVER_RATIOS.map((id) => ({ id, label: t(`settings.cover_${id}`) }))
@@ -12483,10 +14154,10 @@ function LibrarySection({ config, save, t, ctx }) {
           })
         ]
       }),
-      jsxs33(Group, {
+      jsxs36(Group, {
         title: t("settings.group_cards"),
         children: CARD_KEYS.map(
-          (key) => jsx37(
+          (key) => jsx40(
             ToggleRow2,
             {
               label: t(CARD_LABELS[key]),
@@ -12497,27 +14168,27 @@ function LibrarySection({ config, save, t, ctx }) {
           )
         )
       }),
-      jsxs33(Group, {
+      jsxs36(Group, {
         title: t("settings.group_sidebar"),
         children: [
-          jsx37(ToggleRow2, {
+          jsx40(ToggleRow2, {
             label: t("settings.show_counts"),
             checked: appearance.showSectionCounts !== false,
             onChange: (checked) => patchAppearance({ showSectionCounts: checked })
           }),
-          jsx37(ToggleRow2, {
+          jsx40(ToggleRow2, {
             label: t("settings.hide_empty"),
             checked: Boolean(appearance.hideEmptySections),
             onChange: (checked) => patchAppearance({ hideEmptySections: checked })
           }),
-          jsx37("p", { className: "hg-note", children: t("settings.sections_hint") }),
-          jsx37(OrderList, { items: orderItems, onMove: moveSection, onToggle: toggleSection, t })
+          jsx40("p", { className: "hg-note", children: t("settings.sections_hint") }),
+          jsx40(OrderList, { items: orderItems, onMove: moveSection, onToggle: toggleSection, t })
         ]
       }),
-      jsxs33(Group, {
+      jsxs36(Group, {
         title: t("settings.group_defaults"),
         children: [
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.page_size"),
             action: select(
               String(appearance.pageSize ?? 48),
@@ -12528,7 +14199,7 @@ function LibrarySection({ config, save, t, ctx }) {
               }
             )
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.default_section"),
             action: select(
               defaultSection,
@@ -12536,7 +14207,7 @@ function LibrarySection({ config, save, t, ctx }) {
               (value) => patchAppearance({ defaultSection: value })
             )
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.default_sort"),
             action: select(
               appearance.defaultSort ?? "played",
@@ -12547,9 +14218,9 @@ function LibrarySection({ config, save, t, ctx }) {
               }
             )
           }),
-          jsx37(ListRow6, {
+          jsx40(ListRow7, {
             title: t("settings.default_view"),
-            action: jsx37(SegmentedControl3, {
+            action: jsx40(SegmentedControl3, {
               value: appearance.defaultView ?? "grid",
               onChange: (value) => {
                 patchAppearance({ defaultView: value });
@@ -12561,7 +14232,7 @@ function LibrarySection({ config, save, t, ctx }) {
               ]
             })
           }),
-          jsx37("p", { className: "hg-note", children: t("settings.defaults_hint") })
+          jsx40("p", { className: "hg-note", children: t("settings.defaults_hint") })
         ]
       })
     ]
@@ -12571,18 +14242,18 @@ function LibrarySection({ config, save, t, ctx }) {
 // desktop/src/pages/settings/NotificationsSection.js
 import {
   Badge as Badge11,
-  Button as Button18,
-  Input as Input7,
-  ListRow as ListRow7,
+  Button as Button21,
+  Input as Input9,
+  ListRow as ListRow8,
   SegmentedControl as SegmentedControl4,
   ToggleRow as ToggleRow3,
   host as host8,
-  queryClient as queryClient4,
+  queryClient as queryClient8,
   useI18n as useI18n2,
-  useQuery as useQuery7
+  useQuery as useQuery10
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect8, useState as useState10 } from "react";
-import { jsx as jsx38, jsxs as jsxs34 } from "react/jsx-runtime";
+import { useEffect as useEffect9, useState as useState13 } from "react";
+import { jsx as jsx41, jsxs as jsxs37 } from "react/jsx-runtime";
 var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 function weekdayName(locale, index) {
   try {
@@ -12594,17 +14265,17 @@ function weekdayName(locale, index) {
 function NotificationsSection({ t }) {
   const api = getApi();
   const { locale } = useI18n2();
-  const status = useQuery7({
+  const status = useQuery10({
     queryKey: [ID, "notifications"],
     queryFn: () => api.notificationsStatus(),
     staleTime: 5e3
   });
   const data = status.data;
-  const [timeDraft, setTimeDraft] = useState10(data?.time ?? "09:00");
-  const [testing, setTesting] = useState10(false);
-  const [error, setError] = useState10("");
-  const [notice, setNotice] = useState10("");
-  useEffect8(() => {
+  const [timeDraft, setTimeDraft] = useState13(data?.time ?? "09:00");
+  const [testing, setTesting] = useState13(false);
+  const [error, setError] = useState13("");
+  const [notice, setNotice] = useState13("");
+  useEffect9(() => {
     if (data?.time) setTimeDraft(data.time);
   }, [data?.time]);
   const save = async (patch) => {
@@ -12612,11 +14283,11 @@ function NotificationsSection({ t }) {
     setNotice("");
     try {
       const updated = await api.saveNotifications(patch);
-      queryClient4.setQueryData?.([ID, "notifications"], updated);
-      await queryClient4.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient8.setQueryData?.([ID, "notifications"], updated);
+      await queryClient8.invalidateQueries?.({ queryKey: [ID, "config"] });
     } catch (err) {
       setError(errorText(t, err));
-      await queryClient4.invalidateQueries?.({ queryKey: [ID, "notifications"] });
+      await queryClient8.invalidateQueries?.({ queryKey: [ID, "notifications"] });
     }
   };
   const commitTime = () => {
@@ -12656,30 +14327,30 @@ function NotificationsSection({ t }) {
   }
   const job = data?.job;
   const active = Boolean(data?.enabled && job && job.enabled !== false);
-  return jsxs34("div", {
+  return jsxs37("div", {
     className: "hg-settings-section",
     children: [
-      data?.available === false ? jsx38("p", {
+      data?.available === false ? jsx41("p", {
         role: "status",
         className: "hg-note",
         children: data?.error ? errorText(t, data.error) : t("errors.notifications_unavailable")
       }) : null,
-      status.error ? jsx38("p", { role: "alert", className: "hg-error", children: errorText(t, status.error) }) : null,
-      jsxs34(ListRow7, {
+      status.error ? jsx41("p", { role: "alert", className: "hg-error", children: errorText(t, status.error) }) : null,
+      jsxs37(ListRow8, {
         title: t("settings.notifications"),
-        action: jsx38(Badge11, {
+        action: jsx41(Badge11, {
           variant: active ? "secondary" : "outline",
           children: active ? t("settings.notify_active") : t("settings.notify_off")
         })
       }),
-      jsx38(ToggleRow3, {
+      jsx41(ToggleRow3, {
         label: t("settings.notify_enabled"),
         checked: Boolean(data?.enabled),
         onChange: (value) => void save({ enabled: Boolean(value) })
       }),
-      jsx38(ListRow7, {
+      jsx41(ListRow8, {
         title: t("settings.notify_time"),
-        action: jsx38(Input7, {
+        action: jsx41(Input9, {
           type: "time",
           className: "hg-input--num",
           value: timeDraft,
@@ -12687,9 +14358,9 @@ function NotificationsSection({ t }) {
           onBlur: commitTime
         })
       }),
-      jsx38(ListRow7, {
+      jsx41(ListRow8, {
         title: t("settings.notify_schedule"),
-        action: jsx38(SegmentedControl4, {
+        action: jsx41(SegmentedControl4, {
           onChange: (value) => void save({ schedule: value }),
           options: [
             { id: "daily", label: t("settings.notify_daily") },
@@ -12698,7 +14369,7 @@ function NotificationsSection({ t }) {
           value: data?.schedule || "weekly"
         })
       }),
-      (data?.schedule || "weekly") === "weekly" ? jsx38(ListRow7, {
+      (data?.schedule || "weekly") === "weekly" ? jsx41(ListRow8, {
         title: t("settings.notify_weekday"),
         action: select(
           String(data?.weekday ?? 0),
@@ -12706,33 +14377,33 @@ function NotificationsSection({ t }) {
           (value) => void save({ weekday: Number(value) })
         )
       }) : null,
-      jsx38(ListRow7, {
+      jsx41(ListRow8, {
         title: t("settings.notify_target"),
         action: select(currentTarget, options, (value) => void save({ target: value }))
       }),
-      jsx38(ToggleRow3, {
+      jsx41(ToggleRow3, {
         label: t("settings.notify_suggestions"),
         checked: data?.includeSuggestions !== false,
         onChange: (value) => void save({ includeSuggestions: Boolean(value) })
       }),
-      jsx38(ToggleRow3, {
+      jsx41(ToggleRow3, {
         label: t("settings.notify_stale"),
         checked: data?.includeStale !== false,
         onChange: (value) => void save({ includeStale: Boolean(value) })
       }),
-      jsxs34("div", {
+      jsxs37("div", {
         className: "hg-stack hg-stack--xs",
         children: [
-          jsx38("span", { className: "hg-label", children: t("settings.notify_preview") }),
-          jsx38("div", {
+          jsx41("span", { className: "hg-label", children: t("settings.notify_preview") }),
+          jsx41("div", {
             className: "hg-digest hg-note",
             children: data?.preview || t("settings.notify_preview_empty")
           })
         ]
       }),
-      jsx38(ListRow7, {
+      jsx41(ListRow8, {
         title: t("settings.notify_test"),
-        action: jsx38(Button18, {
+        action: jsx41(Button21, {
           variant: "secondary",
           size: "xs",
           disabled: testing || data?.available === false,
@@ -12740,8 +14411,8 @@ function NotificationsSection({ t }) {
           children: t("settings.notify_test")
         })
       }),
-      error ? jsx38("p", { role: "alert", className: "hg-error", children: error }) : null,
-      notice ? jsx38("p", {
+      error ? jsx41("p", { role: "alert", className: "hg-error", children: error }) : null,
+      notice ? jsx41("p", {
         role: "status",
         "aria-live": "polite",
         className: "hg-note",
@@ -12752,21 +14423,21 @@ function NotificationsSection({ t }) {
 }
 
 // desktop/src/pages/settings/PricesSection.js
-import { ListRow as ListRow8, ToggleRow as ToggleRow4 } from "@hermes/plugin-sdk";
-import { jsx as jsx39, jsxs as jsxs35 } from "react/jsx-runtime";
+import { ListRow as ListRow9, ToggleRow as ToggleRow4 } from "@hermes/plugin-sdk";
+import { jsx as jsx42, jsxs as jsxs38 } from "react/jsx-runtime";
 var LANGUAGES = ["en", "ru", "es", "pt", "de", "fr", "it", "uk", "tr", "zh", "ja", "ko", "ar"];
 function PricesSection({ config, save, t }) {
   const prices = config?.prices ?? {};
   const patch = (values) => save({ prices: { ...prices, ...values } });
-  return jsxs35("div", {
+  return jsxs38("div", {
     className: "hg-settings-section",
     children: [
-      jsx39(ToggleRow4, {
+      jsx42(ToggleRow4, {
         label: t("settings.show_native"),
         checked: prices.showNative !== false,
         onChange: (checked) => patch({ showNative: checked })
       }),
-      jsx39(ListRow8, {
+      jsx42(ListRow9, {
         title: t("settings.store_region"),
         action: select(
           prices.storeRegion ?? "auto",
@@ -12777,7 +14448,7 @@ function PricesSection({ config, save, t }) {
           (value) => patch({ storeRegion: value })
         )
       }),
-      jsx39(ListRow8, {
+      jsx42(ListRow9, {
         title: t("settings.store_language"),
         action: select(
           prices.storeLanguage ?? "auto",
@@ -12785,12 +14456,12 @@ function PricesSection({ config, save, t }) {
           (value) => patch({ storeLanguage: value })
         )
       }),
-      jsx39(ToggleRow4, {
+      jsx42(ToggleRow4, {
         label: t("settings.convert"),
         checked: Boolean(prices.convert),
         onChange: (checked) => patch({ convert: checked })
       }),
-      jsx39(ListRow8, {
+      jsx42(ListRow9, {
         title: t("settings.currency"),
         action: select(
           prices.currency ?? "USD",
@@ -12805,19 +14476,19 @@ function PricesSection({ config, save, t }) {
 // desktop/src/pages/settings/ProfileSection.js
 import {
   Badge as Badge12,
-  Button as Button19,
-  ConfirmDialog as ConfirmDialog3,
-  ListRow as ListRow9,
+  Button as Button22,
+  ConfirmDialog as ConfirmDialog5,
+  ListRow as ListRow10,
   ToggleRow as ToggleRow5,
   host as host9,
-  queryClient as queryClient5,
-  useQuery as useQuery8
+  queryClient as queryClient9,
+  useQuery as useQuery11
 } from "@hermes/plugin-sdk";
-import { useState as useState11 } from "react";
-import { jsx as jsx40, jsxs as jsxs36 } from "react/jsx-runtime";
+import { useState as useState14 } from "react";
+import { jsx as jsx43, jsxs as jsxs39 } from "react/jsx-runtime";
 function ProfileSection({ t }) {
   const api = getApi();
-  const query = useQuery8({
+  const query = useQuery11({
     queryKey: [ID, "profiles"],
     queryFn: () => api.profiles(),
     staleTime: 5e3
@@ -12828,12 +14499,12 @@ function ProfileSection({ t }) {
   const linked = profiles.find((item) => item?.id === linkedId) || null;
   const targetId = typeof data?.target === "string" ? data.target : "backloggd";
   const selectedDefault = profiles.find((item) => item?.id !== data?.current) || profiles[0] || null;
-  const [selected, setSelected] = useState11("");
-  const [applyOnLink, setApplyOnLink] = useState11(false);
-  const [busy, setBusy] = useState11("");
-  const [error, setError] = useState11("");
-  const [notice, setNotice] = useState11("");
-  const [dialog, setDialog] = useState11(null);
+  const [selected, setSelected] = useState14("");
+  const [applyOnLink, setApplyOnLink] = useState14(false);
+  const [busy, setBusy] = useState14("");
+  const [error, setError] = useState14("");
+  const [notice, setNotice] = useState14("");
+  const [dialog, setDialog] = useState14(null);
   const selectedId = profiles.some((item) => item?.id === selected) ? selected : selectedDefault?.id || "";
   const createExists = profiles.some((item) => item?.id === targetId);
   const options = profiles.map((item) => {
@@ -12857,19 +14528,19 @@ function ProfileSection({ t }) {
       await action();
     } catch (err) {
       setError(errorText(t, err));
-      await queryClient5.invalidateQueries?.({ queryKey: [ID, "profiles"] });
+      await queryClient9.invalidateQueries?.({ queryKey: [ID, "profiles"] });
     } finally {
       setBusy("");
     }
   };
   const refresh = async () => {
     const updated = await api.profiles();
-    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    queryClient9.setQueryData?.([ID, "profiles"], updated);
     return updated;
   };
   const create = () => run("create", async () => {
     const updated = await api.createProfile();
-    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    queryClient9.setQueryData?.([ID, "profiles"], updated);
     announce(
       t("settings.profile_created", { profile: targetId }) + warningsText(updated?.result?.applied?.warnings)
     );
@@ -12878,7 +14549,7 @@ function ProfileSection({ t }) {
     if (!selectedId) return;
     run("link", async () => {
       const updated = await api.linkProfile(selectedId, applyOnLink);
-      queryClient5.setQueryData?.([ID, "profiles"], updated);
+      queryClient9.setQueryData?.([ID, "profiles"], updated);
       announce(
         t("settings.profile_linked_notice", { profile: selectedId }) + warningsText(updated?.result?.applied?.warnings)
       );
@@ -12891,57 +14562,57 @@ function ProfileSection({ t }) {
   });
   const unlink = () => run("unlink", async () => {
     const updated = await api.unlinkProfile();
-    queryClient5.setQueryData?.([ID, "profiles"], updated);
+    queryClient9.setQueryData?.([ID, "profiles"], updated);
     announce(t("settings.profile_unlinked"));
   });
   if (query.error) {
-    return jsx40("p", {
+    return jsx43("p", {
       role: "alert",
       className: "hg-error",
       children: errorText(t, query.error)
     });
   }
   if (!data) {
-    return jsx40(SettingsSkeleton, { t });
+    return jsx43(SettingsSkeleton, { t });
   }
   if (data.available === false) {
-    return jsx40("p", {
+    return jsx43("p", {
       role: "status",
       className: "hg-note",
       children: errorText(t, data.error || { code: "profiles_unavailable" })
     });
   }
   const linkedName = linked?.title || linkedId;
-  const linkedBody = jsxs36("div", {
+  const linkedBody = jsxs39("div", {
     className: "hg-stack hg-stack--xs",
     children: [
-      jsx40(ListRow9, {
+      jsx43(ListRow10, {
         title: t("settings.profile_librarian"),
-        action: jsx40(Badge12, {
+        action: jsx43(Badge12, {
           variant: "secondary",
           children: t("settings.profile_linked")
         })
       }),
-      jsx40(ListRow9, {
+      jsx43(ListRow10, {
         title: linkedName,
         description: [linkedId, linked?.description].filter(Boolean).join(" \u2014 "),
-        action: jsx40(Badge12, {
+        action: jsx43(Badge12, {
           variant: linked?.personaApplied ? "secondary" : "outline",
           children: linked?.personaApplied ? t("settings.profile_persona_applied") : t("settings.profile_persona_missing")
         })
       }),
-      linked && !linked.pluginInstalled ? jsx40("p", { className: "hg-note", children: t("settings.profile_plugin_missing") }) : null,
-      jsxs36("div", {
+      linked && !linked.pluginInstalled ? jsx43("p", { className: "hg-note", children: t("settings.profile_plugin_missing") }) : null,
+      jsxs39("div", {
         className: "hg-row hg-row--wrap",
         children: [
-          jsx40(Button19, {
+          jsx43(Button22, {
             variant: "secondary",
             size: "xs",
             disabled: Boolean(busy),
             onClick: () => setDialog({ kind: "apply", name: linkedId }),
             children: t("settings.profile_apply")
           }),
-          jsx40(Button19, {
+          jsx43(Button22, {
             variant: "ghost",
             size: "xs",
             disabled: Boolean(busy),
@@ -12952,21 +14623,21 @@ function ProfileSection({ t }) {
       })
     ]
   });
-  const unlinkedBody = jsxs36("div", {
+  const unlinkedBody = jsxs39("div", {
     className: "hg-stack hg-stack--xs",
     children: [
-      jsx40(ListRow9, {
+      jsx43(ListRow10, {
         title: t("settings.profile_librarian"),
-        action: jsx40(Badge12, {
+        action: jsx43(Badge12, {
           variant: "outline",
           children: t("settings.profile_not_linked")
         })
       }),
-      jsx40("p", { className: "hg-note", children: t("settings.profile_none") }),
-      jsx40(ListRow9, {
+      jsx43("p", { className: "hg-note", children: t("settings.profile_none") }),
+      jsx43(ListRow10, {
         title: t("settings.profile_create"),
         description: createExists ? t("settings.profile_create_exists") : t("settings.profile_create_hint"),
-        action: createExists ? null : jsx40(Button19, {
+        action: createExists ? null : jsx43(Button22, {
           variant: "secondary",
           size: "xs",
           disabled: Boolean(busy),
@@ -12974,18 +14645,18 @@ function ProfileSection({ t }) {
           children: t("settings.profile_create")
         })
       }),
-      jsx40(ListRow9, {
+      jsx43(ListRow10, {
         title: t("settings.profile_select"),
         description: t("settings.profile_link_existing"),
         action: select(selectedId, options, setSelected)
       }),
-      jsx40(ToggleRow5, {
+      jsx43(ToggleRow5, {
         label: t("settings.profile_apply_on_link"),
         checked: applyOnLink,
         onChange: setApplyOnLink
       }),
-      jsx40("p", { className: "hg-note", children: t("settings.profile_apply_hint") }),
-      jsx40(Button19, {
+      jsx43("p", { className: "hg-note", children: t("settings.profile_apply_hint") }),
+      jsx43(Button22, {
         variant: "secondary",
         size: "xs",
         disabled: !selectedId || Boolean(busy),
@@ -12994,18 +14665,18 @@ function ProfileSection({ t }) {
       })
     ]
   });
-  return jsxs36("div", {
+  return jsxs39("div", {
     className: "hg-settings-section",
     children: [
       linkedId ? linkedBody : unlinkedBody,
-      error ? jsx40("p", { role: "alert", className: "hg-error", children: error }) : null,
-      notice ? jsx40("p", {
+      error ? jsx43("p", { role: "alert", className: "hg-error", children: error }) : null,
+      notice ? jsx43("p", {
         role: "status",
         "aria-live": "polite",
         className: "hg-note",
         children: notice
       }) : null,
-      jsx40(ConfirmDialog3, {
+      jsx43(ConfirmDialog5, {
         open: dialog !== null,
         onClose: () => setDialog(null),
         onConfirm: async () => {
@@ -13026,8 +14697,8 @@ function ProfileSection({ t }) {
 }
 
 // desktop/src/pages/settings/StatsSection.js
-import { ListRow as ListRow10, ToggleRow as ToggleRow6 } from "@hermes/plugin-sdk";
-import { jsx as jsx41, jsxs as jsxs37 } from "react/jsx-runtime";
+import { ListRow as ListRow11, ToggleRow as ToggleRow6 } from "@hermes/plugin-sdk";
+import { jsx as jsx44, jsxs as jsxs40 } from "react/jsx-runtime";
 var LIMITS = [
   { key: "topCount", label: "settings.stats_top_count", min: 1, max: 10, fallback: 6 },
   { key: "genreCount", label: "settings.stats_genre_count", min: 1, max: 24, fallback: 12 },
@@ -13043,13 +14714,13 @@ function StatsSection({ config, save, t }) {
     save({ stats: { ...stats, hidden: next } });
   };
   const setLimit = (key, value) => save({ stats: { ...stats, [key]: value } });
-  return jsxs37("div", {
+  return jsxs40("div", {
     className: "hg-settings-section",
     children: [
-      jsxs37(Group, {
+      jsxs40(Group, {
         title: t("settings.group_cards"),
         children: STATS_CARD_IDS.map(
-          (id) => jsx41(
+          (id) => jsx44(
             ToggleRow6,
             {
               label: t(id === "tiles" ? "settings.stats_tiles" : `stats.${id}`),
@@ -13060,11 +14731,11 @@ function StatsSection({ config, save, t }) {
           )
         )
       }),
-      jsxs37(Group, {
+      jsxs40(Group, {
         title: t("settings.group_limits"),
         children: LIMITS.map(
-          (limit) => jsx41(
-            ListRow10,
+          (limit) => jsx44(
+            ListRow11,
             {
               title: t(limit.label),
               action: numberInput({
@@ -13098,10 +14769,10 @@ function SettingsPage({ section = "account", ctx }) {
   const t = makeT(usePluginI18n5(ID));
   const { locale } = useI18n3();
   const api = getApi();
-  const config = useQuery9({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef6({});
   const timer = useRef6(null);
-  const [status, setStatus] = useState12("idle");
+  const [status, setStatus] = useState15("idle");
   const flush = useCallback6(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -13109,38 +14780,38 @@ function SettingsPage({ section = "account", ctx }) {
     try {
       const updated = await api.saveConfig(patch);
       if (!Object.keys(pending.current).length) {
-        queryClient6.setQueryData?.([ID, "config"], updated);
+        queryClient10.setQueryData?.([ID, "config"], updated);
       }
       setStatus("saved");
     } catch {
-      queryClient6.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient10.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback6(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
-      queryClient6.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
+      queryClient10.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(flush, 400);
     },
     [flush]
   );
-  useEffect9(() => {
+  useEffect10(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) flush();
     };
   }, [flush]);
   if (config.error) {
-    return jsx42(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx45(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
-  return jsxs38("div", {
+  return jsxs41("div", {
     className: "hg-settings",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
-      status !== "idle" ? jsx42("div", {
+      status !== "idle" ? jsx45("div", {
         role: "status",
         "aria-live": "polite",
         className: `hg-settings__status${status === "error" ? " hg-settings__error" : ""}`,
@@ -13151,18 +14822,18 @@ function SettingsPage({ section = "account", ctx }) {
   });
   function body() {
     if (config.isPending) {
-      return jsx42(SettingsSkeleton, { t });
+      return jsx45(SettingsSkeleton, { t });
     }
     const shared = { api, config: config.data, save, t, ctx };
-    if (section === "profile") return jsx42(ProfileSection, shared);
-    if (section === "library") return jsx42(LibrarySection, shared);
-    if (section === "game") return jsx42(GamePageSection, shared);
-    if (section === "stats") return jsx42(StatsSection, shared);
-    if (section === "prices") return jsx42(PricesSection, shared);
-    if (section === "notifications") return jsx42(NotificationsSection, shared);
-    if (section === "data") return jsx42(DataSection, shared);
-    if (section === "about") return jsx42(AboutSection, { api, t });
-    return jsx42(AccountSection, shared);
+    if (section === "profile") return jsx45(ProfileSection, shared);
+    if (section === "library") return jsx45(LibrarySection, shared);
+    if (section === "game") return jsx45(GamePageSection, shared);
+    if (section === "stats") return jsx45(StatsSection, shared);
+    if (section === "prices") return jsx45(PricesSection, shared);
+    if (section === "notifications") return jsx45(NotificationsSection, shared);
+    if (section === "data") return jsx45(DataSection, shared);
+    if (section === "about") return jsx45(AboutSection, { api, t });
+    return jsx45(AccountSection, shared);
   }
 }
 function settingsPage(ctx, pick) {
@@ -13171,11 +14842,11 @@ function settingsPage(ctx, pick) {
     title: pick("settings.title", "Backloggd"),
     icon: "game",
     order: 41,
-    render: () => jsx42(SettingsPage, { section: "account", ctx }),
+    render: () => jsx45(SettingsPage, { section: "account", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx42(SettingsPage, { section: id, ctx })
+      render: () => jsx45(SettingsPage, { section: id, ctx })
     }))
   };
 }
@@ -13184,13 +14855,13 @@ function settingsPage(ctx, pick) {
 function ComposerButton({ label }) {
   const config = useValue($config);
   if (config?.blocks?.chatButton === false) return null;
-  return jsx43(Button20, {
+  return jsx46(Button23, {
     variant: "ghost",
     size: "icon-sm",
     "aria-label": label,
     title: label,
     onClick: () => host10.navigate(PAGE_PATH),
-    children: jsx43(Codicon10, { name: "game" })
+    children: jsx46(Codicon10, { name: "game" })
   });
 }
 function translate(ctx) {
@@ -13206,7 +14877,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx43(App, { ctx })
+      render: () => jsx46(App, { ctx })
     },
     {
       id: "nav",
@@ -13257,7 +14928,7 @@ function contributions(ctx) {
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx43(ComposerButton, { label: pick("composer.games", "Games") })
+      render: () => jsx46(ComposerButton, { label: pick("composer.games", "Games") })
     }
   ];
 }

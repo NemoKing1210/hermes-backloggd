@@ -30,8 +30,12 @@ Hermes process
 │           ├── notifications.py / notifications_cli.py / gateway.py
 │           ├── librarian.py   Backloggd persona constants and memory entries
 │           ├── profiles.py    Hermes profile bridge, backups and avatar/data copy
+│           ├── auth.py        Backloggd session metadata, cookie jar and CSRF refresh
+│           ├── writes.py      log form parsing, validation, remote writer, local patch
+│           ├── pending.py     pending bot write operations and expiry
 │           ├── migrate.py     one-shot import of the old cache
 │           └── enrich/        steam.py, hltb.py, meta.py
+├── dashboard/host_browser.py  lazy CDP adapter to Hermes' internal browser cookies
 └── Desktop renderer
     └── desktop/plugin.js      committed bundle of desktop/src/
         ├── index.js           contributions + settings page
@@ -80,6 +84,9 @@ network.
    completes; a failure or a cancel leaves the previous library intact.
 4. Progress and status live in `state.json` and are polled through `GET /sync/status`.
 5. On success the new library is written atomically and a fresh timestamp recorded.
+6. Writes bump a persisted `write_seq` under the shared mutation lock; a sync that started before the
+   write discards its stale snapshot (emitting `sync.stale`) and restarts instead of overwriting the
+   patched library.
 
 Enrichment (Steam, HLTB, Metacritic) is lazy: a game page asks for its own block, with small caches
 keyed by title or slug. Batch prefetch runs at low priority with the configured delay.
@@ -90,9 +97,12 @@ Everything lives in `plugin_data_dir("hermes-backloggd")`:
 
 | File | Contents |
 | --- | --- |
-| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian`) |
+| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian`, `writes`) |
 | `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
-| `state.json` | sync status, chat locale, migration flags |
+| `state.json` | sync status, chat locale, migration flags, `write_seq` |
+| `session.json` | authenticated Backloggd session metadata, CSRF token, user id (mode `0600`, never exported) |
+| `auth-cookies.txt` | authenticated Backloggd cookie jar (never exported/backed up) |
+| `pending.json` | pending bot write operations awaiting approval (24h expiry) |
 | `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
 | `overlay.json`, `trash.json` | local personal notes/tags/queue/dates and deleted entries |
 | `history.json` | compact library snapshots for diffs and insights |

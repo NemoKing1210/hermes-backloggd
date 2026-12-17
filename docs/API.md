@@ -5,9 +5,11 @@ these routes through `ctx.rest` using plugin-relative paths (`/games`, not the f
 is a public API — it is the seam between the two halves of the plugin and may change between minor
 versions.
 
-All routes are read-mostly, take no authentication (the host has already authenticated the session),
-and return JSON unless noted. Blocking work runs in a thread, so a slow scrape never stalls the host
-event loop.
+Most routes read cached state and take no authentication (the host has already authenticated the
+session). The `/auth*`, `/writes`, `/pending*` and `/games/{id}/log` routes manage an authenticated
+Backloggd session and real writes; the session cookies live in `auth-cookies.txt` and are never
+returned by any route. Blocking work runs in a thread, so a slow scrape never stalls the host event
+loop.
 
 ## Errors
 
@@ -23,7 +25,10 @@ include `bad_request`, `invalid_username`, `not_configured`, `cache_missing`, `g
 `import_too_many`, `backup_not_found`, `trash_not_found`, `notifications_unavailable`,
 `notifications_failed`, `profiles_unavailable`, `hermes_profile_not_found`, `hermes_profile_exists`,
 `profile_create_failed`, `profile_not_found`, `profile_private`, `network_error`,
-`response_too_large`, `anubis_failed`, `sync_in_progress` and `sync_cancelled`.
+`response_too_large`, `anubis_failed`, `sync_in_progress`, `sync_cancelled`, `auth_required`,
+`auth_expired`, `auth_invalid`, `auth_mismatch`, `browser_unavailable`, `browser_no_session`,
+`log_missing`, `write_failed`, `write_unconfirmed`, `write_unsupported`, `pending_not_found`,
+`pending_conflict` and `pending_expired`.
 Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_error` with a bounded
 `reason` param.
 
@@ -37,7 +42,8 @@ Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_err
 | `POST` | `/client-locale` | `{ "locale": "ru" }` | `{ locale }` — remembered for chat replies |
 
 `GET /config` returns the normalized groups `account`, `appearance`, `cards`, `blocks`, `series`,
-`similar`, `suggest`, `stats`, `prices`, `data`, `notifications` and `librarian`.
+`similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian` and `writes`
+(`writes.confirmBots` defaults to `false`).
 
 `PUT /config` deep-merges a patch, then normalizes every field (enums clamped to known values,
 numbers range-checked, unknown keys dropped). A malformed patch is a `400 bad_request`.
@@ -51,6 +57,33 @@ numbers range-checked, unknown keys dropped). A malformed patch is a `400 bad_re
 
 `value` accepts a bare nickname, `@nickname`, or a `backloggd.com/u/<name>` URL. A private or missing
 profile is reported as `profile_private` / `profile_not_found`.
+
+## Session and writes
+
+The plugin can connect an authenticated Backloggd session and write real logs. Session secrets live
+only in `session.json` (metadata + CSRF token, mode `0600`) and `auth-cookies.txt`; neither is ever
+included in exports, backups, diagnostics, logs or responses. Bots call writes through the
+`backloggd_log` / `backloggd_pending` tools; when `writes.confirmBots` is `true`, a bot write becomes a
+pending operation approved from the plugin UI or by the bot after the user says yes.
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| `GET` | `/auth` | — | `{ connected, source, username, user_id, connected_at, last_validated_at, browserAvailable }` |
+| `POST` | `/auth/manual` | `{ "cookie": "_backloggd_session=..." }` | auth status; invalid sessions return `auth_invalid` |
+| `POST` | `/auth/browser` | `{}` | auth status read from the Hermes browser via CDP (`browser_unavailable` / `browser_no_session` on failure) |
+| `DELETE` | `/auth` | — | disconnected auth status (deletes both secret files) |
+| `GET` | `/games/{game_id}/log` | — | `{ game, log }` current remote log fields (requires session; `auth_required` / `auth_expired`) |
+| `POST` | `/writes` | `{ "operation": "add\|status\|rate\|favorite\|fields\|remove", "game"\|"slug"\|"gameId", "fields": {...} }` | `{ ok, game, log? }`; `remove` returns `{ ok, game, removed: true }` |
+| `GET` | `/pending` | — | `{ items: [...] }` newest first |
+| `POST` | `/pending/{id}/approve` | `{}` | updated pending item (`status: done\|failed`); auth errors leave it pending |
+| `POST` | `/pending/{id}/reject` | `{}` | updated pending item (`status: rejected`) |
+
+`operation` fields: `add`/`status` take `{status}` (one of `playing, completed, backlog, wishlist,
+shelved, abandoned, retired, played` and replace the shelf flags), `rate` takes `{rating: 1-10|null}`,
+`favorite` takes `{favorite: bool}`, `fields` takes any of `review, reviewSpoilers, startDate,
+finishDate, platform, hours, minutes`, and `remove` takes `{}`. Writes are serialized; a sync that
+overlaps a write discards its stale snapshot and restarts. An ambiguous timeout/5xx is read back once
+and may return `write_unconfirmed` without blind retries.
 
 ## Library
 

@@ -22,6 +22,8 @@ page). `maxPages` in settings caps how deep a sync goes.
 
 - a browser-like `User-Agent` and `Accept-Language`; no other headers are spoofed,
 - a cookie jar persisted across a sync, because the Anubis challenge leaves an authorisation cookie,
+- a separate authenticated client (`AuthManager` in `auth.py`) with its own `auth-cookies.txt` jar,
+  so a sync never leaks or drops the account session,
 - retries with backoff on `429`, `500`, `502`, `503`, `504`,
 - at most three redirects,
 - a response-size cap (`response_too_large` above it),
@@ -91,7 +93,12 @@ with timestamps and are refreshed only when stale.
 
 - One request at a time, with the configured delay (default 500 ms).
 - Retries are bounded; a persistent failure ends the sync with an error the UI can show.
-- The plugin identifies itself only by a normal browser user agent, sends no credentials, and never
-  posts user content to the site.
+- Public reads identify themselves only by a normal browser user agent and send no credentials.
+  Authenticated writes use the user's own Backloggd session only after an explicit connect
+  (Hermes internal browser via CDP, or a manually pasted Cookie header): the plugin reads the current
+  log from `GET /log/edit/{game_id}`, posts the full Rails log form to
+  `/api/user/{user_id}/log/{game_id}` with the CSRF token, and deletes logs with
+  `DELETE /playthrough/{playthrough_id}`. A timeout or 5xx after dispatch is read back once instead of
+  being retried blindly.
 - Please keep the defaults respectful when adding a new fetch path: the site is a community project,
-  and a sync is not worth a ban.
+  and a sync or write is not worth a ban.
