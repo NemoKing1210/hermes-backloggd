@@ -2121,3 +2121,71 @@
     animation: none;
   }
 }
+
+
+/* ---- authenticated writes ---------------------------------------------- */
+
+.hg-connection {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ui-stroke-secondary);
+}
+
+.hg-connection__actions {
+  min-width: 0;
+}
+
+.hg-pending {
+  padding: 8px 10px;
+  border: 1px solid var(--ui-stroke-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--ui-bg-secondary);
+}
+
+.hg-pending--compact {
+  margin: 0 16px 8px;
+}
+
+.hg-pending__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.hg-pending__text {
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+}
+
+.hg-pending__actions {
+  flex-shrink: 0;
+}
+
+.hg-game-actions {
+  margin-bottom: 12px;
+}
+
+.hg-game-actions__row {
+  align-items: flex-end;
+}
+
+.hg-game-actions__form {
+  min-width: 0;
+}
+
+.hg-select {
+  min-width: 140px;
+  padding: 4px 8px;
+  border: 1px solid var(--ui-stroke-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--ui-bg-input);
+  color: var(--ui-text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+
+.hg-select:focus-visible {
+  outline: 1px solid var(--ui-accent);
+  outline-offset: 1px;
+}

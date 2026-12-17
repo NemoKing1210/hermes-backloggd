@@ -1,9 +1,10 @@
-import { Badge, Button, Codicon, Tip, host, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
+import { Badge, Button, Codicon, Tip, host, queryClient, usePluginI18n, useQuery } from '@hermes/plugin-sdk'
 import { useCallback, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from '../components/Cover.js'
 import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
+import { GameActions } from '../components/GameActions.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { ScreenshotViewer } from '../components/ScreenshotViewer.js'
@@ -155,6 +156,14 @@ export function GamePage({ config, ctx, game, locale, onBack, onOpenGame }) {
           className: 'hg-game',
           children: [
             hero(),
+            jsx(GameActions, {
+              game: row,
+              t,
+              onChanged: () => {
+                detail.refetch?.()
+                queryClient.invalidateQueries?.({ queryKey: [ID] })
+              },
+            }),
             jsx('div', {
               className: 'hg-bento',
               children: sections.map((item) =>

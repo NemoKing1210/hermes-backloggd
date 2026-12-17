@@ -1,8 +1,10 @@
 import { Button, ConfirmDialog, Input, ListRow, host } from '@hermes/plugin-sdk'
 import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { ConnectionCard } from '../../components/ConnectionCard.js'
+import { PendingWrites } from '../../components/PendingWrites.js'
 
-export function AccountSection({ api, config, t }) {
+export function AccountSection({ api, config, save, t }) {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState('')
   const [error, setError] = useState(null)
@@ -24,8 +26,10 @@ export function AccountSection({ api, config, t }) {
   }
 
   return jsxs('div', {
-    style: { display: 'grid', gap: '4px' },
+    className: 'hg-stack',
     children: [
+      jsx(ConnectionCard, { api, config, save, t }),
+      jsx(PendingWrites, { api, t }),
       jsx(ListRow, {
         title: account.username || '—',
         description: account.display_name || t('onboarding.title'),

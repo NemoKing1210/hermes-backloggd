@@ -24,6 +24,7 @@ import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { PageHeader } from '../components/PageHeader.js'
 import { PageSkeleton } from '../components/skeletons.js'
+import { PendingWrites } from '../components/PendingWrites.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
@@ -210,6 +211,7 @@ export function App({ ctx, initialTab, initialPlaying = false }) {
         onRefresh: syncNow,
         onCancel: () => api.cancelSync().catch(() => {}),
       }),
+      openGame ? null : jsx(PendingWrites, { api, t, compact: true }),
       jsx('div', {
         className: 'hg-body',
         children: jsx(ErrorBoundary, {
