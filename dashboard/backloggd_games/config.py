@@ -9,7 +9,7 @@ from . import librarian, paths
 from .constants import SECTION_IDS, SORT_MODES
 from .storage import JsonStore, write_json_atomic
 
-CONFIG_VERSION = 3
+CONFIG_VERSION = 4
 
 PRESETS = ("default", "compact", "large", "quiet", "custom")
 VIEWS = ("grid", "list")
@@ -136,6 +136,7 @@ DEFAULT_CONFIG: dict = {
         "includeStale": True,
     },
     "librarian": {"profile": ""},
+    "writes": {"confirmBots": False},
 }
 
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
@@ -333,6 +334,10 @@ def _librarian(raw) -> dict:
     return {"profile": candidate if librarian.is_valid_profile_id(candidate) else ""}
 
 
+def _writes(raw) -> dict:
+    return {"confirmBots": _bool(_dict(raw).get("confirmBots"), False)}
+
+
 def _data(raw) -> dict:
     raw = _dict(raw)
     base = DEFAULT_CONFIG["data"]
@@ -362,6 +367,7 @@ def normalize_config(raw) -> dict:
         "data": _data(raw.get("data")),
         "notifications": _notifications(raw.get("notifications")),
         "librarian": _librarian(raw.get("librarian")),
+        "writes": _writes(raw.get("writes")),
     }
 
 
