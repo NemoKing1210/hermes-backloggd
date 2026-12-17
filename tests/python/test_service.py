@@ -304,7 +304,8 @@ class _FakeWriter:
                 ],
             )
         if slug:
-            return {"id": "6", "slug": slug, "title": slug}
+            title = "Hades II" if slug == "hades-ii" else slug
+            return {"id": "6", "slug": slug, "title": title}
         raise _error("game_not_found", status=404, query=query or "")
 
 
@@ -440,6 +441,47 @@ def test_service_pending_expiry_and_reconcile_timer(tmp_path, monkeypatch):
     assert exc.value.code == "pending_expired"
 
 import backloggd_games.service as service_module
+
+
+def test_write_explicit_slug_takes_precedence_over_query(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    result = s.write("status", "Hades", {"status": "backlog"}, slug="hades-ii")
+    operation, params, game = s._writer.calls[0]
+    assert operation == "status" and params == {"status": "backlog"}
+    assert game == {"id": "6", "slug": "hades-ii", "title": "Hades II"}
+    assert result["game"]["slug"] == "hades-ii"
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert "completed" in lib["games"]["hades"]["lists"]
+    assert lib["games"]["hades-ii"]["lists"] == ["backlog"]
+
+
+def test_write_game_id_only_does_not_create_bogus_local_game(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    before_games = set(json.loads(s.library_store.path.read_text(encoding="utf-8"))["games"])
+    result = s.write("add", None, {"status": "backlog"}, game_id="555")
+    _operation, _params, game = s._writer.calls[0]
+    assert game["id"] == "555"
+    assert result["ok"] is True
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert set(lib["games"]) == before_games
+    assert all(str(item.get("id")) != "555" for item in lib["games"].values())
+
+
+def test_service_save_library_from_sync_discards_stale_snapshot(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    current = s._library()
+    start_seq = s._write_seq()
+    assert s._save_library_from_sync(current, start_seq) is True
+    s._bump_write_seq()
+    patched_bytes = s.library_store.path.read_bytes()
+    stale = build_library(
+        Profile("NemoKing", "N", None, {}, []),
+        {"played": [RawCard("1", "hades", "Old Title", 1, None)]},
+        [],
+        "old",
+    )
+    assert s._save_library_from_sync(stale, start_seq) is False
+    assert s.library_store.path.read_bytes() == patched_bytes
 
 
 def test_service_queue_reconcile_uses_timer_only_when_enabled(tmp_path, monkeypatch):

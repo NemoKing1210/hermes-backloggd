@@ -71,3 +71,33 @@ def test_delete_uses_delete_method(tmp_path):
     r = c.delete("https://backloggd.com/playthrough/1", headers={"x-csrf-token": "t"})
     assert r.status == 200
     assert seen == ["DELETE"]
+
+
+def test_post_and_delete_do_not_retry_5xx_or_429(tmp_path):
+    for method in ("post", "delete"):
+        for status in (429, 500):
+            op = FakeOpener([(status, "busy", {})] * 3)
+            c = HttpClient(tmp_path / "c.txt", opener=op, sleep=lambda s: None)
+            if method == "post":
+                response = c.post("https://example.test/x", {"a": 1})
+            else:
+                response = c.delete("https://example.test/x")
+            assert response.status == status
+            assert len(op.calls) == 1
+
+
+def test_delete_does_not_retry_network_error(tmp_path):
+    class RaisingOpener:
+        def __init__(self):
+            self.calls = 0
+
+        def open(self, req, timeout=None):
+            self.calls += 1
+            raise OSError("timed out")
+
+    op = RaisingOpener()
+    c = HttpClient(tmp_path / "c.txt", opener=op, sleep=lambda s: None)
+    with pytest.raises(PluginError) as exc:
+        c.delete("https://example.test/x")
+    assert exc.value.code == "network_error"
+    assert op.calls == 1

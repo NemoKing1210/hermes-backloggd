@@ -56,6 +56,7 @@ class SyncEngine:
         backup_fn=None,
         on_saved=None,
         write_seq_getter=None,
+        save_library=None,
     ):
         self.data_dir = Path(data_dir)
         self._client_factory = client_factory
@@ -68,6 +69,7 @@ class SyncEngine:
         self._backup_fn = backup_fn
         self._on_saved = on_saved
         self._write_seq_getter = write_seq_getter
+        self._save_library = save_library
         self._start_write_seq = None
         self._restart = False
         self._lock = threading.Lock()
@@ -230,20 +232,26 @@ class SyncEngine:
 
             self._set(phase="save")
             library = build_library(profile, lists, order, _now_iso())
-            if (
-                self._write_seq_getter is not None
-                and self._write_seq_getter() != self._start_write_seq
-            ):
-                self._restart = True
-                self._emit({"event": "sync.stale", "phase": "stale"})
-                self._set(phase="done", running=False, finished_at=_now_iso())
-                return
             if self._backup_fn is not None:
                 try:
                     self._backup_fn()
                 except Exception:  # a backup must not block a sync
                     logger.exception("library backup before sync failed")
-            self.library_store.write(library.to_dict())
+            if self._save_library is not None:
+                saved = bool(self._save_library(library, self._start_write_seq))
+            elif (
+                self._write_seq_getter is not None
+                and self._write_seq_getter() != self._start_write_seq
+            ):
+                saved = False
+            else:
+                self.library_store.write(library.to_dict())
+                saved = True
+            if not saved:
+                self._restart = True
+                self._emit({"event": "sync.stale", "phase": "stale"})
+                self._set(phase="done", running=False, finished_at=_now_iso())
+                return
             if self._on_saved is not None:
                 try:
                     self._on_saved(library)

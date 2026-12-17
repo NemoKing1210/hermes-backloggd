@@ -173,6 +173,55 @@ def test_build_log_form_add_without_existing_log():
         writes.build_log_form(empty, "101", "remove", {})
 
 
+def test_build_log_form_preserves_unknown_fields_and_extra_playthroughs():
+    payload = {
+        "game_log": {
+            "id": 9001,
+            "status": "completed",
+            "is_play": True,
+            "is_playing": False,
+            "is_backlog": False,
+            "is_wishlist": False,
+            "game_liked": True,
+            "override_cover_id": 77,
+            "custom_log": "keep",
+        },
+        "playthroughs": [
+            {
+                "id": 7001,
+                "title": "Log",
+                "rating": 9,
+                "is_master": True,
+                "edition_id": 9,
+                "storefront_id": 4,
+                "custom_pt": "x",
+                "play_dates": [
+                    {
+                        "id": 5,
+                        "range_start_date": "2026-01-01",
+                        "extra_date": "y",
+                    }
+                ],
+            },
+            {"id": 7002, "title": "Replay", "rating": 8, "is_replay": True, "custom_pt2": "z"},
+        ],
+    }
+    parsed = writes.parse_log_edit(payload)
+    form = writes.build_log_form(parsed, "101", "rate", {"rating": 10})
+    assert form["log[override_cover_id]"] == "77"
+    assert form["log[custom_log]"] == "keep"
+    assert form["playthroughs[0][rating]"] == "10"
+    assert form["playthroughs[0][is_master]"] == "true"
+    assert form["playthroughs[0][edition_id]"] == "9"
+    assert form["playthroughs[0][storefront_id]"] == "4"
+    assert form["playthroughs[0][custom_pt]"] == "x"
+    assert form["playthroughs[1][id]"] == "7002"
+    assert form["playthroughs[1][rating]"] == "8"
+    assert form["playthroughs[1][is_replay]"] == "true"
+    assert form["playthroughs[1][custom_pt2]"] == "z"
+    assert form["dates[-1][0][extra_date]"] == "y"
+
+
 def test_parse_autocomplete_candidates():
     candidates = writes.parse_autocomplete(load_json("autocomplete.json"))
     assert candidates == [
@@ -467,6 +516,32 @@ def test_writer_ambiguous_network_failure_reads_back_once():
         BackloggdWriter(FakeAuth(client)).apply("status", {"status": "playing"}, GAME)
     assert exc.value.code == "write_unconfirmed"
     assert len([c for c in client.calls if c[0] == "POST"]) == 1
+
+
+def test_writer_ambiguous_readback_failure_is_unconfirmed():
+    log_text = json.dumps(load_json("log_edit.json"))
+
+    def failing_post(url, data, headers):
+        raise PluginError("network_error", status=502)
+
+    gets = [resp(200, log_text), resp(500, "{}")]
+    client = ScriptedClient(get=lambda url, headers: gets.pop(0), post=failing_post)
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).apply("rate", {"rating": 8}, GAME)
+    assert exc.value.code == "write_unconfirmed"
+
+    gets = [resp(200, log_text), resp(503, "{}")]
+
+    def failing_delete(url, headers):
+        raise PluginError("network_error", status=502)
+
+    client = ScriptedClient(
+        get=lambda url, headers: gets.pop(0),
+        delete=failing_delete,
+    )
+    with pytest.raises(PluginError) as exc:
+        BackloggdWriter(FakeAuth(client)).apply("remove", {}, GAME)
+    assert exc.value.code == "write_unconfirmed"
 
 
 def test_writer_maps_rate_limit_and_server_error():

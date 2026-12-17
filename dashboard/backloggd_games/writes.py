@@ -251,6 +251,8 @@ def parse_log_edit(payload: dict) -> dict:
         "game_liked": _bool(game_log.get("game_liked")),
         "playthrough": playthrough,
         "play_dates": play_dates,
+        "raw_log": dict(game_log),
+        "raw_playthroughs": [dict(item) for item in playthroughs],
     }
 
 
@@ -301,7 +303,45 @@ def build_log_form(current: dict, game_id: str, operation: str, params: dict) ->
             if key in params:
                 pt = {**pt, target: params[key]}
 
-    form = {
+    form: dict[str, str] = {}
+    raw_log = current.get("raw_log") if isinstance(current.get("raw_log"), dict) else {}
+    for key, value in raw_log.items():
+        if key in ("id", "status", "game_liked", "is_play", "is_playing", "is_backlog", "is_wishlist"):
+            continue
+        form[f"log[{key}]"] = _flat(value)
+    raw_playthroughs = current.get("raw_playthroughs")
+    if not isinstance(raw_playthroughs, list):
+        raw_playthroughs = []
+    date_index = 0
+    for index, raw_pt in enumerate(raw_playthroughs):
+        if not isinstance(raw_pt, dict):
+            continue
+        for key, value in raw_pt.items():
+            if key == "play_dates":
+                continue
+            form[f"playthroughs[{index}][{key}]"] = _flat(value)
+        for entry in raw_pt.get("play_dates") or []:
+            if not isinstance(entry, dict):
+                continue
+            keys = list(DATE_KEYS)
+            for key in entry:
+                if key not in keys:
+                    keys.append(key)
+            for key in keys:
+                form[f"dates[-1][{date_index}][{key}]"] = _flat(entry.get(key))
+            date_index += 1
+    if not raw_playthroughs:
+        for index, entry in enumerate(current.get("play_dates") or []):
+            if not isinstance(entry, dict):
+                continue
+            keys = list(DATE_KEYS)
+            for key in entry:
+                if key not in keys:
+                    keys.append(key)
+            for key in keys:
+                form[f"dates[-1][{index}][{key}]"] = _flat(entry.get(key))
+
+    known = {
         "game_id": str(game_id),
         "modal_type": "full",
         "log[id]": _flat(log_id),
@@ -311,21 +351,24 @@ def build_log_form(current: dict, game_id: str, operation: str, params: dict) ->
         "log[is_backlog]": _flat(flag_values["is_backlog"]),
         "log[is_wishlist]": _flat(flag_values["is_wishlist"]),
         "log[status]": _flat(status),
-        "log[override_cover_id]": "",
-        "log[time_source]": "1",
         "playthroughs[0][id]": _flat(pt_id if pt_id is not None else -1),
         "playthroughs[0][title]": str(pt.get("title") or "Log"),
         "playthroughs[0][rating]": _flat(pt.get("rating")),
-        "playthroughs[0][sync_sessions]": "false",
         "playthroughs[0][review]": str(pt.get("review") or ""),
         "playthroughs[0][review_spoilers]": _flat(bool(pt.get("review_spoilers"))),
         "playthroughs[0][platform]": _flat(pt.get("platform")),
-        "playthroughs[0][hours_played]": _flat(pt.get("hours_played")),
-        "playthroughs[0][mins_played]": _flat(pt.get("mins_played")),
-        "playthroughs[0][is_master]": "false",
-        "playthroughs[0][is_replay]": "false",
         "playthroughs[0][start_date]": _flat(pt.get("start_date")),
         "playthroughs[0][finish_date]": _flat(pt.get("finish_date")),
+        "playthroughs[0][hours_played]": _flat(pt.get("hours_played")),
+        "playthroughs[0][mins_played]": _flat(pt.get("mins_played")),
+    }
+    form.update(known)
+    defaults = {
+        "log[override_cover_id]": "",
+        "log[time_source]": "1",
+        "playthroughs[0][sync_sessions]": "false",
+        "playthroughs[0][is_master]": "false",
+        "playthroughs[0][is_replay]": "false",
         "playthroughs[0][edition_id]": "",
         "playthroughs[0][edition_type]": "",
         "playthroughs[0][medium_id]": "",
@@ -336,11 +379,8 @@ def build_log_form(current: dict, game_id: str, operation: str, params: dict) ->
         "playthroughs[0][hours_mastered]": "",
         "playthroughs[0][mins_mastered]": "",
     }
-    for index, entry in enumerate(current.get("play_dates") or []):
-        if not isinstance(entry, dict):
-            continue
-        for key in DATE_KEYS:
-            form[f"dates[-1][{index}][{key}]"] = _flat(entry.get(key))
+    for key, value in defaults.items():
+        form.setdefault(key, value)
     return form
 
 
@@ -616,6 +656,12 @@ class BackloggdWriter:
             raise error("auth_expired", status=401)
         raise error("write_failed", status=502)
 
+    def _readback_after_ambiguous(self, game_id: str) -> dict:
+        try:
+            return self.current_log(game_id)
+        except PluginError:
+            raise error("write_unconfirmed", status=502) from None
+
     def apply(self, operation: str, params: dict, game: dict) -> dict:
         session = self.auth.require_session()
         del session
@@ -637,7 +683,7 @@ class BackloggdWriter:
                     if response.status >= 400:
                         self._status_error(response)
             except _AmbiguousError:
-                refreshed = self.current_log(game["id"])
+                refreshed = self._readback_after_ambiguous(game["id"])
                 if not (refreshed.get("playthrough_ids") or []):
                     return {"game": game, "removed": True, "log": refreshed}
                 raise error("write_unconfirmed", status=502) from None
@@ -655,7 +701,7 @@ class BackloggdWriter:
             if response.status >= 400:
                 self._status_error(response)
         except _AmbiguousError:
-            refreshed = self.current_log(game["id"])
+            refreshed = self._readback_after_ambiguous(game["id"])
             if self._applied(refreshed, operation, params):
                 return {"game": game, "log": refreshed, "applied": True}
             raise error("write_unconfirmed", status=502) from None

@@ -134,7 +134,11 @@ class Service:
         self._reconcile_delay = reconcile_delay
         self._mutation_lock = threading.RLock()
         self._writer = None
-        self.auth = AuthManager(self.data_dir, browser_loader=self._load_browser_cookies)
+        self.auth = AuthManager(
+            self.data_dir,
+            browser_loader=self._load_browser_cookies,
+            delay_getter=self._auth_request_delay,
+        )
         self.pending = PendingStore(self.data_dir)
         self._gateway_bridge = gateway_bridge
         self._profile_bridge = profile_bridge
@@ -172,17 +176,27 @@ class Service:
     def _load_browser_cookies(self) -> str:
         return self._resolve_browser_loader()()
 
+    def _auth_request_delay(self) -> float:
+        config = self.get_config()
+        try:
+            return max(0.0, int(config["data"]["requestDelayMs"]) / 1000.0)
+        except (KeyError, TypeError, ValueError):
+            return 0.5
+
     def auth_status(self) -> dict:
         return self.auth.status()
 
     def connect_manual(self, cookie_header: str) -> dict:
-        return self.auth.connect_manual(cookie_header)
+        with self._mutation_lock:
+            return self.auth.connect_manual(cookie_header)
 
     def connect_browser(self) -> dict:
-        return self.auth.connect_browser()
+        with self._mutation_lock:
+            return self.auth.connect_browser()
 
     def disconnect_auth(self) -> dict:
-        return self.auth.disconnect()
+        with self._mutation_lock:
+            return self.auth.disconnect()
 
     # -- authenticated writes -----------------------------------------------
 
@@ -204,6 +218,13 @@ class Service:
         self.state_store.write(state)
         return next_value
 
+    def _save_library_from_sync(self, library, start_seq) -> bool:
+        with self._mutation_lock:
+            if self._write_seq() != start_seq:
+                return False
+            self.library_store.write(library.to_dict())
+            return True
+
     def _queue_reconcile_sync(self) -> None:
         if self._reconcile_delay is None:
             return
@@ -218,47 +239,52 @@ class Service:
             return
 
     def _resolve_write_game(self, operation, query=None, *, slug=None, game_id=None):
+        wanted = str(query or "").strip()
+        slug_value = str(slug or "").strip()
+        library = self._library()
         if game_id is not None and str(game_id).strip():
             ident = str(game_id).strip()
-            library = self._library()
             if library is not None:
                 for candidate_slug, candidate in library.games.items():
                     if str(candidate.id) == ident:
                         return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
-            return {"id": ident, "slug": str(slug or "").strip(), "title": str(query or slug or ident).strip()}
-        wanted = str(query or "").strip()
-        slug_value = str(slug or "").strip()
-        library = self._library()
+            return {
+                "id": ident,
+                "slug": slug_value,
+                "title": wanted or slug_value or ident,
+            }
+        if slug_value:
+            if library is not None:
+                for candidate_slug, candidate in library.games.items():
+                    if candidate_slug.lower() == slug_value.lower():
+                        return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            return self._get_writer().resolve_game(wanted or slug_value, slug=slug_value)
+        if not wanted:
+            raise error("validation_error", status=400, field="game")
         if library is not None:
-            token = (slug_value or wanted).rstrip("/").rsplit("/", 1)[-1].lower()
+            token = wanted.rstrip("/").rsplit("/", 1)[-1].lower()
             for candidate_slug, candidate in library.games.items():
-                if candidate_slug.lower() in (token, wanted.lower()) or (
-                    slug_value and candidate_slug.lower() == slug_value.lower()
-                ):
-                    return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
-            for candidate_slug, candidate in library.games.items():
-                if str(candidate.id) == (slug_value or wanted):
+                if candidate_slug.lower() in (token, wanted.lower()) or str(candidate.id) == wanted:
                     return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
             folded = wanted.casefold()
             for candidate_slug, candidate in library.games.items():
-                if folded and (candidate.title or "").strip().casefold() == folded:
+                if (candidate.title or "").strip().casefold() == folded:
                     return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
-            if wanted and not slug_value:
-                items, _total = LibraryIndex(library).query(q=wanted, limit=50)
-                if len(items) == 1:
-                    item = items[0]
-                    return {"id": str(item.id), "slug": item.slug, "title": item.title}
-                if len(items) > 1:
-                    candidates = [
-                        {"id": str(item.id), "slug": item.slug, "title": item.title}
-                        for item in items[:10]
-                    ]
-                    names = ", ".join(item.title for item in items[:5])
-                    if len(items) > 5:
-                        names += ", …"
-                    raise error("game_ambiguous", status=400, query=wanted, names=names, candidates=candidates)
-        if slug_value or operation in ("add", "status"):
-            return self._get_writer().resolve_game(wanted or slug_value, slug=slug_value or None)
+            items, _total = LibraryIndex(library).query(q=wanted, limit=50)
+            if len(items) == 1:
+                item = items[0]
+                return {"id": str(item.id), "slug": item.slug, "title": item.title}
+            if len(items) > 1:
+                candidates = [
+                    {"id": str(item.id), "slug": item.slug, "title": item.title}
+                    for item in items[:10]
+                ]
+                names = ", ".join(item.title for item in items[:5])
+                if len(items) > 5:
+                    names += ", …"
+                raise error("game_ambiguous", status=400, query=wanted, names=names, candidates=candidates)
+        if operation in ("add", "status"):
+            return self._get_writer().resolve_game(wanted)
         raise error("game_not_found", status=404, query=wanted)
 
     def current_log(self, game_id: str) -> dict:
@@ -286,7 +312,7 @@ class Service:
         result = self._get_writer().apply(operation, params, game)
         library = self._library()
         updated = None
-        if library is not None:
+        if library is not None and str(game.get("slug") or "").strip():
             updated = patch_local_game(library, game, operation, params)
             self.library_store.write(library.to_dict())
             self._index_cache = None
@@ -715,6 +741,7 @@ class Service:
                 max_pages=int(config["data"]["maxPages"]),
                 delay_ms=int(config["data"]["requestDelayMs"]),
                 write_seq_getter=self._write_seq,
+                save_library=self._save_library_from_sync,
                 backup_fn=self._backup_before_sync,
                 on_saved=self._after_sync_saved,
             )

@@ -47,3 +47,44 @@ def test_mark_transitions_are_guarded(tmp_path):
 def test_corrupt_file_is_tolerated(tmp_path):
     (tmp_path / "pending.json").write_text("{nope", encoding="utf-8")
     assert PendingStore(tmp_path).list(now=NOW) == []
+
+
+def test_concurrent_writes_do_not_lose_updates(tmp_path):
+    import threading
+    import time
+
+    store = PendingStore(tmp_path)
+    item = store.add(
+        user_id=1,
+        operation="rate",
+        game={"slug": "hades", "id": "1", "title": "Hades"},
+        params={"rating": 7},
+        now=NOW,
+    )
+    original_write = store._store.write
+
+    def slow_write(value):
+        time.sleep(0.02)
+        return original_write(value)
+
+    store._store.write = slow_write
+    added = {}
+
+    def add_another():
+        added["item"] = store.add(
+            user_id=1,
+            operation="favorite",
+            game={"slug": "hades", "id": "1", "title": "Hades"},
+            params={"favorite": True},
+            now=NOW,
+        )
+
+    thread = threading.Thread(target=add_another)
+    thread.start()
+    time.sleep(0.005)
+    done = store.mark_done(item["id"], {"ok": True})
+    thread.join(timeout=2)
+    assert done["status"] == "done"
+    current = {entry["id"]: entry for entry in store.list(now=NOW)}
+    assert current[item["id"]]["status"] == "done"
+    assert added["item"]["id"] in current

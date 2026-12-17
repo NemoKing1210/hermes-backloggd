@@ -147,14 +147,18 @@ class HttpClient:
             body = urllib.parse.urlencode(data).encode("utf-8")
             request_headers["content-type"] = "application/x-www-form-urlencoded"
         last_status = 0
-        for attempt in range(self.retries):
+        idempotent = method in ("GET", "HEAD")
+        attempts = self.retries if idempotent else 1
+        for attempt in range(attempts):
             self._pace()
             request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
             try:
                 raw = self._opener.open(request, timeout=self.timeout)
             except urllib.error.HTTPError as exc:
                 response = self._from_http_error(exc)
-                if response.status not in RETRY_STATUSES or attempt == self.retries - 1:
+                if not idempotent:
+                    return response
+                if response.status not in RETRY_STATUSES or attempt == attempts - 1:
                     if response.status in RETRY_STATUSES:
                         raise error("network_error", status=502) from exc
                     return response
@@ -162,18 +166,18 @@ class HttpClient:
                 self._sleep(self._retry_delay(attempt, response.headers))
                 continue
             except (urllib.error.URLError, OSError) as exc:
-                if attempt == self.retries - 1:
+                if attempt == attempts - 1:
                     raise error("network_error") from exc
                 self._sleep(self._retry_delay(attempt, {}))
                 continue
             response = self._from_result(raw, url)
             self._collect_cookies(response)
             self._save_cookies()
-            if response.status in RETRY_STATUSES and attempt < self.retries - 1:
+            if idempotent and response.status in RETRY_STATUSES and attempt < attempts - 1:
                 last_status = response.status
                 self._sleep(self._retry_delay(attempt, response.headers))
                 continue
-            if response.status in RETRY_STATUSES:
+            if idempotent and response.status in RETRY_STATUSES:
                 last_status = response.status
                 raise error("network_error", status=502)
             return response

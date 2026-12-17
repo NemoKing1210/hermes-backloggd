@@ -42,6 +42,14 @@ test('game actions guard on auth, prefill the log, write and confirm removal', (
   assert.doesNotMatch(source, /<[A-Z]/)
 })
 
+test('game actions wait for the current log and surface load failures', () => {
+  const source = read('components/GameActions.js')
+  assert.match(source, /logQuery\.isPending/)
+  assert.match(source, /logQuery\.error/)
+  assert.match(source, /const ready = /)
+  assert.match(source, /disabled: busy \|\| !ready/)
+})
+
 test('settings account section hosts connection and pending components', () => {
   const source = read('pages/settings/AccountSection.js')
   assert.match(source, /ConnectionCard/)

@@ -9831,12 +9831,17 @@ function GameActions({ game, t, onChanged }) {
   });
   const [form, setForm] = useState3(EMPTY_FORM);
   const [busy, setBusy] = useState3(false);
+  const [dirty, setDirty] = useState3(false);
   const [error, setError] = useState3("");
   const [saved, setSaved] = useState3(false);
   const [confirmRemove, setConfirmRemove] = useState3(false);
   useEffect2(() => {
+    setForm(EMPTY_FORM);
+    setDirty(false);
+  }, [game.id]);
+  useEffect2(() => {
     const log = logQuery.data?.log;
-    if (!log) return;
+    if (!log || dirty) return;
     const pt = log.playthrough ?? {};
     setForm({
       status: inferStatus(log),
@@ -9850,19 +9855,23 @@ function GameActions({ game, t, onChanged }) {
       hours: pt.hours_played == null ? "" : String(pt.hours_played),
       minutes: pt.mins_played == null ? "" : String(pt.mins_played)
     });
-  }, [game.id, logQuery.data]);
+  }, [game.id, logQuery.data, dirty]);
   if (!connected) return null;
+  const ready = Boolean(logQuery.data?.log);
   const update = (patch) => {
     setSaved(false);
+    setDirty(true);
     setForm((current) => ({ ...current, ...patch }));
   };
   const submit = async (operation, fields) => {
+    if (!ready) return;
     setBusy(true);
     setError("");
     setSaved(false);
     try {
       await api.write({ operation, game: game.slug, fields });
       setSaved(true);
+      if (operation === "fields" || !dirty) setDirty(false);
       await queryClient2.invalidateQueries?.({ queryKey: [ID] });
       await logQuery.refetch?.();
       onChanged?.();
@@ -9885,6 +9894,8 @@ function GameActions({ game, t, onChanged }) {
     className: "hg-game-actions hg-panel hg-stack hg-stack--sm",
     children: [
       jsx8("h3", { className: "hg-label", children: t("game.actions_title") }),
+      logQuery.isPending ? jsx8("p", { className: "hg-note", children: t("app.loading") }) : null,
+      logQuery.error ? jsx8("p", { className: "hg-error", children: errorText(t, logQuery.error) }) : null,
       error ? jsx8("p", { className: "hg-error", children: error }) : null,
       saved ? jsx8("p", { className: "hg-note", children: t("writes.saved") }) : null,
       jsxs6("div", {
@@ -9897,7 +9908,7 @@ function GameActions({ game, t, onChanged }) {
               jsx8("select", {
                 className: "hg-select",
                 value: form.status,
-                disabled: busy,
+                disabled: busy || !ready,
                 "aria-label": t("writes.label_status"),
                 onChange: (event) => changeStatus(event.target.value),
                 children: [
@@ -9921,7 +9932,7 @@ function GameActions({ game, t, onChanged }) {
                     min: 1,
                     max: 10,
                     value: form.rating,
-                    disabled: busy,
+                    disabled: busy || !ready,
                     className: "hg-input--num",
                     "aria-label": t("writes.label_rating"),
                     onChange: (event) => update({ rating: event.target.value })
@@ -9930,7 +9941,7 @@ function GameActions({ game, t, onChanged }) {
                     type: "button",
                     variant: "secondary",
                     size: "xs",
-                    disabled: busy,
+                    disabled: busy || !ready,
                     onClick: () => submit("rate", writeFields("rate", form)),
                     children: t("writes.save")
                   })
@@ -9944,7 +9955,7 @@ function GameActions({ game, t, onChanged }) {
               jsx8("input", {
                 type: "checkbox",
                 checked: form.favorite,
-                disabled: busy,
+                disabled: busy || !ready,
                 onChange: (event) => changeFavorite(event.target.checked)
               }),
               jsx8("span", { children: t("writes.label_favorite") })
@@ -10050,7 +10061,7 @@ function GameActions({ game, t, onChanged }) {
             type: "button",
             variant: "secondary",
             size: "xs",
-            disabled: busy,
+            disabled: busy || !ready,
             onClick: () => submit("fields", writeFields("fields", form)),
             children: t("writes.save")
           }),
@@ -10058,7 +10069,7 @@ function GameActions({ game, t, onChanged }) {
             type: "button",
             variant: "ghost",
             size: "xs",
-            disabled: busy,
+            disabled: busy || !ready,
             onClick: () => setConfirmRemove(true),
             children: t("game.actions_remove")
           })

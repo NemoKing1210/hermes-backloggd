@@ -156,3 +156,51 @@ def test_refresh_csrf_updates_session(tmp_path):
     session = manager.require_session()
     assert session["csrf_token"] == "csrf-new-token"
     assert session["last_validated_at"] >= session["connected_at"]
+
+
+def test_failed_reconnect_keeps_previous_session_and_cookies(tmp_path):
+    logged_in = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    signed_out = (FIXTURES / "signed_out_page.html").read_text(encoding="utf-8")
+    manager, client, _calls = make_auth(tmp_path, logged_in)
+    manager.connect_manual("Cookie: _backloggd_session=good")
+    session_before = manager.session_path.read_text(encoding="utf-8")
+    cookies_before = manager.cookies_path.read_bytes()
+    client.get = lambda url, headers=None: http_response(200, signed_out)
+    with pytest.raises(PluginError) as exc:
+        manager.connect_manual("Cookie: _backloggd_session=evil")
+    assert exc.value.code == "auth_invalid"
+    assert manager.session_path.read_text(encoding="utf-8") == session_before
+    assert manager.cookies_path.read_bytes() == cookies_before
+    assert not list(manager.data_dir.glob(".auth-cookies-*.tmp"))
+    assert manager.status()["connected"] is True
+    assert manager.require_session()["user_id"] == 4242
+
+
+def test_failed_first_connect_leaves_no_secret_files(tmp_path):
+    signed_out = (FIXTURES / "signed_out_page.html").read_text(encoding="utf-8")
+    manager, _client, _calls = make_auth(tmp_path, signed_out)
+    with pytest.raises(PluginError):
+        manager.connect_manual("_backloggd_session=abc123")
+    assert not manager.session_path.exists()
+    assert not manager.cookies_path.exists()
+    assert not list(manager.data_dir.glob(".auth-cookies-*.tmp"))
+
+
+def test_refresh_csrf_rejects_account_switch(tmp_path):
+    logged_in = (FIXTURES / "logged_in_page.html").read_text(encoding="utf-8")
+    manager, client, _calls = make_auth(tmp_path, logged_in)
+    manager.connect_manual("_backloggd_session=abc123")
+    switched = logged_in.replace('user_id="4242"', 'user_id="999"').replace(
+        "csrf-test-token", "csrf-other"
+    )
+    client.get = lambda url, headers=None: http_response(200, switched)
+    with pytest.raises(PluginError) as exc:
+        manager.refresh_csrf()
+    assert exc.value.code == "auth_mismatch"
+    assert manager.require_session()["csrf_token"] == "csrf-test-token"
+
+
+def test_http_client_uses_configured_delay(tmp_path):
+    manager = auth.AuthManager(tmp_path / "data", delay_getter=lambda: 1.25)
+    client = manager._new_client(tmp_path / "data" / "c.txt")
+    assert client.delay == 1.25
