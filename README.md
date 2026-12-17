@@ -76,7 +76,7 @@ and refreshed for each release; see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) f
 hermes plugins install NemoKing1210/hermes-backloggd
 ```
 
-Then open **Settings → Plugins**, enable **Backloggd**, and run **Games** from the sidebar or the
+Then open **Settings → Plugins**, enable **Backloggd**, and run **Backloggd** from the sidebar or the
 command palette. The plugin ships disabled by default so that no network request happens until you
 opt in.
 
@@ -93,13 +93,13 @@ Keep the folder name `hermes-backloggd`: the desktop bundle's `id` must match it
 
 ### Desktop opt-in
 
-The page registers at `/backloggd`, a **Games** entry in the sidebar, four command-palette
+The page registers at `/backloggd`, a **Backloggd** entry in the sidebar, four command-palette
 commands and a composer button. If you prefer a quieter setup, turn off the composer button or the
 whole page in **Settings → Plugins → Backloggd → Game page**.
 
 ## First run
 
-1. Enable the plugin and open **Games**.
+1. Enable the plugin and open **Backloggd**.
 2. Paste your Backloggd nickname or profile URL (`https://backloggd.com/u/<name>`).
 3. The plugin previews the profile, shows the avatar and display name, and starts the first sync.
 4. When the sync finishes, the library fills in. Empty profiles get an empty state, not an error.

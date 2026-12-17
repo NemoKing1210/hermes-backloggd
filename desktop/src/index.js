@@ -51,7 +51,7 @@ function contributions(ctx) {
       id: 'nav',
       area: SIDEBAR_NAV_AREA,
       order: 61,
-      data: { path: PAGE_PATH, label: pick('nav.games', 'Games'), codicon: 'game' },
+      data: { path: PAGE_PATH, label: pick('nav.games', 'Backloggd'), codicon: 'game' },
     },
     {
       id: 'open',

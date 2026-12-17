@@ -38,6 +38,11 @@ test('tp selects the nested variant and formats params', () => {
   assert.equal(tp(t, 'chat.games_count', 'ru', 3, { count: 3 }), '3 игры')
 })
 
+test('the English fallback sidebar label is the Backloggd brand', async () => {
+  const { FALLBACK } = await import('../../desktop/src/lib/ui.js')
+  assert.equal(FALLBACK['nav.games'], 'Backloggd')
+})
+
 test('isRtlLocale detects Arabic and ignores other locales', async () => {
   const { isRtlLocale } = await import('../../desktop/src/i18n.js')
   assert.equal(isRtlLocale('ar'), true)

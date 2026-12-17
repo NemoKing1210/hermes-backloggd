@@ -71,7 +71,7 @@ export const FALLBACK = {
   'game.actions_remove_body': 'This deletes all Backloggd logs and journal sessions for this game.',
   'tools.pending_created': 'Pending approval: {operation} for {game}',
   'tools.write_done': 'Updated {game} on Backloggd',
-  'nav.games': 'Games',
+  'nav.games': 'Backloggd',
   'palette.open': 'Games: open library',
   'palette.suggest': 'Games: what to play',
   'palette.sync': 'Games: sync now',

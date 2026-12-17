@@ -28,9 +28,15 @@ test('Russian chat strings are actually Russian', () => {
     )
   const ru = new Map(flat(catalogs.ru))
   const en = new Map(flat(catalogs.en))
-  const brandOnly = new Set(['meta.name'])
+  const brandOnly = new Set(['meta.name', 'nav.games'])
   const identical = [...ru].filter(
     ([k, v]) => en.get(k) === v && /[A-Za-z]{4}/.test(v) && !brandOnly.has(k),
   )
   assert.ok(identical.length <= 6, `too many untranslated: ${identical.map(([k]) => k).join(', ')}`)
+})
+
+test('sidebar nav label is the Backloggd brand in every locale', () => {
+  for (const [locale, catalog] of Object.entries(catalogs)) {
+    assert.equal(catalog.nav.games, 'Backloggd', locale)
+  }
 })

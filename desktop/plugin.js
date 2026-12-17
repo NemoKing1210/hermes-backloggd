@@ -539,7 +539,7 @@ var ar_default = {
     filters: "\u0641\u0644\u0627\u062A\u0631 \u0627\u0644\u0645\u0643\u062A\u0628\u0629"
   },
   nav: {
-    games: "\u0627\u0644\u0623\u0644\u0639\u0627\u0628"
+    games: "Backloggd"
   },
   palette: {
     open: "\u0627\u0644\u0623\u0644\u0639\u0627\u0628: \u0641\u062A\u062D \u0627\u0644\u0645\u0643\u062A\u0628\u0629",
@@ -1124,7 +1124,7 @@ var de_default = {
     filters: "Bibliotheksfilter"
   },
   nav: {
-    games: "Spiele"
+    games: "Backloggd"
   },
   palette: {
     open: "Spiele: Bibliothek \xF6ffnen",
@@ -1709,7 +1709,7 @@ var en_default = {
     filters: "Library filters"
   },
   nav: {
-    games: "Games"
+    games: "Backloggd"
   },
   palette: {
     open: "Games: open library",
@@ -2294,7 +2294,7 @@ var es_default = {
     filters: "Filtros de la biblioteca"
   },
   nav: {
-    games: "Juegos"
+    games: "Backloggd"
   },
   palette: {
     open: "Juegos: abrir biblioteca",
@@ -2879,7 +2879,7 @@ var fr_default = {
     filters: "Filtres de la biblioth\xE8que"
   },
   nav: {
-    games: "Jeux"
+    games: "Backloggd"
   },
   palette: {
     open: "Jeux : ouvrir la biblioth\xE8que",
@@ -3464,7 +3464,7 @@ var it_default = {
     filters: "Filtri della libreria"
   },
   nav: {
-    games: "Giochi"
+    games: "Backloggd"
   },
   palette: {
     open: "Giochi: apri libreria",
@@ -4049,7 +4049,7 @@ var ja_default = {
     filters: "\u30E9\u30A4\u30D6\u30E9\u30EA\u306E\u30D5\u30A3\u30EB\u30BF\u30FC"
   },
   nav: {
-    games: "\u30B2\u30FC\u30E0"
+    games: "Backloggd"
   },
   palette: {
     open: "\u30B2\u30FC\u30E0: \u30E9\u30A4\u30D6\u30E9\u30EA\u3092\u958B\u304F",
@@ -4634,7 +4634,7 @@ var ko_default = {
     filters: "\uB77C\uC774\uBE0C\uB7EC\uB9AC \uD544\uD130"
   },
   nav: {
-    games: "\uAC8C\uC784"
+    games: "Backloggd"
   },
   palette: {
     open: "\uAC8C\uC784: \uB77C\uC774\uBE0C\uB7EC\uB9AC \uC5F4\uAE30",
@@ -5219,7 +5219,7 @@ var pt_default = {
     filters: "Filtros da biblioteca"
   },
   nav: {
-    games: "Jogos"
+    games: "Backloggd"
   },
   palette: {
     open: "Jogos: abrir biblioteca",
@@ -5804,7 +5804,7 @@ var ru_default = {
     filters: "\u0424\u0438\u043B\u044C\u0442\u0440\u044B \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438"
   },
   nav: {
-    games: "\u0418\u0433\u0440\u044B"
+    games: "Backloggd"
   },
   palette: {
     open: "\u0418\u0433\u0440\u044B: \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0443",
@@ -6389,7 +6389,7 @@ var tr_default = {
     filters: "Kitapl\u0131k filtreleri"
   },
   nav: {
-    games: "Oyunlar"
+    games: "Backloggd"
   },
   palette: {
     open: "Oyunlar: kitapl\u0131\u011F\u0131 a\xE7",
@@ -6974,7 +6974,7 @@ var uk_default = {
     filters: "\u0424\u0456\u043B\u044C\u0442\u0440\u0438 \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0438"
   },
   nav: {
-    games: "\u0406\u0433\u0440\u0438"
+    games: "Backloggd"
   },
   palette: {
     open: "\u0406\u0433\u0440\u0438: \u0432\u0456\u0434\u043A\u0440\u0438\u0442\u0438 \u0431\u0456\u0431\u043B\u0456\u043E\u0442\u0435\u043A\u0443",
@@ -7559,7 +7559,7 @@ var zh_default = {
     filters: "\u6E38\u620F\u5E93\u7B5B\u9009"
   },
   nav: {
-    games: "\u6E38\u620F"
+    games: "Backloggd"
   },
   palette: {
     open: "\u6E38\u620F\uFF1A\u6253\u5F00\u6E38\u620F\u5E93",
@@ -8144,7 +8144,7 @@ var zh_hant_default = {
     filters: "\u904A\u6232\u5EAB\u7BE9\u9078"
   },
   nav: {
-    games: "\u904A\u6232"
+    games: "Backloggd"
   },
   palette: {
     open: "\u904A\u6232\uFF1A\u958B\u555F\u904A\u6232\u5EAB",
@@ -9389,7 +9389,7 @@ var FALLBACK = {
   "game.actions_remove_body": "This deletes all Backloggd logs and journal sessions for this game.",
   "tools.pending_created": "Pending approval: {operation} for {game}",
   "tools.write_done": "Updated {game} on Backloggd",
-  "nav.games": "Games",
+  "nav.games": "Backloggd",
   "palette.open": "Games: open library",
   "palette.suggest": "Games: what to play",
   "palette.sync": "Games: sync now",
@@ -14894,7 +14894,7 @@ function contributions(ctx) {
       id: "nav",
       area: SIDEBAR_NAV_AREA,
       order: 61,
-      data: { path: PAGE_PATH, label: pick("nav.games", "Games"), codicon: "game" }
+      data: { path: PAGE_PATH, label: pick("nav.games", "Backloggd"), codicon: "game" }
     },
     {
       id: "open",
