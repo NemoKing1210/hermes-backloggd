@@ -4,6 +4,7 @@ import pytest
 
 from backloggd_games.errors import PluginError
 from backloggd_games.http import Response
+from backloggd_games.library import build_library
 from backloggd_games.scraper import Profile, RawCard
 from backloggd_games.storage import JsonStore
 from backloggd_games.sync import SyncEngine
@@ -94,3 +95,48 @@ def test_cancel_stops_between_lists(tmp_path, monkeypatch):
     eng._thread.join(timeout=5)
     assert eng.status()["phase"] == "error"
     assert eng.status()["error"]["code"] in ("sync_cancelled", "network_error")
+
+
+def test_stale_sync_discards_result_and_restarts(tmp_path, monkeypatch):
+    import time
+
+    store = JsonStore(tmp_path / "library.json")
+    patched = build_library(
+        Profile("u", "U", None, {}, []),
+        {"played": [RawCard("1", "hades", "Patched", 10, None)]},
+        [],
+        "t",
+    )
+    store.write(patched.to_dict())
+    seq = {"value": 0}
+    events = []
+    calls = {"profile": 0}
+
+    def fake_profile(client, username):
+        calls["profile"] += 1
+        if calls["profile"] == 1:
+            seq["value"] = 1
+            return PROFILE
+        raise PluginError("network_error")
+
+    eng = SyncEngine(
+        tmp_path,
+        client_factory=lambda: FakeScraperClient({}),
+        library_store=store,
+        state_store=JsonStore(tmp_path / "state.json"),
+        emit=events.append,
+        write_seq_getter=lambda: seq["value"],
+    )
+    monkeypatch.setattr("backloggd_games.sync.fetch_profile", fake_profile)
+    monkeypatch.setattr("backloggd_games.sync.fetch_list", lambda *a, **k: [])
+    eng.start()
+    deadline = time.time() + 5
+    while time.time() < deadline:
+        if calls["profile"] >= 2 and not eng.status()["running"]:
+            break
+        time.sleep(0.01)
+    assert calls["profile"] >= 2
+    assert any(event["event"] == "sync.stale" for event in events)
+    lib = json.loads((tmp_path / "library.json").read_text())
+    assert lib["games"]["hades"]["title"] == "Patched"
+    assert lib["games"]["hades"]["rating"] == 10

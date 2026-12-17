@@ -55,6 +55,7 @@ class SyncEngine:
         delay_ms: int = 500,
         backup_fn=None,
         on_saved=None,
+        write_seq_getter=None,
     ):
         self.data_dir = Path(data_dir)
         self._client_factory = client_factory
@@ -66,6 +67,9 @@ class SyncEngine:
         self.delay_ms = delay_ms
         self._backup_fn = backup_fn
         self._on_saved = on_saved
+        self._write_seq_getter = write_seq_getter
+        self._start_write_seq = None
+        self._restart = False
         self._lock = threading.Lock()
         self._running = False
         self._cancel = False
@@ -90,6 +94,10 @@ class SyncEngine:
                 raise error("sync_in_progress", status=409)
             self._running = True
             self._cancel = False
+            self._restart = False
+            self._start_write_seq = (
+                self._write_seq_getter() if self._write_seq_getter is not None else None
+            )
             self._status.update(
                 {
                     "running": True,
@@ -222,6 +230,14 @@ class SyncEngine:
 
             self._set(phase="save")
             library = build_library(profile, lists, order, _now_iso())
+            if (
+                self._write_seq_getter is not None
+                and self._write_seq_getter() != self._start_write_seq
+            ):
+                self._restart = True
+                self._emit({"event": "sync.stale", "phase": "stale"})
+                self._set(phase="done", running=False, finished_at=_now_iso())
+                return
             if self._backup_fn is not None:
                 try:
                     self._backup_fn()
@@ -261,6 +277,12 @@ class SyncEngine:
                 self._running = False
             if not self._status.get("finished_at"):
                 self._set(running=False, finished_at=_now_iso())
+            if self._restart:
+                self._restart = False
+                try:
+                    self.start()
+                except PluginError:
+                    pass
 
     def _fail(self, exc: PluginError) -> None:
         payload = exc.to_payload()

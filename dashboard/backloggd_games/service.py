@@ -29,13 +29,16 @@ from .http import HttpClient
 from .library import LibraryIndex, search_key
 from .migrate import migrate_legacy
 from .models import Library
+from .pending import PendingStore
 from .profiles import HermesProfilesBridge
 from .scraper import fetch_profile, parse_profile_input, profile_url
 from .similar import similar_games
 from .stats import compute_stats
 from .storage import JsonStore, read_json, write_json_atomic
 from .suggest import suggest as build_suggestions
+from . import writes as writes_module
 from .sync import SyncEngine
+from .writes import BackloggdWriter, patch_local_game
 
 VERSION = "1.4.0"
 logger = logging.getLogger(__name__)
@@ -129,7 +132,10 @@ class Service:
         self._client = None
         self._browser_loader_override = browser_loader
         self._reconcile_delay = reconcile_delay
+        self._mutation_lock = threading.RLock()
+        self._writer = None
         self.auth = AuthManager(self.data_dir, browser_loader=self._load_browser_cookies)
+        self.pending = PendingStore(self.data_dir)
         self._gateway_bridge = gateway_bridge
         self._profile_bridge = profile_bridge
         self._meta: MetaEnricher | None = None
@@ -177,6 +183,186 @@ class Service:
 
     def disconnect_auth(self) -> dict:
         return self.auth.disconnect()
+
+    # -- authenticated writes -----------------------------------------------
+
+    def _get_writer(self):
+        if self._writer is None:
+            self._writer = BackloggdWriter(self.auth)
+        return self._writer
+
+    def _write_seq(self) -> int:
+        state = self.state_store.read({})
+        value = state.get("write_seq") if isinstance(state, dict) else 0
+        return value if isinstance(value, int) and not isinstance(value, bool) else 0
+
+    def _bump_write_seq(self) -> int:
+        state = self.state_store.read({})
+        state = state if isinstance(state, dict) else {}
+        next_value = self._write_seq() + 1
+        state["write_seq"] = next_value
+        self.state_store.write(state)
+        return next_value
+
+    def _queue_reconcile_sync(self) -> None:
+        if self._reconcile_delay is None:
+            return
+        timer = threading.Timer(float(self._reconcile_delay), self._run_reconcile_sync)
+        timer.daemon = True
+        timer.start()
+
+    def _run_reconcile_sync(self) -> None:
+        try:
+            self.start_sync()
+        except Exception:  # noqa: BLE001 - background reconcile must not crash a timer thread
+            return
+
+    def _resolve_write_game(self, operation, query=None, *, slug=None, game_id=None):
+        if game_id is not None and str(game_id).strip():
+            ident = str(game_id).strip()
+            library = self._library()
+            if library is not None:
+                for candidate_slug, candidate in library.games.items():
+                    if str(candidate.id) == ident:
+                        return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            return {"id": ident, "slug": str(slug or "").strip(), "title": str(query or slug or ident).strip()}
+        wanted = str(query or "").strip()
+        slug_value = str(slug or "").strip()
+        library = self._library()
+        if library is not None:
+            token = (slug_value or wanted).rstrip("/").rsplit("/", 1)[-1].lower()
+            for candidate_slug, candidate in library.games.items():
+                if candidate_slug.lower() in (token, wanted.lower()) or (
+                    slug_value and candidate_slug.lower() == slug_value.lower()
+                ):
+                    return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            for candidate_slug, candidate in library.games.items():
+                if str(candidate.id) == (slug_value or wanted):
+                    return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            folded = wanted.casefold()
+            for candidate_slug, candidate in library.games.items():
+                if folded and (candidate.title or "").strip().casefold() == folded:
+                    return {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+            if wanted and not slug_value:
+                items, _total = LibraryIndex(library).query(q=wanted, limit=50)
+                if len(items) == 1:
+                    item = items[0]
+                    return {"id": str(item.id), "slug": item.slug, "title": item.title}
+                if len(items) > 1:
+                    candidates = [
+                        {"id": str(item.id), "slug": item.slug, "title": item.title}
+                        for item in items[:10]
+                    ]
+                    names = ", ".join(item.title for item in items[:5])
+                    if len(items) > 5:
+                        names += ", …"
+                    raise error("game_ambiguous", status=400, query=wanted, names=names, candidates=candidates)
+        if slug_value or operation in ("add", "status"):
+            return self._get_writer().resolve_game(wanted or slug_value, slug=slug_value or None)
+        raise error("game_not_found", status=404, query=wanted)
+
+    def current_log(self, game_id: str) -> dict:
+        self.auth.require_session()
+        library = self._library()
+        game = None
+        if library is not None:
+            wanted = str(game_id)
+            if wanted in library.games:
+                item = library.games[wanted]
+                game = {"id": str(item.id), "slug": item.slug, "title": item.title}
+            else:
+                for candidate_slug, candidate in library.games.items():
+                    if str(candidate.id) == wanted:
+                        game = {"id": str(candidate.id), "slug": candidate_slug, "title": candidate.title}
+                        break
+        if game is None:
+            ident = str(game_id)
+            game = {"id": ident, "slug": "" if ident.isdigit() else ident, "title": ident}
+        log = self._get_writer().current_log(game["id"])
+        return {"game": game, "log": log}
+
+    def _execute_write_normalized(self, operation: str, params: dict, game: dict) -> dict:
+        self.auth.require_session()
+        result = self._get_writer().apply(operation, params, game)
+        library = self._library()
+        updated = None
+        if library is not None:
+            updated = patch_local_game(library, game, operation, params)
+            self.library_store.write(library.to_dict())
+            self._index_cache = None
+            self.record_snapshot(library)
+        self._bump_write_seq()
+        self._queue_reconcile_sync()
+        if operation == "remove":
+            return {"ok": True, "game": dict(game), "removed": True}
+        row = _row(updated) if updated is not None else dict(game)
+        return {"ok": True, "game": row, "log": result.get("log")}
+
+    def write(self, operation: str, game=None, fields=None, *, slug=None, game_id=None) -> dict:
+        with self._mutation_lock:
+            normalized = writes_module.normalize_operation(operation, fields)
+            self.auth.require_session()
+            resolved = self._resolve_write_game(normalized["operation"], game, slug=slug, game_id=game_id)
+            return self._execute_write_normalized(normalized["operation"], normalized["params"], resolved)
+
+    def submit_bot_write(
+        self,
+        operation: str,
+        game=None,
+        fields=None,
+        *,
+        slug=None,
+        game_id=None,
+        source: str = "tool",
+    ) -> dict:
+        if not self.get_config()["writes"]["confirmBots"]:
+            return self.write(operation, game, fields, slug=slug, game_id=game_id)
+        with self._mutation_lock:
+            normalized = writes_module.normalize_operation(operation, fields)
+            session = self.auth.require_session()
+            resolved = self._resolve_write_game(normalized["operation"], game, slug=slug, game_id=game_id)
+            item = self.pending.add(
+                user_id=session["user_id"],
+                operation=normalized["operation"],
+                game=resolved,
+                params=normalized["params"],
+                source=source,
+            )
+            return {"ok": True, "pending": item}
+
+    def list_pending(self) -> dict:
+        return {"items": self.pending.list()}
+
+    def approve_pending(self, pending_id: str) -> dict:
+        with self._mutation_lock:
+            self.pending.expire()
+            item = self.pending.get(pending_id)
+            if item.get("status") == "expired":
+                raise error("pending_expired", status=409)
+            if item.get("status") != "pending":
+                raise error("pending_conflict", status=409)
+            session = self.auth.require_session()
+            if session.get("user_id") != item.get("user_id"):
+                raise error("auth_mismatch", status=409)
+            try:
+                result = self._execute_write_normalized(item["operation"], item["params"], item["game"])
+            except PluginError as exc:
+                if exc.code in ("auth_required", "auth_expired", "auth_mismatch"):
+                    raise
+                return self.pending.mark_failed(
+                    pending_id, {"code": exc.code, "params": dict(exc.params)}
+                )
+            return self.pending.mark_done(pending_id, result)
+
+    def reject_pending(self, pending_id: str) -> dict:
+        with self._mutation_lock:
+            self.pending.expire()
+            item = self.pending.get(pending_id)
+            if item.get("status") == "expired":
+                raise error("pending_expired", status=409)
+            if item.get("status") != "pending":
+                raise error("pending_conflict", status=409)
+            return self.pending.mark_rejected(pending_id)
 
     def get_config(self) -> dict:
         return config_module.load_config(self.config_path)
@@ -528,6 +714,7 @@ class Service:
                 username_getter=lambda: self.get_config()["account"]["username"],
                 max_pages=int(config["data"]["maxPages"]),
                 delay_ms=int(config["data"]["requestDelayMs"]),
+                write_seq_getter=self._write_seq,
                 backup_fn=self._backup_before_sync,
                 on_saved=self._after_sync_saved,
             )

@@ -241,3 +241,223 @@ def test_service_never_exports_or_backs_up_session_secrets(tmp_path, monkeypatch
     assert s.list_backups()["items"]
     assert "session.json" not in _librarian.DATA_FILES
     assert "auth-cookies.txt" not in _librarian.DATA_FILES
+
+
+class _FakeSessionAuth:
+    def __init__(self, user_id=4242, username="NemoKing"):
+        self.session = {"user_id": user_id, "username": username, "csrf_token": "csrf"}
+
+    def require_session(self):
+        return dict(self.session)
+
+    def user_id(self):
+        return self.session["user_id"]
+
+    def username(self):
+        return self.session["username"]
+
+
+class _FakeWriter:
+    def __init__(self):
+        self.calls = []
+        self.error = None
+        self.current = {
+            "exists": True,
+            "log_id": 9001,
+            "playthrough_id": 7001,
+            "playthrough_ids": [7001],
+            "status": "completed",
+            "flags": {
+                "is_play": True,
+                "is_playing": False,
+                "is_backlog": False,
+                "is_wishlist": False,
+            },
+            "game_liked": True,
+            "playthrough": {"id": 7001, "rating": 9},
+            "play_dates": [],
+        }
+
+    def apply(self, operation, params, game):
+        self.calls.append((operation, dict(params), dict(game)))
+        if self.error is not None:
+            raise self.error
+        if operation == "remove":
+            return {"game": game, "removed": True, "log": {"exists": False, "playthrough_ids": []}}
+        return {"game": game, "log": dict(self.current), "applied": True}
+
+    def current_log(self, game_id):
+        return dict(self.current)
+
+    def resolve_game(self, query, *, slug=None, game_id=None):
+        if query == "New Game":
+            return {"id": "5", "slug": "new-game", "title": "New Game"}
+        if query == "Ambiguous":
+            raise _error(
+                "game_ambiguous",
+                status=400,
+                query=query,
+                names="A, B",
+                candidates=[
+                    {"id": "1", "slug": "a", "title": "A"},
+                    {"id": "2", "slug": "b", "title": "B"},
+                ],
+            )
+        if slug:
+            return {"id": "6", "slug": slug, "title": slug}
+        raise _error("game_not_found", status=404, query=query or "")
+
+
+def make_write_service(tmp_path, monkeypatch, *, confirm=False, favorite=True):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    s = Service(data_dir=tmp_path / "data", reconcile_delay=None)
+    s.auth = _FakeSessionAuth()
+    s._writer = _FakeWriter()
+    favorites = [RawCard("1", "hades", "Hades", 9, None)] if favorite else []
+    lib = build_library(
+        Profile("NemoKing", "N", None, {}, favorites),
+        {
+            "played": [RawCard("1", "hades", "Hades", 9, None)],
+            "completed": [RawCard("1", "hades", "Hades", 9, None)],
+        },
+        [],
+        "2026-12-16T00:00:00+00:00",
+    )
+    s.library_store.write(lib.to_dict())
+    s.update_config({"account": {"username": "NemoKing"}, "writes": {"confirmBots": confirm}})
+    return s
+
+
+def test_service_write_status_patches_library_and_records_state(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    result = s.write("status", "Hades", {"status": "backlog"})
+    assert result["ok"] is True
+    assert result["game"]["slug"] == "hades"
+    operation, params, game = s._writer.calls[0]
+    assert operation == "status" and params == {"status": "backlog"}
+    assert game == {"id": "1", "slug": "hades", "title": "Hades"}
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert lib["games"]["hades"]["lists"] == ["backlog"]
+    assert lib["games"]["hades"]["statuses"] == []
+    assert s._write_seq() == 1
+    assert json.loads(s.history_store.path.read_text(encoding="utf-8"))["snapshots"]
+    assert s.list_pending() == {"items": []}
+
+
+def test_service_write_failure_leaves_library_untouched(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    before = s.library_store.path.read_bytes()
+    s._writer.error = _error("write_failed", status=502)
+    with pytest.raises(PluginError) as exc:
+        s.write("rate", "Hades", {"rating": 10})
+    assert exc.value.code == "write_failed"
+    assert s.library_store.path.read_bytes() == before
+    assert s._write_seq() == 0
+    assert not s.history_store.path.exists()
+
+
+def test_service_write_rate_favorite_remove_and_now_remove_missing_library(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    s.write("rate", "Hades", {"rating": 10})
+    assert json.loads(s.library_store.path.read_text(encoding="utf-8"))["games"]["hades"]["rating"] == 10
+    s.write("favorite", "Hades", {"favorite": False})
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert lib["games"]["hades"]["favorite"] is False and lib["favorites"] == []
+    result = s.write("remove", "Hades")
+    assert result["removed"] is True
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert "hades" not in lib["games"]
+    assert s._write_seq() == 3
+
+
+def test_service_current_log_and_ambiguous_resolution(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch)
+    detail = s.current_log("hades")
+    assert detail["game"]["slug"] == "hades"
+    assert detail["log"]["playthrough_id"] == 7001
+    with pytest.raises(PluginError) as exc:
+        s.write("status", "Ambiguous", {"status": "backlog"})
+    assert exc.value.code == "game_ambiguous"
+    assert len(exc.value.params["candidates"]) == 2
+    added = s.write("add", "New Game", {"status": "wishlist"})
+    assert added["game"]["slug"] == "new-game"
+    lib = json.loads(s.library_store.path.read_text(encoding="utf-8"))
+    assert "new-game" in lib["games"]
+
+
+def test_service_submit_bot_write_confirmation_flow(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch, confirm=False)
+    direct = s.submit_bot_write("status", "Hades", {"status": "backlog"})
+    assert direct["ok"] is True and len(s._writer.calls) == 1
+    assert s.list_pending()["items"] == []
+
+    s.update_config({"writes": {"confirmBots": True}})
+    pending = s.submit_bot_write("favorite", "Hades", {"favorite": True})
+    assert pending["ok"] is True
+    item = pending["pending"]
+    assert item["status"] == "pending" and item["user_id"] == 4242
+    assert len(s._writer.calls) == 1
+    assert s.list_pending()["items"][0]["id"] == item["id"]
+
+    with pytest.raises(PluginError) as exc:
+        s.submit_bot_write("status", "Unknown", {"status": "backlog"})
+    assert exc.value.code == "game_not_found"
+
+    approved = s.approve_pending(item["id"])
+    assert approved["status"] == "done"
+    assert len(s._writer.calls) == 2
+    with pytest.raises(PluginError) as exc:
+        s.approve_pending(item["id"])
+    assert exc.value.code == "pending_conflict"
+
+    second = s.submit_bot_write("rate", "Hades", {"rating": 8})["pending"]
+    rejected = s.reject_pending(second["id"])
+    assert rejected["status"] == "rejected"
+
+    third = s.submit_bot_write("rate", "Hades", {"rating": 7})["pending"]
+    s.auth = _FakeSessionAuth(user_id=999)
+    with pytest.raises(PluginError) as exc:
+        s.approve_pending(third["id"])
+    assert exc.value.code == "auth_mismatch"
+    assert s.pending.get(third["id"])["status"] == "pending"
+
+    s.auth = _FakeSessionAuth(user_id=4242)
+    s._writer.error = _error("write_unconfirmed", status=502)
+    failed = s.approve_pending(third["id"])
+    assert failed["status"] == "failed"
+    assert failed["error"]["code"] == "write_unconfirmed"
+
+
+def test_service_pending_expiry_and_reconcile_timer(tmp_path, monkeypatch):
+    s = make_write_service(tmp_path, monkeypatch, confirm=True)
+    item = s.submit_bot_write("rate", "Hades", {"rating": 7})["pending"]
+    old = "2000-01-01T00:00:00+00:00"
+    raw = json.loads(s.pending.path.read_text(encoding="utf-8"))
+    raw["items"][0]["expires_at"] = old
+    s.pending.path.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(PluginError) as exc:
+        s.approve_pending(item["id"])
+    assert exc.value.code == "pending_expired"
+
+import backloggd_games.service as service_module
+
+
+def test_service_queue_reconcile_uses_timer_only_when_enabled(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    calls = []
+
+    class FakeTimer:
+        def __init__(self, delay, fn):
+            calls.append((delay, fn))
+
+        def start(self):
+            calls.append("started")
+
+    monkeypatch.setattr(service_module.threading, "Timer", FakeTimer)
+    s = Service(data_dir=tmp_path / "data")
+    s._queue_reconcile_sync()
+    assert calls and calls[-1] == "started"
+    s._reconcile_delay = None
+    before = len(calls)
+    s._queue_reconcile_sync()
+    assert len(calls) == before
