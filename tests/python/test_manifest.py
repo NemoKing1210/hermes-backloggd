@@ -27,6 +27,8 @@ def test_plugin_manifest_fields():
         "backloggd_sync",
         "backloggd_setup",
         "backloggd_lang",
+        "backloggd_log",
+        "backloggd_pending",
     ]
 
 

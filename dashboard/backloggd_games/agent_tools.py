@@ -11,7 +11,7 @@ import json
 import logging
 from collections.abc import Callable
 
-from . import actions, i18n
+from . import actions, i18n, writes
 from .constants import SECTION_IDS, SORT_MODES
 from .errors import PluginError, error, short_reason
 
@@ -191,6 +191,70 @@ TOOL_SCHEMAS: tuple[dict, ...] = (
             "required": ["locale"],
         },
     },
+    {
+        "name": "backloggd_log",
+        "description": (
+            "Add or change a real Backloggd library log: set status (add/status), rating, favorite "
+            "flag, review/dates/platform/time fields, or remove a log. Requires a connected "
+            "Backloggd session. When bot confirmation is enabled, returns a pending operation to "
+            "confirm through backloggd_pending."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "operation": {
+                    "type": "string",
+                    "enum": list(writes.OPERATIONS),
+                    "description": "Operation: add, status, rate, favorite, fields or remove.",
+                },
+                "game": {
+                    "type": "string",
+                    "description": "Game slug, id, exact title, or unique part of its title.",
+                },
+                "slug": {"type": "string", "description": "Explicit Backloggd game slug."},
+                "gameId": {"type": "string", "description": "Explicit numeric Backloggd game id."},
+                "status": {
+                    "type": "string",
+                    "enum": list(writes.WRITE_STATUSES),
+                    "description": "Shelf status for add/status operations.",
+                },
+                "rating": {
+                    "type": ["integer", "null"],
+                    "minimum": 1,
+                    "maximum": 10,
+                    "description": "Rating 1-10 for rate; null clears the rating.",
+                },
+                "favorite": {"type": "boolean", "description": "Favorite flag for favorite."},
+                "review": {"type": "string", "description": "Review text for fields."},
+                "reviewSpoilers": {"type": "boolean", "description": "Spoiler flag for fields."},
+                "startDate": {"type": "string", "description": "Start date YYYY-MM-DD for fields."},
+                "finishDate": {"type": "string", "description": "Finish date YYYY-MM-DD for fields."},
+                "platform": {"type": "integer", "description": "Backloggd platform id for fields."},
+                "hours": {"type": "integer", "description": "Hours played for fields."},
+                "minutes": {"type": "integer", "description": "Minutes played for fields."},
+            },
+            "required": ["operation"],
+        },
+    },
+    {
+        "name": "backloggd_pending",
+        "description": (
+            "List, approve or reject pending Backloggd write operations created when bot "
+            "confirmation is enabled."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": ["list", "approve", "reject"],
+                    "description": "What to do with pending operations.",
+                },
+                "id": {"type": "string", "description": "Pending operation id for approve/reject."},
+            },
+            "required": ["action"],
+        },
+    },
 )
 
 
@@ -273,7 +337,9 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
             try:
                 service = _service()
                 if name == "backloggd_status":
-                    return _dump({"ok": True, **actions.status(service)})
+                    return _dump(
+                        {"ok": True, **actions.status(service), "auth": actions.auth_status(service)}
+                    )
 
                 if name == "backloggd_list":
                     result = actions.list_games(
@@ -328,6 +394,62 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
                 if name == "backloggd_lang":
                     resolved = actions.set_language(service, _str_arg(payload, "locale"))
                     return _dump({"ok": True, "locale": resolved})
+
+                if name == "backloggd_log":
+                    operation = _str_arg(payload, "operation")
+                    fields: dict = {}
+                    if operation in ("add", "status"):
+                        fields = {"status": _str_arg(payload, "status")}
+                    elif operation == "rate":
+                        if "rating" not in payload:
+                            raise error("validation_error", field="rating")
+                        fields = {"rating": payload.get("rating")}
+                    elif operation == "favorite":
+                        if "favorite" not in payload or not isinstance(payload.get("favorite"), bool):
+                            raise error("validation_error", field="favorite")
+                        fields = {"favorite": payload.get("favorite")}
+                    elif operation == "fields":
+                        for key in writes.FIELD_KEYS:
+                            if key in payload:
+                                fields[key] = payload.get(key)
+                    elif operation == "remove":
+                        fields = {}
+                    result = actions.write_game(
+                        service,
+                        operation,
+                        _str_arg(payload, "game") or None,
+                        fields,
+                        slug=_str_arg(payload, "slug") or None,
+                        game_id=_str_arg(payload, "gameId") or None,
+                    )
+                    pending = result.get("pending") if isinstance(result, dict) else None
+                    if isinstance(pending, dict):
+                        game = pending.get("game") if isinstance(pending.get("game"), dict) else {}
+                        message = i18n.translate(
+                            "tools.pending_created",
+                            actions.active_locale(service),
+                            operation=pending.get("operation", ""),
+                            game=game.get("title") or game.get("slug") or "",
+                        )
+                        return _dump({"ok": True, "pending": pending, "message": message})
+                    return _dump({"ok": True, **result})
+
+                if name == "backloggd_pending":
+                    action = _str_arg(payload, "action")
+                    if action == "list":
+                        return _dump({"ok": True, **actions.pending_list(service)})
+                    pending_id = _str_arg(payload, "id")
+                    if not pending_id:
+                        raise error("validation_error", field="id")
+                    if action == "approve":
+                        return _dump(
+                            {"ok": True, "item": actions.approve_pending(service, pending_id)}
+                        )
+                    if action == "reject":
+                        return _dump(
+                            {"ok": True, "item": actions.reject_pending(service, pending_id)}
+                        )
+                    raise error("validation_error", field="action")
 
                 raise error("unknown", status=500)
             except PluginError as exc:

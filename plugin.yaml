@@ -20,3 +20,5 @@ provides_tools:
   - backloggd_sync
   - backloggd_setup
   - backloggd_lang
+  - backloggd_log
+  - backloggd_pending

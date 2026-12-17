@@ -30,6 +30,38 @@ def make_service(tmp_path, monkeypatch, *, synced_at="2026-12-16T00:00:00+00:00"
     return service
 
 
+def test_write_and_pending_actions_delegate():
+    calls = {}
+
+    class S:
+        def submit_bot_write(self, operation, game=None, fields=None, *, slug=None, game_id=None, source="tool"):
+            calls["write"] = (operation, game, fields, slug, game_id, source)
+            return {"ok": True, "game": {"slug": game}}
+
+        def approve_pending(self, pending_id):
+            calls["approve"] = pending_id
+            return {"id": pending_id, "status": "done"}
+
+        def reject_pending(self, pending_id):
+            calls["reject"] = pending_id
+            return {"id": pending_id, "status": "rejected"}
+
+        def list_pending(self):
+            return {"items": [{"id": "p1"}]}
+
+        def auth_status(self):
+            return {"connected": True}
+
+    assert actions.write_game(S(), "rate", "Hades", {"rating": 9})["ok"] is True
+    assert calls["write"] == ("rate", "Hades", {"rating": 9}, None, None, "tool")
+    assert actions.approve_pending(S(), "p1")["status"] == "done"
+    assert calls["approve"] == "p1"
+    assert actions.reject_pending(S(), "p1")["status"] == "rejected"
+    assert calls["reject"] == "p1"
+    assert actions.pending_list(S()) == {"items": [{"id": "p1"}]}
+    assert actions.auth_status(S()) == {"connected": True}
+
+
 def test_active_locale_prefers_chat_locale_over_client_locale(tmp_path, monkeypatch):
     service = make_service(tmp_path, monkeypatch)
     assert actions.active_locale(service) == "en"

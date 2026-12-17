@@ -44,6 +44,8 @@ EXPECTED_TOOLS = [
     "backloggd_sync",
     "backloggd_setup",
     "backloggd_lang",
+    "backloggd_log",
+    "backloggd_pending",
 ]
 
 
@@ -211,3 +213,122 @@ def test_register_tools_uses_public_context_api():
         pass
 
     agent_tools.register_tools(CommandOnlyCtx())
+
+
+class _ToolAuth:
+    def __init__(self, connected=True):
+        self.connected = connected
+        self.session = {"user_id": 4242, "username": "NemoKing", "csrf_token": "csrf"}
+
+    def status(self):
+        return {
+            "connected": self.connected,
+            "source": "manual" if self.connected else None,
+            "username": "NemoKing" if self.connected else "",
+            "user_id": 4242 if self.connected else None,
+            "connected_at": None,
+            "last_validated_at": None,
+            "browserAvailable": True,
+        }
+
+    def require_session(self):
+        if not self.connected:
+            from backloggd_games.errors import error
+
+            raise error("auth_required", status=400)
+        return dict(self.session)
+
+    def user_id(self):
+        return 4242
+
+    def username(self):
+        return "NemoKing"
+
+
+class _ToolWriter:
+    def __init__(self):
+        self.calls = []
+        self.current = {
+            "exists": True,
+            "log_id": 1,
+            "playthrough_id": 2,
+            "playthrough_ids": [2],
+            "status": "completed",
+            "flags": {"is_play": True, "is_playing": False, "is_backlog": False, "is_wishlist": False},
+            "game_liked": False,
+            "playthrough": {"id": 2, "rating": 9},
+            "play_dates": [],
+        }
+
+    def apply(self, operation, params, game):
+        self.calls.append((operation, dict(params), dict(game)))
+        return {"game": game, "log": dict(self.current), "applied": True}
+
+    def current_log(self, game_id):
+        return dict(self.current)
+
+    def resolve_game(self, query, *, slug=None, game_id=None):
+        from backloggd_games.errors import error
+
+        raise error("game_not_found", status=404, query=query or "")
+
+
+def _tool_service(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    service.auth = _ToolAuth()
+    service._writer = _ToolWriter()
+    return service
+
+
+def test_write_and_pending_handlers(tmp_path, monkeypatch):
+    service = _tool_service(tmp_path, monkeypatch)
+    handlers = agent_tools.build_handlers(lambda: service)
+
+    direct = parse(handlers["backloggd_log"]({"operation": "status", "game": "Hades", "status": "backlog"}))
+    assert direct["ok"] is True
+    assert direct["game"]["slug"] == "hades"
+    assert len(service._writer.calls) == 1
+
+    service.update_config({"writes": {"confirmBots": True}})
+    queued = parse(handlers["backloggd_log"]({"operation": "favorite", "game": "Hades", "favorite": True}))
+    assert queued["ok"] is True
+    pending = queued["pending"]
+    assert pending["status"] == "pending" and pending["user_id"] == 4242
+    assert queued["message"]
+    assert len(service._writer.calls) == 1
+
+    listed = parse(handlers["backloggd_pending"]({"action": "list"}))
+    assert listed["ok"] is True
+    assert [item["id"] for item in listed["items"]] == [pending["id"]]
+
+    approved = parse(handlers["backloggd_pending"]({"action": "approve", "id": pending["id"]}))
+    assert approved["ok"] is True and approved["item"]["status"] == "done"
+    assert len(service._writer.calls) == 2
+
+    queued_two = parse(handlers["backloggd_log"]({"operation": "rate", "game": "Hades", "rating": 8}))
+    rejected = parse(
+        handlers["backloggd_pending"]({"action": "reject", "id": queued_two["pending"]["id"]})
+    )
+    assert rejected["ok"] is True and rejected["item"]["status"] == "rejected"
+
+    missing = parse(handlers["backloggd_pending"]({"action": "approve"}))
+    assert missing["ok"] is False
+    assert missing["error"]["code"] == "validation_error"
+    assert missing["error"]["params"]["field"] == "id"
+
+    bad_rate = parse(handlers["backloggd_log"]({"operation": "rate", "game": "Hades"}))
+    assert bad_rate["ok"] is False
+    assert bad_rate["error"]["params"]["field"] == "rating"
+
+
+def test_write_tool_auth_required_and_status_auth(tmp_path, monkeypatch):
+    service = _tool_service(tmp_path, monkeypatch)
+    handlers = agent_tools.build_handlers(lambda: service)
+    status = parse(handlers["backloggd_status"]({}))
+    assert status["ok"] is True and status["auth"]["connected"] is True
+
+    service.auth = _ToolAuth(connected=False)
+    result = parse(handlers["backloggd_log"]({"operation": "status", "game": "Hades", "status": "backlog"}))
+    assert result["ok"] is False
+    assert result["error"]["code"] == "auth_required"
+    assert result["error"]["message"]

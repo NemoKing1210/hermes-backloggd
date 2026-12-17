@@ -233,14 +233,54 @@ def start_sync(service) -> dict:
     return service.start_sync()
 
 
+def write_game(
+    service,
+    operation,
+    game=None,
+    fields=None,
+    *,
+    slug=None,
+    game_id=None,
+    source="tool",
+) -> dict:
+    return service.submit_bot_write(
+        operation,
+        game,
+        fields,
+        slug=slug,
+        game_id=game_id,
+        source=source,
+    )
+
+
+def approve_pending(service, pending_id) -> dict:
+    return service.approve_pending(pending_id)
+
+
+def reject_pending(service, pending_id) -> dict:
+    return service.reject_pending(pending_id)
+
+
+def pending_list(service) -> dict:
+    return service.list_pending()
+
+
+def auth_status(service) -> dict:
+    return service.auth_status()
+
+
 __all__ = [
     "CHAT_ALIASES",
     "SUGGEST_SOURCES",
     "active_locale",
+    "approve_pending",
+    "auth_status",
     "find_game",
     "game_detail",
     "game_row",
     "list_games",
+    "pending_list",
+    "reject_pending",
     "resolve_chat_command",
     "resolve_language",
     "set_language",
@@ -249,4 +289,5 @@ __all__ = [
     "status",
     "suggest",
     "top",
+    "write_game",
 ]
