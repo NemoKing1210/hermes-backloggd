@@ -177,7 +177,7 @@ const HERMES_SUBCOMMANDS = new Set([
 ])
 
 const DEFAULT_CONFIG = {
-  version: 3,
+  version: 4,
   account: { username: '', display_name: '', avatar: '', profile_url: '' },
   appearance: {
     preset: 'default',
@@ -227,6 +227,7 @@ const DEFAULT_CONFIG = {
     includeStale: true,
   },
   librarian: { profile: '' },
+  writes: { confirmBots: false },
 }
 
 function normalizeProfileId(value) {
@@ -331,6 +332,7 @@ function normalizeConfig(raw) {
   const data = asDict(source.data)
   const notifications = asDict(source.notifications)
   const librarianConfig = asDict(source.librarian)
+  const writesConfig = asDict(source.writes)
   const sections = asDict(appearance.sections)
   const base = DEFAULT_CONFIG.appearance
   const pageSize = PAGE_SIZES.includes(appearance.pageSize) ? appearance.pageSize : base.pageSize
@@ -338,7 +340,7 @@ function normalizeConfig(raw) {
   let defaultSection = enumIn(appearance.defaultSection, SECTION_IDS, base.defaultSection)
   if (hidden.includes(defaultSection)) defaultSection = 'all'
   return {
-    version: 3,
+    version: 4,
     account: {
       username: textIn(account.username, ''),
       display_name: textIn(account.display_name, ''),
@@ -414,6 +416,7 @@ function normalizeConfig(raw) {
       includeStale: boolIn(notifications.includeStale, true),
     },
     librarian: { profile: profileIdIn(librarianConfig.profile) },
+    writes: { confirmBots: boolIn(writesConfig.confirmBots, false) },
   }
 }
 
@@ -719,6 +722,216 @@ function row(game) {
     lists: [...game.lists],
     franchise: game.franchise,
   }
+}
+
+const WRITE_STATUSES = [
+  'playing',
+  'completed',
+  'backlog',
+  'wishlist',
+  'shelved',
+  'abandoned',
+  'retired',
+  'played',
+]
+
+function writeStatusInfo(status) {
+  if (status === 'playing') {
+    return {
+      form: { is_play: true, is_playing: true, is_backlog: false, is_wishlist: false },
+      statuses: ['playing'],
+      lists: ['playing', 'played'],
+    }
+  }
+  if (['completed', 'shelved', 'abandoned', 'retired'].includes(status)) {
+    return {
+      form: { is_play: true, is_playing: false, is_backlog: false, is_wishlist: false },
+      statuses: [status],
+      lists: [status, 'played'],
+    }
+  }
+  if (status === 'played') {
+    return {
+      form: { is_play: true, is_playing: false, is_backlog: false, is_wishlist: false },
+      statuses: [],
+      lists: ['played'],
+    }
+  }
+  if (status === 'backlog') {
+    return {
+      form: { is_play: false, is_playing: false, is_backlog: true, is_wishlist: false },
+      statuses: [],
+      lists: ['backlog'],
+    }
+  }
+  if (status === 'wishlist') {
+    return {
+      form: { is_play: false, is_playing: false, is_backlog: false, is_wishlist: true },
+      statuses: [],
+      lists: ['wishlist'],
+    }
+  }
+  return null
+}
+
+function normalizeWriteOperation(operation, fields) {
+  const raw = fields && typeof fields === 'object' && !Array.isArray(fields) ? fields : {}
+  if (!['add', 'status', 'rate', 'favorite', 'fields', 'remove'].includes(operation)) {
+    throw apiError('validation_error', 400, { field: 'operation' })
+  }
+  if (operation === 'add' || operation === 'status') {
+    if (!WRITE_STATUSES.includes(raw.status)) {
+      throw apiError('validation_error', 400, { field: 'status' })
+    }
+    return { operation, params: { status: raw.status } }
+  }
+  if (operation === 'rate') {
+    if (!Object.prototype.hasOwnProperty.call(raw, 'rating')) {
+      throw apiError('validation_error', 400, { field: 'rating' })
+    }
+    if (raw.rating === null || raw.rating === '') return { operation, params: { rating: null } }
+    if (typeof raw.rating === 'boolean') throw apiError('validation_error', 400, { field: 'rating' })
+    const rating = Number(raw.rating)
+    if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
+      throw apiError('validation_error', 400, { field: 'rating' })
+    }
+    return { operation, params: { rating } }
+  }
+  if (operation === 'favorite') {
+    if (typeof raw.favorite !== 'boolean') {
+      throw apiError('validation_error', 400, { field: 'favorite' })
+    }
+    return { operation, params: { favorite: raw.favorite } }
+  }
+  if (operation === 'fields') {
+    const allowed = ['review', 'reviewSpoilers', 'startDate', 'finishDate', 'platform', 'hours', 'minutes']
+    const keys = Object.keys(raw)
+    if (!keys.length) throw apiError('validation_error', 400, { field: 'fields' })
+    for (const key of keys) {
+      if (!allowed.includes(key)) throw apiError('validation_error', 400, { field: key })
+    }
+    return { operation, params: { ...raw } }
+  }
+  return { operation: 'remove', params: {} }
+}
+
+function previewAuthStatus(state, nowMs) {
+  const auth = state.previewAuth
+  if (!auth) {
+    return {
+      connected: false,
+      source: null,
+      username: '',
+      user_id: null,
+      connected_at: null,
+      last_validated_at: null,
+      browserAvailable: true,
+    }
+  }
+  return {
+    connected: true,
+    source: auth.source,
+    username: state.config.account.username || 'preview',
+    user_id: 1,
+    connected_at: auth.connected_at,
+    last_validated_at: isoNow(nowMs),
+    browserAvailable: true,
+  }
+}
+
+function requirePreviewAuth(state) {
+  if (!state.previewAuth) throw apiError('auth_required', 400)
+}
+
+function previewStatusFor(game) {
+  for (const status of ['completed', 'playing', 'retired', 'shelved', 'abandoned']) {
+    if ((game.statuses || []).includes(status)) return status
+  }
+  for (const status of ['wishlist', 'backlog', 'playing', 'played']) {
+    if ((game.lists || []).includes(status)) return status
+  }
+  return ''
+}
+
+function previewLog(game) {
+  const status = previewStatusFor(game)
+  const info = writeStatusInfo(status)
+  return {
+    exists: true,
+    log_id: 1,
+    playthrough_id: 1,
+    playthrough_ids: [1],
+    status: status || null,
+    flags: info
+      ? { ...info.form }
+      : { is_play: false, is_playing: false, is_backlog: false, is_wishlist: false },
+    game_liked: Boolean(game.favorite),
+    playthrough: {
+      id: 1,
+      title: 'Log',
+      rating: game.rating,
+      review: '',
+      review_spoilers: false,
+      platform: null,
+      start_date: '',
+      finish_date: '',
+      hours_played: null,
+      mins_played: null,
+    },
+    play_dates: [],
+  }
+}
+
+function previewFindGame(state, body) {
+  const library = requireLibrary(state)
+  const wanted = String(body.slug || body.gameId || body.game || '').trim()
+  if (!wanted) throw apiError('validation_error', 400, { field: 'game' })
+  const gamesList = libraryGames(library)
+  const token = wanted.replace(/\/+$/, '').split('/').pop().toLowerCase()
+  const folded = wanted.toLowerCase()
+  const target = gamesList.find(
+    (item) =>
+      item.slug.toLowerCase() === folded ||
+      item.slug.toLowerCase() === token ||
+      String(item.id) === wanted ||
+      String(item.title || '').trim().toLowerCase() === folded,
+  )
+  if (!target) throw apiError('game_not_found', 404, { query: wanted })
+  return { id: String(target.id), slug: target.slug, title: target.title }
+}
+
+function previewApplyWrite(state, operation, params, game) {
+  const library = requireLibrary(state)
+  const gamesList = libraryGames(library)
+  const target = gamesList.find((item) => item.slug === game.slug || String(item.id) === String(game.id))
+  if (!target) throw apiError('game_not_found', 404, { query: game.slug || game.id })
+  if (operation === 'remove') {
+    delete library.games[target.slug]
+    library.favorites = (library.favorites || []).filter((slug) => slug !== target.slug)
+    library.counts = countsFor(libraryGames(library), [
+      ...new Set([...LIST_NAMES, ...libraryGames(library).flatMap((item) => item.lists)]),
+    ])
+    return { ok: true, game: { id: String(target.id), slug: target.slug, title: target.title }, removed: true }
+  }
+  const stored = library.games[target.slug]
+  if (operation === 'add' || operation === 'status') {
+    const info = writeStatusInfo(params.status)
+    stored.statuses = [...info.statuses]
+    stored.lists = [...info.lists]
+  } else if (operation === 'rate') {
+    stored.rating = params.rating
+  } else if (operation === 'favorite') {
+    stored.favorite = Boolean(params.favorite)
+    const favorites = new Set(library.favorites || [])
+    if (stored.favorite) favorites.add(target.slug)
+    else favorites.delete(target.slug)
+    library.favorites = [...favorites]
+  }
+  library.counts = countsFor(libraryGames(library), [
+    ...new Set([...LIST_NAMES, ...libraryGames(library).flatMap((item) => item.lists)]),
+  ])
+  const updated = withSlug(target.slug, stored)
+  return { ok: true, game: row(updated), log: previewLog(updated) }
 }
 
 function withSlug(slug, game) {
@@ -1435,6 +1648,8 @@ function makeFreshState(dataset, name, ctx) {
     sync: idleSync(),
     syncStartedMs: null,
     syncStepMs: 160,
+    previewAuth: null,
+    pending: [],
   }
 }
 
@@ -2213,6 +2428,80 @@ function handleRequest(ctx) {
   advanceSync(dataset, state, ctx)
   const nowMs = ctx.helpers.now().getTime()
 
+  if (method === 'GET' && path === '/auth') return previewAuthStatus(state, nowMs)
+  if (method === 'POST' && path === '/auth/manual') {
+    if (typeof body?.cookie !== 'string' || !body.cookie.trim()) throw apiError('auth_invalid', 401)
+    state.previewAuth = { source: 'manual', connected_at: isoNow(nowMs) }
+    return previewAuthStatus(state, nowMs)
+  }
+  if (method === 'POST' && path === '/auth/browser') {
+    state.previewAuth = { source: 'browser', connected_at: isoNow(nowMs) }
+    return previewAuthStatus(state, nowMs)
+  }
+  if (method === 'DELETE' && path === '/auth') {
+    state.previewAuth = null
+    return previewAuthStatus(state, nowMs)
+  }
+  if (method === 'GET' && path.match(/^\/games\/[^/]+\/log$/)) {
+    requirePreviewAuth(state)
+    const wanted = decodeURIComponent(path.split('/')[2])
+    const library = requireLibrary(state)
+    const target = libraryGames(library).find(
+      (item) => item.slug === wanted || String(item.id) === wanted,
+    )
+    if (!target) throw apiError('game_not_found', 404, { query: wanted })
+    return {
+      game: { id: String(target.id), slug: target.slug, title: target.title },
+      log: previewLog(target),
+    }
+  }
+  if (method === 'POST' && path === '/writes') {
+    requirePreviewAuth(state)
+    if (!body || typeof body !== 'object') throw apiError('bad_request')
+    const normalized = normalizeWriteOperation(body.operation, body.fields)
+    const game = previewFindGame(state, body)
+    if (body.pending === true || body.source === 'tool') {
+      const item = {
+        id: `pending-${Date.now()}-${(state.pending || []).length}`,
+        created_at: isoNow(nowMs),
+        expires_at: isoNow(nowMs + 86_400_000),
+        user_id: 1,
+        operation: normalized.operation,
+        game,
+        params: normalized.params,
+        source: 'tool',
+        status: 'pending',
+        error: null,
+        result: null,
+        decided_at: null,
+      }
+      if (!Array.isArray(state.pending)) state.pending = []
+      state.pending.push(item)
+      return { ok: true, pending: clone(item) }
+    }
+    return previewApplyWrite(state, normalized.operation, normalized.params, game)
+  }
+  if (method === 'GET' && path === '/pending') {
+    return { items: clone([...(state.pending || [])].reverse()) }
+  }
+  const pendingMatch = path.match(/^\/pending\/([^/]+)\/(approve|reject)$/)
+  if (method === 'POST' && pendingMatch) {
+    requirePreviewAuth(state)
+    const item = (state.pending || []).find(
+      (entry) => entry.id === decodeURIComponent(pendingMatch[1]),
+    )
+    if (!item) throw apiError('pending_not_found', 404)
+    if (item.status !== 'pending') throw apiError('pending_conflict', 409)
+    if (pendingMatch[2] === 'reject') {
+      item.status = 'rejected'
+      item.decided_at = isoNow(nowMs)
+      return clone(item)
+    }
+    item.result = previewApplyWrite(state, item.operation, item.params, item.game)
+    item.status = 'done'
+    item.decided_at = isoNow(nowMs)
+    return clone(item)
+  }
   if (method === 'GET' && path === '/health') return health(state)
   if (method === 'GET' && path === '/config') return clone(state.config)
   if (method === 'PUT' && path === '/config') {

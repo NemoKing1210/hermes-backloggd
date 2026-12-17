@@ -17,6 +17,7 @@ import shutil
 import sys
 import threading
 import time
+import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -36,6 +37,7 @@ from backloggd_games.enrich.meta import MetaEnricher
 from backloggd_games.enrich.steam import SteamEnricher, resolve_store_region
 from backloggd_games.errors import PluginError, error
 from backloggd_games.library import build_library, search_key
+from backloggd_games import writes as writes_module
 from backloggd_games.scraper import Profile, RawCard, parse_profile_input, profile_url
 from backloggd_games.service import Service
 from backloggd_games.storage import write_json_atomic
@@ -533,6 +535,8 @@ class PreviewBackend(BasePreviewBackend):
         self.sync = self._idle_sync()
         self.sync_generation = 0
         self.sync_delay = 0.16
+        self.auth_state: dict | None = None
+        self.preview_pending: list[dict] = []
         self.reset("demo")
 
     @staticmethod
@@ -638,6 +642,8 @@ class PreviewBackend(BasePreviewBackend):
                     self._seed_caches(games)
             self.service = PreviewService(self.data_dir, self.dataset)
             self.service.set_preview_dataset(games, bool(spec.get("enrichment")))
+            self.auth_state = None
+            self.preview_pending = []
             if spec.get("games"):
                 self.service.record_snapshot()
         return self.scenario
@@ -799,6 +805,131 @@ def _qint(query: dict, key: str, default=None):
         raise error("bad_request", status=400) from None
 
 
+def _preview_auth_status(backend: PreviewBackend, service: PreviewService) -> dict:
+    state = backend.auth_state
+    if not isinstance(state, dict):
+        return {
+            "connected": False,
+            "source": None,
+            "username": "",
+            "user_id": None,
+            "connected_at": None,
+            "last_validated_at": None,
+            "browserAvailable": True,
+        }
+    username = service.get_config()["account"]["username"] or "preview"
+    return {
+        "connected": True,
+        "source": state.get("source", "manual"),
+        "username": username,
+        "user_id": 1,
+        "connected_at": state.get("connected_at") or _now_iso(),
+        "last_validated_at": _now_iso(),
+        "browserAvailable": True,
+    }
+
+
+def _require_preview_auth(backend: PreviewBackend) -> None:
+    if not isinstance(backend.auth_state, dict):
+        raise error("auth_required", status=400)
+
+
+def _preview_game_row(game) -> dict:
+    return {
+        "slug": game.slug,
+        "id": str(game.id),
+        "title": game.title,
+        "url": game.url,
+        "cover": game.cover,
+        "rating": game.rating,
+        "favorite": game.favorite,
+        "statuses": list(game.statuses),
+        "lists": list(game.lists),
+        "franchise": game.franchise,
+    }
+
+
+def _preview_status_for(game) -> str:
+    for status in ("completed", "playing", "retired", "shelved", "abandoned"):
+        if status in (game.statuses or []):
+            return status
+    for status in ("wishlist", "backlog", "playing", "played"):
+        if status in (game.lists or []):
+            return status
+    return ""
+
+
+def _preview_log(game) -> dict:
+    status = _preview_status_for(game)
+    flags = (
+        dict(writes_module.status_flags(status)["form"])
+        if status in writes_module.WRITE_STATUSES
+        else {"is_play": False, "is_playing": False, "is_backlog": False, "is_wishlist": False}
+    )
+    return {
+        "exists": True,
+        "log_id": 1,
+        "playthrough_id": 1,
+        "playthrough_ids": [1],
+        "status": status or None,
+        "flags": flags,
+        "game_liked": bool(game.favorite),
+        "playthrough": {
+            "id": 1,
+            "title": "Log",
+            "rating": game.rating,
+            "review": "",
+            "review_spoilers": False,
+            "platform": None,
+            "start_date": "",
+            "finish_date": "",
+            "hours_played": None,
+            "mins_played": None,
+        },
+        "play_dates": [],
+    }
+
+
+def _preview_find_game(service: PreviewService, body: dict):
+    library = service._require_library()
+    wanted = str(
+        body.get("slug") or body.get("gameId") or body.get("game") or ""
+    ).strip()
+    if not wanted:
+        raise error("validation_error", status=400, field="game")
+    token = wanted.rstrip("/").rsplit("/", 1)[-1].lower()
+    for slug, game in library.games.items():
+        if slug.lower() in (token, wanted.lower()) or str(game.id) == wanted:
+            return {"id": str(game.id), "slug": slug, "title": game.title}
+    folded = wanted.casefold()
+    for slug, game in library.games.items():
+        if (game.title or "").strip().casefold() == folded:
+            return {"id": str(game.id), "slug": slug, "title": game.title}
+    raise error("game_not_found", status=404, query=wanted)
+
+
+def _preview_apply_write(backend: PreviewBackend, service: PreviewService, operation, params, game):
+    library = service._require_library()
+    updated = writes_module.patch_local_game(library, game, operation, params)
+    service.library_store.write(library.to_dict())
+    service._index_cache = None
+    try:
+        service.record_snapshot(library)
+    except Exception:  # noqa: BLE001 - preview snapshots are best effort
+        pass
+    if operation == "remove":
+        return {"ok": True, "game": dict(game), "removed": True}
+    row = _preview_game_row(updated) if updated is not None else dict(game)
+    return {"ok": True, "game": row, "log": _preview_log(updated) if updated is not None else None}
+
+
+def _preview_pending_item(backend: PreviewBackend, pending_id: str) -> dict:
+    for item in backend.preview_pending:
+        if item.get("id") == pending_id:
+            return item
+    raise error("pending_not_found", status=404)
+
+
 def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, body):
     service = backend.require_service()
     data = body if isinstance(body, dict) else {}
@@ -841,6 +972,81 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
             "seed": _qint(query, "seed", 0) or 0,
         }
         return service.games(params)
+    if method == "GET" and path == "/auth":
+        return _preview_auth_status(backend, service)
+    if method == "POST" and path == "/auth/manual":
+        cookie = body.get("cookie") if isinstance(body, dict) else None
+        if not isinstance(cookie, str) or not cookie.strip():
+            raise error("auth_invalid", status=401)
+        backend.auth_state = {"source": "manual", "connected_at": _now_iso()}
+        return _preview_auth_status(backend, service)
+    if method == "POST" and path == "/auth/browser":
+        backend.auth_state = {"source": "browser", "connected_at": _now_iso()}
+        return _preview_auth_status(backend, service)
+    if method == "DELETE" and path == "/auth":
+        backend.auth_state = None
+        return _preview_auth_status(backend, service)
+    log_match = re.match(r"^/games/([^/]+)/log$", path)
+    if method == "GET" and log_match:
+        _require_preview_auth(backend)
+        wanted = unquote(log_match.group(1))
+        library = service._require_library()
+        for slug, entry in library.games.items():
+            if slug == wanted or str(entry.id) == wanted:
+                return {
+                    "game": {"id": str(entry.id), "slug": slug, "title": entry.title},
+                    "log": _preview_log(entry),
+                }
+        raise error("game_not_found", status=404, query=wanted)
+    if method == "POST" and path == "/writes":
+        _require_preview_auth(backend)
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        operation = body.get("operation")
+        fields = body.get("fields") if isinstance(body.get("fields"), dict) else {}
+        normalized = writes_module.normalize_operation(operation, fields)
+        game = _preview_find_game(service, body)
+        if body.get("pending") is True or body.get("source") == "tool":
+            moment = datetime.now(UTC)
+            item = {
+                "id": uuid.uuid4().hex,
+                "created_at": moment.isoformat(),
+                "expires_at": (moment + timedelta(hours=24)).isoformat(),
+                "user_id": 1,
+                "operation": normalized["operation"],
+                "game": game,
+                "params": normalized["params"],
+                "source": "tool",
+                "status": "pending",
+                "error": None,
+                "result": None,
+                "decided_at": None,
+            }
+            backend.preview_pending.append(item)
+            return {"ok": True, "pending": dict(item)}
+        return _preview_apply_write(
+            backend, service, normalized["operation"], normalized["params"], game
+        )
+    if method == "GET" and path == "/pending":
+        return {"items": [dict(item) for item in reversed(backend.preview_pending)]}
+    pending_match = re.match(r"^/pending/([^/]+)/(approve|reject)$", path)
+    if method == "POST" and pending_match:
+        _require_preview_auth(backend)
+        item = _preview_pending_item(backend, unquote(pending_match.group(1)))
+        action = pending_match.group(2)
+        if item.get("status") != "pending":
+            raise error("pending_conflict", status=409)
+        if action == "reject":
+            item["status"] = "rejected"
+            item["decided_at"] = _now_iso()
+            return dict(item)
+        result = _preview_apply_write(
+            backend, service, item["operation"], item["params"], item["game"]
+        )
+        item["status"] = "done"
+        item["result"] = result
+        item["decided_at"] = _now_iso()
+        return dict(item)
     if method == "GET" and path.startswith("/games/"):
         return service.game(unquote(path[len("/games/") :]))
     if method == "GET" and path.startswith("/similar/"):

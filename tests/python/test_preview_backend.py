@@ -282,3 +282,65 @@ def test_preview_profile_routes(tmp_path):
     with pytest.raises(PluginError) as invalid:
         backend.handle("PUT", "/profiles/link", {}, {"name": "../x"})
     assert invalid.value.code == "validation_error"
+
+
+def test_preview_auth_writes_and_pending_routes(tmp_path):
+    backend = make_backend(tmp_path)
+    backend.reset("demo")
+    auth = backend.handle("GET", "/auth", {}, None)
+    assert auth["connected"] is False and auth["browserAvailable"] is True
+    with pytest.raises(PluginError) as exc:
+        backend.handle("GET", "/games/hades/log", {}, None)
+    assert exc.value.code == "auth_required"
+
+    with pytest.raises(PluginError) as exc:
+        backend.handle("POST", "/auth/manual", {}, {"cookie": ""})
+    assert exc.value.code == "auth_invalid"
+    manual = backend.handle("POST", "/auth/manual", {}, {"cookie": "_backloggd_session=abc"})
+    assert manual["connected"] is True and manual["source"] == "manual" and manual["username"]
+    log = backend.handle("GET", "/games/hades/log", {}, None)
+    assert log["log"]["exists"] is True and log["log"]["playthrough_id"] == 1
+
+    status = backend.handle(
+        "POST",
+        "/writes",
+        {},
+        {"operation": "status", "game": "hades", "fields": {"status": "backlog"}},
+    )
+    assert status["ok"] is True and status["game"]["lists"] == ["backlog"]
+    backend.handle("POST", "/writes", {}, {"operation": "rate", "game": "hades", "fields": {"rating": 8}})
+    assert backend.handle("GET", "/games/hades", {}, None)["game"]["rating"] == 8
+
+    queued = backend.handle(
+        "POST",
+        "/writes",
+        {},
+        {"operation": "favorite", "game": "hades", "fields": {"favorite": True}, "pending": True},
+    )
+    item = queued["pending"]
+    assert item["status"] == "pending"
+    listed = backend.handle("GET", "/pending", {}, None)
+    assert listed["items"][0]["id"] == item["id"]
+    approved = backend.handle("POST", f"/pending/{item['id']}/approve", {}, {})
+    assert approved["status"] == "done"
+    assert backend.handle("GET", "/games/hades", {}, None)["game"]["favorite"] is True
+
+    queued_two = backend.handle(
+        "POST",
+        "/writes",
+        {},
+        {"operation": "rate", "game": "hades", "fields": {"rating": 5}, "pending": True},
+    )
+    rejected = backend.handle("POST", f"/pending/{queued_two['pending']['id']}/reject", {}, {})
+    assert rejected["status"] == "rejected"
+
+    removed = backend.handle("POST", "/writes", {}, {"operation": "remove", "game": "celeste"})
+    assert removed["removed"] is True
+    with pytest.raises(PluginError) as exc:
+        backend.handle("GET", "/games/celeste", {}, None)
+    assert exc.value.code == "game_not_found"
+
+    browser = backend.handle("POST", "/auth/browser", {}, {})
+    assert browser["connected"] is True and browser["source"] == "browser"
+    disconnected = backend.handle("DELETE", "/auth", {}, None)
+    assert disconnected["connected"] is False

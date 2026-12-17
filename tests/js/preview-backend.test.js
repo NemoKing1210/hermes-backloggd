@@ -245,3 +245,86 @@ test('static preview serves librarian profile routes', async () => {
     (error) => error instanceof PreviewApiError && error.code === 'validation_error',
   )
 })
+
+
+test('static preview serves auth, writes and pending routes', async () => {
+  const { engine, clock } = makeBackend()
+  await engine.reset('demo')
+  let auth = await engine.request('/auth')
+  assert.equal(auth.connected, false)
+  assert.equal(auth.browserAvailable, true)
+  await assert.rejects(
+    () => engine.request('/games/hades/log'),
+    (error) => error instanceof PreviewApiError && error.code === 'auth_required',
+  )
+
+  auth = await engine.request('/auth/manual', {
+    method: 'POST',
+    body: { cookie: '_backloggd_session=abc' },
+  })
+  assert.equal(auth.connected, true)
+  assert.equal(auth.source, 'manual')
+  const log = await engine.request('/games/hades/log')
+  assert.equal(log.log.exists, true)
+  assert.equal(log.log.playthrough_id, 1)
+
+  const written = await engine.request('/writes', {
+    method: 'POST',
+    body: { operation: 'status', game: 'hades', fields: { status: 'backlog' } },
+  })
+  assert.equal(written.ok, true)
+  assert.deepEqual(written.game.lists, ['backlog'])
+  await engine.request('/writes', {
+    method: 'POST',
+    body: { operation: 'rate', game: 'hades', fields: { rating: 8 } },
+  })
+  assert.equal((await engine.request('/games/hades')).game.rating, 8)
+
+  const queued = await engine.request('/writes', {
+    method: 'POST',
+    body: { operation: 'favorite', game: 'hades', fields: { favorite: true }, pending: true },
+  })
+  assert.equal(queued.pending.status, 'pending')
+  const listed = await engine.request('/pending')
+  assert.equal(listed.items[0].id, queued.pending.id)
+  const approved = await engine.request(`/pending/${queued.pending.id}/approve`, {
+    method: 'POST',
+    body: {},
+  })
+  assert.equal(approved.status, 'done')
+  assert.equal((await engine.request('/games/hades')).game.favorite, true)
+
+  const queuedTwo = await engine.request('/writes', {
+    method: 'POST',
+    body: { operation: 'rate', game: 'hades', fields: { rating: 5 }, pending: true },
+  })
+  const rejected = await engine.request(`/pending/${queuedTwo.pending.id}/reject`, {
+    method: 'POST',
+    body: {},
+  })
+  assert.equal(rejected.status, 'rejected')
+
+  const removed = await engine.request('/writes', {
+    method: 'POST',
+    body: { operation: 'remove', game: 'celeste' },
+  })
+  assert.equal(removed.removed, true)
+  await assert.rejects(
+    () => engine.request('/games/celeste'),
+    (error) => error instanceof PreviewApiError && error.code === 'game_not_found',
+  )
+
+  const browser = await engine.request('/auth/browser', { method: 'POST', body: {} })
+  assert.equal(browser.source, 'browser')
+  const disconnected = await engine.request('/auth', { method: 'DELETE' })
+  assert.equal(disconnected.connected, false)
+  await assert.rejects(
+    () =>
+      engine.request('/writes', {
+        method: 'POST',
+        body: { operation: 'status', game: 'hades', fields: { status: 'backlog' } },
+      }),
+    (error) => error instanceof PreviewApiError && error.code === 'auth_required',
+  )
+  void clock
+})
