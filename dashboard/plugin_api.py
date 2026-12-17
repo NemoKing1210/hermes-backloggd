@@ -48,6 +48,7 @@ _drop_stale_package()
 from fastapi import APIRouter, Body, Query
 from fastapi.responses import JSONResponse, Response
 
+from backloggd_games import librarian
 from backloggd_games.errors import PluginError, error, short_reason
 from backloggd_games.service import get_service
 
@@ -361,6 +362,54 @@ async def notifications_test(body: dict = Body(default_factory=dict)):
         return get_service().notifications_test(target)
 
     return await _run(run)
+
+
+@router.get("/profiles")
+async def profiles_status():
+    return await _run(lambda: get_service().profiles_status())
+
+
+@router.post("/profiles/create")
+async def create_profile():
+    return await _run(lambda: get_service().create_librarian())
+
+
+def _profile_name_from_body(body):
+    if not isinstance(body, dict):
+        raise error("bad_request", status=400)
+    raw = body.get("name")
+    if not isinstance(raw, str):
+        raise error("validation_error", status=400, field="profile")
+    name = librarian.normalize_profile_id(raw)
+    if not librarian.is_valid_profile_id(name):
+        raise error("validation_error", status=400, field="profile")
+    return name
+
+
+@router.put("/profiles/link")
+async def link_profile(body: dict = Body(default_factory=dict)):
+    def run():
+        name = _profile_name_from_body(body)
+        apply = body.get("apply", False)
+        if not isinstance(apply, bool):
+            raise error("bad_request", status=400)
+        return get_service().link_profile(name, apply=apply)
+
+    return await _run(run)
+
+
+@router.post("/profiles/apply")
+async def apply_librarian(body: dict = Body(default_factory=dict)):
+    def run():
+        name = _profile_name_from_body(body)
+        return get_service().apply_librarian(name)
+
+    return await _run(run)
+
+
+@router.delete("/profiles/link")
+async def unlink_profile():
+    return await _run(lambda: get_service().unlink_profile())
 
 
 @router.get("/wishlist.ics")

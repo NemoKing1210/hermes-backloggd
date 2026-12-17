@@ -14,7 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import ClassVar
 
-from . import actions, budget, history, i18n, ical, importer, notifications, paths
+from . import actions, budget, history, i18n, ical, importer, librarian, notifications, paths
 from . import config as config_module
 from . import overlay as overlay_module
 from .auto_sync import auto_sync_due
@@ -28,6 +28,7 @@ from .http import HttpClient
 from .library import LibraryIndex, search_key
 from .migrate import migrate_legacy
 from .models import Library
+from .profiles import HermesProfilesBridge
 from .scraper import fetch_profile, parse_profile_input, profile_url
 from .similar import similar_games
 from .stats import compute_stats
@@ -105,6 +106,7 @@ class Service:
         *,
         client_factory=None,
         gateway_bridge=None,
+        profile_bridge=None,
         auto_sync_worker: bool = False,
         auto_sync_interval: float = 60.0,
     ):
@@ -123,6 +125,7 @@ class Service:
         self._client_factory = client_factory
         self._client = None
         self._gateway_bridge = gateway_bridge
+        self._profile_bridge = profile_bridge
         self._meta: MetaEnricher | None = None
         self._steam: SteamEnricher | None = None
         self._hltb: HltbEnricher | None = None
@@ -873,6 +876,98 @@ class Service:
             raise error("validation_error", field="target")
         self._gateway().send(selected.strip(), notifications.test_message(actions.active_locale(self)))
         return {"ok": True}
+
+    # -- librarian profile --------------------------------------------------
+
+    def _profiles(self) -> HermesProfilesBridge:
+        if self._profile_bridge is None:
+            self._profile_bridge = HermesProfilesBridge(data_dir=self.data_dir)
+        return self._profile_bridge
+
+    def _valid_profile_name(self, name) -> str:
+        if not isinstance(name, str):
+            raise error("validation_error", status=400, field="profile")
+        normalized = librarian.normalize_profile_id(name)
+        if not librarian.is_valid_profile_id(normalized):
+            raise error("validation_error", status=400, field="profile")
+        return normalized
+
+    def profiles_status(self) -> dict:
+        linked = self.get_config()["librarian"]["profile"]
+        available = True
+        failure = None
+        current = ""
+        items: list[dict] = []
+        try:
+            bridge = self._profiles()
+            current = bridge.current_profile()
+            rows = bridge.list_profiles()
+            items = [
+                {**item, "isLinked": item.get("id") == linked}
+                for item in (rows or [])
+                if isinstance(item, dict)
+            ]
+        except PluginError as exc:
+            available = False
+            current = ""
+            failure = exc.to_payload()
+        except Exception:
+            available = False
+            current = ""
+            failure = error("profiles_unavailable", status=503).to_payload()
+        return {
+            "available": available,
+            "error": failure,
+            "current": current,
+            "target": librarian.PROFILE_ID,
+            "linked": linked,
+            "profiles": items,
+        }
+
+    def link_profile(self, name: str, apply: bool = False) -> dict:
+        name = self._valid_profile_name(name)
+        if not isinstance(apply, bool):
+            raise error("bad_request", status=400)
+        bridge = self._profiles()
+        if not bridge.profile_exists(name):
+            raise error("hermes_profile_not_found", status=404, profile=name)
+        applied = None
+        if apply:
+            applied = bridge.apply_persona(name, backup=True, copy_missing_data=True)
+        self.update_config({"librarian": {"profile": name}})
+        return {
+            **self.profiles_status(),
+            "result": {"linked": name, "applied": applied},
+        }
+
+    def create_librarian(self) -> dict:
+        bridge = self._profiles()
+        profile_id = librarian.PROFILE_ID
+        bridge.create_profile(profile_id)
+        applied = bridge.apply_persona(profile_id, backup=False)
+        copied = bridge.copy_data(profile_id, overwrite=False)
+        if copied:
+            applied = {
+                **applied,
+                "files": [*applied.get("files", []), *(f"plugin-data/{name}" for name in copied)],
+            }
+        self.update_config({"librarian": {"profile": profile_id}})
+        return {
+            **self.profiles_status(),
+            "result": {"created": profile_id, "applied": applied},
+        }
+
+    def apply_librarian(self, name: str) -> dict:
+        name = self._valid_profile_name(name)
+        bridge = self._profiles()
+        if not bridge.profile_exists(name):
+            raise error("hermes_profile_not_found", status=404, profile=name)
+        applied = bridge.apply_persona(name, backup=True, copy_missing_data=True)
+        return {"result": applied}
+
+    def unlink_profile(self) -> dict:
+        self.update_config({"librarian": {"profile": ""}})
+        return self.profiles_status()
 
     # -- maintenance --------------------------------------------------------
 
