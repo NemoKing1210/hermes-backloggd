@@ -200,3 +200,218 @@ def test_symlinked_profile_dir_is_rejected(tmp_path, monkeypatch):
     with pytest.raises(PluginError) as exc:
         bridge.profile_dir("evil")
     assert exc.value.code == "validation_error"
+
+
+def test_apply_persona_new_profile_writes_all_files(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "backloggd"
+    target.mkdir()
+    (target / "SOUL.md").write_text("cloned soul", encoding="utf-8")
+    bridge = make_bridge(tmp_path)
+    result = bridge.apply_persona("backloggd", backup=False)
+    assert result["profile"] == "backloggd"
+    assert set(result["files"]) == {
+        "SOUL.md",
+        "memories/MEMORY.md",
+        "profile.yaml",
+        "assets/avatar.png",
+    }
+    assert result["warnings"] == []
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == librarian.SOUL_TEXT
+    assert librarian.ROLE_MARKER in (target / "SOUL.md").read_text(encoding="utf-8")
+    memory = (target / "memories" / "MEMORY.md").read_text(encoding="utf-8")
+    assert memory == librarian.MEMORY_DELIMITER.join(librarian.MEMORY_ENTRIES)
+    meta = JsonYamlIO().load(target / "profile.yaml")
+    assert meta["description"] == librarian.DESCRIPTION
+    assert meta["ui_meta"]["hermes-bots"]["title"] == "Backloggd"
+    assert meta["_ui_meta_revisions"]["hermes-bots"] == 1
+    icon = (Path(__file__).resolve().parents[2] / "desktop" / "assets" / "plugin-icon.png").read_bytes()
+    assert (target / "assets" / "avatar.png").read_bytes() == icon
+    backups = tmp_path / "plugin-data" / "profile-backups"
+    assert not backups.exists()
+
+
+def test_apply_persona_existing_creates_backup_and_merges_memory(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    (target / "memories").mkdir()
+    (target / "memories" / "MEMORY.md").write_text("old memory entry", encoding="utf-8")
+    (target / "profile.yaml").write_text(
+        json.dumps(
+            {
+                "description": "Old description",
+                "custom": "keep me",
+                "ui_meta": {"hermes-bots": {"title": "Old"}},
+                "_ui_meta_revisions": {"hermes-bots": 4},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (target / "assets").mkdir()
+    (target / "assets" / "avatar.jpg").write_bytes(b"old-jpg")
+    target_data = target / "plugin-data" / "hermes-backloggd"
+    target_data.mkdir(parents=True)
+    (target_data / "config.json").write_text('{"target": 1}', encoding="utf-8")
+
+    source = tmp_path / "plugin-data"
+    source.mkdir()
+    (source / "config.json").write_text('{"source": 1}', encoding="utf-8")
+    (source / "library.json").write_text('{"library": 1}', encoding="utf-8")
+    (source / "meta_cache.json").write_text('{"cache": 1}', encoding="utf-8")
+
+    bridge = make_bridge(tmp_path)
+    result = bridge.apply_persona("other", backup=True, copy_missing_data=True)
+
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == librarian.SOUL_TEXT
+    memory = (target / "memories" / "MEMORY.md").read_text(encoding="utf-8")
+    assert "old memory entry" in memory
+    assert librarian.MEMORY_ENTRIES[0] in memory
+    meta = JsonYamlIO().load(target / "profile.yaml")
+    assert meta["custom"] == "keep me"
+    assert meta["description"] == librarian.DESCRIPTION
+    assert meta["ui_meta"]["hermes-bots"]["title"] == "Backloggd"
+    assert meta["_ui_meta_revisions"]["hermes-bots"] == 5
+    assert sorted(p.name for p in (target / "assets").iterdir()) == ["avatar.png"]
+    assert (target_data / "config.json").read_text(encoding="utf-8") == '{"target": 1}'
+    assert (target_data / "library.json").read_text(encoding="utf-8") == '{"library": 1}'
+    assert not (target_data / "meta_cache.json").exists()
+    assert "plugin-data/library.json" in result["files"]
+    assert "plugin-data/config.json" not in result["files"]
+
+    backup_root = tmp_path / "plugin-data" / "profile-backups" / "other"
+    backups = sorted(backup_root.iterdir())
+    assert len(backups) == 1
+    backup = backups[0]
+    assert (backup / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+    assert (backup / "memories" / "MEMORY.md").read_text(encoding="utf-8") == "old memory entry"
+    assert (backup / "assets" / "avatar.jpg").read_bytes() == b"old-jpg"
+    assert (backup / "profile.yaml").exists()
+
+    second = bridge.apply_persona("other", backup=False)
+    assert (target / "memories" / "MEMORY.md").read_text(encoding="utf-8") == memory
+    assert second["warnings"] == []
+
+
+def test_memory_merge_respects_budget_and_free_text(tmp_path, monkeypatch):
+    from backloggd_games import profiles as profiles_module
+
+    existing = "free-form note without delimiters"
+    merged, warnings = profiles_module._merge_memory_entries(
+        existing, ("entry a", "entry b"), len(existing) + 5
+    )
+    assert existing in merged
+    assert len(warnings) == 2 and all("skipped" in warning for warning in warnings)
+
+    merged, warnings = profiles_module._merge_memory_entries(existing, ("entry a", "entry b"), 500)
+    assert warnings == []
+    assert merged == f"{existing}\n§\nentry a\n§\nentry b"
+    again, warnings = profiles_module._merge_memory_entries(merged, ("entry a", "entry b"), 500)
+    assert again == merged and warnings == []
+
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    yaml_io = JsonYamlIO()
+    yaml_io.write(target / "config.yaml", {"memory": {"memory_char_limit": 500}})
+    bridge = make_bridge(tmp_path, yaml_io=yaml_io)
+    assert bridge._target_memory_limit(target) == 500
+    assert bridge._target_memory_limit(root / "profiles" / "backloggd") == librarian.DEFAULT_MEMORY_LIMIT
+    (target / "config.yaml").write_text("{bad", encoding="utf-8")
+    assert bridge._target_memory_limit(target) == librarian.DEFAULT_MEMORY_LIMIT
+
+
+def test_backup_retention_keeps_newest_three(tmp_path, monkeypatch):
+    from backloggd_games import profiles as profiles_module
+
+    root = make_root(tmp_path, monkeypatch)
+    (root / "profiles" / "other" / "SOUL.md").write_text("soul", encoding="utf-8")
+    stamps = iter(["20260101T000000Z", "20260102T000000Z", "20260103T000000Z", "20260104T000000Z"])
+    monkeypatch.setattr(profiles_module, "_utc_timestamp", lambda: next(stamps))
+    bridge = make_bridge(tmp_path)
+    for _ in range(4):
+        bridge.backup_profile("other")
+    backup_root = tmp_path / "plugin-data" / "profile-backups" / "other"
+    assert sorted(p.name for p in backup_root.iterdir()) == [
+        "20260102T000000Z",
+        "20260103T000000Z",
+        "20260104T000000Z",
+    ]
+
+
+def test_copy_data_only_allowlist_and_never_overwrites(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target_data = root / "profiles" / "other" / "plugin-data" / "hermes-backloggd"
+    target_data.mkdir(parents=True)
+    (target_data / "config.json").write_text('{"target": true}', encoding="utf-8")
+    source = tmp_path / "plugin-data"
+    source.mkdir()
+    for name in ("config.json", "library.json", "overlay.json", "history.json", "meta_cache.json"):
+        (source / name).write_text(json.dumps({"name": name}), encoding="utf-8")
+    (source / "cookies.txt").write_text("cookie", encoding="utf-8")
+    bridge = make_bridge(tmp_path)
+    copied = bridge.copy_data("other", overwrite=False)
+    assert copied == ["library.json", "overlay.json", "history.json"]
+    assert (target_data / "config.json").read_text(encoding="utf-8") == '{"target": true}'
+    assert not (target_data / "meta_cache.json").exists()
+    assert not (target_data / "cookies.txt").exists()
+    (source / "config.json").write_text('{"name": "new"}', encoding="utf-8")
+    copied = bridge.copy_data("other", overwrite=True)
+    assert "config.json" in copied
+    assert json.loads((target_data / "config.json").read_text(encoding="utf-8")) == {"name": "new"}
+
+
+def test_apply_failure_after_backup_preserves_backup(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    (target / "assets").write_text("not a directory", encoding="utf-8")
+    bridge = make_bridge(tmp_path)
+    with pytest.raises((OSError, PluginError)):
+        bridge.apply_persona("other", backup=True)
+    backup_root = tmp_path / "plugin-data" / "profile-backups" / "other"
+    backups = sorted(backup_root.iterdir())
+    assert len(backups) == 1
+    assert (backups[0] / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+
+
+def test_apply_rejects_malformed_profile_yaml_before_changes(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    (target / "profile.yaml").write_text("{bad json", encoding="utf-8")
+    bridge = make_bridge(tmp_path)
+    with pytest.raises(PluginError) as exc:
+        bridge.apply_persona("other", backup=True)
+    assert exc.value.code == "profiles_unavailable" and exc.value.status == 503
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+    assert not (tmp_path / "plugin-data" / "profile-backups").exists()
+
+
+def test_apply_missing_plugin_icon_fails_before_writes(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    bridge = make_bridge(tmp_path, plugin_root=tmp_path / "empty-plugin")
+    with pytest.raises(PluginError):
+        bridge.apply_persona("other", backup=True)
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == "old soul"
+    assert not (tmp_path / "plugin-data" / "profile-backups").exists()
+
+
+def test_apply_rejects_symlinked_assets_dir(tmp_path, monkeypatch):
+    root = make_root(tmp_path, monkeypatch)
+    target = root / "profiles" / "other"
+    (target / "SOUL.md").write_text("old soul", encoding="utf-8")
+    assets = target / "assets"
+    assets.mkdir()
+    real_is_symlink = Path.is_symlink
+
+    def fake_is_symlink(self):
+        return True if self == assets else real_is_symlink(self)
+
+    monkeypatch.setattr(Path, "is_symlink", fake_is_symlink)
+    bridge = make_bridge(tmp_path)
+    with pytest.raises(PluginError) as exc:
+        bridge.apply_persona("other", backup=True)
+    assert exc.value.code == "validation_error"
+    assert (target / "SOUL.md").read_text(encoding="utf-8") == "old soul"

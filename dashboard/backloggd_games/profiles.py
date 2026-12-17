@@ -12,9 +12,10 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
-from . import librarian
+from . import librarian, paths
 from .errors import PluginError, error, short_reason
 
 _AVATAR_EXTS = ("png", "jpg", "jpeg", "webp")
@@ -49,11 +50,53 @@ def _write_text_atomic(path: Path, text: str) -> None:
         raise
 
 
+def _write_bytes_atomic(path: Path, data: bytes) -> None:
+    """Write bytes via a temp file in the same directory and ``os.replace``."""
+    import tempfile
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
 def _read_text(path: Path) -> str:
     try:
         return Path(path).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return ""
+
+
+def _utc_timestamp() -> str:
+    return datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+
+
+def _merge_memory_entries(existing_text: str, entries: tuple[str, ...], limit: int) -> tuple[str, list[str]]:
+    """Preserve existing memory entries and append missing librarian entries within *limit*."""
+    raw = (existing_text or "").replace("\r\n", "\n")
+    current = [entry.strip() for entry in raw.split(librarian.MEMORY_DELIMITER) if entry.strip()]
+    result = list(current)
+    warnings: list[str] = []
+    for index, entry in enumerate(entries):
+        if entry in result:
+            continue
+        candidate = [*result, entry]
+        if len(librarian.MEMORY_DELIMITER.join(candidate)) <= limit:
+            result = candidate
+        else:
+            warnings.append(f"memory entry {index + 1} skipped: memory limit {limit} exceeded")
+    return librarian.MEMORY_DELIMITER.join(result), warnings
 
 
 class _HermesYamlIO:
@@ -101,7 +144,7 @@ class HermesProfilesBridge:
         )
         self._cli_runner = cli_runner
         self._yaml_io = yaml_io if yaml_io is not None else _HermesYamlIO()
-        self._data_dir = Path(data_dir) if data_dir is not None else None
+        self._data_dir_path = Path(data_dir) if data_dir is not None else None
 
     # -- locations ----------------------------------------------------------
 
@@ -234,6 +277,172 @@ class HermesProfilesBridge:
                     continue
                 items.append(self._profile_item(child.name, child, is_default=False, current=current))
         return items
+
+    # -- persona, backup and data copy -------------------------------------
+
+    def _data_dir(self) -> Path:
+        return self._data_dir_path if self._data_dir_path is not None else paths.data_dir()
+
+    def _target_memory_limit(self, profile_dir: Path) -> int:
+        path = Path(profile_dir) / "config.yaml"
+        if not path.is_file():
+            return librarian.DEFAULT_MEMORY_LIMIT
+        try:
+            data = self._yaml_io.load(path)
+        except Exception:
+            return librarian.DEFAULT_MEMORY_LIMIT
+        if not isinstance(data, dict):
+            return librarian.DEFAULT_MEMORY_LIMIT
+        memory = data.get("memory")
+        if isinstance(memory, dict):
+            limit = memory.get("memory_char_limit")
+            if isinstance(limit, int) and not isinstance(limit, bool) and limit > 0:
+                return limit
+        return librarian.DEFAULT_MEMORY_LIMIT
+
+    def backup_profile(self, profile_id: str) -> Path | None:
+        target = self.profile_dir(profile_id)
+        if not target.is_dir():
+            return None
+        relatives: list[str] = []
+        for rel in ("SOUL.md", "memories/MEMORY.md", "profile.yaml"):
+            if (target / rel).is_file():
+                relatives.append(rel)
+        for ext in _AVATAR_EXTS:
+            rel = f"assets/avatar.{ext}"
+            if (target / rel).is_file():
+                relatives.append(rel)
+        if not relatives:
+            return None
+        profile_backups = self._data_dir() / "profile-backups" / profile_id
+        base_name = _utc_timestamp()
+        backup_dir = profile_backups / base_name
+        suffix = 2
+        while backup_dir.exists():
+            backup_dir = profile_backups / f"{base_name}-{suffix}"
+            suffix += 1
+        for rel in relatives:
+            _write_bytes_atomic(backup_dir / rel, (target / rel).read_bytes())
+        if profile_backups.is_dir():
+            dirs = sorted((child for child in profile_backups.iterdir() if child.is_dir()), key=lambda p: p.name)
+            while len(dirs) > librarian.MAX_BACKUP_DIRS:
+                shutil.rmtree(dirs.pop(0), ignore_errors=True)
+        return backup_dir
+
+    def copy_data(self, profile_id: str, *, overwrite: bool = False) -> list[str]:
+        target = self.profile_dir(profile_id)
+        if not target.is_dir():
+            raise error("hermes_profile_not_found", status=404, profile=profile_id)
+        source = self._data_dir()
+        target_data = target / "plugin-data" / paths.PLUGIN_ID
+        copied: list[str] = []
+        for name in librarian.DATA_FILES:
+            src = source / name
+            if not src.is_file():
+                continue
+            dest = target_data / name
+            if dest.exists() and not overwrite:
+                continue
+            _write_bytes_atomic(dest, src.read_bytes())
+            copied.append(name)
+        return copied
+
+    def _check_writable_subdir(self, target: Path, part: str) -> None:
+        sub = target / part
+        if sub.is_symlink():
+            raise error("validation_error", status=400, field="profile")
+        try:
+            sub.resolve(strict=False).relative_to(target.resolve(strict=False))
+        except (OSError, ValueError) as exc:
+            raise error("validation_error", status=400, field="profile") from exc
+
+    def apply_persona(
+        self, profile_id: str, *, backup: bool = True, copy_missing_data: bool = False
+    ) -> dict:
+        target = self.profile_dir(profile_id)
+        if not target.is_dir():
+            raise error("hermes_profile_not_found", status=404, profile=profile_id)
+
+        meta_path = target / "profile.yaml"
+        existing_meta: dict = {}
+        if meta_path.exists():
+            try:
+                loaded = self._yaml_io.load(meta_path)
+            except PluginError:
+                raise
+            except Exception as exc:
+                raise error(
+                    "profiles_unavailable", status=503, reason=short_reason(exc) or type(exc).__name__
+                ) from exc
+            if not isinstance(loaded, dict):
+                raise error("profiles_unavailable", status=503, reason="profile.yaml is not a mapping")
+            existing_meta = dict(loaded)
+
+        icon_path = self._plugin_root / librarian.PLUGIN_ICON_RELATIVE
+        try:
+            if not icon_path.is_file():
+                raise error("profiles_unavailable", status=503, reason="plugin icon was not found")
+            icon_bytes = icon_path.read_bytes()
+        except PluginError:
+            raise
+        except OSError as exc:
+            raise error(
+                "profiles_unavailable", status=503, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
+        if len(icon_bytes) > 2_000_000:
+            raise error("profiles_unavailable", status=503, reason="plugin icon is larger than 2 MB")
+
+        for part in ("memories", "assets"):
+            self._check_writable_subdir(target, part)
+
+        if backup:
+            self.backup_profile(profile_id)
+
+        files: list[str] = []
+        _write_text_atomic(target / "SOUL.md", librarian.SOUL_TEXT)
+        files.append("SOUL.md")
+
+        memory_path = target / "memories" / "MEMORY.md"
+        existing_memory = _read_text(memory_path) if memory_path.exists() else ""
+        limit = self._target_memory_limit(target)
+        merged_memory, warnings = _merge_memory_entries(
+            existing_memory, librarian.MEMORY_ENTRIES, limit
+        )
+        if merged_memory != existing_memory or not memory_path.exists():
+            _write_text_atomic(memory_path, merged_memory)
+            files.append("memories/MEMORY.md")
+
+        meta = dict(existing_meta)
+        ui_meta = meta.get("ui_meta") if isinstance(meta.get("ui_meta"), dict) else {}
+        ui_meta = dict(ui_meta)
+        bots = ui_meta.get("hermes-bots") if isinstance(ui_meta.get("hermes-bots"), dict) else {}
+        bots = dict(bots)
+        bots["title"] = librarian.BOT_TITLE
+        ui_meta["hermes-bots"] = bots
+        meta["ui_meta"] = ui_meta
+        meta["description"] = librarian.DESCRIPTION
+        revisions = meta.get("_ui_meta_revisions")
+        revisions = dict(revisions) if isinstance(revisions, dict) else {}
+        previous = revisions.get("hermes-bots")
+        previous = previous if isinstance(previous, int) and not isinstance(previous, bool) else 0
+        revisions["hermes-bots"] = previous + 1
+        meta["_ui_meta_revisions"] = revisions
+        self._yaml_io.write(meta_path, meta)
+        files.append("profile.yaml")
+
+        assets_dir = target / "assets"
+        assets_dir.mkdir(parents=True, exist_ok=True)
+        for ext in _AVATAR_EXTS:
+            avatar = assets_dir / f"avatar.{ext}"
+            if avatar.exists() or avatar.is_symlink():
+                avatar.unlink()
+        _write_bytes_atomic(assets_dir / "avatar.png", icon_bytes)
+        files.append("assets/avatar.png")
+
+        if copy_missing_data:
+            copied = self.copy_data(profile_id, overwrite=False)
+            files.extend(f"plugin-data/{name}" for name in copied)
+        return {"profile": profile_id, "files": files, "warnings": warnings}
 
     # -- CLI ----------------------------------------------------------------
 
