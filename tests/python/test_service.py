@@ -467,6 +467,14 @@ def test_write_game_id_only_does_not_create_bogus_local_game(tmp_path, monkeypat
     assert all(str(item.get("id")) != "555" for item in lib["games"].values())
 
 
+def test_service_auth_client_uses_configured_request_delay(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    s = Service(data_dir=tmp_path / "data")
+    s.update_config({"data": {"requestDelayMs": 1234}})
+    client = s.auth._new_client(tmp_path / "probe-cookies.txt")
+    assert client.delay == 1.234
+
+
 def test_service_save_library_from_sync_discards_stale_snapshot(tmp_path, monkeypatch):
     s = make_write_service(tmp_path, monkeypatch)
     current = s._library()
