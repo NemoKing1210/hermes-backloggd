@@ -35,7 +35,7 @@ from .storage import JsonStore, read_json, write_json_atomic
 from .suggest import suggest as build_suggestions
 from .sync import SyncEngine
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 logger = logging.getLogger(__name__)
 MAX_BACKUP_COPIES = 5
 _BACKUP_RE = re.compile(r"^library\.backup-(\d{8}-\d{6})(?:-(\d+))?\.json$")
