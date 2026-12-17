@@ -38,7 +38,20 @@
     "profiles_unavailable": "ملفات تعريف Hermes غير متاحة في هذا التثبيت.",
     "hermes_profile_not_found": "ملف تعريف Hermes هذا غير موجود.",
     "hermes_profile_exists": "يوجد ملف تعريف Hermes بهذا الاسم بالفعل.",
-    "profile_create_failed": "تعذر إنشاء ملف تعريف Hermes."
+    "profile_create_failed": "تعذر إنشاء ملف تعريف Hermes.",
+    "auth_required": "اتصل بجلسة Backloggd أولاً.",
+    "auth_expired": "انتهت صلاحية جلسة Backloggd. أعد الاتصال بها.",
+    "auth_invalid": "تعذر التحقق من جلسة Backloggd.",
+    "auth_mismatch": "هذا التغيير المعلّق يخص حساب Backloggd آخر.",
+    "browser_unavailable": "الوصول إلى متصفح Hermes غير متاح. الصق ملف تعريف الارتباط يدويًا.",
+    "browser_no_session": "لم يتم العثور على جلسة Backloggd في متصفح Hermes.",
+    "log_missing": "لا يوجد سجل Backloggd لهذه اللعبة.",
+    "write_failed": "تعذر حفظ التغيير في Backloggd.",
+    "write_unconfirmed": "قد لا يكون التغيير قد وصل إلى Backloggd. تحقق من الموقع قبل إعادة المحاولة.",
+    "write_unsupported": "هذا التغيير غير مدعوم.",
+    "pending_not_found": "لم يتم العثور على التغيير المعلّق.",
+    "pending_conflict": "تم البت في هذا التغيير المعلّق بالفعل.",
+    "pending_expired": "انتهت صلاحية هذا التغيير المعلّق."
   },
   "status": {
     "completed": "مكتملة",
@@ -148,7 +161,10 @@
     "year": "صدرت في {year}",
     "plays": "{count} لاعبًا",
     "distribution": "توزيع التقييمات",
-    "no_meta": "لا توجد بيانات مجتمع بعد."
+    "no_meta": "لا توجد بيانات مجتمع بعد.",
+    "actions_title": "إجراءات Backloggd",
+    "actions_remove": "إزالة السجل",
+    "actions_remove_body": "سيؤدي هذا إلى حذف جميع سجلات Backloggd وجلسات اليوميات لهذه اللعبة."
   },
   "stats": {
     "placeholder_title": "الإحصاءات قادمة قريبًا",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "سيتم استبدال SOUL.md ودمج إدخالات الذاكرة. يتم نسخ الملفات الحالية احتياطيًا أولًا.",
     "profile_confirm_unlink": "إلغاء ربط «{profile}»؟",
     "profile_confirm_unlink_body": "تبقى ملفات التعريف دون تغيير.",
-    "profile_warnings": "تم تخطي {count} من إدخالات الذاكرة لأن الذاكرة ممتلئة."
+    "profile_warnings": "تم تخطي {count} من إدخالات الذاكرة لأن الذاكرة ممتلئة.",
+    "connection_title": "اتصال Backloggd",
+    "connection_connected": "متصل باسم",
+    "connection_disconnected": "غير متصل",
+    "connection_source_browser": "متصفح Hermes",
+    "connection_source_manual": "ملف تعريف الارتباط",
+    "connection_browser_button": "الاتصال من متصفح Hermes",
+    "connection_manual_label": "ملف تعريف ارتباط الجلسة",
+    "connection_manual_placeholder": "الصق ترويسة Cookie من backloggd.com",
+    "connection_manual_button": "اتصال",
+    "connection_disconnect": "قطع الاتصال",
+    "connection_disconnect_body": "سيتجاهل البرنامج الإضافي جلسة Backloggd المحفوظة. تبقى مكتبتك على القرص.",
+    "connection_confirm_bots": "تأكيد تغييرات الروبوتات",
+    "connection_confirm_bots_body": "اطلب الموافقة قبل أن يضيف روبوت سجل Backloggd أو يعدله أو يحذفه.",
+    "pending_title": "التغييرات المعلّقة",
+    "pending_empty": "لا توجد تغييرات معلّقة.",
+    "pending_approve": "موافقة",
+    "pending_reject": "رفض",
+    "pending_expires": "تنتهي {when}",
+    "pending_status_pending": "بانتظار الموافقة",
+    "pending_status_done": "تم التطبيق",
+    "pending_status_rejected": "مرفوض",
+    "pending_status_failed": "فشل",
+    "pending_status_expired": "منتهي الصلاحية"
   },
   "a11y": {
     "loading": "جارٍ تحميل الألعاب",
@@ -508,5 +547,37 @@
     "completed": "تاريخ الإنهاء",
     "save": "حفظ",
     "delete": "مسح"
+  },
+  "writes": {
+    "op_add": "إضافة إلى المكتبة",
+    "op_status": "تغيير الحالة",
+    "op_rate": "تعيين التقييم",
+    "op_favorite": "تغيير المفضلة",
+    "op_fields": "تعديل السجل",
+    "op_remove": "إزالة من Backloggd",
+    "label_status": "الحالة",
+    "label_rating": "التقييم",
+    "label_favorite": "المفضلة",
+    "label_review": "المراجعة",
+    "label_spoilers": "المراجعة تحتوي على حرق",
+    "label_start_date": "تاريخ البدء",
+    "label_finish_date": "تاريخ الانتهاء",
+    "label_platform": "المنصة",
+    "label_hours": "الساعات",
+    "label_minutes": "الدقائق",
+    "save": "حفظ",
+    "saved": "تم الحفظ في Backloggd",
+    "failed": "تعذر الحفظ في Backloggd",
+    "remove": "إزالة",
+    "remove_body": "سيؤدي هذا إلى إزالة سجل Backloggd لهذه اللعبة.",
+    "pending_banner": "{count} تغيير بانتظار الموافقة",
+    "unrated": "بلا تقييم",
+    "value_on": "مفعّل",
+    "value_off": "معطّل",
+    "fields_count": "{count} حقل"
+  },
+  "tools": {
+    "pending_created": "بانتظار الموافقة: {operation} لـ {game}",
+    "write_done": "تم تحديث {game} في Backloggd"
   }
 }

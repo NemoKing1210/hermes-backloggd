@@ -42,3 +42,24 @@ def test_plural_en():
 
 def test_t_plural_picks_variant():
     assert i18n.t_plural("chat.games_count", "ru", 2, count=2) == "2 игры"
+
+
+def test_write_error_keys_are_translated():
+    for code in (
+        "auth_required",
+        "auth_expired",
+        "auth_invalid",
+        "auth_mismatch",
+        "browser_unavailable",
+        "browser_no_session",
+        "log_missing",
+        "write_failed",
+        "write_unconfirmed",
+        "write_unsupported",
+        "pending_not_found",
+        "pending_conflict",
+        "pending_expired",
+    ):
+        assert i18n.translate(f"errors.{code}", "en") != f"errors.{code}"
+        assert i18n.translate(f"errors.{code}", "ru") != f"errors.{code}"
+    assert "Hades" in i18n.translate("tools.pending_created", "en", operation="status", game="Hades")

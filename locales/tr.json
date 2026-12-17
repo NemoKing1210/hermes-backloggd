@@ -38,7 +38,20 @@
     "profiles_unavailable": "Hermes profilleri bu kurulumda kullanılamıyor.",
     "hermes_profile_not_found": "Bu Hermes profili mevcut değil.",
     "hermes_profile_exists": "Bu adda bir Hermes profili zaten var.",
-    "profile_create_failed": "Hermes profili oluşturulamadı."
+    "profile_create_failed": "Hermes profili oluşturulamadı.",
+    "auth_required": "Önce bir Backloggd oturumu bağlayın.",
+    "auth_expired": "Backloggd oturumunuzun süresi doldu. Yeniden bağlayın.",
+    "auth_invalid": "Backloggd oturumu doğrulanamadı.",
+    "auth_mismatch": "Bu bekleyen değişiklik başka bir Backloggd hesabına ait.",
+    "browser_unavailable": "Hermes tarayıcı erişimi kullanılamıyor. Çerezi elle yapıştırın.",
+    "browser_no_session": "Hermes tarayıcısında Backloggd oturumu bulunamadı.",
+    "log_missing": "Bu oyun için Backloggd günlüğü yok.",
+    "write_failed": "Değişiklik Backloggd'ye kaydedilemedi.",
+    "write_unconfirmed": "Değişiklik Backloggd'ye ulaşmamış olabilir. Yeniden denemeden önce siteyi kontrol edin.",
+    "write_unsupported": "Bu değişiklik desteklenmiyor.",
+    "pending_not_found": "Bekleyen değişiklik bulunamadı.",
+    "pending_conflict": "Bu bekleyen değişiklik zaten kararlaştırıldı.",
+    "pending_expired": "Bu bekleyen değişikliğin süresi doldu."
   },
   "status": {
     "completed": "Tamamlandı",
@@ -148,7 +161,10 @@
     "year": "{year} yılında çıktı",
     "plays": "{count} oyuncu",
     "distribution": "Puan dağılımı",
-    "no_meta": "Henüz topluluk verisi yok."
+    "no_meta": "Henüz topluluk verisi yok.",
+    "actions_title": "Backloggd eylemleri",
+    "actions_remove": "Günlüğü kaldır",
+    "actions_remove_body": "Bu, bu oyunun tüm Backloggd günlüklerini ve oturumlarını siler."
   },
   "stats": {
     "placeholder_title": "İstatistikler yolda",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md değiştirilecek ve bellek girdileri birleştirilecek. Mevcut dosyalar önce yedeklenir.",
     "profile_confirm_unlink": "«{profile}» bağlantısı kaldırılsın mı?",
     "profile_confirm_unlink_body": "Profil dosyaları değişmeden kalır.",
-    "profile_warnings": "Bellek dolu olduğu için {count} bellek girdisi atlandı."
+    "profile_warnings": "Bellek dolu olduğu için {count} bellek girdisi atlandı.",
+    "connection_title": "Backloggd bağlantısı",
+    "connection_connected": "Bağlı hesap",
+    "connection_disconnected": "Bağlı değil",
+    "connection_source_browser": "Hermes tarayıcısı",
+    "connection_source_manual": "Çerez",
+    "connection_browser_button": "Hermes tarayıcısından bağlan",
+    "connection_manual_label": "Oturum çerezi",
+    "connection_manual_placeholder": "backloggd.com Cookie başlığını yapıştırın",
+    "connection_manual_button": "Bağlan",
+    "connection_disconnect": "Bağlantıyı kes",
+    "connection_disconnect_body": "Eklenti kayıtlı Backloggd oturumunu unutur. Kitaplığınız diskte kalır.",
+    "connection_confirm_bots": "Bot değişikliklerini onayla",
+    "connection_confirm_bots_body": "Bir bot Backloggd günlüğü eklemeden, düzenlemeden veya kaldırmadan önce onay isteyin.",
+    "pending_title": "Bekleyen değişiklikler",
+    "pending_empty": "Bekleyen değişiklik yok.",
+    "pending_approve": "Onayla",
+    "pending_reject": "Reddet",
+    "pending_expires": "Süre bitişi: {when}",
+    "pending_status_pending": "Onay bekliyor",
+    "pending_status_done": "Uygulandı",
+    "pending_status_rejected": "Reddedildi",
+    "pending_status_failed": "Başarısız",
+    "pending_status_expired": "Süresi doldu"
   },
   "a11y": {
     "loading": "Oyunlar yükleniyor",
@@ -508,5 +547,37 @@
     "completed": "Tamamlanma tarihi",
     "save": "Kaydet",
     "delete": "Temizle"
+  },
+  "writes": {
+    "op_add": "Kitaplığa ekle",
+    "op_status": "Durumu değiştir",
+    "op_rate": "Puan ver",
+    "op_favorite": "Favoriyi değiştir",
+    "op_fields": "Günlüğü düzenle",
+    "op_remove": "Backloggd'den kaldır",
+    "label_status": "Durum",
+    "label_rating": "Puan",
+    "label_favorite": "Favori",
+    "label_review": "İnceleme",
+    "label_spoilers": "İnceleme spoiler içeriyor",
+    "label_start_date": "Başlangıç tarihi",
+    "label_finish_date": "Bitiş tarihi",
+    "label_platform": "Platform",
+    "label_hours": "Saat",
+    "label_minutes": "Dakika",
+    "save": "Kaydet",
+    "saved": "Backloggd'ye kaydedildi",
+    "failed": "Backloggd'ye kaydedilemedi",
+    "remove": "Kaldır",
+    "remove_body": "Bu, oyunun Backloggd günlüğünü kaldırır.",
+    "pending_banner": "Onay bekleyen {count} değişiklik",
+    "unrated": "Puan yok",
+    "value_on": "Açık",
+    "value_off": "Kapalı",
+    "fields_count": "{count} alan"
+  },
+  "tools": {
+    "pending_created": "Onay bekliyor: {game} için {operation}",
+    "write_done": "{game} Backloggd'de güncellendi"
   }
 }

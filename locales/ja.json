@@ -38,7 +38,20 @@
     "profiles_unavailable": "このインストールでは Hermes プロファイルを利用できません。",
     "hermes_profile_not_found": "その Hermes プロファイルは存在しません。",
     "hermes_profile_exists": "同じ名前の Hermes プロファイルが既に存在します。",
-    "profile_create_failed": "Hermes プロファイルを作成できませんでした。"
+    "profile_create_failed": "Hermes プロファイルを作成できませんでした。",
+    "auth_required": "先に Backloggd セッションを接続してください。",
+    "auth_expired": "Backloggd セッションの有効期限が切れました。再接続してください。",
+    "auth_invalid": "Backloggd セッションを確認できませんでした。",
+    "auth_mismatch": "この保留中の変更は別の Backloggd アカウントのものです。",
+    "browser_unavailable": "Hermes ブラウザへのアクセスが利用できません。Cookie を手動で貼り付けてください。",
+    "browser_no_session": "Hermes ブラウザに Backloggd セッションが見つかりません。",
+    "log_missing": "このゲームの Backloggd ログはありません。",
+    "write_failed": "変更を Backloggd に保存できませんでした。",
+    "write_unconfirmed": "変更が Backloggd に届いていない可能性があります。再試行前にサイトを確認してください。",
+    "write_unsupported": "この変更はサポートされていません。",
+    "pending_not_found": "保留中の変更が見つかりません。",
+    "pending_conflict": "この保留中の変更はすでに処理されています。",
+    "pending_expired": "この保留中の変更は期限切れです。"
   },
   "status": {
     "completed": "完了",
@@ -148,7 +161,10 @@
     "year": "{year} 年発売",
     "plays": "プレイヤー {count} 人",
     "distribution": "評価分布",
-    "no_meta": "コミュニティデータはまだありません。"
+    "no_meta": "コミュニティデータはまだありません。",
+    "actions_title": "Backloggd 操作",
+    "actions_remove": "ログを削除",
+    "actions_remove_body": "このゲームの Backloggd ログとセッションをすべて削除します。"
   },
   "stats": {
     "placeholder_title": "統計は近日公開",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md は置き換えられ、メモリ項目は統合されます。既存のファイルは先にバックアップされます。",
     "profile_confirm_unlink": "「{profile}」のリンクを解除しますか？",
     "profile_confirm_unlink_body": "プロファイルのファイルは変更されません。",
-    "profile_warnings": "メモリがいっぱいのため {count} 件のメモリ項目をスキップしました。"
+    "profile_warnings": "メモリがいっぱいのため {count} 件のメモリ項目をスキップしました。",
+    "connection_title": "Backloggd 接続",
+    "connection_connected": "接続中",
+    "connection_disconnected": "未接続",
+    "connection_source_browser": "Hermes ブラウザ",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "Hermes ブラウザから接続",
+    "connection_manual_label": "セッション Cookie",
+    "connection_manual_placeholder": "backloggd.com の Cookie ヘッダーを貼り付け",
+    "connection_manual_button": "接続",
+    "connection_disconnect": "切断",
+    "connection_disconnect_body": "保存された Backloggd セッションを削除します。ライブラリはディスクに残ります。",
+    "connection_confirm_bots": "ボットの変更を確認する",
+    "connection_confirm_bots_body": "ボットが Backloggd ログを追加・編集・削除する前に承認を求めます。",
+    "pending_title": "保留中の変更",
+    "pending_empty": "保留中の変更はありません。",
+    "pending_approve": "承認",
+    "pending_reject": "拒否",
+    "pending_expires": "有効期限 {when}",
+    "pending_status_pending": "承認待ち",
+    "pending_status_done": "適用済み",
+    "pending_status_rejected": "拒否済み",
+    "pending_status_failed": "失敗",
+    "pending_status_expired": "期限切れ"
   },
   "a11y": {
     "loading": "ゲームを読み込み中",
@@ -508,5 +547,37 @@
     "completed": "クリア日",
     "save": "保存",
     "delete": "消去"
+  },
+  "writes": {
+    "op_add": "ライブラリに追加",
+    "op_status": "ステータスを変更",
+    "op_rate": "評価を設定",
+    "op_favorite": "お気に入りを変更",
+    "op_fields": "ログを編集",
+    "op_remove": "Backloggd から削除",
+    "label_status": "ステータス",
+    "label_rating": "評価",
+    "label_favorite": "お気に入り",
+    "label_review": "レビュー",
+    "label_spoilers": "レビューにネタバレを含む",
+    "label_start_date": "開始日",
+    "label_finish_date": "完了日",
+    "label_platform": "プラットフォーム",
+    "label_hours": "時間",
+    "label_minutes": "分",
+    "save": "保存",
+    "saved": "Backloggd に保存しました",
+    "failed": "Backloggd に保存できませんでした",
+    "remove": "削除",
+    "remove_body": "このゲームの Backloggd ログを削除します。",
+    "pending_banner": "承認待ちの変更 {count} 件",
+    "unrated": "評価なし",
+    "value_on": "オン",
+    "value_off": "オフ",
+    "fields_count": "{count} 個の項目"
+  },
+  "tools": {
+    "pending_created": "承認待ち：{game} の {operation}",
+    "write_done": "Backloggd で {game} を更新しました"
   }
 }

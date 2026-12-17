@@ -38,7 +38,20 @@
     "profiles_unavailable": "Hermes profiles are unavailable in this install.",
     "hermes_profile_not_found": "That Hermes profile does not exist.",
     "hermes_profile_exists": "A Hermes profile with that name already exists.",
-    "profile_create_failed": "Could not create the Hermes profile."
+    "profile_create_failed": "Could not create the Hermes profile.",
+    "auth_required": "Connect a Backloggd session first.",
+    "auth_expired": "Your Backloggd session has expired. Reconnect it.",
+    "auth_invalid": "The Backloggd session could not be verified.",
+    "auth_mismatch": "This pending change belongs to a different Backloggd account.",
+    "browser_unavailable": "Hermes browser access is unavailable. Paste your cookie manually instead.",
+    "browser_no_session": "No Backloggd session was found in the Hermes browser.",
+    "log_missing": "No Backloggd log exists for this game.",
+    "write_failed": "The change could not be saved to Backloggd.",
+    "write_unconfirmed": "The change may not have reached Backloggd. Check the site before retrying.",
+    "write_unsupported": "This change is not supported.",
+    "pending_not_found": "That pending change was not found.",
+    "pending_conflict": "That pending change was already decided.",
+    "pending_expired": "That pending change has expired."
   },
   "status": {
     "completed": "Completed",
@@ -148,7 +161,10 @@
     "year": "Released {year}",
     "plays": "{count} players",
     "distribution": "Rating distribution",
-    "no_meta": "No community data yet."
+    "no_meta": "No community data yet.",
+    "actions_title": "Backloggd actions",
+    "actions_remove": "Remove log",
+    "actions_remove_body": "This deletes all Backloggd logs and journal sessions for this game."
   },
   "stats": {
     "placeholder_title": "Stats are on their way",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md will be replaced and memory entries merged. Existing files are backed up first.",
     "profile_confirm_unlink": "Unlink “{profile}”?",
     "profile_confirm_unlink_body": "The profile files stay untouched.",
-    "profile_warnings": "{count} memory entries were skipped because memory is full."
+    "profile_warnings": "{count} memory entries were skipped because memory is full.",
+    "connection_title": "Backloggd connection",
+    "connection_connected": "Connected as",
+    "connection_disconnected": "Not connected",
+    "connection_source_browser": "Hermes browser",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "Connect from Hermes browser",
+    "connection_manual_label": "Session cookie",
+    "connection_manual_placeholder": "Paste the Cookie header from backloggd.com",
+    "connection_manual_button": "Connect",
+    "connection_disconnect": "Disconnect",
+    "connection_disconnect_body": "The plugin will forget the saved Backloggd session. Your library stays on disk.",
+    "connection_confirm_bots": "Confirm bot changes",
+    "connection_confirm_bots_body": "Ask for approval before a bot adds, edits or removes a Backloggd log.",
+    "pending_title": "Pending changes",
+    "pending_empty": "No pending changes.",
+    "pending_approve": "Approve",
+    "pending_reject": "Reject",
+    "pending_expires": "Expires {when}",
+    "pending_status_pending": "Waiting for approval",
+    "pending_status_done": "Applied",
+    "pending_status_rejected": "Rejected",
+    "pending_status_failed": "Failed",
+    "pending_status_expired": "Expired"
   },
   "a11y": {
     "loading": "Loading games",
@@ -508,5 +547,37 @@
     "completed": "Completed on",
     "save": "Save",
     "delete": "Clear"
+  },
+  "writes": {
+    "op_add": "Add to library",
+    "op_status": "Change status",
+    "op_rate": "Set rating",
+    "op_favorite": "Change favorite",
+    "op_fields": "Edit log",
+    "op_remove": "Remove from Backloggd",
+    "label_status": "Status",
+    "label_rating": "Rating",
+    "label_favorite": "Favorite",
+    "label_review": "Review",
+    "label_spoilers": "Review contains spoilers",
+    "label_start_date": "Start date",
+    "label_finish_date": "Finish date",
+    "label_platform": "Platform",
+    "label_hours": "Hours",
+    "label_minutes": "Minutes",
+    "save": "Save",
+    "saved": "Saved to Backloggd",
+    "failed": "Could not save to Backloggd",
+    "remove": "Remove",
+    "remove_body": "This removes the Backloggd log for this game.",
+    "pending_banner": "{count} change(s) awaiting approval",
+    "unrated": "No rating",
+    "value_on": "On",
+    "value_off": "Off",
+    "fields_count": "{count} field(s)"
+  },
+  "tools": {
+    "pending_created": "Pending approval: {operation} for {game}",
+    "write_done": "Updated {game} on Backloggd"
   }
 }

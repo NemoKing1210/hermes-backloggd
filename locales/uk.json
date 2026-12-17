@@ -38,7 +38,20 @@
     "profiles_unavailable": "Профілі Hermes недоступні в цій інсталяції.",
     "hermes_profile_not_found": "Такого профілю Hermes не існує.",
     "hermes_profile_exists": "Профіль Hermes з таким ім'ям уже існує.",
-    "profile_create_failed": "Не вдалося створити профіль Hermes."
+    "profile_create_failed": "Не вдалося створити профіль Hermes.",
+    "auth_required": "Спочатку підключіть сесію Backloggd.",
+    "auth_expired": "Сесія Backloggd закінчилася. Підключіть її знову.",
+    "auth_invalid": "Не вдалося перевірити сесію Backloggd.",
+    "auth_mismatch": "Ця відкладена зміна належить до іншого акаунта Backloggd.",
+    "browser_unavailable": "Доступ до браузера Hermes недоступний. Вставте cookie вручну.",
+    "browser_no_session": "У браузері Hermes не знайдено сесію Backloggd.",
+    "log_missing": "Для цієї гри немає логу на Backloggd.",
+    "write_failed": "Не вдалося зберегти зміну на Backloggd.",
+    "write_unconfirmed": "Зміна могла не дійти до Backloggd. Перевірте сайт перед повторенням.",
+    "write_unsupported": "Ця зміна не підтримується.",
+    "pending_not_found": "Відкладену зміну не знайдено.",
+    "pending_conflict": "Цю відкладену зміну вже оброблено.",
+    "pending_expired": "Термін відкладеної зміни минув."
   },
   "status": {
     "completed": "Пройдено",
@@ -148,7 +161,10 @@
     "year": "Рік виходу: {year}",
     "plays": "Гравців: {count}",
     "distribution": "Розподіл оцінок",
-    "no_meta": "Даних спільноти ще немає."
+    "no_meta": "Даних спільноти ще немає.",
+    "actions_title": "Дії Backloggd",
+    "actions_remove": "Видалити лог",
+    "actions_remove_body": "Це видалить усі логи та журнальні сесії цієї гри на Backloggd."
   },
   "stats": {
     "placeholder_title": "Статистика скоро з'явиться",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md буде замінено, а записи пам'яті об'єднано. Наявні файли спершу зберігаються в резервну копію.",
     "profile_confirm_unlink": "Відв'язати «{profile}»?",
     "profile_confirm_unlink_body": "Файли профілю залишаться без змін.",
-    "profile_warnings": "Пропущено записів пам'яті: {count} — пам'ять заповнена."
+    "profile_warnings": "Пропущено записів пам'яті: {count} — пам'ять заповнена.",
+    "connection_title": "Підключення Backloggd",
+    "connection_connected": "Підключено як",
+    "connection_disconnected": "Не підключено",
+    "connection_source_browser": "Браузер Hermes",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "Підключити з браузера Hermes",
+    "connection_manual_label": "Cookie сесії",
+    "connection_manual_placeholder": "Вставте заголовок Cookie з backloggd.com",
+    "connection_manual_button": "Підключити",
+    "connection_disconnect": "Відключити",
+    "connection_disconnect_body": "Плагін забуде збережену сесію Backloggd. Бібліотека залишиться на диску.",
+    "connection_confirm_bots": "Підтверджувати зміни ботів",
+    "connection_confirm_bots_body": "Питати підтвердження, перш ніж бот додасть, змінить або видалить лог Backloggd.",
+    "pending_title": "Відкладені зміни",
+    "pending_empty": "Відкладених змін немає.",
+    "pending_approve": "Схвалити",
+    "pending_reject": "Відхилити",
+    "pending_expires": "Спливає {when}",
+    "pending_status_pending": "Очікує підтвердження",
+    "pending_status_done": "Застосовано",
+    "pending_status_rejected": "Відхилено",
+    "pending_status_failed": "Помилка",
+    "pending_status_expired": "Термін минув"
   },
   "a11y": {
     "loading": "Завантаження ігор",
@@ -508,5 +547,37 @@
     "completed": "Пройдено",
     "save": "Зберегти",
     "delete": "Очистити"
+  },
+  "writes": {
+    "op_add": "Додати до бібліотеки",
+    "op_status": "Змінити статус",
+    "op_rate": "Поставити оцінку",
+    "op_favorite": "Змінити обране",
+    "op_fields": "Змінити лог",
+    "op_remove": "Видалити з Backloggd",
+    "label_status": "Статус",
+    "label_rating": "Оцінка",
+    "label_favorite": "Обране",
+    "label_review": "Огляд",
+    "label_spoilers": "Огляд містить спойлери",
+    "label_start_date": "Дата початку",
+    "label_finish_date": "Дата завершення",
+    "label_platform": "Платформа",
+    "label_hours": "Години",
+    "label_minutes": "Хвилини",
+    "save": "Зберегти",
+    "saved": "Збережено на Backloggd",
+    "failed": "Не вдалося зберегти на Backloggd",
+    "remove": "Видалити",
+    "remove_body": "Це видалить лог цієї гри на Backloggd.",
+    "pending_banner": "Змін, що чекають підтвердження: {count}",
+    "unrated": "Без оцінки",
+    "value_on": "Увімк.",
+    "value_off": "Вимк.",
+    "fields_count": "Полів: {count}"
+  },
+  "tools": {
+    "pending_created": "Очікує підтвердження: {operation} для {game}",
+    "write_done": "Оновлено на Backloggd: {game}"
   }
 }

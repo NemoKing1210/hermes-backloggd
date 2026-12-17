@@ -38,7 +38,20 @@
     "profiles_unavailable": "Os perfis do Hermes não estão disponíveis nesta instalação.",
     "hermes_profile_not_found": "Esse perfil do Hermes não existe.",
     "hermes_profile_exists": "Já existe um perfil do Hermes com esse nome.",
-    "profile_create_failed": "Não foi possível criar o perfil do Hermes."
+    "profile_create_failed": "Não foi possível criar o perfil do Hermes.",
+    "auth_required": "Conecte primeiro uma sessão do Backloggd.",
+    "auth_expired": "Sua sessão do Backloggd expirou. Conecte-a novamente.",
+    "auth_invalid": "Não foi possível verificar a sessão do Backloggd.",
+    "auth_mismatch": "Esta alteração pendente pertence a outra conta do Backloggd.",
+    "browser_unavailable": "O acesso ao navegador do Hermes não está disponível. Cole o cookie manualmente.",
+    "browser_no_session": "Nenhuma sessão do Backloggd foi encontrada no navegador do Hermes.",
+    "log_missing": "Não existe registro no Backloggd para este jogo.",
+    "write_failed": "Não foi possível salvar a alteração no Backloggd.",
+    "write_unconfirmed": "A alteração pode não ter chegado ao Backloggd. Verifique o site antes de tentar novamente.",
+    "write_unsupported": "Esta alteração não é suportada.",
+    "pending_not_found": "Essa alteração pendente não foi encontrada.",
+    "pending_conflict": "Essa alteração pendente já foi decidida.",
+    "pending_expired": "Essa alteração pendente expirou."
   },
   "status": {
     "completed": "Concluído",
@@ -148,7 +161,10 @@
     "year": "Lançado em {year}",
     "plays": "{count} jogadores",
     "distribution": "Distribuição de avaliações",
-    "no_meta": "Ainda não há dados da comunidade."
+    "no_meta": "Ainda não há dados da comunidade.",
+    "actions_title": "Ações do Backloggd",
+    "actions_remove": "Remover registro",
+    "actions_remove_body": "Isso apaga todos os registros e sessões de diário deste jogo no Backloggd."
   },
   "stats": {
     "placeholder_title": "As estatísticas estão a caminho",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md será substituído e as entradas de memória mescladas. Os arquivos existentes são copiados como backup primeiro.",
     "profile_confirm_unlink": "Desvincular «{profile}»?",
     "profile_confirm_unlink_body": "Os arquivos do perfil permanecem intactos.",
-    "profile_warnings": "{count} entradas de memória foram ignoradas porque a memória está cheia."
+    "profile_warnings": "{count} entradas de memória foram ignoradas porque a memória está cheia.",
+    "connection_title": "Conexão com o Backloggd",
+    "connection_connected": "Conectado como",
+    "connection_disconnected": "Desconectado",
+    "connection_source_browser": "Navegador do Hermes",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "Conectar pelo navegador do Hermes",
+    "connection_manual_label": "Cookie de sessão",
+    "connection_manual_placeholder": "Cole o cabeçalho Cookie do backloggd.com",
+    "connection_manual_button": "Conectar",
+    "connection_disconnect": "Desconectar",
+    "connection_disconnect_body": "O plugin esquecerá a sessão salva do Backloggd. Sua biblioteca continua no disco.",
+    "connection_confirm_bots": "Confirmar alterações de bots",
+    "connection_confirm_bots_body": "Pedir aprovação antes que um bot adicione, edite ou remova um registro do Backloggd.",
+    "pending_title": "Alterações pendentes",
+    "pending_empty": "Nenhuma alteração pendente.",
+    "pending_approve": "Aprovar",
+    "pending_reject": "Rejeitar",
+    "pending_expires": "Expira em {when}",
+    "pending_status_pending": "Aguardando aprovação",
+    "pending_status_done": "Aplicado",
+    "pending_status_rejected": "Rejeitado",
+    "pending_status_failed": "Falhou",
+    "pending_status_expired": "Expirado"
   },
   "a11y": {
     "loading": "Carregando jogos",
@@ -508,5 +547,37 @@
     "completed": "Concluído em",
     "save": "Salvar",
     "delete": "Limpar"
+  },
+  "writes": {
+    "op_add": "Adicionar à biblioteca",
+    "op_status": "Alterar status",
+    "op_rate": "Definir nota",
+    "op_favorite": "Alterar favorito",
+    "op_fields": "Editar registro",
+    "op_remove": "Remover do Backloggd",
+    "label_status": "Status",
+    "label_rating": "Nota",
+    "label_favorite": "Favorito",
+    "label_review": "Resenha",
+    "label_spoilers": "A resenha contém spoilers",
+    "label_start_date": "Data de início",
+    "label_finish_date": "Data de término",
+    "label_platform": "Plataforma",
+    "label_hours": "Horas",
+    "label_minutes": "Minutos",
+    "save": "Salvar",
+    "saved": "Salvo no Backloggd",
+    "failed": "Não foi possível salvar no Backloggd",
+    "remove": "Remover",
+    "remove_body": "Isso remove o registro deste jogo no Backloggd.",
+    "pending_banner": "{count} alteração(ões) aguardando aprovação",
+    "unrated": "Sem nota",
+    "value_on": "Ligado",
+    "value_off": "Desligado",
+    "fields_count": "{count} campo(s)"
+  },
+  "tools": {
+    "pending_created": "Aguardando aprovação: {operation} para {game}",
+    "write_done": "{game} atualizado no Backloggd"
   }
 }

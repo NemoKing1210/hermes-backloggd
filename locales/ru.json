@@ -38,7 +38,20 @@
     "profiles_unavailable": "Профили Hermes недоступны в этой установке.",
     "hermes_profile_not_found": "Такого профиля Hermes не существует.",
     "hermes_profile_exists": "Профиль Hermes с таким именем уже существует.",
-    "profile_create_failed": "Не удалось создать профиль Hermes."
+    "profile_create_failed": "Не удалось создать профиль Hermes.",
+    "auth_required": "Сначала подключите сессию Backloggd.",
+    "auth_expired": "Сессия Backloggd истекла. Подключите её снова.",
+    "auth_invalid": "Не удалось проверить сессию Backloggd.",
+    "auth_mismatch": "Это отложенное изменение относится к другому аккаунту Backloggd.",
+    "browser_unavailable": "Доступ к браузеру Hermes недоступен. Вставьте cookie вручную.",
+    "browser_no_session": "В браузере Hermes не найдена сессия Backloggd.",
+    "log_missing": "У этой игры нет лога на Backloggd.",
+    "write_failed": "Не удалось сохранить изменение на Backloggd.",
+    "write_unconfirmed": "Изменение могло не дойти до Backloggd. Проверьте сайт перед повтором.",
+    "write_unsupported": "Это изменение не поддерживается.",
+    "pending_not_found": "Отложенное изменение не найдено.",
+    "pending_conflict": "Это отложенное изменение уже обработано.",
+    "pending_expired": "Срок отложенного изменения истёк."
   },
   "status": {
     "completed": "Пройдено",
@@ -148,7 +161,10 @@
     "year": "Год выхода: {year}",
     "plays": "Игроков: {count}",
     "distribution": "Распределение оценок",
-    "no_meta": "Данных сообщества пока нет."
+    "no_meta": "Данных сообщества пока нет.",
+    "actions_title": "Действия Backloggd",
+    "actions_remove": "Удалить лог",
+    "actions_remove_body": "Это удалит все логи и журнальные сессии этой игры на Backloggd."
   },
   "stats": {
     "placeholder_title": "Статистика скоро появится",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "SOUL.md будет заменён, а записи памяти объединены. Существующие файлы сначала сохраняются в резервную копию.",
     "profile_confirm_unlink": "Отвязать «{profile}»?",
     "profile_confirm_unlink_body": "Файлы профиля останутся без изменений.",
-    "profile_warnings": "Пропущено записей памяти: {count} — память заполнена."
+    "profile_warnings": "Пропущено записей памяти: {count} — память заполнена.",
+    "connection_title": "Подключение Backloggd",
+    "connection_connected": "Подключено как",
+    "connection_disconnected": "Не подключено",
+    "connection_source_browser": "Браузер Hermes",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "Подключить из браузера Hermes",
+    "connection_manual_label": "Cookie сессии",
+    "connection_manual_placeholder": "Вставьте заголовок Cookie с backloggd.com",
+    "connection_manual_button": "Подключить",
+    "connection_disconnect": "Отключить",
+    "connection_disconnect_body": "Плагин забудет сохранённую сессию Backloggd. Библиотека останется на диске.",
+    "connection_confirm_bots": "Подтверждать изменения ботов",
+    "connection_confirm_bots_body": "Спрашивать подтверждение, прежде чем бот добавит, изменит или удалит лог Backloggd.",
+    "pending_title": "Отложенные изменения",
+    "pending_empty": "Отложенных изменений нет.",
+    "pending_approve": "Одобрить",
+    "pending_reject": "Отклонить",
+    "pending_expires": "Истекает {when}",
+    "pending_status_pending": "Ждёт подтверждения",
+    "pending_status_done": "Применено",
+    "pending_status_rejected": "Отклонено",
+    "pending_status_failed": "Ошибка",
+    "pending_status_expired": "Истекло"
   },
   "a11y": {
     "loading": "Загрузка игр",
@@ -508,5 +547,37 @@
     "completed": "Пройдено",
     "save": "Сохранить",
     "delete": "Очистить"
+  },
+  "writes": {
+    "op_add": "Добавить в библиотеку",
+    "op_status": "Сменить статус",
+    "op_rate": "Поставить оценку",
+    "op_favorite": "Изменить избранное",
+    "op_fields": "Изменить лог",
+    "op_remove": "Удалить с Backloggd",
+    "label_status": "Статус",
+    "label_rating": "Оценка",
+    "label_favorite": "Избранное",
+    "label_review": "Обзор",
+    "label_spoilers": "Обзор содержит спойлеры",
+    "label_start_date": "Дата начала",
+    "label_finish_date": "Дата завершения",
+    "label_platform": "Платформа",
+    "label_hours": "Часы",
+    "label_minutes": "Минуты",
+    "save": "Сохранить",
+    "saved": "Сохранено на Backloggd",
+    "failed": "Не удалось сохранить на Backloggd",
+    "remove": "Удалить",
+    "remove_body": "Это удалит лог этой игры на Backloggd.",
+    "pending_banner": "Изменений, ждущих подтверждения: {count}",
+    "unrated": "Без оценки",
+    "value_on": "Вкл.",
+    "value_off": "Выкл.",
+    "fields_count": "Полей: {count}"
+  },
+  "tools": {
+    "pending_created": "Ждёт подтверждения: {operation} для {game}",
+    "write_done": "Обновлено на Backloggd: {game}"
   }
 }

@@ -38,7 +38,20 @@
     "profiles_unavailable": "此安装中无法使用 Hermes 配置文件。",
     "hermes_profile_not_found": "该 Hermes 配置文件不存在。",
     "hermes_profile_exists": "已存在同名 Hermes 配置文件。",
-    "profile_create_failed": "无法创建 Hermes 配置文件。"
+    "profile_create_failed": "无法创建 Hermes 配置文件。",
+    "auth_required": "请先连接 Backloggd 会话。",
+    "auth_expired": "你的 Backloggd 会话已过期，请重新连接。",
+    "auth_invalid": "无法验证 Backloggd 会话。",
+    "auth_mismatch": "此待处理更改属于另一个 Backloggd 账户。",
+    "browser_unavailable": "Hermes 浏览器访问不可用，请手动粘贴 Cookie。",
+    "browser_no_session": "在 Hermes 浏览器中未找到 Backloggd 会话。",
+    "log_missing": "此游戏没有 Backloggd 日志。",
+    "write_failed": "无法将更改保存到 Backloggd。",
+    "write_unconfirmed": "更改可能未到达 Backloggd，请先检查网站再重试。",
+    "write_unsupported": "不支持此更改。",
+    "pending_not_found": "未找到该待处理更改。",
+    "pending_conflict": "该待处理更改已处理。",
+    "pending_expired": "该待处理更改已过期。"
   },
   "status": {
     "completed": "已完成",
@@ -148,7 +161,10 @@
     "year": "{year} 年发行",
     "plays": "{count} 位玩家",
     "distribution": "评分分布",
-    "no_meta": "暂无社区数据。"
+    "no_meta": "暂无社区数据。",
+    "actions_title": "Backloggd 操作",
+    "actions_remove": "移除日志",
+    "actions_remove_body": "这将删除该游戏的所有 Backloggd 日志和日志会话。"
   },
   "stats": {
     "placeholder_title": "统计数据即将推出",
@@ -383,7 +399,30 @@
     "profile_confirm_apply_body": "将替换 SOUL.md 并合并记忆条目。会先备份现有文件。",
     "profile_confirm_unlink": "取消关联“{profile}”？",
     "profile_confirm_unlink_body": "配置文件中的文件保持不变。",
-    "profile_warnings": "由于记忆已满，跳过了 {count} 条记忆条目。"
+    "profile_warnings": "由于记忆已满，跳过了 {count} 条记忆条目。",
+    "connection_title": "Backloggd 连接",
+    "connection_connected": "已连接为",
+    "connection_disconnected": "未连接",
+    "connection_source_browser": "Hermes 浏览器",
+    "connection_source_manual": "Cookie",
+    "connection_browser_button": "从 Hermes 浏览器连接",
+    "connection_manual_label": "会话 Cookie",
+    "connection_manual_placeholder": "粘贴 backloggd.com 的 Cookie 请求头",
+    "connection_manual_button": "连接",
+    "connection_disconnect": "断开连接",
+    "connection_disconnect_body": "插件将忘记已保存的 Backloggd 会话，本地库仍保留在磁盘上。",
+    "connection_confirm_bots": "确认机器人更改",
+    "connection_confirm_bots_body": "在机器人添加、编辑或删除 Backloggd 日志前请求确认。",
+    "pending_title": "待处理更改",
+    "pending_empty": "没有待处理更改。",
+    "pending_approve": "批准",
+    "pending_reject": "拒绝",
+    "pending_expires": "到期时间 {when}",
+    "pending_status_pending": "等待批准",
+    "pending_status_done": "已应用",
+    "pending_status_rejected": "已拒绝",
+    "pending_status_failed": "失败",
+    "pending_status_expired": "已过期"
   },
   "a11y": {
     "loading": "正在加载游戏",
@@ -508,5 +547,37 @@
     "completed": "完成日期",
     "save": "保存",
     "delete": "清除"
+  },
+  "writes": {
+    "op_add": "添加到库",
+    "op_status": "更改状态",
+    "op_rate": "设置评分",
+    "op_favorite": "更改收藏",
+    "op_fields": "编辑日志",
+    "op_remove": "从 Backloggd 移除",
+    "label_status": "状态",
+    "label_rating": "评分",
+    "label_favorite": "收藏",
+    "label_review": "评测",
+    "label_spoilers": "评测包含剧透",
+    "label_start_date": "开始日期",
+    "label_finish_date": "完成日期",
+    "label_platform": "平台",
+    "label_hours": "小时",
+    "label_minutes": "分钟",
+    "save": "保存",
+    "saved": "已保存到 Backloggd",
+    "failed": "无法保存到 Backloggd",
+    "remove": "移除",
+    "remove_body": "这将移除该游戏的 Backloggd 日志。",
+    "pending_banner": "{count} 项更改等待批准",
+    "unrated": "无评分",
+    "value_on": "开",
+    "value_off": "关",
+    "fields_count": "{count} 个字段"
+  },
+  "tools": {
+    "pending_created": "等待批准：{operation}（{game}）",
+    "write_done": "已在 Backloggd 更新 {game}"
   }
 }
