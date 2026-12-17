@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
+import { ImportPreviewSkeleton } from '../../components/skeletons.js'
 import { errorText } from '../../lib/onboarding.js'
 import { AUTO_SYNC } from '../../lib/settings.js'
 import { numberInput, select } from './controls.js'
@@ -291,7 +292,9 @@ export function DataSection({ api, config, save, t }) {
               }),
             ],
           }),
-          preview
+          busy === 'preview'
+            ? jsx(ImportPreviewSkeleton, { t })
+            : preview
             ? jsxs('div', {
                 className: 'hg-stack hg-stack--xs',
                 children: [

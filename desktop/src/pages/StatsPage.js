@@ -3,6 +3,7 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { Cover } from '../components/Cover.js'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
+import { StatsSkeleton } from '../components/skeletons.js'
 import { BarChart } from '../components/charts/BarChart.js'
 import { Donut } from '../components/charts/Donut.js'
 import { Histogram } from '../components/charts/Histogram.js'
@@ -50,7 +51,7 @@ export function StatsPage({ config, onOpenGame }) {
     })
   }
 
-  if (stats.isPending) return skeleton()
+  if (stats.isPending) return jsx(StatsSkeleton, { t })
 
   if (visible.size === 0) {
     return jsx('div', {
@@ -485,26 +486,4 @@ export function StatsPage({ config, onOpenGame }) {
     })
   }
 
-  function skeleton() {
-    return jsx('div', {
-      className: 'hg-scroll',
-      children: jsxs('div', {
-        className: 'hg-content hg-stack',
-        children: [
-          jsx('div', {
-            className: 'hg-tiles',
-            children: Array.from({ length: 6 }, (_, index) =>
-              jsx(Skeleton, { className: 'hg-tile', style: { height: '64px' } }, index),
-            ),
-          }),
-          jsx('div', {
-            className: 'hg-charts',
-            children: Array.from({ length: 4 }, (_, index) =>
-              jsx(Skeleton, { style: { height: '160px' } }, index),
-            ),
-          }),
-        ],
-      }),
-    })
-  }
 }

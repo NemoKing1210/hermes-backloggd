@@ -12,6 +12,7 @@ import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
+import { SettingsSkeleton } from '../../components/skeletons.js'
 import { errorText } from '../../lib/onboarding.js'
 import { select } from './controls.js'
 
@@ -123,7 +124,7 @@ export function ProfileSection({ t }) {
     })
   }
   if (!data) {
-    return jsx('p', { className: 'hg-note', children: t('app.loading') })
+    return jsx(SettingsSkeleton, { t })
   }
   if (data.available === false) {
     return jsx('p', {

@@ -5,8 +5,9 @@ import { getApi } from '../api.js'
 import { EmptyLibrary } from '../components/EmptyLibrary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { FilterSidebar } from '../components/FilterSidebar.js'
-import { GameCard, GameCardSkeleton } from '../components/GameCard.js'
+import { GameCard } from '../components/GameCard.js'
 import { GameRow } from '../components/GameRow.js'
+import { LibrarySkeleton } from '../components/skeletons.js'
 import { Pagination } from '../components/Pagination.js'
 import { Toolbar } from '../components/Toolbar.js'
 import { ID } from '../const.js'
@@ -174,7 +175,9 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
   })
 
   function body() {
-    if (loading) return skeletons()
+    if (loading) {
+      return jsx(LibrarySkeleton, { t, count: 12, view: filters.view, style: gridStyle, ratio: coverRatio })
+    }
     if (!items.length) {
       return jsx(EmptyLibrary, {
         variant: libraryTotal > 0 || filters.q ? 'no-match' : 'empty',
@@ -203,12 +206,4 @@ export function LibraryPage({ config, ctx, onOpen, onSearch, query, search }) {
     })
   }
 
-  function skeletons() {
-    return jsx('div', {
-      'aria-label': t('a11y.loading'),
-      className: 'hg-grid',
-      style: gridStyle,
-      children: Array.from({ length: 12 }, (_, index) => jsx(GameCardSkeleton, {}, index)),
-    })
-  }
 }

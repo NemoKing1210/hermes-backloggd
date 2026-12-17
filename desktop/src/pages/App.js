@@ -9,7 +9,6 @@ import {
   DropdownMenuTrigger,
   ErrorState,
   SegmentedControl,
-  Skeleton,
   Tip,
   host,
   pluginSettingsHref,
@@ -24,6 +23,7 @@ import pluginIcon from '../../assets/plugin-icon.png'
 import { getApi } from '../api.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { PageHeader } from '../components/PageHeader.js'
+import { PageSkeleton } from '../components/skeletons.js'
 import { PlayDialog } from '../components/PlayDialog.js'
 import { SyncBanner } from '../components/SyncBanner.js'
 import { ID } from '../const.js'
@@ -44,18 +44,18 @@ const TABS = [
   { id: 'stats', labelKey: 'app.tab_stats' },
 ]
 
-export function App({ ctx }) {
+export function App({ ctx, initialTab, initialPlaying = false }) {
   const t = makeT(usePluginI18n(ID))
   const { locale } = useI18n()
   const dir = isRtlLocale(locale) ? 'rtl' : 'ltr'
   const api = getApi()
 
-  const [tab, setTab] = useState(() => loadTab(ctx?.storage))
+  const [tab, setTab] = useState(() => initialTab ?? loadTab(ctx?.storage))
   const [search, setSearch] = useState('')
   const [debounced, setDebounced] = useState('')
   const [forceConnect, setForceConnect] = useState(false)
   const [openGame, setOpenGame] = useState(null)
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(Boolean(initialPlaying))
   const [sync, setSync] = useState(null)
   const pendingFocus = useRef('')
   const cancelFocus = useRef(null)
@@ -148,18 +148,7 @@ export function App({ ctx }) {
   }, [api, config.data, health.data])
 
   if (health.isPending || config.isPending) {
-    return jsx('div', {
-      className: 'hg-page',
-      dir,
-      children: jsxs('div', {
-        className: 'hg-scroll hg-content hg-stack',
-        children: [
-          jsx(Skeleton, { style: { height: '28px', width: '220px' } }),
-          jsx(Skeleton, { style: { height: '120px' } }),
-          jsx(Skeleton, { style: { height: '120px' } }),
-        ],
-      }),
-    })
+    return jsx(PageSkeleton, { dir, t })
   }
 
   if (health.error || config.error) {

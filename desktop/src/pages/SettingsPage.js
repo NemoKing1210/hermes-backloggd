@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ErrorView } from '../components/ErrorView.js'
+import { SettingsSkeleton } from '../components/skeletons.js'
 import { ID } from '../const.js'
 import { isRtlLocale } from '../i18n.js'
 import { mergeDeep } from '../lib/settings.js'
@@ -100,7 +101,7 @@ export function SettingsPage({ section = 'account', ctx }) {
 
   function body() {
     if (config.isPending) {
-      return jsx('p', { className: 'hg-note', children: t('app.loading') })
+      return jsx(SettingsSkeleton, { t })
     }
     const shared = { api, config: config.data, save, t, ctx }
     if (section === 'profile') return jsx(ProfileSection, shared)
