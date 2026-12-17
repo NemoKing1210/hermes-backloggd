@@ -1,0 +1,39 @@
+{
+  "game_log": {
+    "id": 9001,
+    "status": "completed",
+    "is_play": true,
+    "is_playing": false,
+    "is_backlog": false,
+    "is_wishlist": false,
+    "game_liked": true
+  },
+  "playthroughs": [
+    {
+      "id": 7001,
+      "title": "Log",
+      "rating": 9,
+      "review": "Great",
+      "review_spoilers": false,
+      "platform": 6,
+      "start_date": "2026-01-01",
+      "finish_date": "2026-02-01",
+      "hours_played": 30,
+      "mins_played": 0,
+      "play_dates": [
+        {
+          "id": 5,
+          "range_start_date": "2026-01-01",
+          "range_end_date": "2026-01-10",
+          "edited": true,
+          "status": null,
+          "note": "",
+          "hours": 10,
+          "minutes": 0,
+          "start_date": "2026-01-01",
+          "finish_date": "2026-01-10"
+        }
+      ]
+    }
+  ]
+}

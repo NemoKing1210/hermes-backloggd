@@ -1,0 +1,440 @@
+"""Backloggd log form parsing, validation and local library patching."""
+
+from __future__ import annotations
+
+from datetime import date
+
+from .errors import error
+from .library import franchise, recount_library, search_key, tokens
+from .models import Game
+
+WRITE_STATUSES = (
+    "playing",
+    "completed",
+    "backlog",
+    "wishlist",
+    "shelved",
+    "abandoned",
+    "retired",
+    "played",
+)
+OPERATIONS = ("add", "status", "rate", "favorite", "fields", "remove")
+FIELD_KEYS = (
+    "review",
+    "reviewSpoilers",
+    "startDate",
+    "finishDate",
+    "platform",
+    "hours",
+    "minutes",
+)
+DATE_KEYS = (
+    "id",
+    "range_start_date",
+    "range_end_date",
+    "edited",
+    "status",
+    "note",
+    "hours",
+    "minutes",
+    "start_date",
+    "finish_date",
+)
+MAX_REVIEW = 10000
+
+
+def _bool(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in ("1", "true", "yes", "on")
+    return bool(value)
+
+
+def _opt_int(value) -> int | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool):
+        return None
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return number
+
+
+def status_flags(status: str) -> dict:
+    status = status.strip().lower() if isinstance(status, str) else ""
+    if status == "playing":
+        return {
+            "form": {"is_play": True, "is_playing": True, "is_backlog": False, "is_wishlist": False},
+            "statuses": ["playing"],
+            "lists": ["playing", "played"],
+        }
+    if status in ("completed", "shelved", "abandoned", "retired"):
+        return {
+            "form": {"is_play": True, "is_playing": False, "is_backlog": False, "is_wishlist": False},
+            "statuses": [status],
+            "lists": [status, "played"],
+        }
+    if status == "played":
+        return {
+            "form": {"is_play": True, "is_playing": False, "is_backlog": False, "is_wishlist": False},
+            "statuses": [],
+            "lists": ["played"],
+        }
+    if status == "backlog":
+        return {
+            "form": {"is_play": False, "is_playing": False, "is_backlog": True, "is_wishlist": False},
+            "statuses": [],
+            "lists": ["backlog"],
+        }
+    if status == "wishlist":
+        return {
+            "form": {"is_play": False, "is_playing": False, "is_backlog": False, "is_wishlist": True},
+            "statuses": [],
+            "lists": ["wishlist"],
+        }
+    raise error("validation_error", field="status")
+
+
+def _require_date(value, field: str) -> str:
+    if not isinstance(value, str):
+        raise error("validation_error", field=field)
+    text = value.strip()
+    if not text:
+        return ""
+    try:
+        parsed = date.fromisoformat(text[:10])
+    except ValueError:
+        raise error("validation_error", field=field) from None
+    if len(text) != 10:
+        raise error("validation_error", field=field)
+    return parsed.isoformat()
+
+
+def normalize_operation(operation: str, fields: dict | None) -> dict:
+    if not isinstance(operation, str) or operation not in OPERATIONS:
+        raise error("validation_error", field="operation")
+    raw = fields if isinstance(fields, dict) else {}
+    if fields is not None and not isinstance(fields, dict):
+        raise error("validation_error", field="fields")
+
+    if operation in ("add", "status"):
+        status = raw.get("status")
+        if not isinstance(status, str) or status.strip().lower() not in WRITE_STATUSES:
+            raise error("validation_error", field="status")
+        status = status.strip().lower()
+        status_flags(status)
+        return {"operation": operation, "params": {"status": status}}
+
+    if operation == "rate":
+        if "rating" not in raw:
+            raise error("validation_error", field="rating")
+        value = raw.get("rating")
+        if value is None or value == "":
+            return {"operation": operation, "params": {"rating": None}}
+        if isinstance(value, bool):
+            raise error("validation_error", field="rating")
+        try:
+            rating = int(value)
+        except (TypeError, ValueError):
+            raise error("validation_error", field="rating") from None
+        if isinstance(value, float) and value != rating:
+            raise error("validation_error", field="rating")
+        if rating < 1 or rating > 10:
+            raise error("validation_error", field="rating")
+        return {"operation": operation, "params": {"rating": rating}}
+
+    if operation == "favorite":
+        if "favorite" not in raw or not isinstance(raw.get("favorite"), bool):
+            raise error("validation_error", field="favorite")
+        return {"operation": operation, "params": {"favorite": raw["favorite"]}}
+
+    if operation == "fields":
+        if not raw:
+            raise error("validation_error", field="fields")
+        params: dict = {}
+        for key, value in raw.items():
+            if key not in FIELD_KEYS:
+                raise error("validation_error", field=str(key))
+            if key == "review":
+                if not isinstance(value, str) or len(value) > MAX_REVIEW:
+                    raise error("validation_error", field="review")
+                params["review"] = value
+            elif key == "reviewSpoilers":
+                if not isinstance(value, bool):
+                    raise error("validation_error", field="reviewSpoilers")
+                params["reviewSpoilers"] = value
+            elif key in ("startDate", "finishDate"):
+                params[key] = _require_date(value, key)
+            elif key == "platform":
+                if value is None or value == "":
+                    params[key] = None
+                else:
+                    if isinstance(value, bool):
+                        raise error("validation_error", field="platform")
+                    number = _opt_int(value)
+                    if number is None or number <= 0:
+                        raise error("validation_error", field="platform")
+                    params[key] = number
+            elif key == "hours":
+                if value is None or value == "":
+                    params[key] = None
+                else:
+                    if isinstance(value, bool) or not isinstance(value, int):
+                        raise error("validation_error", field="hours")
+                    if value < 0 or value > 100000:
+                        raise error("validation_error", field="hours")
+                    params[key] = value
+            elif key == "minutes":
+                if value is None or value == "":
+                    params[key] = None
+                else:
+                    if isinstance(value, bool) or not isinstance(value, int):
+                        raise error("validation_error", field="minutes")
+                    if value < 0 or value > 59:
+                        raise error("validation_error", field="minutes")
+                    params[key] = value
+        return {"operation": operation, "params": params}
+
+    return {"operation": "remove", "params": {}}
+
+
+def parse_log_edit(payload: dict) -> dict:
+    if not isinstance(payload, dict):
+        raise error("write_failed", status=502)
+    game_log = payload.get("game_log") if isinstance(payload.get("game_log"), dict) else {}
+    raw_playthroughs = payload.get("playthroughs") if isinstance(payload.get("playthroughs"), list) else []
+    playthroughs = [item for item in raw_playthroughs if isinstance(item, dict)]
+    first = playthroughs[0] if playthroughs else {}
+
+    log_id = _opt_int(game_log.get("id"))
+    if log_id is not None and log_id <= 0:
+        log_id = None
+    ids = []
+    for item in playthroughs:
+        ident = _opt_int(item.get("id"))
+        if ident is not None and ident > 0:
+            ids.append(ident)
+    playthrough_id = ids[0] if ids else None
+    play_dates = [dict(entry) for entry in (first.get("play_dates") or []) if isinstance(entry, dict)]
+    playthrough = {
+        "id": playthrough_id,
+        "title": str(first.get("title") or "Log"),
+        "rating": _opt_int(first.get("rating")),
+        "review": str(first.get("review") or ""),
+        "review_spoilers": _bool(first.get("review_spoilers")),
+        "platform": _opt_int(first.get("platform")),
+        "start_date": str(first.get("start_date") or ""),
+        "finish_date": str(first.get("finish_date") or ""),
+        "hours_played": _opt_int(first.get("hours_played")),
+        "mins_played": _opt_int(first.get("mins_played")),
+    }
+    status = game_log.get("status")
+    return {
+        "exists": bool(log_id is not None or ids),
+        "log_id": log_id,
+        "playthrough_id": playthrough_id,
+        "playthrough_ids": ids,
+        "status": status if isinstance(status, str) and status else None,
+        "flags": {
+            "is_play": _bool(game_log.get("is_play")),
+            "is_playing": _bool(game_log.get("is_playing")),
+            "is_backlog": _bool(game_log.get("is_backlog")),
+            "is_wishlist": _bool(game_log.get("is_wishlist")),
+        },
+        "game_liked": _bool(game_log.get("game_liked")),
+        "playthrough": playthrough,
+        "play_dates": play_dates,
+    }
+
+
+def _flat(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def build_log_form(current: dict, game_id: str, operation: str, params: dict) -> dict[str, str]:
+    if operation == "remove":
+        raise error("validation_error", field="operation")
+    current = current if isinstance(current, dict) else {}
+    flags = current.get("flags") if isinstance(current.get("flags"), dict) else {}
+    flag_values = {
+        "is_play": _bool(flags.get("is_play")),
+        "is_playing": _bool(flags.get("is_playing")),
+        "is_backlog": _bool(flags.get("is_backlog")),
+        "is_wishlist": _bool(flags.get("is_wishlist")),
+    }
+    status = current.get("status") if isinstance(current.get("status"), str) else ""
+    game_liked = _bool(current.get("game_liked"))
+    pt = current.get("playthrough") if isinstance(current.get("playthrough"), dict) else {}
+    log_id = current.get("log_id")
+    pt_id = current.get("playthrough_id")
+
+    if operation in ("add", "status"):
+        info = status_flags(params.get("status"))
+        flag_values = dict(info["form"])
+        status = params.get("status")
+    elif operation == "rate":
+        pt = {**pt, "rating": params.get("rating")}
+    elif operation == "favorite":
+        game_liked = bool(params.get("favorite"))
+    elif operation == "fields":
+        mapping = {
+            "review": "review",
+            "reviewSpoilers": "review_spoilers",
+            "startDate": "start_date",
+            "finishDate": "finish_date",
+            "platform": "platform",
+            "hours": "hours_played",
+            "minutes": "mins_played",
+        }
+        for key, target in mapping.items():
+            if key in params:
+                pt = {**pt, target: params[key]}
+
+    form = {
+        "game_id": str(game_id),
+        "modal_type": "full",
+        "log[id]": _flat(log_id),
+        "log[game_liked]": _flat(game_liked),
+        "log[is_play]": _flat(flag_values["is_play"]),
+        "log[is_playing]": _flat(flag_values["is_playing"]),
+        "log[is_backlog]": _flat(flag_values["is_backlog"]),
+        "log[is_wishlist]": _flat(flag_values["is_wishlist"]),
+        "log[status]": _flat(status),
+        "log[override_cover_id]": "",
+        "log[time_source]": "1",
+        "playthroughs[0][id]": _flat(pt_id if pt_id is not None else -1),
+        "playthroughs[0][title]": str(pt.get("title") or "Log"),
+        "playthroughs[0][rating]": _flat(pt.get("rating")),
+        "playthroughs[0][sync_sessions]": "false",
+        "playthroughs[0][review]": str(pt.get("review") or ""),
+        "playthroughs[0][review_spoilers]": _flat(bool(pt.get("review_spoilers"))),
+        "playthroughs[0][platform]": _flat(pt.get("platform")),
+        "playthroughs[0][hours_played]": _flat(pt.get("hours_played")),
+        "playthroughs[0][mins_played]": _flat(pt.get("mins_played")),
+        "playthroughs[0][is_master]": "false",
+        "playthroughs[0][is_replay]": "false",
+        "playthroughs[0][start_date]": _flat(pt.get("start_date")),
+        "playthroughs[0][finish_date]": _flat(pt.get("finish_date")),
+        "playthroughs[0][edition_id]": "",
+        "playthroughs[0][edition_type]": "",
+        "playthroughs[0][medium_id]": "",
+        "playthroughs[0][played_platform]": "",
+        "playthroughs[0][storefront_id]": "",
+        "playthroughs[0][hours_finished]": "",
+        "playthroughs[0][mins_finished]": "",
+        "playthroughs[0][hours_mastered]": "",
+        "playthroughs[0][mins_mastered]": "",
+    }
+    for index, entry in enumerate(current.get("play_dates") or []):
+        if not isinstance(entry, dict):
+            continue
+        for key in DATE_KEYS:
+            form[f"dates[-1][{index}][{key}]"] = _flat(entry.get(key))
+    return form
+
+
+def parse_autocomplete(payload: dict) -> list[dict]:
+    if not isinstance(payload, dict):
+        return []
+    raw = payload.get("suggestions")
+    if not isinstance(raw, list):
+        return []
+    seen: set[str] = set()
+    out: list[dict] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        data = item.get("data") if isinstance(item.get("data"), dict) else {}
+        ident = _opt_int(data.get("id"))
+        if ident is None or ident <= 0:
+            continue
+        title = data.get("title") or item.get("value")
+        if not isinstance(title, str) or not title.strip():
+            continue
+        key = str(ident)
+        if key in seen:
+            continue
+        seen.add(key)
+        slug = data.get("slug") if isinstance(data.get("slug"), str) else ""
+        out.append({"id": key, "slug": slug.strip(), "title": title.strip()})
+    return out
+
+
+def patch_local_game(library, game: dict, operation: str, params: dict, *, created_game: dict | None = None):
+    slug = str(game.get("slug") or "")
+    lookup_slug = slug
+    if not lookup_slug and game.get("id") is not None:
+        for candidate_slug, candidate in library.games.items():
+            if str(candidate.id) == str(game.get("id")):
+                lookup_slug = candidate_slug
+                break
+    if operation == "remove":
+        if lookup_slug in library.games:
+            library.games.pop(lookup_slug, None)
+        library.favorites = [item for item in library.favorites if item != lookup_slug]
+        library.counts = recount_library(library)
+        return None
+
+    target = library.games.get(lookup_slug)
+    if target is None:
+        if not slug:
+            slug = lookup_slug or str(game.get("id") or "")
+            lookup_slug = slug
+        title = str(game.get("title") or (created_game or {}).get("title") or slug)
+        title_tokens = tokens(title)
+        target = Game(
+            id=str(game.get("id") or (created_game or {}).get("id") or ""),
+            title=title,
+            url=str(
+                (created_game or {}).get("url")
+                or (f"https://backloggd.com/games/{slug}/" if slug else "")
+            ),
+            cover=(created_game or {}).get("cover"),
+            rating=None,
+            favorite=False,
+            statuses=[],
+            lists=[],
+            tokens=title_tokens,
+            franchise=franchise(title_tokens),
+            hay=search_key(title),
+        )
+        library.games[slug] = target
+        lookup_slug = slug
+
+    if operation in ("add", "status"):
+        info = status_flags(params.get("status"))
+        target.statuses = list(info["statuses"])
+        target.lists = list(info["lists"])
+    elif operation == "rate":
+        target.rating = params.get("rating")
+    elif operation == "favorite":
+        value = bool(params.get("favorite"))
+        target.favorite = value
+        if value and lookup_slug not in library.favorites:
+            library.favorites.append(lookup_slug)
+        elif not value:
+            library.favorites = [item for item in library.favorites if item != lookup_slug]
+    elif operation == "fields":
+        pass
+    library.counts = recount_library(library)
+    return target
+
+
+__all__ = [
+    "FIELD_KEYS",
+    "OPERATIONS",
+    "WRITE_STATUSES",
+    "build_log_form",
+    "normalize_operation",
+    "parse_autocomplete",
+    "parse_log_edit",
+    "patch_local_game",
+    "status_flags",
+]

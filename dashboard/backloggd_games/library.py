@@ -7,6 +7,7 @@ import re
 
 from .constants import (
     DROP_STATUSES,
+    LISTS,
     PLAYED_STATUSES,
     SECTION_IDS,
     SORT_MODES,
@@ -24,6 +25,7 @@ __all__ = [
     "LibraryIndex",
     "build_library",
     "franchise",
+    "recount_library",
     "search_key",
     "tokens",
 ]
@@ -196,6 +198,13 @@ def _counts(games: dict[str, Game], lists: dict[str, list]) -> dict[str, int]:
         else:
             counts[section] = sum(1 for game in games.values() if section in game.lists)
     return counts
+
+
+def recount_library(library: Library) -> dict:
+    names = set(LISTS)
+    for game in library.games.values():
+        names.update(game.lists or [])
+    return _counts(library.games, {name: [] for name in names})
 
 
 def _title_key(game: Game) -> tuple[str, str]:
