@@ -158,7 +158,7 @@ class HermesProfilesBridge:
             from hermes_constants import get_hermes_home
 
             return Path(get_hermes_home())
-        except Exception:
+        except Exception:  # noqa: BLE001 - optional host helper fallback
             return _platform_default_home()
 
     def root(self) -> Path:
@@ -168,7 +168,7 @@ class HermesProfilesBridge:
             from hermes_constants import get_default_hermes_root
 
             return Path(get_default_hermes_root(home=str(home)))
-        except Exception:
+        except Exception:  # noqa: BLE001, S110 - optional host helper fallback
             pass
         if home.parent.name == "profiles":
             return home.parent.parent
@@ -218,7 +218,7 @@ class HermesProfilesBridge:
             return {}
         try:
             data = self._yaml_io.load(path)
-        except Exception:
+        except Exception:  # noqa: BLE001 - malformed metadata must not break listing
             return {}
         return data if isinstance(data, dict) else {}
 
@@ -289,7 +289,7 @@ class HermesProfilesBridge:
             return librarian.DEFAULT_MEMORY_LIMIT
         try:
             data = self._yaml_io.load(path)
-        except Exception:
+        except Exception:  # noqa: BLE001 - unreadable target config falls back to default
             return librarian.DEFAULT_MEMORY_LIMIT
         if not isinstance(data, dict):
             return librarian.DEFAULT_MEMORY_LIMIT
@@ -462,7 +462,7 @@ class HermesProfilesBridge:
         else:
             try:
                 spec = importlib.util.find_spec("hermes_cli.main")
-            except Exception:
+            except Exception:  # noqa: BLE001 - missing parent package means no CLI module
                 spec = None
             if spec is None:
                 raise error("profiles_unavailable", status=503, reason="Hermes CLI was not found")

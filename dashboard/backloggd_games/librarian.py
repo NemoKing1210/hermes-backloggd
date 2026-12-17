@@ -74,16 +74,24 @@ Ground every fact about the user's library in the plugin tools and data:
 """
 
 MEMORY_ENTRIES = (
-    "The user's game library lives in the hermes-backloggd plugin. Use backloggd_status, "
-    "backloggd_list, backloggd_game, backloggd_stats, backloggd_suggest, backloggd_top, "
-    "backloggd_sync, backloggd_setup and backloggd_lang (or /games) instead of guessing.",
-    "Library sections are playing, completed, backlog, wishlist, dropped, retired, shelved, "
-    "abandoned and favorites. Use backloggd_list for a section and backloggd_game for details, "
-    "ratings, notes, tags and How Long To Beat time.",
-    "For what-to-play questions use backloggd_suggest (backlog, wishlist or both) or backloggd_top, "
-    "and explain each pick using the returned reason and the user's real library.",
-    "If backloggd_status reports missing, unconfigured or stale data, offer backloggd_sync or "
-    "/games sync (and backloggd_setup when no account is connected). Never invent library data.",
+    (
+        "The user's game library lives in the hermes-backloggd plugin. Use backloggd_status, "
+        "backloggd_list, backloggd_game, backloggd_stats, backloggd_suggest, backloggd_top, "
+        "backloggd_sync, backloggd_setup and backloggd_lang (or /games) instead of guessing."
+    ),
+    (
+        "Library sections are playing, completed, backlog, wishlist, dropped, retired, shelved, "
+        "abandoned and favorites. Use backloggd_list for a section and backloggd_game for details, "
+        "ratings, notes, tags and How Long To Beat time."
+    ),
+    (
+        "For what-to-play questions use backloggd_suggest (backlog, wishlist or both) or backloggd_top, "
+        "and explain each pick using the returned reason and the user's real library."
+    ),
+    (
+        "If backloggd_status reports missing, unconfigured or stale data, offer backloggd_sync or "
+        "/games sync (and backloggd_setup when no account is connected). Never invent library data."
+    ),
     "Reply in the user's language; the user's librarian profile is called Backloggd.",
 )
 

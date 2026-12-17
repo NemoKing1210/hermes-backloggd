@@ -28,6 +28,8 @@ Hermes process
 │           ├── importer.py    JSON/CSV import planning
 │           ├── ical.py        wishlist release .ics
 │           ├── notifications.py / notifications_cli.py / gateway.py
+│           ├── librarian.py   Backloggd persona constants and memory entries
+│           ├── profiles.py    Hermes profile bridge, backups and avatar/data copy
 │           ├── migrate.py     one-shot import of the old cache
 │           └── enrich/        steam.py, hltb.py, meta.py
 └── Desktop renderer
@@ -88,7 +90,7 @@ Everything lives in `plugin_data_dir("hermes-backloggd")`:
 
 | File | Contents |
 | --- | --- |
-| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`) |
+| `config.json` | versioned settings, normalized on read (`account`, `appearance`, `cards`, `blocks`, `series`, `similar`, `suggest`, `stats`, `prices`, `data`, `notifications`, `librarian`) |
 | `library.json` | the synced library (profile, lists, order, favorites, timestamp) |
 | `state.json` | sync status, chat locale, migration flags |
 | `cache/meta.json`, `cache/hltb.json`, `cache/steam.json` | enrichment caches with timestamps |
@@ -128,6 +130,19 @@ stats, suggest, top, sync, setup and lang. Handlers return JSON strings, never r
 structured `code`, `params` and localized `message` on failure. Both surfaces call `actions.py` for
 locale resolution, filter validation, game resolution (slug/id/exact title/unique substring),
 suggestions, language switching and sync start.
+
+## Librarian profile
+
+Settings → Profile can create or link a Hermes Bot Mode profile named **Backloggd**. `librarian.py`
+holds the fixed persona text, role marker, memory entries, data allow-list and validation rules;
+`profiles.py` (`HermesProfilesBridge`) lists profiles under the Hermes root, runs the local
+`hermes profile create backloggd --clone-from <current>` CLI and writes profile files atomically:
+`SOUL.md`, `memories/MEMORY.md` (`§`-delimited entries merged within the memory limit),
+`profile.yaml` (`description` and `ui_meta['hermes-bots'].title`) and `assets/avatar.png` from the
+plugin icon. New profiles also receive the `config.json`, `library.json`, `overlay.json` and
+`history.json` data files; existing profiles are modified only by an explicit apply, which backs up
+the replaced files under `<plugin data>/profile-backups/<profile>/` (three kept). The desktop
+Profile section drives the five `/profiles*` routes; preview backends provide in-memory bridges.
 
 ## Desktop registration
 

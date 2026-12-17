@@ -248,3 +248,37 @@ def test_preview_extended_routes(tmp_path):
     assert isinstance(ics, FileResponse)
     assert ics.content_type.startswith("text/calendar")
     assert ics.filename == "backloggd-wishlist.ics"
+
+
+def test_preview_profile_routes(tmp_path):
+    backend = make_backend(tmp_path)
+    backend.reset("demo")
+
+    status = backend.handle("GET", "/profiles", {}, None)
+    assert status["available"] is True
+    assert status["current"] == "default" and status["target"] == "backloggd"
+    assert status["linked"] == ""
+    assert any(item["id"] == "default" for item in status["profiles"])
+
+    created = backend.handle("POST", "/profiles/create", {}, {})
+    assert created["linked"] == "backloggd"
+    assert created["result"]["created"] == "backloggd"
+    assert "SOUL.md" in created["result"]["applied"]["files"]
+    assert "plugin-data/library.json" in created["result"]["applied"]["files"]
+    assert any(item["id"] == "backloggd" and item["isLinked"] for item in created["profiles"])
+
+    linked = backend.handle("PUT", "/profiles/link", {}, {"name": "default", "apply": False})
+    assert linked["linked"] == "default"
+    assert linked["result"] == {"linked": "default", "applied": None}
+
+    applied = backend.handle("POST", "/profiles/apply", {}, {"name": "default"})
+    assert applied["result"]["profile"] == "default"
+    assert isinstance(applied["result"]["warnings"], list)
+
+    unlinked = backend.handle("DELETE", "/profiles/link", {}, None)
+    assert unlinked["linked"] == ""
+    assert all(item["isLinked"] is False for item in unlinked["profiles"])
+
+    with pytest.raises(PluginError) as invalid:
+        backend.handle("PUT", "/profiles/link", {}, {"name": "../x"})
+    assert invalid.value.code == "validation_error"

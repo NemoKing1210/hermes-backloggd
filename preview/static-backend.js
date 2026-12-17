@@ -145,6 +145,36 @@ const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
 const TARGET_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/
 const MAX_NAME_LEN = 64
 const USERNAME_RE = /^[A-Za-z0-9_-]{1,64}$/
+const PROFILE_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/
+const RESERVED_PROFILE_IDS = new Set(['hermes', 'test', 'tmp', 'root', 'sudo'])
+const HERMES_SUBCOMMANDS = new Set([
+  'chat',
+  'model',
+  'gateway',
+  'setup',
+  'whatsapp',
+  'login',
+  'logout',
+  'status',
+  'cron',
+  'doctor',
+  'dump',
+  'config',
+  'pairing',
+  'skills',
+  'tools',
+  'mcp',
+  'connectors',
+  'sessions',
+  'insights',
+  'version',
+  'update',
+  'uninstall',
+  'profile',
+  'plugins',
+  'honcho',
+  'acp',
+])
 
 const DEFAULT_CONFIG = {
   version: 3,
@@ -196,6 +226,30 @@ const DEFAULT_CONFIG = {
     includeSuggestions: true,
     includeStale: true,
   },
+  librarian: { profile: '' },
+}
+
+function normalizeProfileId(value) {
+  if (typeof value !== 'string') return ''
+  const stripped = value.trim()
+  if (!stripped) return ''
+  if (stripped.toLowerCase() === 'default') return 'default'
+  return stripped.toLowerCase()
+}
+
+function validProfileId(value) {
+  if (value === 'default') return true
+  return (
+    typeof value === 'string' &&
+    PROFILE_ID_RE.test(value) &&
+    !RESERVED_PROFILE_IDS.has(value) &&
+    !HERMES_SUBCOMMANDS.has(value)
+  )
+}
+
+function profileIdIn(value) {
+  const id = normalizeProfileId(value)
+  return validProfileId(id) ? id : ''
 }
 
 function apiError(code, status = 400, params = {}, detail = null) {
@@ -276,6 +330,7 @@ function normalizeConfig(raw) {
   const prices = asDict(source.prices)
   const data = asDict(source.data)
   const notifications = asDict(source.notifications)
+  const librarianConfig = asDict(source.librarian)
   const sections = asDict(appearance.sections)
   const base = DEFAULT_CONFIG.appearance
   const pageSize = PAGE_SIZES.includes(appearance.pageSize) ? appearance.pageSize : base.pageSize
@@ -358,6 +413,7 @@ function normalizeConfig(raw) {
       includeSuggestions: boolIn(notifications.includeSuggestions, true),
       includeStale: boolIn(notifications.includeStale, true),
     },
+    librarian: { profile: profileIdIn(librarianConfig.profile) },
   }
 }
 
@@ -1355,6 +1411,19 @@ function makeFreshState(dataset, name, ctx) {
     backups: [],
     history: library ? [snapshotFromLibrary(library, nowMs)] : [],
     notificationJob: null,
+    profiles: [
+      {
+        id: 'default',
+        name: 'default',
+        title: 'default',
+        description: '',
+        isDefault: true,
+        isCurrent: true,
+        hasAvatar: false,
+        personaApplied: false,
+        pluginInstalled: true,
+      },
+    ],
     caches: {
       library: active,
       meta: active && Boolean(spec.enrichment),
@@ -1372,6 +1441,31 @@ function makeFreshState(dataset, name, ctx) {
 function requireLibrary(state) {
   if (!state.library) throw apiError('cache_missing', 409)
   return state.library
+}
+
+function findProfile(state, id) {
+  return (state.profiles || []).find((item) => item.id === id)
+}
+
+function profilesStatus(state) {
+  const linked = state.config.librarian?.profile || ''
+  return {
+    available: true,
+    error: null,
+    current: 'default',
+    target: 'backloggd',
+    linked,
+    profiles: (state.profiles || []).map((item) => ({ ...item, isLinked: item.id === linked })),
+  }
+}
+
+function applyPreviewPersona(state, profileId, { copyMissingData = false } = {}) {
+  const item = findProfile(state, profileId)
+  if (!item) throw apiError('hermes_profile_not_found', 404, { profile: profileId })
+  item.personaApplied = true
+  const files = ['SOUL.md', 'memories/MEMORY.md', 'profile.yaml', 'assets/avatar.png']
+  if (copyMissingData) files.push('plugin-data/library.json')
+  return { profile: profileId, files, warnings: [] }
 }
 
 function health(state) {
@@ -2281,6 +2375,54 @@ function handleRequest(ctx) {
   if (method === 'POST' && path === '/notifications/test') {
     if (body?.target !== undefined && typeof body.target !== 'string') throw apiError('bad_request')
     return { ok: true }
+  }
+  if (method === 'GET' && path === '/profiles') return profilesStatus(state)
+  if (method === 'POST' && path === '/profiles/create') {
+    if (findProfile(state, 'backloggd')) {
+      throw apiError('hermes_profile_exists', 409, { profile: 'backloggd' })
+    }
+    state.profiles = state.profiles || []
+    state.profiles.push({
+      id: 'backloggd',
+      name: 'backloggd',
+      title: 'Backloggd',
+      description: 'Game librarian for the Backloggd library.',
+      isDefault: false,
+      isCurrent: false,
+      hasAvatar: true,
+      personaApplied: false,
+      pluginInstalled: true,
+    })
+    const applied = applyPreviewPersona(state, 'backloggd')
+    applied.files.push('plugin-data/library.json')
+    state.config = normalizeConfig({ ...state.config, librarian: { profile: 'backloggd' } })
+    return { ...profilesStatus(state), result: { created: 'backloggd', applied } }
+  }
+  if (method === 'PUT' && path === '/profiles/link') {
+    if (!body || typeof body !== 'object') throw apiError('bad_request')
+    if (typeof body.name !== 'string') throw apiError('validation_error', 400, { field: 'profile' })
+    const name = normalizeProfileId(body.name)
+    if (!validProfileId(name)) throw apiError('validation_error', 400, { field: 'profile' })
+    const apply = body.apply ?? false
+    if (typeof apply !== 'boolean') throw apiError('bad_request')
+    if (!findProfile(state, name))
+      throw apiError('hermes_profile_not_found', 404, { profile: name })
+    const applied = apply ? applyPreviewPersona(state, name, { copyMissingData: true }) : null
+    state.config = normalizeConfig({ ...state.config, librarian: { profile: name } })
+    return { ...profilesStatus(state), result: { linked: name, applied } }
+  }
+  if (method === 'POST' && path === '/profiles/apply') {
+    if (!body || typeof body !== 'object') throw apiError('bad_request')
+    if (typeof body.name !== 'string') throw apiError('validation_error', 400, { field: 'profile' })
+    const name = normalizeProfileId(body.name)
+    if (!validProfileId(name)) throw apiError('validation_error', 400, { field: 'profile' })
+    if (!findProfile(state, name))
+      throw apiError('hermes_profile_not_found', 404, { profile: name })
+    return { result: applyPreviewPersona(state, name, { copyMissingData: true }) }
+  }
+  if (method === 'DELETE' && path === '/profiles/link') {
+    state.config = normalizeConfig({ ...state.config, librarian: { profile: '' } })
+    return profilesStatus(state)
   }
   if (method === 'GET' && path === '/wishlist.ics') {
     return reply.download(

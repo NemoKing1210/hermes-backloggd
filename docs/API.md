@@ -21,7 +21,8 @@ The UI renders `errors.<code>` from the active locale catalog and interpolates `
 include `bad_request`, `invalid_username`, `not_configured`, `cache_missing`, `game_not_found`,
 `game_ambiguous`, `validation_error`, `storage_error`, `import_invalid`, `import_too_large`,
 `import_too_many`, `backup_not_found`, `trash_not_found`, `notifications_unavailable`,
-`notifications_failed`, `profile_not_found`, `profile_private`, `network_error`,
+`notifications_failed`, `profiles_unavailable`, `hermes_profile_not_found`, `hermes_profile_exists`,
+`profile_create_failed`, `profile_not_found`, `profile_private`, `network_error`,
 `response_too_large`, `anubis_failed`, `sync_in_progress` and `sync_cancelled`.
 Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_error` with a bounded
 `reason` param.
@@ -36,7 +37,7 @@ Unexpected exceptions are logged with tracebacks; `OSError` returns `storage_err
 | `POST` | `/client-locale` | `{ "locale": "ru" }` | `{ locale }` — remembered for chat replies |
 
 `GET /config` returns the normalized groups `account`, `appearance`, `cards`, `blocks`, `series`,
-`similar`, `suggest`, `stats`, `prices` and `data`.
+`similar`, `suggest`, `stats`, `prices`, `data`, `notifications` and `librarian`.
 
 `PUT /config` deep-merges a patch, then normalizes every field (enums clamped to known values,
 numbers range-checked, unknown keys dropped). A malformed patch is a `400 bad_request`.
@@ -111,6 +112,28 @@ library in place.
 | `PUT` | `/notifications` | settings fields | updated notification settings and status |
 | `POST` | `/notifications/test` | `{ "target": "..." }` (optional) | `{ "ok": true }` |
 | `GET` | `/wishlist.ics` | — | a `text/calendar` download of wishlist release dates |
+
+## Librarian profile
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| `GET` | `/profiles` | — | `{ available, error, current, target: "backloggd", linked, profiles: [{ id, name, title, description, isDefault, isCurrent, isLinked, hasAvatar, personaApplied, pluginInstalled }] }` |
+| `POST` | `/profiles/create` | `{}` | status + `result: { created: "backloggd", applied: { profile, files, warnings } }` |
+| `PUT` | `/profiles/link` | `{ "name": "...", "apply": false }` | status + `result: { linked, applied }` (`applied` is `null` unless `apply` is true) |
+| `POST` | `/profiles/apply` | `{ "name": "..." }` | `{ result: { profile, files, warnings } }` |
+| `DELETE` | `/profiles/link` | — | status after clearing the binding |
+
+`config.librarian.profile` stores the bound profile id (empty when unlinked). Creating the librarian
+runs `hermes profile create backloggd --clone-from <current>`, applies the Backloggd `SOUL.md`,
+memory entries, `profile.yaml` title/description and `assets/avatar.png`, and copies the library data
+files (`config.json`, `library.json`, `overlay.json`, `history.json`). Linking an existing profile
+only stores the binding; `apply` (or `POST /profiles/apply`) explicitly replaces `SOUL.md`, merges
+memory entries idempotently within the memory limit, updates metadata/avatar and backs up existing
+files under `plugin-data/hermes-backloggd/profile-backups/<profile>/` (three kept). `DELETE /profiles/link`
+never touches profile files. Errors: invalid names are `validation_error` with `field=profile`, a
+non-boolean `apply` is `bad_request`, missing targets are `hermes_profile_not_found` (404), existing
+creations `hermes_profile_exists` (409), a missing Hermes CLI `profiles_unavailable` (503) and a
+failed CLI run `profile_create_failed` (502).
 
 Diagnostics contains no secrets: the paths are the user's own local paths, returned so that a bug
 report can be filled in without guessing.

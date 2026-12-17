@@ -51,6 +51,12 @@ Backloggd directly, and all state lives on your machine.
   `backloggd_game`, `backloggd_stats`, `backloggd_suggest`, `backloggd_top`, `backloggd_sync`,
   `backloggd_setup`, `backloggd_lang`) let natural-language requests work in any Hermes chat,
   including the Telegram gateway bot.
+- **Librarian profile.** **Settings → Backloggd → Profile** can create the Bot Mode profile
+  **Backloggd** (id `backloggd`) or link an existing Hermes profile. Creating it clones your current
+  profile, applies the Backloggd gamer-librarian `SOUL.md`, seeded memory, title and plugin icon,
+  and copies the current library data so the bot can chat about games and look up what you played,
+  are playing or plan to play. Applying the persona to an existing profile is explicit and backs up
+  the replaced files first.
 - **14 languages.** English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
   Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic. The UI
   follows the app language; sync runs regardless.
@@ -105,6 +111,7 @@ Your profile must be **public**. Private profiles cannot be read and are reporte
 | Section | What it controls |
 | --- | --- |
 | **Account** | Nickname or profile link, preview, change account, re-sync, sign out of the local library |
+| **Profile** | Create the Backloggd librarian Hermes profile (role, memory, icon, Bot Mode title) or link an existing profile; apply the persona with backups, unlink |
 | **Library** | Preset and layout (card width, gap, card and cover corners, cover shape), what each card shows, sidebar section visibility and order, and the default section, sort, view and page size |
 | **Game page** | Which blocks appear: Backloggd data, How Long To Beat, Steam, screenshots, Metacritic, similar games, series, personal, composer button; details inside the blocks, similar-games and series limits, and what to play |
 | **Statistics** | Which statistics cards appear, and the size limits for the top, genre, year and series lists |

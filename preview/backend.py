@@ -354,6 +354,68 @@ class PreviewGateway:
         return {"ok": True}
 
 
+class PreviewProfilesBridge:
+    """In-memory Hermes profile bridge so the Profile settings tab works offline."""
+
+    def __init__(self) -> None:
+        self.profiles = [
+            {
+                "id": "default",
+                "name": "default",
+                "title": "default",
+                "description": "",
+                "isDefault": True,
+                "isCurrent": True,
+                "hasAvatar": False,
+                "personaApplied": False,
+                "pluginInstalled": True,
+            }
+        ]
+
+    def current_profile(self) -> str:
+        return "default"
+
+    def list_profiles(self) -> list[dict]:
+        return [dict(item) for item in self.profiles]
+
+    def profile_exists(self, profile_id: str) -> bool:
+        return any(item["id"] == profile_id for item in self.profiles)
+
+    def create_profile(self, profile_id: str) -> Path:
+        if self.profile_exists(profile_id):
+            raise error("hermes_profile_exists", status=409, profile=profile_id)
+        self.profiles.append(
+            {
+                "id": profile_id,
+                "name": profile_id,
+                "title": "Backloggd",
+                "description": "Game librarian for the Backloggd library.",
+                "isDefault": False,
+                "isCurrent": False,
+                "hasAvatar": True,
+                "personaApplied": False,
+                "pluginInstalled": True,
+            }
+        )
+        return Path(profile_id)
+
+    def apply_persona(
+        self, profile_id: str, *, backup: bool = True, copy_missing_data: bool = False
+    ) -> dict:
+        if not self.profile_exists(profile_id):
+            raise error("hermes_profile_not_found", status=404, profile=profile_id)
+        for item in self.profiles:
+            if item["id"] == profile_id:
+                item["personaApplied"] = True
+        files = ["SOUL.md", "memories/MEMORY.md", "profile.yaml", "assets/avatar.png"]
+        if copy_missing_data:
+            files.append("plugin-data/library.json")
+        return {"profile": profile_id, "files": files, "warnings": []}
+
+    def copy_data(self, profile_id: str, *, overwrite: bool = False) -> list[str]:
+        return ["library.json"] if self.profile_exists(profile_id) else []
+
+
 class PreviewService(Service):
     """Real Service with offline clients, fast enrichers and fake account calls."""
 
@@ -362,6 +424,7 @@ class PreviewService(Service):
             data_dir,
             client_factory=lambda: OfflineHttp(),
             gateway_bridge=PreviewGateway(),
+            profile_bridge=PreviewProfilesBridge(),
         )
         self.dataset = dataset if isinstance(dataset, dict) else {}
         self._preview_games: dict[str, dict] = {}
@@ -880,6 +943,23 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         if target is not None and not isinstance(target, str):
             raise error("bad_request", status=400)
         return service.notifications_test(target)
+    if method == "GET" and path == "/profiles":
+        return service.profiles_status()
+    if method == "POST" and path == "/profiles/create":
+        return service.create_librarian()
+    if method == "PUT" and path == "/profiles/link":
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        apply = body.get("apply", False)
+        if not isinstance(apply, bool):
+            raise error("bad_request", status=400)
+        return service.link_profile(body.get("name"), apply=apply)
+    if method == "POST" and path == "/profiles/apply":
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        return service.apply_librarian(body.get("name"))
+    if method == "DELETE" and path == "/profiles/link":
+        return service.unlink_profile()
     if method == "GET" and path == "/wishlist.ics":
         return FileResponse(
             content=service.wishlist_ics().encode("utf-8"),

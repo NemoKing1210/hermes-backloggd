@@ -911,7 +911,7 @@ class Service:
             available = False
             current = ""
             failure = exc.to_payload()
-        except Exception:
+        except Exception:  # noqa: BLE001 - status must always render
             available = False
             current = ""
             failure = error("profiles_unavailable", status=503).to_payload()

@@ -198,3 +198,50 @@ test('static preview serves history, overlay, notifications, budget, import and 
   assert.equal(download.filename, 'backloggd-wishlist.ics')
   assert.match(download.contentType, /^text\/calendar/)
 })
+
+test('static preview serves librarian profile routes', async () => {
+  const { engine } = makeBackend()
+  await engine.reset('demo')
+  const config = await engine.request('/config')
+  assert.equal(config.librarian.profile, '')
+
+  const status = await engine.request('/profiles')
+  assert.equal(status.available, true)
+  assert.equal(status.current, 'default')
+  assert.equal(status.linked, '')
+  assert.ok(status.profiles.some((item) => item.id === 'default'))
+
+  const created = await engine.request('/profiles/create', { method: 'POST', body: {} })
+  assert.equal(created.linked, 'backloggd')
+  assert.equal(created.result.created, 'backloggd')
+  assert.ok(created.result.applied.files.includes('SOUL.md'))
+  assert.ok(created.result.applied.files.includes('plugin-data/library.json'))
+  assert.ok(created.profiles.some((item) => item.id === 'backloggd' && item.isLinked))
+
+  const linked = await engine.request('/profiles/link', {
+    method: 'PUT',
+    body: { name: 'default', apply: false },
+  })
+  assert.equal(linked.linked, 'default')
+  assert.deepEqual(linked.result, { linked: 'default', applied: null })
+
+  const applied = await engine.request('/profiles/apply', {
+    method: 'POST',
+    body: { name: 'default' },
+  })
+  assert.equal(applied.result.profile, 'default')
+  assert.ok(Array.isArray(applied.result.warnings))
+
+  const unlinked = await engine.request('/profiles/link', { method: 'DELETE' })
+  assert.equal(unlinked.linked, '')
+  assert.ok(unlinked.profiles.every((item) => !item.isLinked))
+
+  await assert.rejects(
+    () =>
+      engine.request('/profiles/link', {
+        method: 'PUT',
+        body: { name: '../x', apply: false },
+      }),
+    (error) => error instanceof PreviewApiError && error.code === 'validation_error',
+  )
+})
