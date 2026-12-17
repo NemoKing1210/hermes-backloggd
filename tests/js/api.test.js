@@ -49,6 +49,42 @@ test('api exposes the librarian profile routes', async () => {
   assert.deepEqual(calls[4], ['/profiles/link', { method: 'DELETE' }])
 })
 
+test('api exposes auth, write and pending routes', async () => {
+  const calls = []
+  const rest = async (path, opts) => {
+    calls.push([path, opts])
+    return {}
+  }
+  const api = createApi(rest)
+  await api.auth()
+  await api.connectManual('_backloggd_session=abc')
+  await api.connectBrowser()
+  await api.disconnectAuth()
+  await api.gameLog('hades')
+  await api.write({ operation: 'status', game: 'hades', fields: { status: 'backlog' } })
+  await api.pending()
+  await api.approvePending('p1')
+  await api.rejectPending('p2')
+  assert.deepEqual(calls[0], ['/auth', undefined])
+  assert.deepEqual(calls[1], [
+    '/auth/manual',
+    { method: 'POST', body: { cookie: '_backloggd_session=abc' } },
+  ])
+  assert.deepEqual(calls[2], ['/auth/browser', { method: 'POST', body: {} }])
+  assert.deepEqual(calls[3], ['/auth', { method: 'DELETE' }])
+  assert.deepEqual(calls[4], ['/games/hades/log', undefined])
+  assert.deepEqual(calls[5], [
+    '/writes',
+    {
+      method: 'POST',
+      body: { operation: 'status', game: 'hades', fields: { status: 'backlog' } },
+    },
+  ])
+  assert.deepEqual(calls[6], ['/pending', undefined])
+  assert.deepEqual(calls[7], ['/pending/p1/approve', { method: 'POST', body: {} }])
+  assert.deepEqual(calls[8], ['/pending/p2/reject', { method: 'POST', body: {} }])
+})
+
 test('default filters follow config', () => {
   const f = defaultFilters({ appearance: { defaultSort: 'rating', defaultView: 'list' } })
   assert.equal(f.sort, 'rating')

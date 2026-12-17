@@ -85,5 +85,14 @@ export function createApi(rest) {
       call('/profiles/link', { method: 'PUT', body: { name, apply } }),
     applyProfile: (name) => post('/profiles/apply', { name }),
     unlinkProfile: () => call('/profiles/link', { method: 'DELETE' }),
+    auth: () => get('/auth'),
+    connectManual: (cookie) => post('/auth/manual', { cookie }),
+    connectBrowser: () => post('/auth/browser', {}),
+    disconnectAuth: () => call('/auth', { method: 'DELETE' }),
+    gameLog: (id) => get(`/games/${encodeURIComponent(id)}/log`),
+    write: (body) => post('/writes', body),
+    pending: () => get('/pending'),
+    approvePending: (id) => post(`/pending/${encodeURIComponent(id)}/approve`, {}),
+    rejectPending: (id) => post(`/pending/${encodeURIComponent(id)}/reject`, {}),
   }
 }
